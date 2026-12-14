@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>💄 코덕연구소 | 내 피부타입 10초 처방기</title>
+<meta name="description" content="피부 타입·고민·단계·예산을 체크하면 처방 가능한 템이 실시간으로 좁혀집니다. 남은 후보 중 딱 하나만 골라 처방전으로 정리해 드립니다.">
+<meta property="og:title" content="코덕연구소 | 내 피부타입 10초 처방기">
+<meta property="og:description" content="체크할수록 좁혀집니다. 오늘의 피부 처방전, 딱 하나.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0A0908;
+    --bg-2:#100E0D;
+    --paper:#F5EEE5;
+    --paper-2:#EDE4D8;
+    --ink:#F7F2EB;
+    --ink-dim:#A79E96;
+    --ink-soft:#7D746D;
+    --line:rgba(247,242,235,.12);
+    --line-soft:rgba(247,242,235,.07);
+    --rose:#E4A5B0;
+    --rose-deep:#C4637A;
+    --rose-soft:rgba(228,165,176,.13);
+    --warn:#EBC27C;
+    --warn-soft:rgba(235,194,124,.1);
+    --disp:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Georgia,"Apple SD Gothic Neo",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    min-height:100vh;letter-spacing:-.2px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(680px 420px at 50% -14%,rgba(196,99,122,.28),transparent 68%),
+      radial-gradient(520px 360px at 100% 6%,rgba(228,165,176,.08),transparent 70%),
+      radial-gradient(600px 500px at -10% 60%,rgba(90,70,90,.12),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:26px 18px 64px}
+
+  /* ── header ── */
+  header{padding-bottom:4px}
+  .kicker{
+    font-size:10.5px;font-weight:800;letter-spacing:2.4px;color:var(--rose);
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--disp);font-weight:400;margin:0 0 12px;
+    font-size:34px;line-height:1.22;letter-spacing:-1.6px;
+  }
+  h1 em{font-style:normal;color:var(--rose);position:relative;white-space:nowrap}
+  h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;
+    background:linear-gradient(90deg,var(--rose),transparent);
+  }
+  .lede{margin:0;color:var(--ink-dim);font-size:13.5px;line-height:1.7;letter-spacing:-.3px;max-width:34em}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:20px 0 0}
+
+  /* ── sticky count bar ── */
+  .bar{
+    position:sticky;top:0;z-index:20;margin:16px -18px 20px;padding:11px 18px;
+    background:rgba(10,9,8,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;
+  }
+  .count{flex:1;font-size:12.5px;font-weight:700;letter-spacing:-.1px;color:var(--ink-dim)}
+  .count b{
+    color:var(--ink);font-family:var(--disp);font-size:22px;font-weight:400;
+    margin:0 3px;letter-spacing:-.5px;display:inline-block;
+  }
+  .count b.flash{animation:pop .34s ease}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.2);color:var(--rose)}100%{transform:scale(1)}}
+  .reset{
+    background:transparent;border:1px solid var(--line);color:var(--ink-dim);
+    border-radius:999px;padding:9px 15px;font-size:12px;font-weight:700;font-family:inherit;
+    cursor:pointer;min-height:38px;letter-spacing:-.2px;
+  }
+  .reset:hover{color:var(--ink);border-color:rgba(228,165,176,.5)}
+  .reset:disabled{opacity:.3;pointer-events:none}
+
+  /* ── filter groups ── */
+  .group{margin-bottom:22px}
+  .glabel{display:flex;align-items:baseline;gap:9px;margin-bottom:11px}
+  .gnum{
+    font-family:var(--disp);font-size:11px;color:var(--rose);letter-spacing:1px;
+    border:1px solid rgba(228,165,176,.35);border-radius:4px;padding:2px 5px;line-height:1.2;
+  }
+  .gname{font-size:12.5px;font-weight:800;letter-spacing:.2px;color:#CFC6BE}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--bg-2);border:1px solid var(--line);color:#D8D0C8;
+    border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:600;font-family:inherit;
+    cursor:pointer;min-height:42px;letter-spacing:-.3px;transition:border-color .15s,background .15s,color .15s;
+  }
+  .chip .n{
+    font-size:10.5px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+    min-width:10px;text-align:center;letter-spacing:0;
+  }
+  .chip.on{
+    background:var(--rose-soft);border-color:rgba(228,165,176,.6);color:#FBEFF1;
+    box-shadow:0 0 0 1px rgba(228,165,176,.18) inset;
+  }
+  .chip.on .n{color:var(--rose)}
+  .chip.dim{opacity:.34}
+  .chip:active{transform:scale(.98)}
+
+  /* ── result ── */
+  #result{margin-top:6px}
+  .rxhead{padding-top:6px;margin-bottom:16px}
+  .rxhead .t{
+    font-family:var(--disp);font-size:20px;letter-spacing:-.8px;line-height:1.3;
+    display:flex;align-items:center;gap:9px;
+  }
+  .rxhead .t::before{content:"";width:14px;height:1px;background:var(--rose)}
+  .rxhead .d{font-size:11.5px;color:var(--ink-soft);letter-spacing:.4px;margin-top:7px;font-weight:600}
+  .diag{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;
+  }
+  .diag span{
+    font-size:11.5px;font-weight:700;color:var(--rose);letter-spacing:-.1px;
+    background:var(--rose-soft);border:1px solid rgba(228,165,176,.22);
+    border-radius:5px;padding:4px 8px;
+  }
+  .diag span.none{color:var(--ink-soft);background:transparent;border-color:var(--line);font-weight:600}
+
+  /* paper card */
+  .rx{
+    background:linear-gradient(170deg,var(--paper),var(--paper-2));
+    color:#1A1613;border-radius:6px;padding:22px 20px 18px;position:relative;
+    box-shadow:0 22px 60px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .rx::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:6px 6px 0 0;
+    background:linear-gradient(90deg,var(--rose-deep),var(--rose),transparent 85%);
+  }
+  .rx-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .rx-kicker{font-size:9.5px;font-weight:800;letter-spacing:1.8px;color:#A08A82;text-transform:uppercase}
+  .rx-no{
+    font-family:var(--disp);font-size:10.5px;letter-spacing:1.2px;color:#7B3F4E;
+    border:1px solid rgba(123,63,78,.3);border-radius:4px;padding:3px 7px;
+  }
+  .rtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+  .rtag{
+    font-size:10.5px;font-weight:800;letter-spacing:-.1px;color:#6B4A44;
+    background:rgba(123,63,78,.08);border:1px solid rgba(123,63,78,.14);
+    border-radius:4px;padding:3px 7px;
+  }
+  .rtag.step{color:#4A4237;background:rgba(74,66,55,.07);border-color:rgba(74,66,55,.14)}
+  .rx h2{
+    font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.32;
+    letter-spacing:-1px;margin:0 0 12px;color:#161210;
+  }
+  .rprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .rprice strong{font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#161210}
+  .rprice s{font-size:12.5px;color:#9A8B80;text-decoration-thickness:1px}
+  .rprice .off{
+    font-size:11.5px;font-weight:800;color:#B03A55;background:rgba(176,58,85,.1);
+    border-radius:4px;padding:3px 6px;letter-spacing:-.1px;
+  }
+  .rmeta{font-size:12px;color:#7A6C62;font-weight:600;letter-spacing:-.2px;margin-bottom:14px}
+  .warnbox{
+    display:flex;gap:8px;align-items:flex-start;
+    background:#F7E8CC;border:1px solid #E0C08A;border-left:3px solid #C98A2E;
+    border-radius:4px;padding:10px 11px;margin:0 0 16px;
+  }
+  .warnbox .i{font-size:12px;line-height:1.4}
+  .warnbox p{margin:0;font-size:11.5px;line-height:1.55;color:#6B4E1C;font-weight:700;letter-spacing:-.2px}
+  .rsec{padding:13px 0;border-top:1px solid rgba(26,22,19,.1)}
+  .rsec h3{
+    font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#9A7F76;
+    margin:0 0 7px;text-transform:uppercase;
+  }
+  .rsec p{margin:0;font-size:14px;line-height:1.72;letter-spacing:-.35px;color:#2A231E}
+  .rsec.no h3{color:#B0576B}
+  .rsec.no p{color:#6E3F49}
+  .rrev{
+    display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#7A6C62;
+    padding:12px 0 0;border-top:1px solid rgba(26,22,19,.1);letter-spacing:-.1px;
+  }
+  .rrev .star{color:#C98A2E;letter-spacing:-1px}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:14px;min-height:52px;border-radius:4px;
+    background:#1A1613;color:#F7F2EB;text-decoration:none;
+    font-size:15px;font-weight:800;letter-spacing:-.3px;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.7);
+  }
+  .cta span{font-size:13px;opacity:.7;font-weight:600}
+  .cta:active{transform:translateY(1px)}
+  .disc{margin:10px 0 0;font-size:10.5px;line-height:1.6;color:#93837A;letter-spacing:-.2px;text-align:center}
+
+  /* alt list */
+  .alt-h{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin:26px 0 10px;
+  }
+  .alt-h .l{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--ink-soft);text-transform:uppercase}
+  .alt-h .r{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+  .alts{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .alt{
+    display:flex;align-items:center;gap:12px;padding:14px 2px;
+    text-decoration:none;color:inherit;background:var(--bg);
+  }
+  .alt .a1{flex:1;min-width:0}
+  .alt .a1 b{
+    display:block;font-size:13.5px;font-weight:700;letter-spacing:-.4px;color:#E7DFD7;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .alt .a1 small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:3px;letter-spacing:-.2px}
+  .alt .go{color:var(--rose);font-size:15px;opacity:.8}
+  .alt:active{background:var(--bg-2)}
+  .more{font-size:11.5px;color:var(--ink-soft);margin:12px 0 0;letter-spacing:-.2px}
+  .disc2{font-size:10.5px;color:var(--ink-soft);margin:12px 0 0;line-height:1.6;letter-spacing:-.2px}
+
+  /* empty */
+  .empty{
+    border:1px solid var(--line);border-radius:6px;padding:26px 20px;text-align:center;
+    background:var(--bg-2);
+  }
+  .empty b{display:block;font-family:var(--disp);font-size:19px;font-weight:400;letter-spacing:-.7px;margin-bottom:9px}
+  .empty p{margin:0;font-size:13px;color:var(--ink-dim);line-height:1.75;letter-spacing:-.3px}
+  .relax{margin:20px 0 0;text-align:left}
+  .relax .rl{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--rose);text-transform:uppercase;margin-bottom:10px}
+  .rbtn{
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+    background:var(--rose-soft);border:1px solid rgba(228,165,176,.45);color:#FBEFF1;
+    border-radius:999px;padding:11px 18px;font-size:13px;font-weight:800;font-family:inherit;
+    min-height:44px;cursor:pointer;letter-spacing:-.2px;
+  }
+
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  footer p{margin:0 0 7px;font-size:10.5px;line-height:1.75;color:var(--ink-soft);letter-spacing:-.2px}
+  footer .fb{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#4E4640;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CODEK LAB · SKIN PRESCRIPTION</div>
+    <h1>내 피부타입<br><em>10초</em> 처방기</h1>
+    <p class="lede">체크할수록 후보가 좁혀집니다. 남은 템 중에서 딱 하나만 골라 오늘의 처방전으로 정리해 드려요.</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="bar">
+    <div class="count">처방 가능한 템 <b id="cnt">0</b>개</div>
+    <button type="button" class="reset" id="reset" disabled>초기화</button>
+  </div>
+
+  <div id="filters"></div>
+
+  <div id="result"></div>
+
+  <footer>
+    <p class="fb">CODEK LAB</p>
+    <p>가격·할인·배송 정보는 2026-12-15 쿠팡 파트너스 기준이며 판매처 사정으로 바뀔 수 있습니다. 평점·후기 수는 확인된 상품만 표기했습니다.</p>
+    <p>본 처방전은 제품 선택을 돕기 위한 정보이며 의학적 진단·치료를 대신하지 않습니다. 트러블이 반복되거나 시술·처방을 받는 중이라면 피부과 상담이 먼저입니다.</p>
+    <p>모든 링크는 쿠팡 파트너스 활동으로 수수료를 제공받습니다. 구매 가격은 같습니다.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GROUPS = [
+    { id:"type", label:"피부 타입", opts:[
+      {v:"dry",  t:"건성"},
+      {v:"oily", t:"지성"},
+      {v:"combo",t:"수부지"},
+      {v:"sens", t:"민감성"}
+    ]},
+    { id:"concern", label:"피부 고민", opts:[
+      {v:"trouble", t:"트러블·붉은기"},
+      {v:"barrier", t:"속건조·장벽"},
+      {v:"pore",    t:"모공·피지"},
+      {v:"flake",   t:"각질·결"},
+      {v:"glow",    t:"광채·탄력"},
+      {v:"lip",     t:"립·선케어"}
+    ]},
+    { id:"step", label:"단계", opts:[
+      {v:"toner",  t:"토너·패드"},
+      {v:"serum",  t:"세럼·앰플"},
+      {v:"cream",  t:"크림·밤"},
+      {v:"cleanse",t:"클렌징"},
+      {v:"special",t:"립·선크림·팩"}
+    ]},
+    { id:"budget", label:"예산", opts:[
+      {v:"u1", t:"1만 원 이하"},
+      {v:"m2", t:"1~2만 원대"},
+      {v:"h2", t:"2만 원 이상"}
+    ]}
+  ];
+
+  var STEP_LABEL = {toner:"토너·패드", serum:"세럼·앰플", cream:"크림·밤", cleanse:"클렌징", special:"립·선크림·팩"};
+  var TYPE_LABEL = {dry:"건성", oily:"지성", combo:"수부지", sens:"민감성"};
+  var CONCERN_LABEL = {trouble:"트러블·붉은기", barrier:"속건조·장벽", pore:"모공·피지", flake:"각질·결", glow:"광채·탄력", lip:"립·선케어"};
+  var BUD_LABEL = {u1:"1만 원 이하", m2:"1~2만 원대", h2:"2만 원 이상"};
+  var AFF = "쿠팡 파트너스 활동으로 수수료를 제공받습니다. 구매 가격은 같습니다.";
+
+  function bud(v){
+    if (v === null) return null;
+    if (v <= 10000) return "u1";
+    if (v <= 20000) return "m2";
+    return "h2";
+  }
+
+  // 2026-12-15 쿠팡 파트너스 라이브 기준 · codeoklab 단축링크
+  var ITEMS = [
+    { id:"dalba", prio:10,
+      name:"달바 화이트 트러플 미스트 세럼 50ml, 2개",
+      price:"17,500원", was:"58,000원", off:"69%↓", pv:17500,
+      ship:"로켓배송 · 오늘 도착", review:"상품평 28,872 · 평점 5.0", stars:"★★★★★",
+      types:["combo","dry"], concerns:["barrier","glow"], step:"serum",
+      reason:"두 개에 17,500원이라 하나는 화장대, 하나는 가방에 두게 됩니다. 세안 직후나 메이크업 전에 뿌려두면 들뜸이 덜하고, 손 안 대고 수분을 채울 수 있어요.",
+      fit:"겉은 기름지고 속은 당기는 수부지, 화장 전 수분이 급한 사람",
+      caution:"미스트만으로 겨울 보습은 부족합니다. 크림은 따로 챙기세요.",
+      url:"https://link.coupang.com/a/jub6DxwQ6S" },
+
+    { id:"aestura", prio:9,
+      name:"에스트라 아토베리어365 크림 플러스 90ml",
+      price:"26,930원", was:"38,500원", off:"30%↓", pv:26930,
+      ship:"로켓배송 · 오늘 도착 · 무료배송", review:"상품평 29,738", stars:null,
+      types:["dry","sens"], concerns:["barrier","trouble","flake"], step:"cream",
+      reason:"세안 후 당김이 오래 남고 각질·홍조가 반복되는 피부의 장벽 크림입니다. 90ml라 얼굴은 물론 목까지 넉넉히 발라도 겨울 한 철은 갑니다.",
+      fit:"환절기마다 피부가 뒤집히는 건성·민감성, 로션으로 부족한 겨울",
+      caution:"지성·모공 고민이면 이 크림은 무겁게 느껴집니다.",
+      url:"https://link.coupang.com/a/jsDHszZ1ps" },
+
+    { id:"laroche", prio:9,
+      name:"라로슈포제 시카플라스트 밤 B5+ 100ml",
+      price:"19,740원", was:null, off:null, pv:19740,
+      ship:"로켓직구 · 12/18(금) 도착", review:"상품평 17,752 · 평점 4.6", stars:"★★★★☆",
+      warn:"로켓직구 상품입니다. 29,800원 미만으로 주문하면 배송비 2,500원이 붙고, 도착은 12/18(금)입니다. 급하면 국내 로켓인 40ml(23,760원) 쪽을 보세요.",
+      types:["dry","sens"], concerns:["barrier","trouble","flake"], step:"cream",
+      reason:"피부과에서 이름을 듣는 진정 밤입니다. 시술 직후나 붉은기가 올라온 날 마지막 단계에 얇게 덮어두면 다음 날 아침이 한결 편해요.",
+      fit:"시술 후·환절기 붉은기, 각질이 겹쳐 올라오는 건성·민감성",
+      caution:"지성·모공 고민엔 무겁습니다. 진한 향이 있는 편이라 향에 예민하면 비추.",
+      url:"https://link.coupang.com/a/jub0VW9PWe" },
+
+    { id:"torriden", prio:8,
+      name:"토리든 다이브인 저분자 히알루론산 세럼 50ml",
+      price:"14,890원", was:null, off:null, pv:14890,
+      ship:"판매자배송 (로켓 아님)", review:null, stars:null,
+      types:["dry","combo","sens"], concerns:["barrier"], step:"serum",
+      reason:"겉은 번들거리는데 속은 당기는 속건조에 먼저 쓰는 저분자 히알루론산 세럼입니다. 향이 거의 없어 피부가 예민한 날에도 부담이 적어요.",
+      fit:"수부지·건성, 향 있는 세럼이 부담인 민감성",
+      caution:"끈적임을 싫어하는 지성은 손이 안 갑니다. 로켓이 아니라 도착이 하루이틀 늦을 수 있어요.",
+      url:"https://link.coupang.com/a/jsDQvY97sG" },
+
+    { id:"isntree", prio:8, alt:"isntree",
+      name:"이니스프리 그린티 씨드 히알루론산 세럼 130ml",
+      price:"22,230원", was:"45,000원", off:"50%↓", pv:22230,
+      ship:"로켓배송 · 새벽 도착", review:"상품평 22,692 · 평점 4.8", stars:"★★★★★",
+      types:["dry","combo","oily"], concerns:["barrier","glow"], step:"serum",
+      reason:"130ml 대용량이라 얼굴은 물론 목까지 아낌없이 바릅니다. 아침·저녁 두 번 쓰는 데일리 세럼이라면 이 용량이 결국 더 쌉니다.",
+      fit:"데일리 수분 세럼을 대용량으로 쓰고 싶은 건성·수부지",
+      caution:"미백·주름이 목적이면 이 세럼으로는 미스입니다.",
+      url:"https://link.coupang.com/a/jucaLD0pQi" },
+
+    { id:"anua", prio:8,
+      name:"아누아 어성초 77 히알루론산 수분 진정 토너 150ml",
+      price:"14,590원", was:"17,500원", off:"16%↓", pv:14590,
+      ship:"로켓배송 · 한 달 2,000명+ 구매", review:"상품평 1,029 · 평점 4.7", stars:"★★★★☆",
+      types:["sens","combo","dry"], concerns:["trouble","barrier"], step:"toner",
+      reason:"어성초 77% 진정 라인이라 트러블이 올라올 때 첫 단계로 쓰기 좋습니다. 열감이 있을 때 화장솜에 적셔 얹으면 가라앉는 속도가 다릅니다.",
+      fit:"환절기마다 붉은기·열감이 올라오는 민감성·수부지",
+      caution:"어성초 향이나 성분이 안 맞는 사람에겐 비추.",
+      url:"https://link.coupang.com/a/jub43MARzw" },
+
+    { id:"numbuzin", prio:8,
+      name:"넘버즈인 1번 진정 맑게담은 청초토너 300ml",
+      price:"12,000원", was:null, off:null, pv:12000,
+      ship:"로켓배송 · 내일(12/16) 도착 · 무료배송", review:"상품평 989 · 평점 4.8", stars:"★★★★★",
+      types:["oily","combo","sens"], concerns:["trouble","pore"], step:"toner",
+      reason:"300ml에 12,000원이라 화장솜에 적셔 닦토로 아낌없이 씁니다. 끈적임이 없어서 다음 단계가 밀리지 않고, 피지 정리에도 부담이 없어요.",
+      fit:"끈적한 토너가 싫은 지성·수부지, 매일 닦토 하는 사람",
+      caution:"속건조가 심하면 이 물토너 하나로는 부족합니다.",
+      url:"https://link.coupang.com/a/jub3EFi3d6" },
+
+    { id:"skin food", prio:7,
+      name:"스킨푸드 당근 PDRN 속수분 패드 210g, 100매입",
+      price:"15,490원", was:"26,000원", off:"40%↓", pv:15490,
+      ship:"로켓배송 · 한 달 1,000명+ 구매", review:"상품평 201 · 평점 4.8", stars:"★★★★★",
+      types:["oily","combo"], concerns:["flake","pore"], step:"toner",
+      reason:"100매에 15,490원, 한 장 155원꼴입니다. 매일 아침 각질·모공을 닦아내는 용도라면 이 가격이어야 계속 손이 갑니다.",
+      fit:"패드로 매일 각질을 정리하는 지성·수부지",
+      caution:"피부가 민감한 날엔 마찰이 부담입니다. 그런 날은 비추.",
+      url:"https://link.coupang.com/a/jub7XIzJG8" },
+
+    { id:"medicube", prio:7,
+      name:"메디큐브 콜라겐 젤크림 50ml",
+      price:"14,570원", was:null, off:null, pv:14570,
+      ship:"로켓배송", review:null, stars:null,
+      types:["oily","combo","sens"], concerns:["glow","pore"], step:"cream",
+      reason:"크림은 부담스러운데 탄력은 챙기고 싶은 피부에 맞는 젤 타입입니다. 1만 원대라 첫 크림으로 실패 부담이 적어요.",
+      fit:"수부지·지성, 겉은 번들거리는데 속은 당기는 사람",
+      caution:"극건성이나 겨울 실내는 이 젤 하나로 부족합니다. 크림을 한 겹 더 쌓으세요.",
+      url:"https://link.coupang.com/a/jsDJ3M46eG" },
+
+    { id:"mediheal", prio:7,
+      name:"메디힐 더마365 뽑아쓰는 마스크 티트리 30개입",
+      price:"14,880원", was:"28,000원", off:"46%↓", pv:14880,
+      ship:"로켓배송", review:null, stars:null,
+      types:["dry","oily","combo","sens"], concerns:["trouble","barrier"], step:"special",
+      reason:"한 장 496원꼴이라 매일 붙이는 용도로 씁니다. 티트리라 붉은기·열감이 올라온 날 진정 쪽으로 돌리기 좋아요.",
+      fit:"매일 팩 붙이는 사람, 진정 위주로 대용량을 찾는 사람",
+      caution:"개별 포장을 원하면 비추. 미백·주름이 목적이면 미스입니다.",
+      url:"https://link.coupang.com/a/jsDVODOKR2" },
+
+    { id:"vanilla", prio:7,
+      name:"바닐라코 클린 잇 제로 클렌징밤 오리지널 180ml",
+      price:"17,330원", was:"28,000원", off:"38%↓", pv:17330,
+      ship:"로켓배송 · 한 달 1만명+ 구매", review:"상품평 53,938 · 평점 4.8", stars:"★★★★★",
+      types:["dry","sens","combo"], concerns:["pore"], step:"cleanse",
+      reason:"진한 선크림·메이크업을 손으로 문질러 녹이는 밤 타입입니다. 180ml 대용량이라 한 통으로 두 달은 가고, 오일이 안 맞았던 사람도 덜 자극적이에요.",
+      fit:"선크림을 두껍게 바르는 사람, 클렌징 오일이 안 맞았던 건성·민감성",
+      caution:"2차 세안이 귀찮으면 오히려 트러블이 올라옵니다. 그 경우 비추.",
+      url:"https://link.coupang.com/a/jub9ihGFEq" },
+
+    { id:"manyo", prio:7,
+      name:"마녀공장 퓨어 클렌징 오일 200ml",
+      price:"12,500원", was:"29,000원", off:"56%↓", pv:12500,
+      ship:"로켓배송", review:null, stars:null,
+      types:["oily","combo","dry"], concerns:["pore","trouble"], step:"cleanse",
+      reason:"진한 선크림과 워터프루프 메이크업을 한 번에 녹이는 오일입니다. 200ml가 1만 원대라 매일 두세 펌프 써도 부담이 없어요.",
+      fit:"선크림을 두껍게 바르는 지성·수부지, 코 블랙헤드를 손대지 않으려는 사람",
+      caution:"오일 뒤 폼 세안이 귀찮으면 오히려 트러블이 올라옵니다.",
+      url:"https://link.coupang.com/a/jsDNDaMyUm" },
+
+    { id:"acropass", prio:7,
+      name:"아크로패스 트러블큐어 마이크로콘 패치 6개입",
+      price:"8,900원", was:"12,000원", off:"25%↓", pv:8900,
+      ship:"로켓배송", review:null, stars:null,
+      types:["oily","combo","sens"], concerns:["trouble"], step:"special",
+      reason:"볼록하게 올라온 트러블 하나를 하룻밤에 가라앉히는 마이크로콘 패치입니다. 6개입이라 급한 날만 꺼내 쓰면 되고, 1만 원 이하로 끝납니다.",
+      fit:"화농성 트러블이 하나씩 올라오는 지성, 중요한 날 앞두고 급한 사람",
+      caution:"좁쌀·폐쇄성 여드름은 패치로 안 빠집니다. 각질·압출 쪽 문제예요.",
+      url:"https://link.coupang.com/a/jsDT0mXcNo" },
+
+    { id:"laneige", prio:7,
+      name:"라네즈 립 슬리핑 마스크 EX BERRY, 1개입",
+      price:"12,000원", was:"22,000원", off:"45%↓", pv:12000,
+      ship:"로켓배송", review:null, stars:null,
+      types:["dry","oily","combo","sens"], concerns:["lip","flake"], step:"special",
+      reason:"입술 각질을 뜯는 습관이 있다면 자기 전 두껍게 바르는 쪽이 낫습니다. 아침에 물티슈로 살짝 닦아내면 결이 정돈돼요.",
+      fit:"입술 각질·세로줄이 신경 쓰이는 사람, 립팩을 처음 사는 사람",
+      caution:"낮에 립밤처럼 수시로 바르려면 끈적여서 비추.",
+      url:"https://link.coupang.com/a/jsDScOYdGe" },
+
+    { id:"chosun", prio:7,
+      name:"조선미녀 맑은쌀 선크림 SPF50 PA++++ 50ml + 아쿠아 프레쉬 10ml 세트",
+      price:"13,300원", was:"19,000원", off:"30%↓", pv:13300,
+      ship:"로켓배송", review:null, stars:null,
+      types:["dry","oily","combo","sens"], concerns:["lip"], step:"special",
+      reason:"톤업 없이 매일 바르는 데일리 선크림입니다. 50ml 본품에 10ml가 붙어 나와 가방에 하나 넣어두기 좋아요.",
+      fit:"메이크업 전에 밀리지 않는 선크림, 무백탁 데일리를 찾는 사람",
+      caution:"야외 장시간·물놀이는 이거 하나로 안 됩니다. 워터프루프는 따로.",
+      url:"https://link.coupang.com/a/jsDLS7vZme" },
+
+    { id:"romand", prio:7,
+      name:"롬앤 더 쥬시 래스팅 틴트 05 쥬쥬브",
+      price:"7,260원", was:"13,000원", off:"44%↓", pv:7260,
+      ship:"로켓배송 · 오늘 도착", review:"상품평 47,799 · 평점 5.0", stars:"★★★★★",
+      types:["dry","oily","combo","sens"], concerns:["lip"], step:"special",
+      reason:"맑은 MLBB 한 색을 7,260원에 끝냅니다. 촉촉하게 발려서 입술이 건조한 날에도 각질이 도드라지지 않아요.",
+      fit:"첫 틴트 고르는 사람, 진한 색보다 맑은 색 취향인 사람",
+      caution:"지속력·각질 커버를 기대하면 아쉽습니다.",
+      url:"https://link.coupang.com/a/jucb96OsOi" }
+  ];
+
+  ITEMS.forEach(function(it){ it.bud = bud(it.pv); });
+
+  var state = { type:[], concern:[], step:[], budget:[] };
+  var LAST = []; // last checked order, for relaxing
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function has(arr, v){ return arr.indexOf(v) !== -1; }
+
+  function pass(it, gid, vals){
+    if (!vals.length) return true;
+    if (gid === "type")    return vals.some(function(v){ return has(it.types, v); });
+    if (gid === "concern") return vals.some(function(v){ return has(it.concerns, v); });
+    if (gid === "step")    return has(vals, it.step);
+    if (gid === "budget")  return has(vals, it.bud);
+    return true;
+  }
+  function matches(it, skip){
+    return GROUPS.every(function(g){
+      if (g.id === skip) return true;
+      return pass(it, g.id, state[g.id]);
+    });
+  }
+  function current(){
+    return ITEMS.filter(function(it){ return matches(it, null); });
+  }
+  function countFor(gid, v){
+    return ITEMS.filter(function(it){
+      if (!matches(it, gid)) return false;
+      return pass(it, gid, [v]);
+    }).length;
+  }
+  function activeCount(){
+    return state.type.length + state.concern.length + state.step.length + state.budget.length;
+  }
+
+  var GNUM = ["01","02","03","04"];
+
+  function renderFilters(){
+    var box = $("filters");
+    var h = "";
+    GROUPS.forEach(function(g, gi){
+      h += '<div class="group"><div class="glabel"><span class="gnum">' + GNUM[gi] + '</span>' +
+           '<span class="gname">' + esc(g.label) + '</span></div><div class="chips">';
+      g.opts.forEach(function(o){
+        var on = has(state[g.id], o.v);
+        var n = countFor(g.id, o.v);
+        h += '<button type="button" class="chip' + (on ? " on" : "") + (n === 0 ? " dim" : "") +
+             '" data-g="' + g.id + '" data-v="' + esc(o.v) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+             esc(o.t) + '<span class="n">' + n + '</span></button>';
+      });
+      h += '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function diagChips(){
+    var out = [];
+    state.type.forEach(function(v){ out.push(TYPE_LABEL[v]); });
+    state.concern.forEach(function(v){ out.push(CONCERN_LABEL[v]); });
+    state.step.forEach(function(v){ out.push(STEP_LABEL[v]); });
+    state.budget.forEach(function(v){ out.push(BUD_LABEL[v]); });
+    if (!out.length) return '<div class="diag"><span class="none">조건 없음 · 전체 ' + ITEMS.length + '종</span></div>';
+    return '<div class="diag">' + out.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join("") + '</div>';
+  }
+
+  function today(){
+    var d = new Date();
+    var mm = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + "." + (mm < 10 ? "0" + mm : mm) + "." + (dd < 10 ? "0" + dd : dd);
+  }
+
+  function cardHTML(it){
+    var h = '<article class="rx">';
+    h += '<div class="rx-top"><span class="rx-kicker">Today\u0027s Prescription</span><span class="rx-no">1 PICK</span></div>';
+
+    h += '<div class="rtags">';
+    h += '<span class="rtag step">' + esc(STEP_LABEL[it.step]) + '</span>';
+    it.types.slice(0,3).forEach(function(t){ h += '<span class="rtag">' + esc(TYPE_LABEL[t]) + '</span>'; });
+    if (it.bud === "u1") h += '<span class="rtag">1만 원 이하</span>';
+    h += '</div>';
+
+    h += '<h2>' + esc(it.name) + '</h2>';
+    h += '<div class="rprice"><strong>' + esc(it.price) + '</strong>';
+    if (it.was) h += '<s>' + esc(it.was) + '</s>';
+    if (it.off) h += '<span class="off">' + esc(it.off) + '</span>';
+    h += '</div>';
+    if (it.ship) h += '<div class="rmeta">' + esc(it.ship) + '</div>';
+
+    if (it.warn){
+      h += '<div class="warnbox"><span class="i">⚠️</span><p>' + esc(it.warn) + '</p></div>';
+    }
+
+    h += '<div class="rsec"><h3>왜 이 피부에 맞는지</h3><p>' + esc(it.reason) + '</p></div>';
+    h += '<div class="rsec"><h3>이런 분께</h3><p>' + esc(it.fit) + '</p></div>';
+    h += '<div class="rsec no"><h3>단, 이런 분은 비추</h3><p>' + esc(it.caution) + '</p></div>';
+
+    if (it.review){
+      h += '<div class="rrev">' + (it.stars ? '<span class="star">' + it.stars + '</span>' : '<span>📊</span>') +
+           '<span>' + esc(it.review) + '</span></div>';
+    }
+
+    h += '<a class="cta" href="' + it.url + '" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기 <span>→</span></a>';
+    h += '<p class="disc">' + AFF + '</p>';
+    h += '</article>';
+    return h;
+  }
+
+  function altRows(list){
+    var h = '<div class="alts">';
+    list.forEach(function(it){
+      h += '<a class="alt" href="' + it.url + '" target="_blank" rel="noopener nofollow sponsored">' +
+           '<span class="a1"><b>' + esc(it.name) + '</b>' +
+           '<small>' + esc(it.price) + ' · ' + esc(STEP_LABEL[it.step]) +
+           (it.review ? ' · ' + esc(it.review.split(" · ")[1] || "") : '') + '</small></span>' +
+           '<span class="go">→</span></a>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function relaxAll(){
+    // 조건을 하나씩 풀어 가장 먼저 후보가 나오는 쪽을 제안
+    var order = ["budget", "concern", "type", "step"];
+    for (var i = 0; i < order.length; i++){
+      var gid = order[i];
+      if (!state[gid].length) continue;
+      var list = ITEMS.filter(function(it){ return matches(it, gid); });
+      if (list.length){
+        var g = GROUPS.filter(function(x){ return x.id === gid; })[0];
+        return { gid: gid, label: g.label, list: list };
+      }
+    }
+    return null;
+  }
+
+  function renderResult(){
+    var list = current();
+    var body = $("result");
+
+    $("cnt").textContent = list.length;
+    $("reset").disabled = activeCount() === 0;
+
+    var head = '<div class="rxhead"><div class="t">오늘의 피부 처방전</div>' +
+               '<div class="d">' + today() + ' · 코덕연구소 검증 템 ' + ITEMS.length + '종</div>' +
+               diagChips() + '</div>';
+
+    if (!list.length){
+      var r = relaxAll();
+      var h = head + '<div class="empty"><b>이 조합은 처방할 템이 없어요</b>' +
+              '<p>체크를 하나만 풀면 바로 후보가 나옵니다.<br>예산이나 단계 쪽을 먼저 풀어보세요.</p>';
+      if (r){
+        h += '<div class="relax"><div class="rl">' + esc(r.label) + ' 조건을 풀면</div>' +
+             altRows(r.list.slice(0, 3)) +
+             '<button type="button" class="rbtn" id="relaxBtn" data-g="' + r.gid + '">' +
+             esc(r.label) + ' 조건 풀기 →</button>';
+      } else {
+        h += '<button type="button" class="rbtn" id="emptyReset">전체 초기화</button>';
+      }
+      body.innerHTML = h + '</div></div>';
+      var rb = $("relaxBtn");
+      if (rb){
+        rb.addEventListener("click", function(){
+          var gid = rb.getAttribute("data-g");
+          state[gid] = [];
+          update(true);
+        });
+      }
+      var er = $("emptyReset");
+      if (er) er.addEventListener("click", resetAll);
+      return;
+    }
+
+    var sorted = list.slice().sort(function(a, b){
+      if (b.prio !== a.prio) return b.prio - a.prio;
+      return (b.review ? 1 : 0) - (a.review ? 1 : 0);
+    });
+    var top = sorted[0];
+    var rest = sorted.slice(1);
+
+    var h2 = head;
+    h2 += '<p class="alt-h" style="margin:0 0 10px"><span class="l">' +
+          (list.length === 1 ? "1개 남았습니다" : "후보 " + list.length + "개 중 1픽") +
+          '</span><span class="r">' + (list.length === 1 ? "딱 하나뿐" : "가장 잘 맞는 것") + '</span></p>';
+    h2 += cardHTML(top);
+
+    if (rest.length){
+      var show = rest.slice(0, 8);
+      h2 += '<div class="alt-h"><span class="l">남은 후보</span><span class="r">' + rest.length + '개</span></div>';
+      h2 += altRows(show);
+      if (rest.length > show.length){
+        h2 += '<p class="more">외 ' + (rest.length - show.length) + '개는 조건을 조금 더 좁히면 위로 올라옵니다.</p>';
+      }
+      h2 += '<p class="disc2">후보 링크도 ' + AFF + '</p>';
+    }
+
+    body.innerHTML = h2;
+  }
+
+  function flash(){
+    var el = $("cnt");
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  }
+
+  function update(animate){
+    renderFilters();
+    renderResult();
+    if (animate) flash();
+  }
+
+  function resetAll(){
+    state = { type:[], concern:[], step:[], budget:[] };
+    update(true);
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  $("filters").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".chip") : null;
+    if (!b) return;
+    var g = b.getAttribute("data-g");
+    var v = b.getAttribute("data-v");
+    var arr = state[g];
+    var i = arr.indexOf(v);
+    if (i === -1) arr.push(v); else arr.splice(i, 1);
+    update(true);
+  });
+
+  $("reset").addEventListener("click", resetAll);
+
+  update(false);
+})();
+</script>
+</body>
+</html>
