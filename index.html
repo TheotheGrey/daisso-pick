@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D10">
+<title>다이쏘 10초 추천템 생성기</title>
+<meta name="description" content="분야 → 예산 → 고민, 세 번만 누르면 오늘 살 것 하나가 정해집니다. 다이쏘가 실제 가격·후기를 확인해 고른 추천템.">
+<meta property="og:title" content="다이쏘 10초 추천템 생성기">
+<meta property="og:description" content="세 번만 누르면 오늘 살 것 하나가 정해집니다.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0B0D10;
+    --panel:#12151A;
+    --panel2:#171B21;
+    --line:#252A32;
+    --ink:#F2EFE9;
+    --muted:#98A1AD;
+    --accent:#F97316;
+    --accent-soft:rgba(249,115,22,.14);
+    --warn:#E9B44C;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(720px 380px at 50% -12%,rgba(249,115,22,.16),transparent 70%),
+      radial-gradient(500px 320px at 100% 8%,rgba(120,140,200,.08),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:26px 20px 64px}
+
+  /* header */
+  header{margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+  .logo{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(145deg,var(--accent),#C2410C);
+    display:grid;place-items:center;font-weight:800;font-size:15px;color:#0B0D10;
+    letter-spacing:-.5px;
+  }
+  .brand-name{font-weight:800;letter-spacing:-.4px;font-size:15px}
+  .brand-name span{color:var(--muted);font-weight:600;margin-left:6px;font-size:12.5px}
+  h1{
+    margin:0 0 10px;font-size:29px;line-height:1.24;letter-spacing:-1.1px;font-weight:800;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin:0;color:var(--muted);font-size:14.5px;letter-spacing:-.2px}
+
+  /* progress */
+  .steps{display:flex;gap:6px;margin:24px 0 22px}
+  .steps div{
+    flex:1;font-size:11px;letter-spacing:.4px;color:#5C6673;
+    padding-top:9px;border-top:2px solid var(--line);transition:.25s;text-transform:uppercase;font-weight:700;
+  }
+  .steps div.on{color:var(--accent);border-top-color:var(--accent)}
+  .steps div.done{color:#7A8492;border-top-color:#3A424D}
+
+  /* panels */
+  .screen{display:none;animation:in .28s ease}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .q{font-size:13px;color:var(--muted);margin:0 0 4px;letter-spacing:-.2px;font-weight:600}
+  .qh{font-size:21px;font-weight:800;letter-spacing:-.7px;margin:0 0 18px}
+
+  /* option list */
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+    background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:var(--radius);padding:16px 17px;font-size:16.5px;font-weight:700;
+    letter-spacing:-.4px;cursor:pointer;transition:.16s;font-family:inherit;
+    min-height:60px;
+  }
+  .opt:active{transform:scale(.985)}
+  .opt .ico{font-size:20px;width:26px;text-align:center;flex:0 0 auto}
+  .opt .tx{flex:1;min-width:0}
+  .opt .tx small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:-.1px}
+  .opt .n{font-size:12px;color:#6F7885;font-weight:700;flex:0 0 auto}
+  .opt:hover{border-color:#39424E;background:var(--panel2)}
+  .opt[disabled]{opacity:.32;cursor:not-allowed;pointer-events:none}
+
+  .back{
+    margin-top:20px;background:none;border:0;color:var(--muted);font-size:13.5px;
+    padding:12px 4px;cursor:pointer;font-family:inherit;font-weight:600;
+  }
+  .back:hover{color:var(--ink)}
+  .note{
+    margin-top:16px;font-size:12.5px;color:#6F7885;line-height:1.6;
+    background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;
+  }
+  .note b{color:var(--muted);font-weight:700}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chipb{
+    background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:13px 17px;font-size:14.5px;font-weight:700;letter-spacing:-.3px;
+    cursor:pointer;font-family:inherit;transition:.16s;min-height:48px;
+  }
+  .chipb:active{transform:scale(.97)}
+  .chipb:hover{border-color:var(--accent);color:var(--accent)}
+  .chipb.ghost{border-style:dashed;color:var(--muted);font-weight:600}
+
+  /* result */
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.9);
+  }
+  .tagrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{
+    font-size:11px;font-weight:800;letter-spacing:.3px;padding:6px 10px;border-radius:8px;
+    background:#1D222A;color:#AEB7C3;
+  }
+  .tag.acc{background:var(--accent-soft);color:#FBA968}
+  .card h2{font-size:21px;line-height:1.34;letter-spacing:-.8px;margin:0 0 12px;font-weight:800}
+  .price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+  .price strong{font-size:26px;letter-spacing:-1px;font-weight:800}
+  .price .was{font-size:13px;color:#6F7885;text-decoration:line-through}
+  .price .off{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:7px}
+  .price .pm{font-size:12.5px;color:var(--muted);width:100%}
+  .block{margin:0 0 15px}
+  .block h3{
+    font-size:11.5px;letter-spacing:.5px;color:#6F7885;margin:0 0 7px;font-weight:800;text-transform:uppercase;
+  }
+  .block p{margin:0;font-size:14.8px;line-height:1.62;letter-spacing:-.25px;color:#DFDCD5}
+  .block.warn h3{color:#9A7E45}
+  .block.warn p{color:#CBB68A}
+  .review{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    background:#1A1E24;border:1px solid var(--line);border-radius:9px;padding:7px 11px;margin-bottom:18px;
+  }
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:#0B0D10;text-decoration:none;
+    font-weight:800;font-size:16.5px;letter-spacing:-.4px;
+    border-radius:15px;padding:18px;min-height:58px;transition:.16s;
+  }
+  .cta:active{transform:scale(.985);filter:brightness(.94)}
+  .disc{
+    margin:12px 0 0;font-size:11px;color:#5F6875;line-height:1.55;text-align:center;letter-spacing:-.1px;
+  }
+  .alts{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .alt{
+    display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 15px;
+  }
+  .alt .a1{flex:1;min-width:0}
+  .alt .a1 b{display:block;font-size:14.2px;font-weight:700;letter-spacing:-.3px;line-height:1.4;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .alt .a1 small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .alt .go{color:var(--accent);font-size:18px;font-weight:800;flex:0 0 auto}
+  .rowbtns{display:flex;gap:9px;margin-top:18px}
+  .btn2{
+    flex:1;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:14px;padding:15px;font-size:14.5px;font-weight:700;cursor:pointer;
+    font-family:inherit;letter-spacing:-.3px;min-height:52px;
+  }
+  .btn2:active{transform:scale(.985)}
+  .btn2:hover{border-color:#39424E}
+  .empty{color:var(--muted);font-size:14px;padding:20px 0}
+
+  /* footer */
+  footer{
+    margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:11.5px;color:#646D7A;line-height:1.75;letter-spacing:-.1px;
+  }
+  footer b{color:#8B94A1;font-weight:700}
+  footer p{margin:0 0 7px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#EDEAE3;color:#0B0D10;font-size:13.5px;font-weight:800;
+    padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;
+    z-index:20;letter-spacing:-.3px;box-shadow:0 12px 30px rgba(0,0,0,.5)
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">다</div>
+      <div class="brand-name">다이쏘<span>추천템 생성기</span></div>
+    </div>
+    <h1>세 번만 누르면<br><em>오늘 살 것 하나</em>가 정해집니다</h1>
+    <p class="lede">실제 판매처의 가격·후기를 확인해 고른 30개에서만 골라드려요.</p>
+  </header>
+
+  <div class="steps">
+    <div id="p1" class="on">1 분야</div>
+    <div id="p2">2 예산</div>
+    <div id="p3">3 상황</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <section id="s1" class="screen on">
+    <p class="q">STEP 1</p>
+    <h2 class="qh">어디에 쓸 물건인가요?</h2>
+    <div class="opts" id="cats"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="s2" class="screen">
+    <p class="q">STEP 2</p>
+    <h2 class="qh">얼마까지 생각하세요?</h2>
+    <div class="opts" id="budgets"></div>
+    <p class="note" id="budgetNote"></p>
+    <button class="back" data-go="1">← 분야 다시 고르기</button>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="s3" class="screen">
+    <p class="q">STEP 3</p>
+    <h2 class="qh">요즘 제일 신경 쓰이는 건?</h2>
+    <div class="chips" id="tags"></div>
+    <p class="note" id="tagNote"></p>
+    <button class="back" data-go="2">← 예산 다시 고르기</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="s4" class="screen">
+    <p class="q" id="resQ">오늘의 픽</p>
+    <h2 class="qh" id="resH">딱 하나만 고르면 이거예요</h2>
+    <div id="resBody"></div>
+    <div class="rowbtns">
+      <button class="btn2" id="again">다시 고르기</button>
+      <button class="btn2" id="share">공유하기</button>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>가격·후기 수치는 2026년 12월 15일 확인 기준</b>이고, 판매처 사정으로 언제든 바뀔 수 있어요. 결제 전 상품 페이지에서 최종 가격을 확인해 주세요.</p>
+    <p><b>대가성 고지</b> — 이 페이지의 상품 링크는 쿠팡 파트너스 및 링크프라이스 활동으로 일정액의 수수료를 제공받습니다. 링크를 통해 구매해도 결제 금액은 같습니다.</p>
+    <p>추천은 판매처의 평점·후기·가격을 직접 확인해 고른 것이며, 의학적·전문적 판단을 대신하지 않습니다. 건강 관련 제품은 사용 전 전문가와 상담하세요.</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = [
+    {id:"living", label:"살림·가전", ico:"🏠", desc:"주방·청소·수납·계절 가전"},
+    {id:"beauty", label:"K-뷰티", ico:"💄", desc:"스킨케어·클렌징·립"},
+    {id:"pet",    label:"반려동물", ico:"🐾", desc:"강아지 산책·배변·미용"},
+    {id:"travel", label:"여행·eSIM", ico:"✈️", desc:"숙소·교통·일본 데이터"},
+    {id:"gift",   label:"선물·테크", ico:"🎁", desc:"부모님·아이 선물, 가젯"}
+  ];
+
+  var BUDGETS = [
+    {id:"u1", label:"1만원 이하",  desc:"가볍게 하나"},
+    {id:"m1", label:"1~3만원",    desc:"가장 많이 고르는 구간"},
+    {id:"m3", label:"3~10만원",   desc:"제대로 하나"},
+    {id:"h10",label:"10만원 이상", desc:"큰맘 먹고"},
+    {id:"any",label:"예산은 상관없어요", desc:"조건만 보고 고르기"}
+  ];
+
+  // price/원가/할인/후기 수치는 2026-12-15 판매처 확인 기준
+  var ITEMS = [
+    // ── 살림·가전 ─────────────────────────────────────────
+    {
+      cat:"living", budget:"u1", prio:9,
+      title:"하우스클래스 자연주의 일회용 수세미 80개입 2개",
+      price:"4,800원", was:"7,800원", off:"38%↓", meta:"한 장 30원꼴 · 그레이 · 로켓배송",
+      reason:"삶아 쓰던 수세미를 그냥 버리게 되는 게 제일 큽니다. 80개입 두 통이라 한 장 30원꼴이고, 냄새 나면 미련 없이 갈 수 있어요.",
+      fit:"수세미 냄새·세균이 신경 쓰였던 분, 설거지 자주 하는 1~2인 가구",
+      caution:"얇아서 눌은 팬엔 두 장 써야 합니다. 도톰한 걸 원하면 비추.",
+      review:"상품평 17,281 · 평점 5.0",
+      tags:["수세미·설거지","생필품 대량"],
+      url:"https://link.coupang.com/a/juaN8c9ZKe", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"living", budget:"u1", prio:7,
+      title:"탐사 주방세제 리필 2L",
+      price:"3,990원", meta:"100ml당 200원 · 로켓배송",
+      reason:"2L에 3,990원이면 100ml당 200원입니다. 리필만 두 통 쌓아두면 두 달은 가고, 통을 들고 다닐 일이 없어져요.",
+      fit:"주방세제를 자주 사는 집, 대용량 리필만 찾는 분",
+      caution:"향이 있는 편이라 무향을 찾는다면 비추.",
+      review:"상품평 9만 개 이상",
+      tags:["주방·세제","생필품 대량"],
+      url:"https://link.coupang.com/a/jlog3MJUQ0", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"living", budget:"m1", prio:8,
+      title:"퀸센스 인덕션 모던 304 양수냄비 18cm",
+      price:"14,250원", meta:"스테인리스 304 · 3중 바닥 · 인덕션 사용 가능",
+      reason:"2인 솥밥·라면에 딱 맞는 18cm입니다. 3중 바닥 스텐이라 무쇠처럼 눌어붙은 걸 버티지 않아도 되고, 세척이 훨씬 편해요.",
+      fit:"버미큘라·무쇠 솥밥 세척이 귀찮았던 분, 인덕션 쓰는 자취",
+      caution:"센불로 오래 두면 눌어붙습니다. 무쇠 특유의 밥맛을 기대하면 비추.",
+      tags:["냄비·조리","자취"],
+      url:"https://link.coupang.com/a/jp9UwDUV0m", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"living", budget:"m1", prio:8,
+      title:"한일의료기 탄소열선 전기요 HL-D205",
+      price:"28,900원", meta:"150W · 6단 온도 · 타이머 · 물세탁 가능",
+      reason:"150W 저전력에 6단·타이머가 다 있는 시트형입니다. 방 전체를 데우는 대신 몸만 데우면 난방비가 확 줄어요.",
+      fit:"난방비 아끼려는 분, 중앙난방 구축에서 잘 때 추운 분",
+      caution:"전기장판보다 국소적입니다. 방 전체를 데우려는 목적이면 비추.",
+      tags:["겨울 난방","잘 때 추움"],
+      url:"https://link.coupang.com/a/jb0Mg28Q6m", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"living", budget:"m3", prio:7,
+      title:"마켓비 피하 서랍장 화이트 6단",
+      price:"46,390원", was:"58,900원", off:"21%↓", meta:"철제 · 6단",
+      reason:"철제 6단이라 자잘한 게 한 번에 정리됩니다. 좁은 방에서 가로가 아니라 세로로 쓰는 수납이라 바닥을 덜 먹어요.",
+      fit:"원룸·자취방 정리, 서랍장 살까 고민하던 분",
+      caution:"철제라 조립 후엔 옮기기 번거롭습니다. 이불·겨울옷 대용량 수납엔 비추.",
+      tags:["정리·수납","자취"],
+      url:"https://link.coupang.com/a/joQfbjb0VM", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"living", budget:"m3", prio:8,
+      title:"듀플렉스 간편세척 가열식 가습기 4.5L",
+      price:"79,000원", meta:"가열식 · 4.5L · 상단 개방 세척",
+      reason:"위에서 통째로 열려 손이 들어가는 가열식입니다. 4.5L라 밤새 리필 없이 가고, 가열식이라 물때·세균 걱정이 초음파식보다 덜해요.",
+      fit:"겨울 건조·코막힘이 심한 분, 세척 때문에 가습기를 버린 적 있는 분",
+      caution:"가열식은 증기가 뜨겁습니다. 아이·반려동물 손 닿는 자리에 두려면 비추.",
+      tags:["건조·가습","겨울"],
+      url:"https://link.coupang.com/a/jiaqBqWq4q", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+
+    // ── K-뷰티 ───────────────────────────────────────────
+    {
+      cat:"beauty", budget:"u1", prio:8,
+      title:"롬앤 더 쥬시 래스팅 틴트 05 쥬쥬브",
+      price:"7,260원", was:"13,000원", off:"44%↓", meta:"1개 · 로켓배송",
+      reason:"맑은 MLBB 한 색을 7,260원에 끝냅니다. 촉촉하게 발려서 입술 건조한 날에도 각질이 도드라지지 않아요.",
+      fit:"첫 틴트 고르는 분, 진한 색보다 맑은 색 취향인 분",
+      caution:"지속력·각질 커버를 기대하면 아쉽습니다.",
+      tags:["립·색","메이크업 입문"],
+      url:"https://link.coupang.com/a/jucb96OsOi", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:8,
+      title:"넘버즈인 1번 진정 맑게담은 청초토너 300ml",
+      price:"12,000원", meta:"300ml · 1개 · 로켓배송",
+      reason:"300ml에 12,000원이라 닦토로 아낌없이 씁니다. 끈적임이 없어서 손으로 두드리기보다 화장솜으로 닦아내는 쪽에 맞아요.",
+      fit:"끈적한 토너가 싫은 분, 매일 닦토 하는 분",
+      caution:"속건조가 심하면 이 물토너 하나로는 부족합니다.",
+      review:"상품평 989",
+      tags:["진정·닦토","수분"],
+      url:"https://link.coupang.com/a/jub3EFi3d6", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:8,
+      title:"아누아 어성초 77 히알루론산 수분 진정 토너 150ml",
+      price:"14,590원", was:"17,500원", off:"16%↓", meta:"150ml · 1개 · 로켓배송",
+      reason:"어성초 77% 진정 라인이라 트러블이 올라올 때 첫 단계로 쓰기 좋습니다. 열감 있을 때 화장솜에 적셔 얹으면 진정이 빠릅니다.",
+      fit:"환절기마다 붉은기·열감이 올라오는 분",
+      caution:"어성초 향이나 성분이 안 맞는 분에겐 비추.",
+      tags:["트러블·열감","진정·닦토"],
+      url:"https://link.coupang.com/a/jub43MARzw", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:7,
+      title:"스킨푸드 당근 PDRN 속수분 패드 100매",
+      price:"15,490원", was:"26,000원", off:"40%↓", meta:"210g · 100매입 · 로켓배송",
+      reason:"100매에 15,490원이면 한 장 155원꼴입니다. 매일 각질·모공 정리하는 용도라면 이 가격이어야 계속 손이 가요.",
+      fit:"패드로 매일 각질 정리하는 분",
+      caution:"피부가 민감한 날엔 마찰이 부담입니다. 그런 날은 비추.",
+      tags:["각질·모공","수분"],
+      url:"https://link.coupang.com/a/jub7XIzJG8", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:9,
+      title:"달바 화이트 트러플 미스트 세럼 50ml 2개",
+      price:"17,500원", was:"58,000원", off:"69%↓", meta:"50ml × 2개 · 로켓배송",
+      reason:"두 개에 17,500원이라 하나는 화장대, 하나는 가방에 두게 됩니다. 메이크업 전에 스프레이처럼 뿌리면 들뜸이 덜해요.",
+      fit:"겉은 기름지고 속은 당기는 분, 손 안 대고 수분 보충하고 싶은 분",
+      caution:"미스트만으로 겨울 보습은 부족합니다. 크림은 따로 챙기세요.",
+      review:"상품평 28,872 · 평점 5.0",
+      tags:["속건조","수분"],
+      url:"https://link.coupang.com/a/jub6DxwQ6S", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:7,
+      title:"바닐라코 클린 잇 제로 클렌징밤 오리지널 180ml",
+      price:"17,330원", was:"28,000원", off:"38%↓", meta:"180ml · 1개 · 로켓배송",
+      reason:"진한 선크림·워터프루프 메이크업을 한 번에 녹입니다. 180ml 대용량이라 한 통으로 두 달은 씁니다.",
+      fit:"선크림을 두껍게 바르는 분, 클렌징 오일이 안 맞았던 분",
+      caution:"2차 세안이 귀찮으면 오히려 트러블이 올라옵니다. 그 경우 비추.",
+      tags:["클렌징","메이크업 지우기"],
+      url:"https://link.coupang.com/a/jub9ihGFEq", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:8,
+      title:"라로슈포제 시카플라스트 밤 B5+ 100ml",
+      price:"19,740원", meta:"100ml · 1개 · 로켓직구",
+      reason:"피부과에서 이름을 듣는 진정 밤입니다. 붉은기·각질·시술 직후처럼 피부가 뒤집힌 날 마지막 단계로 얇게 덮기 좋아요.",
+      fit:"시술 후·환절기 붉은기 관리하는 분",
+      caution:"지성·모공 고민엔 무겁습니다. 로켓직구라 도착이 느린 것도 감안하세요.",
+      tags:["붉은기·시술후","장벽·민감"],
+      url:"https://link.coupang.com/a/jub0VW9PWe", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"beauty", budget:"m1", prio:7,
+      title:"에스트라 아토베리어365 크림 플러스 90ml",
+      price:"26,930원", was:"38,500원", off:"30%↓", meta:"90ml · 1개 · 오늘도착",
+      reason:"민감·건조 피부 장벽 크림의 정석입니다. 90ml라 얼굴은 물론 목까지 넉넉히 바를 수 있어요.",
+      fit:"환절기마다 피부가 뒤집히는 민감 피부",
+      caution:"산뜻한 사용감을 원하면 무겁게 느껴집니다.",
+      tags:["장벽·민감","속건조"],
+      url:"https://link.coupang.com/a/jsDHszZ1ps", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+
+    // ── 반려동물 ─────────────────────────────────────────
+    {
+      cat:"pet", budget:"u1", prio:8,
+      title:"반려동물 털 청소기 (스크레이퍼형)",
+      price:"4,790원", meta:"물 없이 긁어 모으는 방식",
+      reason:"소파·옷에 붙은 털을 물 없이 긁어 모읍니다. 4,790원이라 안 맞으면 버리면 그만인 가격이에요.",
+      fit:"털 빠지는 시기, 매일 털 제거하는 집",
+      caution:"카펫 깊숙이 박힌 털엔 약합니다.",
+      review:"상품평 550 · 평점 4.5",
+      tags:["털·청소"],
+      url:"https://link.coupang.com/a/jtlnXYq5KK", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"pet", budget:"u1", prio:9,
+      title:"미스터추추 강아지 배변패드 무향 15g 100매",
+      price:"6,200원", meta:"100개입 · 한 장 62원",
+      reason:"100매에 6,200원, 한 장 62원입니다. 무향이라 냄새에 예민한 아이도 거부감이 덜하고, 하루 여러 장 쓰는 집에 맞아요.",
+      fit:"패드를 하루 여러 장 갈아주는 집",
+      caution:"얇은 편이라 대형견이나 다량 배변엔 두 장 겹쳐야 합니다.",
+      tags:["배변·패드","생필품 대량"],
+      url:"https://link.coupang.com/a/jsGTGWjXUG", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"pet", budget:"m1", prio:8,
+      title:"닥터블랭크 강아지 발바닥 풋 케어 밤 7.5g",
+      price:"11,900원", meta:"7.5g · 소용량",
+      reason:"겨울 염화칼슘·눈길 산책 뒤 갈라진 발바닥에 얇게 발라줍니다. 7.5g 소용량이라 한 철 쓰고 새로 사기 좋아요.",
+      fit:"겨울 산책 후 발바닥 갈라짐이 신경 쓰이는 분",
+      caution:"발라준 걸 핥아먹는 아이는 산책 직후 닦아주세요.",
+      tags:["발바닥·산책","겨울 산책"],
+      url:"https://link.coupang.com/a/jsHhXTdxpQ", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"pet", budget:"m1", prio:7,
+      title:"라비앙독 암컷 강아지 안심 기저귀 대용량 50매 (중형)",
+      price:"14,390원", was:"25,500원", off:"43%↓", meta:"50개입 · 중형",
+      reason:"꼬리 구멍까지 덮는 일체형이라 실내 배변 실수를 막아줍니다. 50매 대용량이라 병원·이동·발정기 한 철을 한 번에 커버해요.",
+      fit:"실내 배변 실수가 잦은 암컷, 병원·이동이 잦은 아이",
+      caution:"수컷은 소변 방향 때문에 못 씁니다. 허리둘레 실측은 필수.",
+      tags:["실내 배변","외출·이동"],
+      url:"https://link.coupang.com/a/jt8Bwb9JAa", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"pet", budget:"m1", prio:7,
+      title:"멍포우즈 벗겨지지 않는 강아지 겨울신발 기모 (2개)",
+      price:"16,800원", was:"24,800원", off:"32%↓", meta:"기모 · 미끄럼방지 · 레드 · 2개입",
+      reason:"벨크로에 발목 스트랩까지 있어 신발을 자꾸 잃어버리는 아이도 버팁니다. 기모 안감이라 눈길·염화칼슘 막이 돼요.",
+      fit:"겨울 산책에서 신발을 자꾸 벗는 아이",
+      caution:"2개입이라 네 발에는 2세트가 필요합니다. 다리 긴 아이는 목 부분이 짧을 수 있어요.",
+      tags:["겨울 산책","발바닥·산책"],
+      url:"https://link.coupang.com/a/jtl2EWZ1ZQ", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"pet", budget:"m1", prio:8,
+      title:"바비온 반려동물 미니 방수 이발기 SBC-31",
+      price:"19,800원", was:"42,300원", off:"53%↓", meta:"화이트블루 · 방수 · 소형",
+      reason:"소형·방수라 발바닥 털, 발톱 주변, 눈가처럼 좁은 곳만 집에서 정리하기 좋습니다. 19,800원이면 미용실 한 번 값이에요.",
+      fit:"미용실은 무서워하고 부분 정리만 하고 싶은 분",
+      caution:"전신 미용은 무리입니다. 피부 접힌 곳·귀 안쪽은 비추.",
+      tags:["미용·이발"],
+      url:"https://link.coupang.com/a/jubv7MRboW", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+
+    // ── 여행·eSIM ────────────────────────────────────────
+    {
+      cat:"travel", budget:"any", prio:9,
+      title:"유심사 일본 eSIM",
+      price:"요금제(일수·용량)별", meta:"로밍망 완전무제한 ~ 매일 500MB · 설치형",
+      reason:"공항에서 유심을 바꾸지 않고 출발 전에 설치해 두면, 도착해서 바로 데이터가 잡힙니다. 완전무제한부터 매일 500MB까지 골라 쓸 수 있어요.",
+      fit:"일본 3~7일 여행, 공항 도착 후 바로 이동하는 일정",
+      caution:"eSIM을 지원하지 않는 기기는 쓸 수 없습니다. 설정에서 지원 여부 먼저 확인하세요.",
+      tags:["일본 데이터","여행 준비"],
+      url:"https://app.ac/LEw2jKS73", aff:"linkprice", cta:"요금 보기"
+    },
+    {
+      cat:"travel", budget:"any", prio:8,
+      title:"난카이 라피트 특급열차 (간사이공항 → 난바)",
+      price:"구간·패스 조합별", meta:"간사이공항~난바 34분 직통 · 후기 8.2만",
+      reason:"간사이공항에서 난바까지 34분 직통입니다. 지하철 패스를 묶은 조합도 있어서 첫날 이동을 한 번에 정리할 수 있어요.",
+      fit:"오사카 첫날, 공항에서 짐 들고 난바로 바로 가는 일정",
+      caution:"이미 지하철 패스가 있다면 굳이 따로 살 필요는 없습니다.",
+      tags:["오사카 이동","여행 준비"],
+      url:"https://app.ac/y3CDElJ63", aff:"linkprice", cta:"요금 보기"
+    },
+    {
+      cat:"travel", budget:"any", prio:9,
+      title:"소테츠 프레사 인 오사카-난바",
+      price:"날짜·인원별 실시간 요금", meta:"난바역 도보 1분 · 편의점 연결 · 평점 4.8 · 후기 1,000+",
+      reason:"난바역에서 도보 1분이고 건물 안으로 편의점이 연결됩니다. 평점 4.8·후기 1,000+라 오사카 가성비 숙소 중 실패가 적은 쪽이에요.",
+      fit:"오사카 2~4박, 이동 편한 난바에 한 번 정하고 싶은 분",
+      caution:"객실이 좁은 편입니다. 짐 많은 3인 이상이면 비추.",
+      tags:["오사카 숙소","가성비 숙소"],
+      url:"https://app.ac/XbGRAKl63", aff:"linkprice", cta:"숙소 보기"
+    },
+    {
+      cat:"travel", budget:"any", prio:7,
+      title:"호텔 닛코 오사카",
+      price:"날짜·인원별 실시간 요금", meta:"신사이바시역 도보 3분 · 평점 4.8 · 후기 3,000+ · USJ 무료 셔틀",
+      reason:"신사이바시역 도보 3분이라 쇼핑 동선이랑 붙어 있습니다. 평점 4.8·후기 3,000+에 USJ 무료 셔틀까지 있어 아이 동반이면 이쪽이 편해요.",
+      fit:"아이와 오사카, 신사이바시·도톤보리 중심으로 움직이는 일정",
+      caution:"난바 가성비 호텔보다 가격대가 높습니다.",
+      tags:["오사카 숙소","아이 동반"],
+      url:"https://app.ac/bEw2EsS53", aff:"linkprice", cta:"숙소 보기"
+    },
+    {
+      cat:"travel", budget:"any", prio:8,
+      title:"아고다 제주 숙소 검색",
+      price:"날짜·인원별 실시간 요금", meta:"제주 전 지역 · 무료취소 필터",
+      reason:"제주는 동쪽·서쪽 중 어디에 묵을지 먼저 정하면 절반이 끝납니다. 무료취소 되는 방으로 잡아두고 가격 보면서 갈아타는 게 안전해요.",
+      fit:"제주 2박 이상, 숙소 위치를 아직 못 정한 분",
+      caution:"연휴엔 반려동물·온수풀 객실이 먼저 마감됩니다. 서귀포·표선까지 넓혀 보세요.",
+      tags:["제주 숙소","가성비 숙소"],
+      url:"https://app.ac/vtnuHwM73", aff:"linkprice", cta:"숙소 보기"
+    },
+
+    // ── 선물·테크 ────────────────────────────────────────
+    {
+      cat:"gift", budget:"m1", prio:7,
+      title:"한결맛담 수제 찹쌀 약과 선물세트 10구 400g",
+      price:"23,760원", was:"28,900원", off:"17%↓", meta:"보자기 포장 · 15구 600g도 있음",
+      reason:"보자기 포장까지 되는 한과 세트입니다. 과하게 비싸 보이지 않으면서 포장은 제대로 갖춰서, 감사 인사에 쓰기 좋아요.",
+      fit:"선물 포장이 필요한데 너무 크게 보이고 싶지 않은 분",
+      caution:"유통기한이 짧은 편이라 미리 사두면 안 됩니다.",
+      tags:["명절·감사 선물","부모님 선물"],
+      url:"https://link.coupang.com/a/joQF85DFxk", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"gift", budget:"m3", prio:9,
+      title:"앙뜨레 HA9130 확장형 경량 하드캐리어 20인치",
+      price:"55,520원", was:"89,000원", off:"37%↓", meta:"기내 반입 사이즈 · 확장 지퍼",
+      reason:"기내에 들고 탈 수 있는 20인치에 확장 지퍼까지 있습니다. 짐이 늘어나도 닫히고, 24·28인치도 같은 링크에서 고를 수 있어요.",
+      fit:"국내선·2박3일 해외, 기내 캐리어를 처음 사는 분",
+      caution:"일주일 이상 장기 여행엔 20인치로는 부족합니다.",
+      tags:["여행 가방","캐리어"],
+      url:"https://link.coupang.com/a/joQbVBcUbk", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"gift", budget:"h10", prio:9,
+      title:"풀리오 종아리 마사지기 V3 (P006, 다크퍼플)",
+      price:"119,000원", meta:"종아리 전용 · 다크퍼플",
+      reason:"부모님 선물 중 실패가 가장 적은 쪽입니다. 다리 붓기·종아리 뭉침은 쓰는 그날 바로 체감이 되고, 관리가 필요한지도 금방 드러나요.",
+      fit:"부모님 선물, 서서 일하는 분, 비행·장거리 이동 많은 분",
+      caution:"정맥 질환 치료 중이거나 보조기를 착용 중이면 의사 확인이 먼저입니다.",
+      tags:["부모님 선물","건강"],
+      url:"https://link.coupang.com/a/jqcGEnsBmS", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"gift", budget:"h10", prio:8,
+      title:"보스 QC 울트라 헤드폰 2세대 (드리프트우드샌드)",
+      price:"482,700원", was:"519,000원", off:"6%↓", meta:"노이즈 캔슬링 · 2세대",
+      reason:"노이즈 캔슬링에서 체감 차이가 가장 큰 제품군입니다. 비행기·지하철에서 귀를 막는 것과 소리를 지우는 것의 차이가 확실해요.",
+      fit:"출퇴근·장거리 비행에서 소음을 줄이고 싶은 분",
+      caution:"가격 변동이 큰 편입니다. 급하지 않으면 특가를 기다리는 게 낫습니다.",
+      tags:["음악·헤드폰","출퇴근"],
+      url:"https://link.coupang.com/a/joQddqKrgi", aff:"coupang", cta:"쿠팡에서 보기"
+    },
+    {
+      cat:"gift", budget:"h10", prio:8,
+      title:"레이밴 메타 젠 2 헤드라이너 스마트 편광 안경 (601ST350)",
+      price:"632,110원", was:"743,660원", off:"와우 15%↓", meta:"AI 안경 · 선글라스형 · 로켓직구",
+      reason:"선글라스 쓰고 다니면서 사진·통화·AI 질문이 됩니다. 여행지에서 폰을 꺼내지 않고 기록이 남는 게 핵심이에요.",
+      fit:"여행·촬영이 많고 손 안 대고 기록하고 싶은 분",
+      caution:"국내 렌즈 교정·AS 경로를 먼저 확인하세요. 도수 처방은 별도입니다.",
+      tags:["AI·테크","여행 준비"],
+      url:"https://link.coupang.com/a/jt3iLLtkbc", aff:"coupang", cta:"쿠팡에서 보기"
+    }
+  ];
+
+  var AFF_TEXT = {
+    coupang:"쿠팡 파트너스 활동으로 수수료를 제공받습니다.",
+    linkprice:"링크프라이스 활동으로 수수료를 제공받습니다."
+  };
+  var CAT_LABEL = {};
+  CATS.forEach(function(c){ CAT_LABEL[c.id] = c.label; });
+  var BUD_LABEL = {};
+  BUDGETS.forEach(function(b){ BUD_LABEL[b.id] = b.label; });
+
+  var state = { cat:null, budget:null, tag:null };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function matchCat(cat){ return ITEMS.filter(function(i){ return i.cat === cat; }); }
+
+  function budgetAvailable(cat){
+    return BUDGETS.filter(function(b){
+      if (b.id === "any") return true;
+      return ITEMS.some(function(i){ return i.cat === cat && i.budget === b.id; });
+    });
+  }
+
+  function match(cat, budget){
+    return ITEMS.filter(function(i){
+      if (i.cat !== cat) return false;
+      if (budget === "any") return true;
+      return i.budget === budget;
+    });
+  }
+
+  function screen(n){
+    ["s1","s2","s3","s4"].forEach(function(id){ $(id).classList.remove("on"); });
+    $("s"+n).classList.add("on");
+    var p = ["p1","p2","p3"];
+    p.forEach(function(id,idx){
+      var el = $(id);
+      el.className = "";
+      if (idx + 1 === n) el.className = "on";
+      else if (idx + 1 < n) el.className = "done";
+    });
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("on"); }, 2100);
+  }
+
+  /* ---------- step 1 ---------- */
+  function renderCats(){
+    var box = $("cats");
+    box.innerHTML = "";
+    CATS.forEach(function(c){
+      var n = matchCat(c.id).length;
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = '<span class="ico">'+c.ico+'</span><span class="tx">'+c.label+
+                    '<small>'+c.desc+'</small></span><span class="n">'+n+'개</span>';
+      b.addEventListener("click", function(){
+        state.cat = c.id; state.budget = null; state.tag = null;
+        var avail = budgetAvailable(c.id);
+        if (avail.length <= 1){
+          state.budget = "any";
+          $("budgetNote").innerHTML = "<b>"+c.label+"</b>은 숙소·eSIM처럼 날짜와 기간에 따라 값이 달라지는 쪽이라, 예산은 건너뛰고 바로 골라드릴게요.";
+          renderTags();
+          screen(3);
+        } else {
+          renderBudgets();
+          screen(2);
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- step 2 ---------- */
+  function renderBudgets(){
+    var box = $("budgets");
+    box.innerHTML = "";
+    var availIds = budgetAvailable(state.cat).map(function(b){ return b.id; });
+    var sums = {};
+    match(state.cat, "any").forEach(function(i){ sums[i.budget] = (sums[i.budget]||0)+1; });
+    BUDGETS.forEach(function(b){
+      var ok = availIds.indexOf(b.id) !== -1;
+      var n = (b.id === "any") ? match(state.cat,"any").length : (sums[b.id]||0);
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      if (!ok) btn.setAttribute("disabled","disabled");
+      btn.innerHTML = '<span class="tx">'+b.label+'<small>'+b.desc+'</small></span>'+
+                      '<span class="n">'+(ok ? n+"개" : "—")+'</span>';
+      btn.addEventListener("click", function(){
+        state.budget = b.id; state.tag = null;
+        renderTags();
+        screen(3);
+      });
+      box.appendChild(btn);
+    });
+    $("budgetNote").innerHTML = "가격은 <b>2026년 12월 15일</b> 판매처 확인 기준이라 특가·쿠폰에 따라 달라질 수 있어요.";
+  }
+
+  /* ---------- step 3 ---------- */
+  function renderTags(){
+    var list = match(state.cat, state.budget);
+    var seen = {}, tags = [];
+    list.forEach(function(i){
+      i.tags.forEach(function(t){
+        if (!seen[t]){ seen[t] = true; tags.push(t); }
+      });
+    });
+    var box = $("tags");
+    box.innerHTML = "";
+    tags.forEach(function(t){
+      var b = document.createElement("button");
+      b.className = "chipb";
+      b.type = "button";
+      b.textContent = t;
+      b.addEventListener("click", function(){
+        state.tag = t;
+        renderResult();
+        screen(4);
+      });
+      box.appendChild(b);
+    });
+    var g = document.createElement("button");
+    g.className = "chipb ghost";
+    g.type = "button";
+    g.textContent = "딱히 없어요 · 그냥 골라줘";
+    g.addEventListener("click", function(){
+      state.tag = null;
+      renderResult();
+      screen(4);
+    });
+    box.appendChild(g);
+    $("tagNote").textContent = CAT_LABEL[state.cat] + " · " + BUD_LABEL[state.budget] +
+      " 안에서 " + list.length + "가지를 놓고 골랐어요.";
+  }
+
+  /* ---------- result ---------- */
+  function rank(list, tag){
+    var arr = list.slice();
+    arr.sort(function(a,b){
+      var at = (tag && a.tags.indexOf(tag) !== -1) ? 2 : 0;
+      var bt = (tag && b.tags.indexOf(tag) !== -1) ? 2 : 0;
+      if (at !== bt) return bt - at;
+      return b.prio - a.prio;
+    });
+    return arr;
+  }
+
+  function cardHTML(it, main){
+    var h = "";
+    h += '<div class="tagrow">';
+    h += '<span class="tag acc">'+CAT_LABEL[it.cat]+'</span>';
+    if (it.budget !== "any") h += '<span class="tag">'+BUD_LABEL[it.budget]+'</span>';
+    if (it.tags.length) h += '<span class="tag">'+esc(it.tags[0])+'</span>';
+    h += '</div>';
+    if (main){
+      h += '<h2>'+esc(it.title)+'</h2>';
+    }
+    h += '<div class="price"><strong>'+esc(it.price)+'</strong>';
+    if (it.was) h += '<span class="was">'+esc(it.was)+'</span>';
+    if (it.off) h += '<span class="off">'+esc(it.off)+'</span>';
+    if (it.meta) h += '<span class="pm">'+esc(it.meta)+'</span>';
+    h += '</div>';
+    h += '<div class="block"><h3>왜 이거냐면</h3><p>'+esc(it.reason)+'</p></div>';
+    h += '<div class="block"><h3>이런 분께</h3><p>'+esc(it.fit)+'</p></div>';
+    h += '<div class="block warn"><h3>이런 분은 비추</h3><p>'+esc(it.caution)+'</p></div>';
+    if (it.review) h += '<div class="review">📊 '+esc(it.review)+'</div>';
+    if (main){
+      h += '<a class="cta" href="'+it.url+'" target="_blank" rel="noopener nofollow sponsored">'+
+           esc(it.cta)+' →</a>';
+      h += '<p class="disc">'+AFF_TEXT[it.aff]+' 구매 가격은 같습니다.</p>';
+    }
+    return h;
+  }
+
+  function renderResult(){
+    var list = rank(match(state.cat, state.budget), state.tag);
+    var body = $("resBody");
+    if (!list.length){
+      $("resQ").textContent = "다시";
+      $("resH").textContent = "조건을 조금 넓혀볼까요";
+      body.innerHTML = '<p class="empty">이 조합에 맞는 게 없어요. 예산을 한 칸 올리거나 분야를 바꿔보세요.</p>';
+      return;
+    }
+    var main = list[0];
+    var alts = list.slice(1, 4);
+    $("resQ").textContent = state.tag ? "‘" + state.tag + "’ 기준" : "오늘의 픽";
+    $("resH").textContent = "딱 하나만 고르면 이거예요";
+    var h = '<div class="card">'+cardHTML(main, true)+'</div>';
+    if (alts.length){
+      h += '<p class="q" style="margin:22px 0 10px">다른 대안 '+alts.length+'개</p>';
+      h += '<div class="alts">';
+      alts.forEach(function(it){
+        h += '<a class="alt" href="'+it.url+'" target="_blank" rel="noopener nofollow sponsored">'+
+             '<span class="a1"><b>'+esc(it.title)+'</b>'+
+             '<small>'+esc(it.price)+' · '+esc(it.fit.split(",")[0])+'</small></span>'+
+             '<span class="go">→</span></a>';
+      });
+      h += '</div>';
+      h += '<p class="disc" style="text-align:left;margin-top:10px">위 대안 링크도 쿠팡 파트너스·링크프라이스 활동으로 수수료를 제공받습니다.</p>';
+    }
+    body.innerHTML = h;
+  }
+
+  /* ---------- controls ---------- */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-go]");
+    if (t){
+      var n = parseInt(t.getAttribute("data-go"), 10);
+      if (n === 1){ state.cat = null; state.budget = null; state.tag = null; }
+      if (n === 2){ state.budget = null; state.tag = null; }
+      screen(n);
+    }
+  });
+
+  $("again").addEventListener("click", function(){
+    state = { cat:null, budget:null, tag:null };
+    renderCats();
+    screen(1);
+  });
+
+  $("share").addEventListener("click", function(){
+    var url = location.href;
+    var title = "다이쏘 10초 추천템 생성기";
+    if (navigator.share){
+      navigator.share({ title:title, text:"세 번만 누르면 오늘 살 것 하나가 정해집니다", url:url })
+        .catch(function(){});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function(){ toast("링크를 복사했어요"); });
+    } else {
+      toast(url);
+    }
+  });
+
+  renderCats();
+  screen(1);
+})();
+</script>
+</body>
+</html>
