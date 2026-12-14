@@ -9,6 +9,9 @@
 <meta property="og:title" content="코덕연구소 | 내 피부타입 10초 처방기">
 <meta property="og:description" content="체크할수록 좁혀집니다. 오늘의 피부 처방전, 딱 하나.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0A0908;
@@ -25,7 +28,7 @@
     --rose-soft:rgba(228,165,176,.13);
     --warn:#EBC27C;
     --warn-soft:rgba(235,194,124,.1);
-    --disp:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Georgia,"Apple SD Gothic Neo",serif;
+    --disp:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,"Apple SD Gothic Neo",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -72,7 +75,7 @@
   .count{flex:1;font-size:12.5px;font-weight:700;letter-spacing:-.1px;color:var(--ink-dim)}
   .count b{
     color:var(--ink);font-family:var(--disp);font-size:22px;font-weight:400;
-    margin:0 3px;letter-spacing:-.5px;display:inline-block;
+    margin:0 1px;letter-spacing:-.5px;display:inline-block;font-family:var(--disp);
   }
   .count b.flash{animation:pop .34s ease}
   @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.2);color:var(--rose)}100%{transform:scale(1)}}
@@ -85,19 +88,20 @@
   .reset:disabled{opacity:.3;pointer-events:none}
 
   /* ── filter groups ── */
-  .group{margin-bottom:22px}
+  .group{margin-bottom:19px}
   .glabel{display:flex;align-items:baseline;gap:9px;margin-bottom:11px}
   .gnum{
     font-family:var(--disp);font-size:11px;color:var(--rose);letter-spacing:1px;
     border:1px solid rgba(228,165,176,.35);border-radius:4px;padding:2px 5px;line-height:1.2;
   }
   .gname{font-size:12.5px;font-weight:800;letter-spacing:.2px;color:#CFC6BE}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .ghint{font-size:10.5px;color:var(--ink-soft);letter-spacing:-.1px;margin:-5px 0 9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
   .chip{
     display:inline-flex;align-items:center;gap:7px;
     background:var(--bg-2);border:1px solid var(--line);color:#D8D0C8;
-    border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:600;font-family:inherit;
-    cursor:pointer;min-height:42px;letter-spacing:-.3px;transition:border-color .15s,background .15s,color .15s;
+    border-radius:999px;padding:9px 13px;font-size:13px;font-weight:600;font-family:inherit;
+    cursor:pointer;min-height:40px;letter-spacing:-.3px;transition:border-color .15s,background .15s,color .15s;
   }
   .chip .n{
     font-size:10.5px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;
@@ -245,7 +249,7 @@
   <header>
     <div class="kicker">CODEK LAB · SKIN PRESCRIPTION</div>
     <h1>내 피부타입<br><em>10초</em> 처방기</h1>
-    <p class="lede">체크할수록 후보가 좁혀집니다. 남은 템 중에서 딱 하나만 골라 오늘의 처방전으로 정리해 드려요.</p>
+    <p class="lede">피부 타입·고민부터 오늘 룩·무드까지 체크하면 후보가 실시간으로 좁혀집니다. 남은 템 중에서 딱 하나만 골라 오늘의 처방전으로 정리해 드려요.</p>
     <div class="rule"></div>
   </header>
 
@@ -285,12 +289,25 @@
       {v:"glow",    t:"광채·탄력"},
       {v:"lip",     t:"립·선케어"}
     ]},
-    { id:"step", label:"단계", opts:[
-      {v:"toner",  t:"토너·패드"},
-      {v:"serum",  t:"세럼·앰플"},
-      {v:"cream",  t:"크림·밤"},
-      {v:"cleanse",t:"클렌징"},
-      {v:"special",t:"립·선크림·팩"}
+    { id:"step", label:"단계", hint:"기초 = 토너·패드 / 세럼·앰플 / 크림·밤", opts:[
+      {v:"basic",  t:"기초"},
+      {v:"cleanse_pack", t:"클렌징·진정팩"},
+      {v:"sunlip", t:"선케어·립"}
+    ]},
+    { id:"guan", label:"꾸안꾸 정도", hint:"오늘 얼마나 꾸밀 건지", opts:[
+      {v:"bare",    t:"생얼·집콕"},
+      {v:"natural", t:"꾸안꾸(자연광·혈색)"},
+      {v:"glam",    t:"힘준 날(광채·지속력)"}
+    ]},
+    { id:"look", label:"오늘 룩·무드", hint:"입은 옷에 맞춰 고르면 덜 헤맵니다", opts:[
+      {v:"black", t:"블랙·시크"},
+      {v:"white", t:"화이트·베이지"},
+      {v:"cap",   t:"모자 쓴 캐주얼"}
+    ]},
+    { id:"purpose", label:"목적·상황", opts:[
+      {v:"date",   t:"데이트·썸남"},
+      {v:"daily",  t:"동네친구·출근"},
+      {v:"family", t:"가족·선물"}
     ]},
     { id:"budget", label:"예산", opts:[
       {v:"u1", t:"1만 원 이하"},
@@ -299,7 +316,10 @@
     ]}
   ];
 
-  var STEP_LABEL = {toner:"토너·패드", serum:"세럼·앰플", cream:"크림·밤", cleanse:"클렌징", special:"립·선크림·팩"};
+  var STEP_LABEL = {basic:"기초", cleanse_pack:"클렌징·진정팩", sunlip:"선케어·립"};
+  var GUAN_LABEL = {bare:"생얼·집콕", natural:"꾸안꾸", glam:"힘준 날"};
+  var LOOK_LABEL = {black:"블랙·시크", white:"화이트·베이지", cap:"모자 캐주얼"};
+  var PURPOSE_LABEL = {date:"데이트·썸남", daily:"동네친구·출근", family:"가족·선물"};
   var TYPE_LABEL = {dry:"건성", oily:"지성", combo:"수부지", sens:"민감성"};
   var CONCERN_LABEL = {trouble:"트러블·붉은기", barrier:"속건조·장벽", pore:"모공·피지", flake:"각질·결", glow:"광채·탄력", lip:"립·선케어"};
   var BUD_LABEL = {u1:"1만 원 이하", m2:"1~2만 원대", h2:"2만 원 이상"};
@@ -318,7 +338,8 @@
       name:"달바 화이트 트러플 미스트 세럼 50ml, 2개",
       price:"17,500원", was:"58,000원", off:"69%↓", pv:17500,
       ship:"로켓배송 · 오늘 도착", review:"상품평 28,872 · 평점 5.0", stars:"★★★★★",
-      types:["combo","dry"], concerns:["barrier","glow"], step:"serum",
+      detail:"세럼·앰플", types:["combo","dry"], concerns:["barrier","glow"], step:"basic",
+      guan:["bare","natural"], purpose:["daily","date"], look:["cap","white"],
       reason:"두 개에 17,500원이라 하나는 화장대, 하나는 가방에 두게 됩니다. 세안 직후나 메이크업 전에 뿌려두면 들뜸이 덜하고, 손 안 대고 수분을 채울 수 있어요.",
       fit:"겉은 기름지고 속은 당기는 수부지, 화장 전 수분이 급한 사람",
       caution:"미스트만으로 겨울 보습은 부족합니다. 크림은 따로 챙기세요.",
@@ -328,7 +349,8 @@
       name:"에스트라 아토베리어365 크림 플러스 90ml",
       price:"26,930원", was:"38,500원", off:"30%↓", pv:26930,
       ship:"로켓배송 · 오늘 도착 · 무료배송", review:"상품평 29,738", stars:null,
-      types:["dry","sens"], concerns:["barrier","trouble","flake"], step:"cream",
+      detail:"크림·밤", types:["dry","sens"], concerns:["barrier","trouble","flake"], step:"basic",
+      guan:["bare"], purpose:["daily","family"], look:["white","cap"],
       reason:"세안 후 당김이 오래 남고 각질·홍조가 반복되는 피부의 장벽 크림입니다. 90ml라 얼굴은 물론 목까지 넉넉히 발라도 겨울 한 철은 갑니다.",
       fit:"환절기마다 피부가 뒤집히는 건성·민감성, 로션으로 부족한 겨울",
       caution:"지성·모공 고민이면 이 크림은 무겁게 느껴집니다.",
@@ -339,7 +361,8 @@
       price:"19,740원", was:null, off:null, pv:19740,
       ship:"로켓직구 · 12/18(금) 도착", review:"상품평 17,752 · 평점 4.6", stars:"★★★★☆",
       warn:"로켓직구 상품입니다. 29,800원 미만으로 주문하면 배송비 2,500원이 붙고, 도착은 12/18(금)입니다. 급하면 국내 로켓인 40ml(23,760원) 쪽을 보세요.",
-      types:["dry","sens"], concerns:["barrier","trouble","flake"], step:"cream",
+      detail:"크림·밤", types:["dry","sens"], concerns:["barrier","trouble","flake"], step:"basic",
+      guan:["bare"], purpose:["daily","family"], look:["white"],
       reason:"피부과에서 이름을 듣는 진정 밤입니다. 시술 직후나 붉은기가 올라온 날 마지막 단계에 얇게 덮어두면 다음 날 아침이 한결 편해요.",
       fit:"시술 후·환절기 붉은기, 각질이 겹쳐 올라오는 건성·민감성",
       caution:"지성·모공 고민엔 무겁습니다. 진한 향이 있는 편이라 향에 예민하면 비추.",
@@ -349,17 +372,19 @@
       name:"토리든 다이브인 저분자 히알루론산 세럼 50ml",
       price:"14,890원", was:null, off:null, pv:14890,
       ship:"판매자배송 (로켓 아님)", review:null, stars:null,
-      types:["dry","combo","sens"], concerns:["barrier"], step:"serum",
+      detail:"세럼·앰플", types:["dry","combo","sens"], concerns:["barrier"], step:"basic",
+      guan:["bare","natural"], purpose:["daily","date"], look:["white","cap"],
       reason:"겉은 번들거리는데 속은 당기는 속건조에 먼저 쓰는 저분자 히알루론산 세럼입니다. 향이 거의 없어 피부가 예민한 날에도 부담이 적어요.",
       fit:"수부지·건성, 향 있는 세럼이 부담인 민감성",
       caution:"끈적임을 싫어하는 지성은 손이 안 갑니다. 로켓이 아니라 도착이 하루이틀 늦을 수 있어요.",
       url:"https://link.coupang.com/a/jsDQvY97sG" },
 
-    { id:"isntree", prio:8, alt:"isntree",
+    { id:"isntree", prio:8,
       name:"이니스프리 그린티 씨드 히알루론산 세럼 130ml",
       price:"22,230원", was:"45,000원", off:"50%↓", pv:22230,
       ship:"로켓배송 · 새벽 도착", review:"상품평 22,692 · 평점 4.8", stars:"★★★★★",
-      types:["dry","combo","oily"], concerns:["barrier","glow"], step:"serum",
+      detail:"세럼·앰플", types:["dry","combo","oily"], concerns:["barrier","glow"], step:"basic",
+      guan:["bare","natural"], purpose:["daily","family"], look:["white","cap"],
       reason:"130ml 대용량이라 얼굴은 물론 목까지 아낌없이 바릅니다. 아침·저녁 두 번 쓰는 데일리 세럼이라면 이 용량이 결국 더 쌉니다.",
       fit:"데일리 수분 세럼을 대용량으로 쓰고 싶은 건성·수부지",
       caution:"미백·주름이 목적이면 이 세럼으로는 미스입니다.",
@@ -369,7 +394,8 @@
       name:"아누아 어성초 77 히알루론산 수분 진정 토너 150ml",
       price:"14,590원", was:"17,500원", off:"16%↓", pv:14590,
       ship:"로켓배송 · 한 달 2,000명+ 구매", review:"상품평 1,029 · 평점 4.7", stars:"★★★★☆",
-      types:["sens","combo","dry"], concerns:["trouble","barrier"], step:"toner",
+      detail:"토너·패드", types:["sens","combo","dry"], concerns:["trouble","barrier"], step:"basic",
+      guan:["bare","natural","glam"], purpose:["daily","date"], look:["white","black"],
       reason:"어성초 77% 진정 라인이라 트러블이 올라올 때 첫 단계로 쓰기 좋습니다. 열감이 있을 때 화장솜에 적셔 얹으면 가라앉는 속도가 다릅니다.",
       fit:"환절기마다 붉은기·열감이 올라오는 민감성·수부지",
       caution:"어성초 향이나 성분이 안 맞는 사람에겐 비추.",
@@ -379,17 +405,19 @@
       name:"넘버즈인 1번 진정 맑게담은 청초토너 300ml",
       price:"12,000원", was:null, off:null, pv:12000,
       ship:"로켓배송 · 내일(12/16) 도착 · 무료배송", review:"상품평 989 · 평점 4.8", stars:"★★★★★",
-      types:["oily","combo","sens"], concerns:["trouble","pore"], step:"toner",
+      detail:"토너·패드", types:["oily","combo","sens"], concerns:["trouble","pore"], step:"basic",
+      guan:["bare","natural"], purpose:["daily"], look:["cap","white"],
       reason:"300ml에 12,000원이라 화장솜에 적셔 닦토로 아낌없이 씁니다. 끈적임이 없어서 다음 단계가 밀리지 않고, 피지 정리에도 부담이 없어요.",
       fit:"끈적한 토너가 싫은 지성·수부지, 매일 닦토 하는 사람",
       caution:"속건조가 심하면 이 물토너 하나로는 부족합니다.",
       url:"https://link.coupang.com/a/jub3EFi3d6" },
 
-    { id:"skin food", prio:7,
+    { id:"skinfood", prio:7,
       name:"스킨푸드 당근 PDRN 속수분 패드 210g, 100매입",
       price:"15,490원", was:"26,000원", off:"40%↓", pv:15490,
       ship:"로켓배송 · 한 달 1,000명+ 구매", review:"상품평 201 · 평점 4.8", stars:"★★★★★",
-      types:["oily","combo"], concerns:["flake","pore"], step:"toner",
+      detail:"토너·패드", types:["oily","combo"], concerns:["flake","pore"], step:"basic",
+      guan:["natural","bare"], purpose:["daily","date"], look:["cap","white"],
       reason:"100매에 15,490원, 한 장 155원꼴입니다. 매일 아침 각질·모공을 닦아내는 용도라면 이 가격이어야 계속 손이 갑니다.",
       fit:"패드로 매일 각질을 정리하는 지성·수부지",
       caution:"피부가 민감한 날엔 마찰이 부담입니다. 그런 날은 비추.",
@@ -399,7 +427,8 @@
       name:"메디큐브 콜라겐 젤크림 50ml",
       price:"14,570원", was:null, off:null, pv:14570,
       ship:"로켓배송", review:null, stars:null,
-      types:["oily","combo","sens"], concerns:["glow","pore"], step:"cream",
+      detail:"크림·밤", types:["oily","combo","sens"], concerns:["glow","pore"], step:"basic",
+      guan:["natural","glam"], purpose:["date","daily"], look:["black","white"],
       reason:"크림은 부담스러운데 탄력은 챙기고 싶은 피부에 맞는 젤 타입입니다. 1만 원대라 첫 크림으로 실패 부담이 적어요.",
       fit:"수부지·지성, 겉은 번들거리는데 속은 당기는 사람",
       caution:"극건성이나 겨울 실내는 이 젤 하나로 부족합니다. 크림을 한 겹 더 쌓으세요.",
@@ -409,7 +438,8 @@
       name:"메디힐 더마365 뽑아쓰는 마스크 티트리 30개입",
       price:"14,880원", was:"28,000원", off:"46%↓", pv:14880,
       ship:"로켓배송", review:null, stars:null,
-      types:["dry","oily","combo","sens"], concerns:["trouble","barrier"], step:"special",
+      detail:"진정 마스크팩", types:["dry","oily","combo","sens"], concerns:["trouble","barrier"], step:"cleanse_pack",
+      guan:["bare","glam"], purpose:["family","daily"], look:["white","black"],
       reason:"한 장 496원꼴이라 매일 붙이는 용도로 씁니다. 티트리라 붉은기·열감이 올라온 날 진정 쪽으로 돌리기 좋아요.",
       fit:"매일 팩 붙이는 사람, 진정 위주로 대용량을 찾는 사람",
       caution:"개별 포장을 원하면 비추. 미백·주름이 목적이면 미스입니다.",
@@ -419,7 +449,8 @@
       name:"바닐라코 클린 잇 제로 클렌징밤 오리지널 180ml",
       price:"17,330원", was:"28,000원", off:"38%↓", pv:17330,
       ship:"로켓배송 · 한 달 1만명+ 구매", review:"상품평 53,938 · 평점 4.8", stars:"★★★★★",
-      types:["dry","sens","combo"], concerns:["pore"], step:"cleanse",
+      detail:"클렌징", types:["dry","sens","combo"], concerns:["pore"], step:"cleanse_pack",
+      guan:["glam","bare"], purpose:["daily","date"], look:["black","cap"],
       reason:"진한 선크림·메이크업을 손으로 문질러 녹이는 밤 타입입니다. 180ml 대용량이라 한 통으로 두 달은 가고, 오일이 안 맞았던 사람도 덜 자극적이에요.",
       fit:"선크림을 두껍게 바르는 사람, 클렌징 오일이 안 맞았던 건성·민감성",
       caution:"2차 세안이 귀찮으면 오히려 트러블이 올라옵니다. 그 경우 비추.",
@@ -429,7 +460,8 @@
       name:"마녀공장 퓨어 클렌징 오일 200ml",
       price:"12,500원", was:"29,000원", off:"56%↓", pv:12500,
       ship:"로켓배송", review:null, stars:null,
-      types:["oily","combo","dry"], concerns:["pore","trouble"], step:"cleanse",
+      detail:"클렌징", types:["oily","combo","dry"], concerns:["pore","trouble"], step:"cleanse_pack",
+      guan:["glam"], purpose:["daily","date"], look:["black"],
       reason:"진한 선크림과 워터프루프 메이크업을 한 번에 녹이는 오일입니다. 200ml가 1만 원대라 매일 두세 펌프 써도 부담이 없어요.",
       fit:"선크림을 두껍게 바르는 지성·수부지, 코 블랙헤드를 손대지 않으려는 사람",
       caution:"오일 뒤 폼 세안이 귀찮으면 오히려 트러블이 올라옵니다.",
@@ -439,7 +471,8 @@
       name:"아크로패스 트러블큐어 마이크로콘 패치 6개입",
       price:"8,900원", was:"12,000원", off:"25%↓", pv:8900,
       ship:"로켓배송", review:null, stars:null,
-      types:["oily","combo","sens"], concerns:["trouble"], step:"special",
+      detail:"트러블 패치", types:["oily","combo","sens"], concerns:["trouble"], step:"cleanse_pack",
+      guan:["glam"], purpose:["date","daily"], look:["cap","black"],
       reason:"볼록하게 올라온 트러블 하나를 하룻밤에 가라앉히는 마이크로콘 패치입니다. 6개입이라 급한 날만 꺼내 쓰면 되고, 1만 원 이하로 끝납니다.",
       fit:"화농성 트러블이 하나씩 올라오는 지성, 중요한 날 앞두고 급한 사람",
       caution:"좁쌀·폐쇄성 여드름은 패치로 안 빠집니다. 각질·압출 쪽 문제예요.",
@@ -449,7 +482,8 @@
       name:"라네즈 립 슬리핑 마스크 EX BERRY, 1개입",
       price:"12,000원", was:"22,000원", off:"45%↓", pv:12000,
       ship:"로켓배송", review:null, stars:null,
-      types:["dry","oily","combo","sens"], concerns:["lip","flake"], step:"special",
+      detail:"립", types:["dry","oily","combo","sens"], concerns:["lip","flake"], step:"sunlip",
+      guan:["bare","glam"], purpose:["date","family"], look:["white","black"],
       reason:"입술 각질을 뜯는 습관이 있다면 자기 전 두껍게 바르는 쪽이 낫습니다. 아침에 물티슈로 살짝 닦아내면 결이 정돈돼요.",
       fit:"입술 각질·세로줄이 신경 쓰이는 사람, 립팩을 처음 사는 사람",
       caution:"낮에 립밤처럼 수시로 바르려면 끈적여서 비추.",
@@ -459,7 +493,8 @@
       name:"조선미녀 맑은쌀 선크림 SPF50 PA++++ 50ml + 아쿠아 프레쉬 10ml 세트",
       price:"13,300원", was:"19,000원", off:"30%↓", pv:13300,
       ship:"로켓배송", review:null, stars:null,
-      types:["dry","oily","combo","sens"], concerns:["lip"], step:"special",
+      detail:"선크림", types:["dry","oily","combo","sens"], concerns:["lip"], step:"sunlip",
+      guan:["bare","natural"], purpose:["daily","family"], look:["cap","white"],
       reason:"톤업 없이 매일 바르는 데일리 선크림입니다. 50ml 본품에 10ml가 붙어 나와 가방에 하나 넣어두기 좋아요.",
       fit:"메이크업 전에 밀리지 않는 선크림, 무백탁 데일리를 찾는 사람",
       caution:"야외 장시간·물놀이는 이거 하나로 안 됩니다. 워터프루프는 따로.",
@@ -469,7 +504,8 @@
       name:"롬앤 더 쥬시 래스팅 틴트 05 쥬쥬브",
       price:"7,260원", was:"13,000원", off:"44%↓", pv:7260,
       ship:"로켓배송 · 오늘 도착", review:"상품평 47,799 · 평점 5.0", stars:"★★★★★",
-      types:["dry","oily","combo","sens"], concerns:["lip"], step:"special",
+      detail:"립", types:["dry","oily","combo","sens"], concerns:["lip"], step:"sunlip",
+      guan:["natural"], purpose:["date"], look:["cap","white"],
       reason:"맑은 MLBB 한 색을 7,260원에 끝냅니다. 촉촉하게 발려서 입술이 건조한 날에도 각질이 도드라지지 않아요.",
       fit:"첫 틴트 고르는 사람, 진한 색보다 맑은 색 취향인 사람",
       caution:"지속력·각질 커버를 기대하면 아쉽습니다.",
@@ -478,8 +514,8 @@
 
   ITEMS.forEach(function(it){ it.bud = bud(it.pv); });
 
-  var state = { type:[], concern:[], step:[], budget:[] };
-  var LAST = []; // last checked order, for relaxing
+  var state = {};
+  GROUPS.forEach(function(g){ state[g.id] = []; });
 
   function $(id){ return document.getElementById(id); }
   function esc(s){
@@ -492,6 +528,9 @@
     if (gid === "type")    return vals.some(function(v){ return has(it.types, v); });
     if (gid === "concern") return vals.some(function(v){ return has(it.concerns, v); });
     if (gid === "step")    return has(vals, it.step);
+    if (gid === "guan")    return vals.some(function(v){ return has(it.guan, v); });
+    if (gid === "look")    return vals.some(function(v){ return has(it.look, v); });
+    if (gid === "purpose") return vals.some(function(v){ return has(it.purpose, v); });
     if (gid === "budget")  return has(vals, it.bud);
     return true;
   }
@@ -511,17 +550,21 @@
     }).length;
   }
   function activeCount(){
-    return state.type.length + state.concern.length + state.step.length + state.budget.length;
+    var n = 0;
+    GROUPS.forEach(function(g){ n += state[g.id].length; });
+    return n;
   }
 
-  var GNUM = ["01","02","03","04"];
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
 
   function renderFilters(){
     var box = $("filters");
     var h = "";
     GROUPS.forEach(function(g, gi){
-      h += '<div class="group"><div class="glabel"><span class="gnum">' + GNUM[gi] + '</span>' +
-           '<span class="gname">' + esc(g.label) + '</span></div><div class="chips">';
+      h += '<div class="group"><div class="glabel"><span class="gnum">' + pad2(gi + 1) + '</span>' +
+           '<span class="gname">' + esc(g.label) + '</span></div>';
+      if (g.hint) h += '<div class="ghint">' + esc(g.hint) + '</div>';
+      h += '<div class="chips">';
       g.opts.forEach(function(o){
         var on = has(state[g.id], o.v);
         var n = countFor(g.id, o.v);
@@ -539,6 +582,9 @@
     state.type.forEach(function(v){ out.push(TYPE_LABEL[v]); });
     state.concern.forEach(function(v){ out.push(CONCERN_LABEL[v]); });
     state.step.forEach(function(v){ out.push(STEP_LABEL[v]); });
+    state.guan.forEach(function(v){ out.push(GUAN_LABEL[v]); });
+    state.look.forEach(function(v){ out.push(LOOK_LABEL[v]); });
+    state.purpose.forEach(function(v){ out.push(PURPOSE_LABEL[v]); });
     state.budget.forEach(function(v){ out.push(BUD_LABEL[v]); });
     if (!out.length) return '<div class="diag"><span class="none">조건 없음 · 전체 ' + ITEMS.length + '종</span></div>';
     return '<div class="diag">' + out.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join("") + '</div>';
@@ -555,9 +601,17 @@
     h += '<div class="rx-top"><span class="rx-kicker">Today\u0027s Prescription</span><span class="rx-no">1 PICK</span></div>';
 
     h += '<div class="rtags">';
-    h += '<span class="rtag step">' + esc(STEP_LABEL[it.step]) + '</span>';
-    it.types.slice(0,3).forEach(function(t){ h += '<span class="rtag">' + esc(TYPE_LABEL[t]) + '</span>'; });
-    if (it.bud === "u1") h += '<span class="rtag">1만 원 이하</span>';
+    h += '<span class="rtag step">' + esc(it.detail || STEP_LABEL[it.step]) + '</span>';
+    it.types.slice(0,2).forEach(function(t){ h += '<span class="rtag">' + esc(TYPE_LABEL[t]) + '</span>'; });
+    var extra = [];
+    state.guan.forEach(function(v){ if (has(it.guan, v)) extra.push(GUAN_LABEL[v]); });
+    state.look.forEach(function(v){ if (has(it.look, v)) extra.push(LOOK_LABEL[v]); });
+    state.purpose.forEach(function(v){ if (has(it.purpose, v)) extra.push(PURPOSE_LABEL[v]); });
+    if (!extra.length){
+      extra.push(GUAN_LABEL[it.guan[0]]);
+      extra.push(LOOK_LABEL[it.look[0]]);
+    }
+    extra.slice(0,3).forEach(function(t){ h += '<span class="rtag">' + esc(t) + '</span>'; });
     h += '</div>';
 
     h += '<h2>' + esc(it.name) + '</h2>';
@@ -589,10 +643,14 @@
   function altRows(list){
     var h = '<div class="alts">';
     list.forEach(function(it){
+      var sub = [esc(it.price), esc(it.detail || STEP_LABEL[it.step])];
+      if (it.review){
+        var star = it.review.split(" · ")[1];
+        if (star) sub.push(esc(star));
+      }
       h += '<a class="alt" href="' + it.url + '" target="_blank" rel="noopener nofollow sponsored">' +
            '<span class="a1"><b>' + esc(it.name) + '</b>' +
-           '<small>' + esc(it.price) + ' · ' + esc(STEP_LABEL[it.step]) +
-           (it.review ? ' · ' + esc(it.review.split(" · ")[1] || "") : '') + '</small></span>' +
+           '<small>' + sub.join(' · ') + '</small></span>' +
            '<span class="go">→</span></a>';
     });
     h += '</div>';
@@ -600,18 +658,16 @@
   }
 
   function relaxAll(){
-    // 조건을 하나씩 풀어 가장 먼저 후보가 나오는 쪽을 제안
-    var order = ["budget", "concern", "type", "step"];
-    for (var i = 0; i < order.length; i++){
-      var gid = order[i];
-      if (!state[gid].length) continue;
-      var list = ITEMS.filter(function(it){ return matches(it, gid); });
-      if (list.length){
-        var g = GROUPS.filter(function(x){ return x.id === gid; })[0];
-        return { gid: gid, label: g.label, list: list };
+    // 조건을 하나씩 풀어 보고, 후보가 가장 많이 살아나는 조건을 제안
+    var best = null;
+    GROUPS.forEach(function(g){
+      if (!state[g.id].length) return;
+      var list = ITEMS.filter(function(it){ return matches(it, g.id); });
+      if (list.length && (!best || list.length > best.list.length)){
+        best = { gid: g.id, label: g.label, list: list };
       }
-    }
-    return null;
+    });
+    return best;
   }
 
   function renderResult(){
@@ -691,7 +747,7 @@
   }
 
   function resetAll(){
-    state = { type:[], concern:[], step:[], budget:[] };
+    GROUPS.forEach(function(g){ state[g.id] = []; });
     update(true);
     window.scrollTo({ top:0, behavior:"smooth" });
   }
