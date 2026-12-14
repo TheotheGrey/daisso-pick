@@ -72,7 +72,8 @@
     border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line);
     display:flex;align-items:center;gap:10px;
   }
-  .count{flex:1;font-size:12.5px;font-weight:700;letter-spacing:-.1px;color:var(--ink-dim)}
+  .count{flex:1;font-size:12.5px;font-weight:700;letter-spacing:-.1px;color:var(--ink-dim);text-decoration:none;display:block}
+  .count:active{opacity:.7}
   .count b{
     color:var(--ink);font-family:var(--disp);font-size:22px;font-weight:400;
     margin:0 1px;letter-spacing:-.5px;display:inline-block;font-family:var(--disp);
@@ -254,7 +255,7 @@
   </header>
 
   <div class="bar">
-    <div class="count">처방 가능한 템 <b id="cnt">0</b>개</div>
+    <a class="count" href="#result">처방 가능한 템 <b id="cnt">0</b>개 <span style="color:#5C544E">↓ 처방전</span></a>
     <button type="button" class="reset" id="reset" disabled>초기화</button>
   </div>
 
@@ -684,7 +685,7 @@
     if (!list.length){
       var r = relaxAll();
       var h = head + '<div class="empty"><b>이 조합은 처방할 템이 없어요</b>' +
-              '<p>체크를 하나만 풀면 바로 후보가 나옵니다.<br>예산이나 단계 쪽을 먼저 풀어보세요.</p>';
+              '<p>체크를 하나만 풀면 바로 후보가 나옵니다.<br>아래에서 풀 조건을 골라 누르세요.</p>';
       if (r){
         h += '<div class="relax"><div class="rl">' + esc(r.label) + ' 조건을 풀면</div>' +
              altRows(r.list.slice(0, 3)) +
