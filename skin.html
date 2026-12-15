@@ -298,7 +298,8 @@
     { id:"step", label:"단계", hint:"기초 = 토너·패드 / 세럼·앰플 / 크림·밤", opts:[
       {v:"basic",  t:"기초"},
       {v:"cleanse_pack", t:"클렌징·진정팩"},
-      {v:"sunlip", t:"선케어·립"}
+      {v:"sunlip", t:"선케어·립"},
+      {v:"base",   t:"베이스·쿠션"}
     ]},
     { id:"guan", label:"꾸안꾸 정도", hint:"오늘 얼마나 꾸밀 건지", opts:[
       {v:"bare",    t:"생얼·집콕"},
@@ -323,7 +324,7 @@
     ]}
   ];
 
-  var STEP_LABEL = {basic:"기초", cleanse_pack:"클렌징·진정팩", sunlip:"선케어·립"};
+  var STEP_LABEL = {basic:"기초", cleanse_pack:"클렌징·진정팩", sunlip:"선케어·립", base:"베이스·쿠션"};
   var GUAN_LABEL = {bare:"생얼·집콕", natural:"꾸안꾸", glam:"힘준 날"};
   var LOOK_LABEL = {black:"블랙·시크", white:"화이트·베이지", cap:"모자 캐주얼"};
   var PURPOSE_LABEL = {date:"데이트·썸남", daily:"동네친구·출근", family:"가족·선물"};
@@ -584,7 +585,140 @@
       reason:"손등이 갈라지는 계절에 두껍게 바르는 시어버터 핸드크림입니다. 75ml 튜브라 가방에 넣어 다니며 손 씻을 때마다 바르기 좋고, 가격대도 선물하기 부담 없어요.",
       fit:"손이 자주 트는 사람, 작은 선물을 몇 명에게 나눠 주려는 사람",
       caution:"향이 진하고 흡수가 느립니다. 끈적임을 싫어하면 비추.",
-      url:"https://link.coupang.com/a/julGRD5tsW" }
+      url:"https://link.coupang.com/a/julGRD5tsW" },
+
+    /* ── 2차 배치: 판매량 상위 · 찐후기 인기템 (2026-12-15 codeoklab 발급) ── */
+    { id:"roundlab-dokdo", prio:10,
+      name:"라운드랩 1025 독도 토너, 500ml, 1개",
+      price:"12,280원", was:"30,000원", off:"59%↓", pv:12280,
+      ship:"로켓배송 · 오늘(화) 도착 · 무료배송", review:"상품평 68,291 · 평점 5.0", stars:"★★★★★",
+      detail:"토너·패드", types:["dry","combo","sens"], concerns:["barrier","flake"], step:"basic",
+      guan:["bare","natural","glam"], purpose:["daily","date"], look:["white","black","cap"],
+      reason:"물처럼 묽은 무향 토너라 화장솜에 적셔 닦토로도, 손으로 두세 번 흡토로도 씁니다. 500ml에 12,280원이라 아침저녁 아낌없이 쓰는 사람에게 맞아요.",
+      fit:"매일 토너를 넉넉히 쓰는 사람, 각질·결이 흐린 수부지·건성",
+      caution:"미백·주름이 목적이면 이 토너로는 미스입니다. 극건성은 토너 뒤 보습을 따로 챙기세요.",
+      url:"https://link.coupang.com/a/jurJl1RdT2" },
+
+    { id:"hera-blackcushion", prio:10,
+      name:"헤라 블랙 쿠션 파운데이션 듀오 본품 15g + 리필 15g 세트, 21N1",
+      price:"60,380원", was:"74,000원", off:"18%↓", pv:60380,
+      ship:"로켓배송 · 내일(수) 도착 · 무료배송", review:"상품평 10,171 · 평점 5.0", stars:"★★★★★",
+      detail:"베이스·쿠션", types:["dry","combo","oily"], concerns:["pore","glow"], step:"base",
+      guan:["glam","natural"], purpose:["date","daily","family"], look:["black","white"],
+      reason:"본품에 리필까지 붙은 구성이라 한 번 사면 두 번 채워 씁니다. 반나절 지나도 무너짐이 적어 중요한 날 손이 가는 쿠션이에요.",
+      fit:"커버력과 지속력을 같이 보는 사람, 하루 종일 버텨야 하는 날",
+      caution:"촉촉한 광이 목적이면 미스입니다. 건성은 바르기 전 보습이 필수예요.",
+      url:"https://link.coupang.com/a/jurw7CvEOG" },
+
+    { id:"clio-killcover", prio:9,
+      name:"클리오 킬커버 파운웨어 쿠션 기획세트 [본품+리필], 21N 리넨",
+      price:"24,500원", was:"36,000원", off:"31%↓", pv:24500,
+      ship:"로켓배송 · 내일(수) 도착", review:"상품평 1,848 · 평점 4.5", stars:"★★★★☆",
+      detail:"베이스·쿠션", types:["oily","combo"], concerns:["pore"], step:"base",
+      guan:["glam","natural"], purpose:["daily","date"], look:["black","cap"],
+      reason:"2만 원대에 본품과 리필이 같이 오는 기획세트입니다. 커버가 두터운 편이라 붉은기·모공을 한 번에 덮고 싶은 날 쓰기 좋아요.",
+      fit:"2만 원대로 커버되는 쿠션을 찾는 지성·수부지",
+      caution:"겉도는 느낌을 싫어하는 건성은 비추. 얇게 발리는 쪽을 원하면 미스입니다.",
+      url:"https://link.coupang.com/a/jurLp3NGoe" },
+
+    { id:"roundlab-suncream", prio:8,
+      name:"라운드랩 1025 독도 선크림 SPF 50+ PA++++, 50ml, 1개",
+      price:"13,990원", was:"25,000원", off:"44%↓", pv:13990,
+      ship:"로켓배송 · 오늘(화) 도착", review:"상품평 6,728 · 평점 5.0", stars:"★★★★★",
+      detail:"선크림", types:["dry","combo","sens"], concerns:["barrier","lip"], step:"sunlip",
+      guan:["bare","natural"], purpose:["daily","family"], look:["white","cap"],
+      reason:"수분 크림처럼 발리는 선크림이라 메이크업 전에 올려도 밀리지 않습니다. 백탁이 거의 없어 사무실·등굣길 데일리로 쓰기 좋아요.",
+      fit:"선크림을 바르면 얼굴이 당기는 건성·수부지, 무백탁 데일리를 찾는 사람",
+      caution:"야외 장시간·물놀이엔 약합니다. 워터프루프는 따로 챙기세요.",
+      url:"https://link.coupang.com/a/jus14cTe9Y" },
+
+    { id:"roundlab-cleanser", prio:7,
+      name:"라운드랩 1025 독도 클렌저 클렌징 폼, 150ml, 1개",
+      price:"9,360원", was:"13,000원", off:"28%↓", pv:9360,
+      ship:"로켓배송 · 내일(수) 도착", review:"상품평 38,399", stars:null,
+      detail:"클렌징", types:["dry","sens","combo"], concerns:["barrier","pore"], step:"cleanse_pack",
+      guan:["bare","glam"], purpose:["daily"], look:["white","cap"],
+      reason:"세안 후 당김이 적은 약산성 젤 타입입니다. 아침 세안이나 가벼운 선크림만 바른 날 2차 세안용으로 쓰기 좋아요.",
+      fit:"세안만 하면 얼굴이 당기는 건성·민감성, 아침 세안을 가볍게 하고 싶은 사람",
+      caution:"진한 메이크업·워터프루프는 이걸로 안 지워집니다. 클렌징 오일이 먼저예요.",
+      url:"https://link.coupang.com/a/jusThxNR4S" },
+
+    { id:"drg-sudding-toner", prio:8,
+      name:"닥터지 레드 블레미쉬 클리어 수딩 토너, 300ml, 1개",
+      price:"13,810원", was:"31,000원", off:"55%↓", pv:13810,
+      ship:"로켓배송", review:null, stars:null,
+      detail:"토너·패드", types:["sens","oily","combo"], concerns:["trouble","barrier"], step:"basic",
+      guan:["bare","natural","glam"], purpose:["daily","date"], look:["white","black"],
+      reason:"붉은기·열감이 올라온 날 첫 단계로 쓰는 수딩 토너입니다. 300ml라 화장솜에 적셔 팩처럼 얹어도 금방 안 떨어져요.",
+      fit:"트러블이 하나씩 올라오는 지성·수부지, 히터 바람에 붉어지는 민감성",
+      caution:"각질·모공 정리가 목적이면 약합니다. 그쪽은 패드가 맞아요.",
+      url:"https://link.coupang.com/a/jur5qsCXzU" },
+
+    { id:"peripera-glowy", prio:7,
+      name:"[NEW] 페리페라 잉크 무드 글로이 틴트, 004 갓기천사, 1개",
+      price:"8,060원", was:"11,000원", off:"26%↓", pv:8060,
+      ship:null, review:null, stars:null,
+      detail:"립", types:["dry","oily","combo","sens"], concerns:["lip","flake"], step:"sunlip",
+      guan:["natural"], purpose:["date","daily"], look:["cap","white"],
+      reason:"8,000원대로 맑은 혈색 한 색을 끝내는 틴트입니다. 촉촉하게 발려 입술 각질이 도드라지는 날에도 부담이 적어요.",
+      fit:"첫 틴트를 찾는 사람, 진한 색보다 맑은 복숭아·코랄 취향",
+      caution:"지속력·착색을 기대하면 아쉽습니다. 컵에 묻어나요.",
+      url:"https://link.coupang.com/a/jur8sJmUfc" },
+
+    { id:"physiogel-cream", prio:8,
+      name:"피지오겔 데일리 모이스쳐 테라피 페이셜 크림, 75ml, 1개",
+      price:"13,200원", was:"25,500원", off:"48%↓", pv:13200,
+      ship:"로켓배송", review:"상품평 82,561", stars:null,
+      detail:"크림·밤", types:["combo","dry","sens"], concerns:["barrier","flake"], step:"basic",
+      guan:["bare","natural"], purpose:["daily","family"], look:["white","cap"],
+      reason:"겉은 번들거리는데 속은 당기는 피부에 오래 쓰인 크림입니다. 흡수가 빨라 아침 화장 전에 발라도 밀리지 않아요.",
+      fit:"수부지·건성, 향 없는 기본 크림 하나를 오래 쓰고 싶은 사람",
+      caution:"극건성 겨울엔 한 겹 더 필요합니다. 기름진 밤 크림을 원하면 미스.",
+      url:"https://link.coupang.com/a/jus7cTr3MO" },
+
+    { id:"clio-meshglow", prio:7,
+      name:"[한정기획] 클리오 킬커버 메쉬 글로우 에센셜 쿠션 기획세트 [본품+리필]+퍼프 2매, 21C 란제리",
+      price:"23,900원", was:"36,000원", off:"33%↓", pv:23900,
+      ship:"무료배송 · 내일(수) 도착 예정", review:"상품평 2,368 · 평점 4.5", stars:"★★★★☆",
+      detail:"베이스·쿠션", types:["dry","combo"], concerns:["glow","flake"], step:"base",
+      guan:["natural","glam"], purpose:["date","daily"], look:["white","cap"],
+      reason:"얇게 발리고 광이 살아나는 쿠션이라 두터운 커버가 부담인 날 쓰기 좋습니다. 본품에 리필·퍼프 2매까지 붙어 있어 한 통으로 오래 써요.",
+      fit:"커버보다 결·광을 보는 건성·수부지, 꾸안꾸 베이스를 찾는 사람",
+      caution:"잡티·붉은기 커버는 약합니다. 두터운 커버가 필요하면 파운웨어 쪽이 맞아요.",
+      url:"https://link.coupang.com/a/jutjjzwcNg" },
+
+    { id:"drg-mildsun", prio:7,
+      name:"닥터지 그린 마일드 업 선 플러스 SPF50+ PA++++, 35ml, 2개",
+      price:"18,620원", was:"48,000원", off:"61%↓", pv:18620,
+      ship:"로켓배송", review:"상품평 59,509 · 평점 5.0", stars:"★★★★★",
+      detail:"선크림", types:["sens","dry","combo"], concerns:["barrier","lip"], step:"sunlip",
+      guan:["bare","natural"], purpose:["daily","family"], look:["white","cap"],
+      reason:"자극이 적은 쪽으로 이름이 알려진 데일리 선크림입니다. 1만 원대라 얼굴은 물론 목·손등까지 아낌없이 바를 수 있어요.",
+      fit:"선크림만 바르면 따갑거나 붉어지는 민감성, 가족이 같이 쓰는 데일리",
+      caution:"톤업·광이 목적이면 미스입니다. 백탁은 거의 없지만 촉촉함도 적어요.",
+      url:"https://link.coupang.com/a/jus3IHwQou" },
+
+    { id:"illiyoon-cream", prio:7,
+      name:"일리윤 히알루론 모이스춰 수분크림, 100ml, 1개",
+      price:"7,990원", was:"14,900원", off:"46%↓", pv:7990,
+      ship:"로켓배송", review:"상품평 72,575", stars:null,
+      detail:"크림·밤", types:["combo","oily","sens"], concerns:["barrier","pore"], step:"basic",
+      guan:["bare","natural"], purpose:["daily","family"], look:["white","cap"],
+      reason:"물처럼 퍼지는 젤 크림이라 크림이 부담스러운 날 한 겹 덮기 좋습니다. 1만 원이 안 되는 가격이라 얼굴·목까지 아낌없이 발라요.",
+      fit:"크림은 무겁게 느껴지는 지성·수부지, 데일리 보습을 저렴하게 채우려는 사람",
+      caution:"건조함이 심한 겨울엔 이 하나로 부족합니다. 밤 크림을 따로 보세요.",
+      url:"https://link.coupang.com/a/jus82B6HfM" },
+
+    { id:"senka-whip", prio:6,
+      name:"센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼, 120g, 2개",
+      price:"10,950원", was:"17,600원", off:"37%↓", pv:10950,
+      ship:"로켓배송 · 내일(수) 도착", review:"상품평 144,406", stars:null,
+      detail:"클렌징", types:["oily","combo","dry"], concerns:["pore"], step:"cleanse_pack",
+      guan:["bare","glam"], purpose:["daily","family"], look:["white","cap"],
+      reason:"거품이 촘촘하게 올라와 손으로 비누칠하듯 쓰는 클렌징폼입니다. 한 개에 5,475원꼴이라 한 통은 욕실, 한 통은 여분으로 두게 돼요.",
+      fit:"거품 많은 클렌징폼을 좋아하는 사람, 1만 원대로 두 개 채우려는 사람",
+      caution:"세안 후 당김이 심한 건성은 비추. 약산성 쪽이 맞아요.",
+      url:"https://link.coupang.com/a/jusU10w6k8" }
   ];
 
   ITEMS.forEach(function(it){ it.bud = bud(it.pv); });
