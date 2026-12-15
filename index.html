@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0D10">
 <title>다이쏘 추천템 필터 | 체크할수록 좁혀집니다</title>
-<meta name="description" content="분야·예산·상황·성향을 체크할수록 후보가 실시간으로 좁혀지는 다이쏘 추천템 필터. 실제 가격과 후기를 확인한 30개에서 딱 하나를 골라드립니다.">
+<meta name="description" content="분야·예산·상황·성향을 체크할수록 후보가 실시간으로 좁혀지는 다이쏘 추천템 필터. 실제 가격과 후기를 확인한 아이템 중에서 딱 하나를 골라드립니다.">
 <meta property="og:title" content="다이쏘 추천템 필터">
-<meta property="og:description" content="체크할수록 좁혀집니다. 실제 가격·후기를 확인한 30개에서 딱 하나.">
+<meta property="og:description" content="체크할수록 좁혀집니다. 실제 가격·후기를 확인한 아이템에서 딱 하나.">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -179,7 +179,7 @@
       <div class="brand-name">다이쏘<span>추천템 필터</span></div>
     </div>
     <h1>체크할수록 <em>후보가 줄어듭니다</em></h1>
-    <p class="lede">가격·후기를 직접 확인한 30개 안에서만 골라요. 하나만 남으면 그게 답입니다.</p>
+    <p class="lede">가격·후기를 직접 확인한 <b id="total">40</b>개 안에서만 골라요. 하나만 남으면 그게 답입니다.</p>
   </header>
 
   <div class="bar">
@@ -213,7 +213,8 @@
         {v:"beauty", t:"💄 K-뷰티"},
         {v:"pet",    t:"🐾 반려동물"},
         {v:"travel", t:"✈️ 여행·eSIM"},
-        {v:"gift",   t:"🎁 선물·테크"}
+        {v:"it",     t:"💻 IT·테크"},
+        {v:"gift",   t:"🎁 선물"}
       ]},
     { id:"budget", label:"예산", hint:"숙소·eSIM은 날짜별 요금이라 예산을 체크하면 목록에서 빠져요.",
       opts:[
@@ -230,7 +231,10 @@
         {v:"일본여행 준비", t:"일본여행 준비"},
         {v:"아이·반려동물", t:"아이·반려동물"},
         {v:"매일 쓰는 생필품", t:"매일 쓰는 생필품"},
-        {v:"집들이·정리", t:"집들이·정리"}
+        {v:"집들이·정리", t:"집들이·정리"},
+        {v:"업무·영상", t:"업무·영상"},
+        {v:"휴대·외출", t:"휴대·외출"},
+        {v:"혼자 듣는 음악·영화", t:"혼자 듣는 음악·영화"}
       ]},
     { id:"pref", label:"성향", hint:"",
       opts:[
@@ -238,11 +242,14 @@
         {v:"가성비", t:"가성비"},
         {v:"대용량", t:"대용량"},
         {v:"선물용", t:"선물용"},
-        {v:"후기 검증", t:"후기 검증"}
+        {v:"후기 검증", t:"후기 검증"},
+        {v:"애플·아이폰", t:"애플·아이폰"},
+        {v:"가성비·입문", t:"가성비·입문"},
+        {v:"프리미엄·플래그십", t:"프리미엄·플래그십"}
       ]}
   ];
 
-  var CAT_LABEL = {living:"살림·가전", beauty:"K-뷰티", pet:"반려동물", travel:"여행·eSIM", gift:"선물·테크"};
+  var CAT_LABEL = {living:"살림·가전", beauty:"K-뷰티", pet:"반려동물", travel:"여행·eSIM", it:"IT·테크", gift:"선물"};
   var AFF_TEXT = {
     coupang:"쿠팡 파트너스 활동으로 수수료를 제공받습니다.",
     linkprice:"링크프라이스 활동으로 수수료를 제공받습니다."
@@ -484,7 +491,7 @@
       sit:[], pref:[],
       url:"https://app.ac/vtnuHwM73", aff:"linkprice", cta:"숙소 보기" },
 
-    // ── 선물·테크 ──
+    // ── 선물 ──
     { cat:"gift", pv:23760, prio:7,
       title:"한결맛담 수제 찹쌀 약과 선물세트 10구 400g",
       price:"23,760원", was:"28,900원", off:"17%↓", meta:"보자기 포장 · 15구 600g도 있음",
@@ -512,23 +519,163 @@
       sit:["부모님·감사 선물"], pref:["선물용"],
       url:"https://link.coupang.com/a/jqcGEnsBmS", aff:"coupang", cta:"쿠팡에서 보기" },
 
-    { cat:"gift", pv:482700, prio:8,
+    // ── IT·테크 ──
+    { cat:"it", pv:596710, prio:9,
+      title:"삼성전자 갤럭시 S25 자급제 SM-S931N, 네이비, 256GB",
+      price:"596,710원", meta:"자급제 · 256GB · 무료배송",
+      reason:"플래그십 256GB 자급제가 60만원 안쪽이면, 통신사 약정 없이 기기만 바꾸는 쪽이 오히려 남습니다. 2년 쓰고 바꾸던 분이라면 이 가격이 기준이 돼요.",
+      fit:"약정 끝나고 기기만 바꾸려는 분, 갤럭시 플래그십을 60만원대로 쓰고 싶은 분",
+      caution:"최신 S26을 원하면 비추. 3자 판매자라 색상·재고가 자주 바뀝니다.",
+      review:"상품평 6,739 · 평점 4.8",
+      sit:["휴대·외출"], pref:["프리미엄·플래그십","가성비·입문","후기 검증"],
+      url:"https://link.coupang.com/a/juiKByyqEC?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:1349900, prio:8,
+      title:"Apple 아이폰 17 자급제, 라벤더, 256GB",
+      price:"1,349,900원", was:"1,450,000원", off:"6%↓", meta:"자급제 · 256GB · 무료배송",
+      reason:"아이폰을 3~4년 쓰는 사람에게는 128GB보다 256GB가 결국 더 쌉니다. 사진·영상이 쌓여도 지우면서 쓸 일이 없어요.",
+      fit:"아이폰 오래 쓰는 분, 사진·영상 많이 찍는 분",
+      caution:"128GB로 충분하면 17e·16이 더 쌉니다. 색상별 가격 차이가 큽니다.",
+      sit:["휴대·외출"], pref:["애플·아이폰","프리미엄·플래그십"],
+      url:"https://link.coupang.com/a/jujszV70zQ?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:1110380, prio:9,
+      title:"Apple 2026 아이패드 에어 11(M4), 스타라이트, 128GB, Wi-Fi",
+      price:"1,110,380원", was:"1,249,000원", off:"11%↓", meta:"M4 · 128GB · Wi-Fi · 와우쿠폰 적용 시 1,054,860원",
+      reason:"필기·PDF·가벼운 영상편집까지 버티는 M4 에어가 111만원대입니다. 같은 크기 프로보다 60만원 이상 싸면서 체감 차이는 크지 않아요.",
+      fit:"강의 필기·PDF·영상편집 하는 대학생·직장인",
+      caution:"128GB는 영상 저장엔 금방 참. 256GB 이상 원하면 비추.",
+      review:"상품평 4,021 · 평점 4.8",
+      sit:["업무·영상"], pref:["애플·아이폰","프리미엄·플래그십","후기 검증"],
+      url:"https://link.coupang.com/a/jujw6IQueO?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:374000, prio:7,
+      title:"삼성전자 갤럭시탭 A11 플러스 128GB WIFI, 그레이 (SM-X230)",
+      price:"374,000원", was:"379,500원", off:"1%↓", meta:"11인치 · 128GB · Wi-Fi 전용",
+      reason:"37만원대에 11인치·128GB입니다. 인강·유튜브·PDF 보는 용도라면 이 가격대가 딱 맞아요.",
+      fit:"인강·영상·PDF 위주로 쓰는 분, 아이 태블릿 찾는 분",
+      caution:"필기감·고사양 게임은 비추. S펜 기본 포함 여부는 옵션에서 확인하세요.",
+      sit:["업무·영상"], pref:["가성비·입문"],
+      url:"https://link.coupang.com/a/jujuI5rEMm?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:2007140, prio:9,
+      title:"Apple 맥북 에어 13 M5, 실버, 16GB, 512GB",
+      price:"2,007,140원", was:"2,190,000원", off:"8%↓", meta:"M5 · 16GB · 512GB · 팬리스",
+      reason:"M5 에어에 16GB·512GB를 채워도 200만원대 초반입니다. 팬이 없어 조용하고, 512GB면 앱·사진 넣고도 남아요.",
+      fit:"오래 쓸 노트북 하나 고르는 분, 카페·출장이 잦은 분",
+      caution:"윈도우 전용 업무 툴·게임을 쓰면 비추.",
+      sit:["업무·영상"], pref:["애플·아이폰","프리미엄·플래그십"],
+      url:"https://link.coupang.com/a/jujoaBIU4y?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:1299000, prio:7,
+      title:"LG전자 2026 그램북 AI 14 (14U40V-GR5CK, 256GB, 8GB)",
+      price:"1,299,000원", meta:"14인치 · 256GB · 8GB · WIN11 Home",
+      reason:"그램 계열 14인치를 129만원에 듭니다. 1kg대로 가벼워서 매일 들고 다니는 날에도 부담이 적어요.",
+      fit:"문서·웹 업무 위주로 가볍게 들고 다니는 분",
+      caution:"8GB 램이라 영상편집·대형 엑셀엔 부족합니다.",
+      sit:["업무·영상"], pref:["가성비·입문"],
+      url:"https://link.coupang.com/a/jujpJQ0jmu?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:232700, prio:9,
+      title:"마샬 엠버튼3 블루투스 스피커, 크림",
+      price:"232,700원", meta:"블루투스 · 30시간 재생 · 크림",
+      reason:"한 번 충전에 30시간 가고 방 하나를 채우는 소리입니다. 인테리어 소품처럼 보이는 것도 만족도가 높은 이유예요.",
+      fit:"방에서 음악·영화 소리 제대로 듣고 싶은 분, 집들이 선물 찾는 분",
+      caution:"저음을 과하게 원하면 비추. 크림 색은 때가 탑니다.",
+      sit:["혼자 듣는 음악·영화"], pref:["프리미엄·플래그십"],
+      url:"https://link.coupang.com/a/jujiaptSRp?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:149900, prio:8,
+      title:"삼성공식파트너 JBL FLIP7 휴대용 무선 블루투스 스피커, 블랙",
+      price:"149,900원", was:"179,000원", off:"16%↓", meta:"방수·방진 · 휴대용 · 블랙",
+      reason:"캠핑·욕실에 들고 다니는 휴대용인데 방수·방진이 됩니다. 15만원대에 이 정도 소리면 야외에서도 안 먹혀요.",
+      fit:"캠핑·차박·욕실에서 쓰는 분",
+      caution:"실내에서 저음 위주로 듣는다면 마샬 쪽이 낫습니다.",
+      sit:["혼자 듣는 음악·영화","휴대·외출"], pref:["가성비·입문"],
+      url:"https://link.coupang.com/a/jujljhEd7k?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:198900, prio:9,
+      title:"Apple 2026 에어팟 5 액티브 노이즈 캔슬링 MKFW4KH/A, 화이트",
+      price:"198,900원", was:"199,000원", meta:"오픈형 · 노이즈 캔슬링 · 화이트",
+      reason:"오픈형인데 노캔이 됩니다. 귀를 막는 게 부담스러운데 지하철 소음은 줄이고 싶은 사람에게 딱 맞아요.",
+      fit:"커널형이 답답한 분, 아이폰 쓰면서 노캔 원하는 분",
+      caution:"저음·차음은 프로보다 약합니다. 완전 밀폐를 원하면 비추.",
+      sit:["휴대·외출","혼자 듣는 음악·영화"], pref:["애플·아이폰"],
+      url:"https://link.coupang.com/a/jblP180toq?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:132000, prio:7,
+      title:"삼성전자 갤럭시 버즈3 FE 블루투스 이어폰",
+      price:"132,000원", was:"159,000원", off:"16%↓", meta:"노이즈 캔슬링 · 갤럭시 연동",
+      reason:"13만원대에 노캔과 주변소리 모드가 다 됩니다. 갤럭시 폰과 쓰면 기기 전환이 알아서 되고요.",
+      fit:"갤럭시 폰 쓰고 10만원대 노캔 이어폰 찾는 분",
+      caution:"아이폰에서는 기능이 제한됩니다.",
+      sit:["휴대·외출"], pref:["가성비·입문"],
+      url:"https://link.coupang.com/a/i9S6SyuXn2?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"it", pv:482700, prio:8,
       title:"보스 QC 울트라 헤드폰 2세대 (드리프트우드샌드)",
       price:"482,700원", was:"519,000원", off:"6%↓", meta:"노이즈 캔슬링 · 2세대",
       reason:"노이즈 캔슬링에서 체감 차이가 가장 큰 제품군입니다. 비행기·지하철에서 귀를 막는 것과 소리를 지우는 것의 차이가 확실해요.",
       fit:"출퇴근·장거리 비행에서 소음을 줄이고 싶은 분",
       caution:"가격 변동이 큰 편입니다. 급하지 않으면 특가를 기다리는 게 낫습니다.",
-      sit:[], pref:["선물용"],
+      sit:["휴대·외출","혼자 듣는 음악·영화"],
       url:"https://link.coupang.com/a/joQddqKrgi", aff:"coupang", cta:"쿠팡에서 보기" },
 
-    { cat:"gift", pv:632110, prio:8,
+    { cat:"it", pv:632110, prio:8,
       title:"레이밴 메타 젠 2 헤드라이너 스마트 편광 안경 (601ST350)",
       price:"632,110원", was:"743,660원", off:"와우 15%↓", meta:"AI 안경 · 선글라스형 · 로켓직구",
       reason:"선글라스 쓰고 다니면서 사진·통화·AI 질문이 됩니다. 여행지에서 폰을 꺼내지 않고 기록이 남는 게 핵심이에요.",
       fit:"여행·촬영이 많고 손 안 대고 기록하고 싶은 분",
       caution:"국내 렌즈 교정·AS 경로를 먼저 확인하세요. 도수 처방은 별도입니다.",
-      sit:["일본여행 준비"], pref:["선물용"],
-      url:"https://link.coupang.com/a/jt3iLLtkbc", aff:"coupang", cta:"쿠팡에서 보기" }
+      sit:["휴대·외출","일본여행 준비"], pref:["프리미엄·플래그십"],
+      url:"https://link.coupang.com/a/jt3iLLtkbc", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    // ── 2026-12-15 루틴 신규 검증분 ──
+    { cat:"living", pv:13190, prio:9,
+      title:"스파이더락 수건 거치선반 (실버, 1개)",
+      price:"13,190원", was:"15,900원", off:"17%↓", meta:"타월걸이에 걸면 욕실 선반 · 로켓",
+      reason:"욕실 타월걸이에 그냥 걸기만 하면 선반이 하나 생깁니다. 못 안 뚫고 써서 원룸·전세 모두 부담이 없어요.",
+      fit:"욕실 수납이 없어 샴푸·바디워시를 바닥에 두던 집, 못 뚫기 싫은 세입자",
+      caution:"폭이 480mm라 수건걸이(봉)가 짧은 집엔 안 맞습니다. 실측 먼저 하세요.",
+      review:"상품평 2,098 · 평점 4.9",
+      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","가성비","후기 검증"],
+      url:"https://link.coupang.com/a/juAEB1uEhg", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"living", pv:2900, prio:8,
+      title:"스카치브라이트 3M 고리형 고무장갑 (다크그린, 중(M), 1개)",
+      price:"2,900원", was:"4,500원", off:"35%↓", meta:"손목까지 덮임 · 로켓",
+      reason:"2,900원인데 고리가 달려 있어 걸어 말리기 쉽습니다. 손목까지 덮여서 설거지할 때 소매가 덜 젖어요.",
+      fit:"겨울에 물이 차서 맨손 설거지가 힘든 분, 장갑을 자주 잃어버리는 집",
+      caution:"안감이 얇아 오래 끼면 손에 땀이 참니다. 두꺼운 걸 원하면 비추.",
+      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","가성비"],
+      url:"https://link.coupang.com/a/juWnAcJh1g", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"living", pv:24800, prio:8,
+      title:"보아르 워시스핀C 욕실 무선 미니청소기 (화이트, VCL-031WH)",
+      price:"24,800원", meta:"무선 · 욕실 줄눈·세면대 · 로켓",
+      reason:"무선이라 욕실 어디든 들고 갈 수 있고, 손목에 힘이 덜 들어갑니다. 줄눈·세면대 때를 손으로 문지르는 시간이 확 줄어요.",
+      fit:"욕실 청소를 미루게 되는 1~2인 가구, 팔 힘이 약한 분",
+      caution:"회전력이 센 편은 아니라 줄눈 곰팡이는 결국 손으로 문질러야 합니다.",
+      sit:["자취·1인"], pref:["로켓배송"],
+      url:"https://link.coupang.com/a/juWpsfq4WW", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"pet", pv:21550, prio:8,
+      title:"쁘리엘르 원스 극세사 강아지방석 (그레이, 1개)",
+      price:"21,550원", meta:"극세사 · 겨울 방석 · 로켓",
+      reason:"마루 냉기가 덜 올라와서 겨울에 애가 새벽마다 침대로 올라오는 게 줄어듭니다. 극세사라 겨울 내내 쓰기 좋아요.",
+      fit:"바닥에서 자는 걸 싫어하는 중·소형견, 겨울에 방석을 새로 사는 집",
+      caution:"목욕 후 젖은 몸으로 누우면 눅눅해져서 자주 빨아야 합니다.",
+      sit:["아이·반려동물"], pref:["로켓배송","가성비"],
+      url:"https://link.coupang.com/a/juWZeEpoLQ", aff:"coupang", cta:"쿠팡에서 보기" },
+
+    { cat:"pet", pv:19740, prio:7,
+      title:"따수미펫 야외용 하우스 (그레이, 1개)",
+      price:"19,740원", was:"22,700원", off:"13%↓", meta:"낮은 텐트형 · 실내외 겸용 · 로켓",
+      reason:"낮고 입구가 넓어서 애가 스스로 들어갑니다. 실내에서는 펼쳐서 매트처럼 쓸 수 있어요.",
+      fit:"차박·야외 나들이가 잦은 반려인, 하우스에 잘 안 들어가는 강아지",
+      caution:"프레임이 얇아서 대형견이 물고 당기면 금방 찢어집니다.",
+      sit:["아이·반려동물"], pref:["가성비"],
+      url:"https://link.coupang.com/a/juW0ejqOKy", aff:"coupang", cta:"쿠팡에서 보기" }
   ];
 
   var state = { cat:[], budget:[], sit:[], pref:[] };
@@ -642,7 +789,7 @@
     var top = sorted[0];
     var rest = sorted.slice(1);
 
-    var h = '<p class="rq">' + (activeCount() ? "지금 조건에서" : "전체 30개 중") + '</p>';
+    var h = '<p class="rq">' + (activeCount() ? "지금 조건에서" : "전체 " + ITEMS.length + "개 중") + '</p>';
     h += '<h2 class="rh">' + (list.length === 1 ? "딱 하나 남았어요" : "하나만 고르면 이거예요") + '</h2>';
     h += cardHTML(top);
 
@@ -673,6 +820,7 @@
   }
 
   function update(animate){
+    $("total").textContent = ITEMS.length;
     renderFilters();
     renderResult();
     if (animate) flash();
