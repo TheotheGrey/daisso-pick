@@ -255,7 +255,7 @@
   <header>
     <div class="kicker">CODEK LAB · SKIN PRESCRIPTION</div>
     <h1>내 피부타입<br><em>10초</em> 처방기</h1>
-    <p class="lede">피부 타입·고민부터 오늘 룩·무드까지 체크하면 후보가 실시간으로 좁혀집니다. 남은 템 중에서 딱 하나만 골라 오늘의 처방전으로 정리해 드려요.</p>
+    <p class="lede">피부 타입·고민부터 오늘 룩·무드까지 체크하면 후보가 실시간으로 좁혀집니다. 남은 템 중에서 딱 하나만 골라 오늘의 처방전으로 정리해 드려요. 선물·프리미엄 라인까지 함께 들어 있습니다.</p>
     <div class="rule"></div>
   </header>
 
@@ -315,10 +315,11 @@
       {v:"daily",  t:"동네친구·출근"},
       {v:"family", t:"가족·선물"}
     ]},
-    { id:"budget", label:"예산", opts:[
-      {v:"u1", t:"1만 원 이하"},
-      {v:"m2", t:"1~2만 원대"},
-      {v:"h2", t:"2만 원 이상"}
+    { id:"budget", label:"예산", hint:"3만 원 이상은 선물·프리미엄 라인", opts:[
+      {v:"u1",  t:"1만 원 이하"},
+      {v:"m3",  t:"1~3만 원대"},
+      {v:"b10", t:"3~10만 원"},
+      {v:"o10", t:"10만 원 이상"}
     ]}
   ];
 
@@ -328,14 +329,15 @@
   var PURPOSE_LABEL = {date:"데이트·썸남", daily:"동네친구·출근", family:"가족·선물"};
   var TYPE_LABEL = {dry:"건성", oily:"지성", combo:"수부지", sens:"민감성"};
   var CONCERN_LABEL = {trouble:"트러블·붉은기", barrier:"속건조·장벽", pore:"모공·피지", flake:"각질·결", glow:"광채·탄력", lip:"립·선케어"};
-  var BUD_LABEL = {u1:"1만 원 이하", m2:"1~2만 원대", h2:"2만 원 이상"};
+  var BUD_LABEL = {u1:"1만 원 이하", m3:"1~3만 원대", b10:"3~10만 원", o10:"10만 원 이상"};
   var AFF = "쿠팡 파트너스 활동으로 수수료를 제공받습니다. 구매 가격은 같습니다.";
 
   function bud(v){
     if (v === null) return null;
     if (v <= 10000) return "u1";
-    if (v <= 20000) return "m2";
-    return "h2";
+    if (v <= 30000) return "m3";
+    if (v <= 100000) return "b10";
+    return "o10";
   }
 
   // 2026-12-15 쿠팡 파트너스 라이브 기준 · codeoklab 단축링크
@@ -515,7 +517,74 @@
       reason:"맑은 MLBB 한 색을 7,260원에 끝냅니다. 촉촉하게 발려서 입술이 건조한 날에도 각질이 도드라지지 않아요.",
       fit:"첫 틴트 고르는 사람, 진한 색보다 맑은 색 취향인 사람",
       caution:"지속력·각질 커버를 기대하면 아쉽습니다.",
-      url:"https://link.coupang.com/a/jucb96OsOi" }
+      url:"https://link.coupang.com/a/jucb96OsOi" },
+
+    /* ── 고가·선물용 라인 (2026-12-15 codeoklab 발급) ── */
+    { id:"sulwhasoo-yoonjo", prio:10,
+      name:"설화수 윤조 6세대 에센스 90ml",
+      price:"104,580원", was:"140,000원", off:"25%↓", pv:104580,
+      ship:"로켓배송 · 내일(수) 도착 · 무료배송", review:"상품평 2,550 · 평점 5.0", stars:"★★★★★",
+      detail:"세럼·앰플", types:["dry","combo","sens"], concerns:["glow","barrier"], step:"basic",
+      guan:["glam","natural"], purpose:["date","family"], look:["black","white"],
+      reason:"첫 단계에서 결을 정리하는 에센스입니다. 90ml라 아침저녁 두 번 써도 두 달은 가고, 선물로 건넬 때도 용량이 부담스럽지 않아요.",
+      fit:"결·윤기가 고민인 30~50대, 어머니·아내 선물을 찾는 사람",
+      caution:"지성은 겹겹이 바르면 무겁게 느껴집니다. 무향만 쓰는 사람은 비추.",
+      url:"https://link.coupang.com/a/julASAe0HY" },
+
+    { id:"estee-anr", prio:10,
+      name:"에스티로더 어드밴스드 나이트 리페어 세럼 50ml",
+      price:"156,400원", was:"200,000원", off:"21%↓", pv:156400,
+      ship:"로켓배송 · 내일(수) 도착 · 무료배송", review:"상품평 4,430 · 평점 5.0", stars:"★★★★★",
+      detail:"세럼·앰플", types:["dry","combo"], concerns:["glow","barrier"], step:"basic",
+      guan:["glam"], purpose:["date","family"], look:["black"],
+      reason:"밤에 한 번 바르는 갈색병입니다. 다음 날 아침 결이 달라졌다는 후기가 많은 대표 세럼이고, 50ml가 선물용으로 가장 무난한 용량이에요.",
+      fit:"잠들기 전 한 단계를 더 두고 싶은 사람, 생일·기념일 선물을 찾는 사람",
+      caution:"트러블 진정이 목적이면 미스입니다. 향이 있어 향에 예민하면 비추.",
+      url:"https://link.coupang.com/a/julyT52MJU" },
+
+    { id:"sulwhasoo-jaeum", prio:9,
+      name:"설화수 자음 2종 세트",
+      price:"118,800원", was:"150,000원", off:"20%↓", pv:118800,
+      ship:"로켓배송 · 내일(수) 도착 · 무료배송", review:"상품평 3,412 · 평점 4.8", stars:"★★★★★",
+      detail:"기초 2종 세트", types:["dry","sens"], concerns:["barrier","glow","flake"], step:"basic",
+      guan:["bare","natural"], purpose:["family"], look:["white"],
+      reason:"토너와 유액 두 병을 한 번에 맞추는 세트라 기초를 처음 갖추는 사람에게 실패가 적습니다. 구성이 단정해서 포장 그대로 건네기 좋아요.",
+      fit:"건성·민감성, 부모님·장모님 기초를 세트로 새로 챙겨드리려는 사람",
+      caution:"지성·모공 고민엔 유분이 남습니다. 단품 하나만 필요한 사람은 비추.",
+      url:"https://link.coupang.com/a/julCWF1ku4" },
+
+    { id:"skii-pitera", prio:9,
+      name:"SK-II 피테라 에센스 160ml",
+      price:"184,000원", was:"230,000원", off:"20%↓", pv:184000,
+      ship:"로켓배송 · 내일(수) 도착 · 무료배송", review:"상품평 692 · 평점 5.0", stars:"★★★★★",
+      detail:"에센스", types:["oily","combo","dry"], concerns:["glow","pore","flake"], step:"basic",
+      guan:["glam"], purpose:["date","family"], look:["black","white"],
+      reason:"물처럼 묽어서 세안 직후 화장솜이나 손으로 얇게 펴 바르는 에센스입니다. 160ml 대용량이라 선물한 뒤에도 오래 씁니다.",
+      fit:"각질·피지로 결이 흐린 사람, 브랜드 선물을 확실히 주고 싶은 사람",
+      caution:"건성은 이 에센스 하나로 보습이 안 됩니다. 크림은 따로 챙기세요.",
+      url:"https://link.coupang.com/a/julD9zJ3sW" },
+
+    { id:"clinique-moisture", prio:8,
+      name:"크리니크 모이스춰 써지 100시간 크림 75ml",
+      price:"53,310원", was:"64,000원", off:"16%↓", pv:53310,
+      ship:"로켓배송 · 내일(수) 도착 · 무료배송", review:"상품평 2,179 · 평점 5.0", stars:"★★★★★",
+      detail:"크림·밤", types:["oily","combo","sens"], concerns:["barrier","glow"], step:"basic",
+      guan:["bare","natural"], purpose:["daily","family"], look:["white","cap"],
+      reason:"젤 크림이라 겨울 실내에서도 겉돌지 않고, 세안 후 당김이 심한 날 두껍게 발라도 부담이 없습니다. 75ml면 계절 하나는 갑니다.",
+      fit:"수부지·지성인데 속은 당기는 사람, 향 없는 크림을 찾는 사람",
+      caution:"극건성 겨울엔 한 겹 더 필요합니다. 보습만 원하면 비추.",
+      url:"https://link.coupang.com/a/julMITheRU" },
+
+    { id:"loccitane-shea", prio:8,
+      name:"록시땅 시어버터 핸드크림 75ml",
+      price:"29,430원", was:null, off:null, pv:29430,
+      ship:"판매자배송 · 내일(수) 도착 예정 · 한 달 700명+ 구매", review:"상품평 2,118 · 평점 4.7", stars:"★★★★☆",
+      detail:"핸드크림", types:["dry","oily","combo","sens"], concerns:["flake","barrier"], step:"basic",
+      guan:["bare","natural"], purpose:["family","daily"], look:["white","cap"],
+      reason:"손등이 갈라지는 계절에 두껍게 바르는 시어버터 핸드크림입니다. 75ml 튜브라 가방에 넣어 다니며 손 씻을 때마다 바르기 좋고, 가격대도 선물하기 부담 없어요.",
+      fit:"손이 자주 트는 사람, 작은 선물을 몇 명에게 나눠 주려는 사람",
+      caution:"향이 진하고 흡수가 느립니다. 끈적임을 싫어하면 비추.",
+      url:"https://link.coupang.com/a/julGRD5tsW" }
   ];
 
   ITEMS.forEach(function(it){ it.bud = bud(it.pv); });
