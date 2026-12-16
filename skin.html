@@ -336,11 +336,10 @@
       {v:"daily",  t:"동네친구·출근"},
       {v:"family", t:"가족·선물"}
     ]},
-    { id:"budget", label:"예산", hint:"3만 원 이상은 선물·프리미엄 라인", opts:[
-      {v:"u1",  t:"1만 원 이하"},
-      {v:"m3",  t:"1~3만 원대"},
-      {v:"b10", t:"3~10만 원"},
-      {v:"o10", t:"10만 원 이상"}
+    { id:"budget", label:"예산", hint:"10만 원 넘는 프리미엄 라인은 '가격 상관없음'에 포함됩니다", opts:[
+      {v:"le5",  t:"5만 원 이하"},
+      {v:"le10", t:"10만 원 이하"},
+      {v:"any",  t:"가격 상관없음"}
     ]}
   ];
 
@@ -350,7 +349,9 @@
   var PURPOSE_LABEL = {date:"데이트·썸남", daily:"동네친구·출근", family:"가족·선물"};
   var TYPE_LABEL = {dry:"건성", oily:"지성", combo:"수부지", sens:"민감성"};
   var CONCERN_LABEL = {trouble:"트러블·붉은기", barrier:"속건조·장벽", pore:"모공·피지", flake:"각질·결", glow:"광채·탄력", lip:"립·선케어"};
-  var BUD_LABEL = {u1:"1만 원 이하", m3:"1~3만 원대", b10:"3~10만 원", o10:"10만 원 이상"};
+  var BUD_LABEL = {le5:"5만 원 이하", le10:"10만 원 이하", any:"가격 상관없음"};
+  /* 예산 상한. null = 상한 없음(전체 허용) */
+  var BUD_MAX = {le5:50000, le10:100000, any:null};
   var AFF = "쿠팡 파트너스 활동으로 수수료를 제공받습니다. 구매 가격은 같습니다.";
   var AFF_NV = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
   function isNaver(it){ return it && it.vendor === "naver"; }
@@ -362,12 +363,16 @@
     return null;
   }
 
-  function bud(v){
-    if (v === null) return null;
-    if (v <= 10000) return "u1";
-    if (v <= 30000) return "m3";
-    if (v <= 100000) return "b10";
-    return "o10";
+  /* 선택한 예산 안에 상품의 실제 가격(pv)이 들어오는지 본다.
+     여러 칩을 켜면 그중 하나만 만족해도 통과(5만 원 이하 + 10만 원 이하 = 10만 원 이하). */
+  function matchBudget(it, vals){
+    if (!vals || !vals.length) return true;
+    return vals.some(function(v){
+      if (!BUD_MAX.hasOwnProperty(v)) return false;
+      var max = BUD_MAX[v];
+      if (max === null) return true;
+      return (it.pv || 0) <= max;
+    });
   }
 
   // 2026-12-15 쿠팡 파트너스 라이브 기준 · codeoklab 단축링크
@@ -1126,8 +1131,6 @@
       url:"https://naver.me/G9UHOHzG" }
   ];
 
-  ITEMS.forEach(function(it){ it.bud = bud(it.pv); });
-
   var state = {};
   GROUPS.forEach(function(g){ state[g.id] = []; });
 
@@ -1145,7 +1148,7 @@
     if (gid === "guan")    return vals.some(function(v){ return has(it.guan, v); });
     if (gid === "look")    return vals.some(function(v){ return has(it.look, v); });
     if (gid === "purpose") return vals.some(function(v){ return has(it.purpose, v); });
-    if (gid === "budget")  return has(vals, it.bud);
+    if (gid === "budget")  return matchBudget(it, vals);
     return true;
   }
   function matches(it, skip){
@@ -1392,6 +1395,16 @@
     var g = b.getAttribute("data-g");
     var v = b.getAttribute("data-v");
     var arr = state[g];
+    /* '가격 상관없음'은 예산의 '전체'라서 다른 금액 칩과 함께 켜지지 않게 한다. */
+    if (g === "budget" && v === "any"){
+      state.budget = has(arr, "any") ? [] : ["any"];
+      update(true);
+      return;
+    }
+    if (g === "budget"){
+      var ai = arr.indexOf("any");
+      if (ai !== -1) arr.splice(ai, 1);
+    }
     var i = arr.indexOf(v);
     if (i === -1) arr.push(v); else arr.splice(i, 1);
     update(true);
