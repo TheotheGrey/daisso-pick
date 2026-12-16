@@ -99,6 +99,13 @@
   .gname{font-size:12.5px;font-weight:800;letter-spacing:.2px;color:var(--ink-2)}
   .ghint{font-size:10.5px;color:var(--ink-soft);letter-spacing:-.1px;margin:-5px 0 9px}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .skipnote{
+    display:flex;align-items:flex-start;gap:6px;
+    font-size:10.5px;line-height:1.6;color:var(--ink-soft);letter-spacing:-.2px;
+    margin:-4px 0 20px;padding:9px 11px;
+    background:var(--sage-soft);border:1px solid #DCE8E1;border-radius:10px;
+  }
+  .skipnote b{color:var(--sage-mid);font-weight:800}
   .chip{
     display:inline-flex;align-items:center;gap:7px;
     background:var(--surface);border:1px solid var(--sage-line);color:var(--ink-2);
@@ -1162,24 +1169,41 @@
     return n;
   }
 
+  /* 기초·클렌징만 골랐을 때는 룩·무드(05)와 목적·상황(06)이 의미가 없으므로 숨긴다.
+     선케어·립이나 베이스·쿠션을 고르면 다시 나타난다. */
+  var OPTIONAL_GROUPS = { look:true, purpose:true };
+  function baseOnly(){
+    var s = state.step;
+    if (!s.length) return false;
+    return !has(s, "sunlip") && !has(s, "base");
+  }
+  function isHidden(gid){ return OPTIONAL_GROUPS[gid] === true && baseOnly(); }
+
   function pad2(n){ return n < 10 ? "0" + n : "" + n; }
 
   function renderFilters(){
     var box = $("filters");
     var h = "";
-    GROUPS.forEach(function(g, gi){
-      h += '<div class="group"><div class="glabel"><span class="gnum">' + pad2(gi + 1) + '</span>' +
+    var n = 0;
+    GROUPS.forEach(function(g){
+      if (isHidden(g.id)) return;
+      n += 1;
+      h += '<div class="group"><div class="glabel"><span class="gnum">' + pad2(n) + '</span>' +
            '<span class="gname">' + esc(g.label) + '</span></div>';
       if (g.hint) h += '<div class="ghint">' + esc(g.hint) + '</div>';
       h += '<div class="chips">';
       g.opts.forEach(function(o){
         var on = has(state[g.id], o.v);
-        var n = countFor(g.id, o.v);
-        h += '<button type="button" class="chip' + (on ? " on" : "") + (n === 0 ? " dim" : "") +
+        var c = countFor(g.id, o.v);
+        h += '<button type="button" class="chip' + (on ? " on" : "") + (c === 0 ? " dim" : "") +
              '" data-g="' + g.id + '" data-v="' + esc(o.v) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-             esc(o.t) + '<span class="n">' + n + '</span></button>';
+             esc(o.t) + '<span class="n">' + c + '</span></button>';
       });
       h += '</div></div>';
+      if (g.id === "step" && baseOnly()){
+        h += '<div class="skipnote"><b>바로 예산으로</b> 기초·클렌징 단계만 고르면 ' +
+             '룩·무드와 목적·상황은 건너뜁니다. 선케어·립이나 베이스·쿠션을 고르면 다시 나타납니다.</div>';
+      }
     });
     box.innerHTML = h;
   }
@@ -1349,6 +1373,7 @@
   }
 
   function update(animate){
+    if (baseOnly()){ state.look = []; state.purpose = []; }
     renderFilters();
     renderResult();
     if (animate) flash();
