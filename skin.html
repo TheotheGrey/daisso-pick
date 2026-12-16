@@ -1240,7 +1240,8 @@
     state.purpose.forEach(function(v){ if (has(it.purpose, v)) extra.push(PURPOSE_LABEL[v]); });
     if (!extra.length){
       extra.push(GUAN_LABEL[it.guan[0]]);
-      extra.push(LOOK_LABEL[it.look[0]]);
+      /* 룩·무드 단계를 건너뛴 기초·클렌징 추천에서는 룩 태그도 붙이지 않는다 */
+      if (!isHidden("look")) extra.push(LOOK_LABEL[it.look[0]]);
     }
     extra.slice(0,3).forEach(function(t){ h += '<span class="rtag">' + esc(t) + '</span>'; });
     h += '</div>';
