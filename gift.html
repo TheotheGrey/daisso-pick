@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF9F4">
+<title>🎁 선물 월드컵 | 8강 토너먼트로 선물 고르기</title>
+<meta name="description" content="상황과 예산만 고르면 선물 후보가 8강 토너먼트로 좁혀집니다. 1:1로 하나씩 고르면 마지막에 딱 하나만 남아요. 네이버 쇼핑 커넥트에서 확인한 선물용 상품으로만 구성했습니다.">
+<meta property="og:title" content="🎁 선물 월드컵 | 8강 토너먼트로 선물 고르기">
+<meta property="og:description" content="생일·집들이·기념일·부모님 선물, 7번만 고르면 끝. 마지막에 딱 하나가 남습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theothegrey.github.io/daisso-pick/gift.html">
+<link rel="canonical" href="https://theothegrey.github.io/daisso-pick/gift.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF9F4;
+    --surface:#FFFFFF;
+    --sage:#2D6A4F;
+    --sage-deep:#255741;
+    --sage-mid:#52796F;
+    --sage-soft:#EDF3EF;
+    --sage-line:#DDE6DF;
+    --clay:#A2573C;
+    --clay-soft:#FBEDE6;
+    --clay-line:#EDD5C8;
+    --gold:#B08A3E;
+    --line:#E7E2D8;
+    --ink:#1B1A16;
+    --ink-2:#3E3B34;
+    --ink-dim:#6C675D;
+    --ink-soft:#8A8478;
+    --disp:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,"Apple SD Gothic Neo",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    min-height:100vh;letter-spacing:-.2px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(760px 420px at 50% -10%,rgba(162,87,60,.09),transparent 70%),
+      radial-gradient(560px 400px at 102% 6%,rgba(45,106,79,.07),transparent 70%),
+      radial-gradient(620px 520px at -12% 62%,rgba(176,138,62,.05),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:26px 18px 64px}
+  body.playing .tophead{display:none}
+
+  /* ── header ── */
+  .kicker{
+    font-size:10.5px;font-weight:800;letter-spacing:2.2px;color:var(--clay);
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--disp);font-weight:400;margin:0 0 12px;
+    font-size:34px;line-height:1.22;letter-spacing:-1.6px;color:var(--ink);
+  }
+  h1 em{font-style:normal;color:var(--sage);position:relative;white-space:nowrap}
+  h1 .gi{font-size:26px;vertical-align:2px;margin-right:2px;letter-spacing:0}
+  h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;
+    background:linear-gradient(90deg,var(--sage),transparent);
+  }
+  .lede{margin:0;color:var(--ink-dim);font-size:13.5px;line-height:1.7;letter-spacing:-.3px;max-width:34em}
+  .rule{height:1px;background:linear-gradient(90deg,var(--clay-line),var(--sage-line) 55%,transparent);margin:20px 0 22px}
+
+  /* ── setup ── */
+  .group{margin-bottom:19px}
+  .glabel{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .gnum{
+    font-family:var(--disp);font-size:10.5px;font-weight:600;color:var(--sage);letter-spacing:1px;
+    background:var(--sage-soft);border:1px solid #D6E4DC;border-radius:6px;padding:2px 6px;line-height:1.35;
+  }
+  .gname{font-size:12.5px;font-weight:800;letter-spacing:.2px;color:var(--ink-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
+    border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;font-family:inherit;
+    cursor:pointer;min-height:40px;letter-spacing:-.3px;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  }
+  .chip.on{
+    background:var(--sage);border-color:var(--sage);color:#fff;
+    box-shadow:0 8px 18px -10px rgba(45,106,79,.8);
+  }
+  .chip:active{transform:scale(.98)}
+
+  .pool{
+    display:block;margin:2px 0 15px;padding:12px 14px;
+    background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:13px;
+  }
+  .pool-l{display:block;font-size:12.5px;font-weight:700;color:var(--sage-mid);letter-spacing:-.2px}
+  .pool-l b{
+    font-family:var(--disp);font-size:19px;font-weight:600;color:var(--sage);
+    margin:0 2px;letter-spacing:-.4px;
+  }
+  .pool-h{display:block;font-size:11.5px;color:var(--ink-dim);margin-top:3px;letter-spacing:-.2px}
+  .pool.short{background:#FDF5E9;border-color:#EDD9AE}
+  .pool.short .pool-l,.pool.short .pool-l b{color:#8A5A1B}
+  .pool.short .pool-h{color:#8A6A3A}
+
+  .start{
+    display:block;width:100%;min-height:58px;margin-top:4px;
+    background:var(--sage);border:1px solid var(--sage);color:#fff;border-radius:999px;
+    font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.4px;cursor:pointer;
+    box-shadow:0 16px 30px -18px rgba(45,106,79,.9);
+    transition:background .15s,transform .12s;
+  }
+  .start:hover{background:var(--sage-deep)}
+  .start:active{transform:translateY(1px)}
+  .quickstart{
+    display:block;width:100%;min-height:44px;margin-top:8px;
+    background:none;border:0;font-family:inherit;font-size:12.5px;font-weight:700;
+    color:var(--ink-soft);letter-spacing:-.2px;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .tip{margin:16px 0 0;font-size:11px;line-height:1.7;color:var(--ink-soft);letter-spacing:-.2px}
+
+  /* ── match bar ── */
+  .mbar{
+    position:sticky;top:0;z-index:20;margin:-26px -18px 0;padding:11px 18px;
+    background:rgba(251,249,244,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--sage-line);
+    display:flex;align-items:center;gap:10px;
+  }
+  .mb-l{flex:1;display:flex;align-items:baseline;gap:8px;min-width:0}
+  .mb-round{
+    font-family:var(--disp);font-size:17px;font-weight:600;color:var(--sage);letter-spacing:-.4px;
+  }
+  .mb-match{font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:-.1px;font-variant-numeric:tabular-nums}
+  .mb-quit{
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-dim);
+    border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;font-family:inherit;
+    cursor:pointer;min-height:36px;letter-spacing:-.2px;
+  }
+  .mb-quit:hover{color:var(--ink);border-color:#D3CEC2}
+  .prog{height:3px;margin:0 -18px 18px;background:var(--sage-line);overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .35s ease}
+
+  .mq{margin-bottom:14px}
+  .mq-t{
+    font-family:var(--disp);font-size:23px;font-weight:600;letter-spacing:-1px;
+    line-height:1.3;margin:0 0 6px;color:var(--ink);
+  }
+  .mq-t em{font-style:normal;color:var(--clay)}
+  .mq-d{margin:0;font-size:12.5px;color:var(--ink-soft);letter-spacing:-.2px}
+
+  .notice{
+    margin:0 0 14px;padding:10px 12px;border-radius:11px;
+    background:#FDF5E9;border:1px solid #EDD9AE;border-left:3px solid var(--gold);
+    font-size:11.5px;line-height:1.6;color:#8A5A1B;font-weight:700;letter-spacing:-.2px;word-break:keep-all;
+  }
+  .dotsrow{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;
+  }
+  .dotsrow span{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:-.1px}
+  .dots{display:flex;gap:4px}
+  .dots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--sage);opacity:.5}
+  .dots i:first-child{opacity:1}
+
+  /* ── pick cards ── */
+  .pick-card{
+    display:block;width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:16px 16px 14px;
+    box-shadow:0 16px 30px -28px rgba(27,26,22,.55);
+    transition:border-color .16s,box-shadow .16s,transform .12s;
+    -webkit-appearance:none;
+  }
+  .pick-card:hover{border-color:#BFD3C7;box-shadow:0 18px 34px -24px rgba(45,106,79,.42)}
+  .pick-card:hover .pc-go{color:var(--sage-deep)}
+  .pick-card:active{transform:scale(.993)}
+  .pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .pc-cat{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:800;letter-spacing:.1px;color:var(--sage-mid);
+    background:var(--sage-soft);border:1px solid #E1EAE4;border-radius:999px;padding:3px 9px;
+  }
+  .pc-cat .ic{font-size:11px;line-height:1}
+  .pc-mall{
+    font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:#9A9385;
+    border:1px solid var(--line);border-radius:5px;padding:2px 6px;line-height:1.4;white-space:nowrap;
+  }
+  .pc-name{
+    display:block;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.45px;
+    color:var(--ink);margin-bottom:5px;word-break:keep-all;
+  }
+  .pc-price{
+    display:block;font-size:20px;font-weight:800;letter-spacing:-.8px;color:var(--ink);
+    margin-bottom:12px;font-variant-numeric:tabular-nums;
+  }
+  .pc-fit,.pc-cau{
+    display:block;font-size:12.5px;line-height:1.6;letter-spacing:-.25px;
+    margin:0 0 8px;color:#374039;word-break:keep-all;
+  }
+  .pc-fit b,.pc-cau b{
+    display:block;font-size:9.5px;font-weight:800;letter-spacing:.7px;
+    color:var(--sage-mid);margin-bottom:2px;
+  }
+  .pc-cau{color:#6B5A50;margin-bottom:2px}
+  .pc-cau b{color:var(--clay)}
+  .pc-go{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);
+    font-size:12px;font-weight:800;color:var(--sage);letter-spacing:-.2px;
+  }
+  .pc-go em{font-style:normal;font-size:14px;opacity:.8}
+
+  .vs{display:flex;align-items:center;justify-content:center;position:relative;height:38px}
+  .vs::before,.vs::after{content:"";position:absolute;top:50%;height:1px;background:var(--line);width:36%}
+  .vs::before{left:0}
+  .vs::after{right:0}
+  .vs span{
+    position:relative;z-index:1;display:inline-block;
+    font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:1.8px;color:var(--clay);
+    background:var(--bg);border:1px solid var(--clay-line);border-radius:999px;padding:3px 11px;
+  }
+
+  .mfoot{margin-top:18px;text-align:center}
+  .undo{
+    background:none;border:0;font-family:inherit;font-size:12px;font-weight:700;
+    color:var(--ink-soft);letter-spacing:-.2px;cursor:pointer;min-height:44px;padding:0 10px;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .undo:disabled{opacity:.35;pointer-events:none;text-decoration:none}
+
+  /* ── result ── */
+  .champ{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#FFFDF6 0%,#FFFFFF 42%);border:1px solid #E9E2D4;border-radius:22px;
+    padding:22px 20px 18px;
+    box-shadow:0 26px 50px -38px rgba(27,26,22,.65);
+  }
+  .champ::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--clay) 55%,transparent);
+  }
+  .champ::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(176,138,62,.13),transparent 70%);pointer-events:none;
+  }
+  .champ-k{
+    margin:0 0 14px;font-size:10px;font-weight:800;letter-spacing:1.9px;color:var(--clay);
+    text-transform:uppercase;
+  }
+  .champ-cat{
+    display:inline-flex;align-items:center;gap:5px;margin-bottom:10px;
+    font-size:10.5px;font-weight:800;color:var(--sage-mid);
+    background:var(--sage-soft);border:1px solid #E1EAE4;border-radius:999px;padding:3px 9px;
+  }
+  .champ-name{
+    font-family:var(--disp);font-weight:600;font-size:22px;line-height:1.4;letter-spacing:-1px;
+    margin:0 0 8px;color:var(--ink);word-break:keep-all;
+  }
+  .champ-price{
+    font-size:26px;font-weight:800;letter-spacing:-1.2px;color:var(--ink);
+    margin:0 0 16px;font-variant-numeric:tabular-nums;
+  }
+  .cblock{padding:12px 0;border-top:1px solid #F0EDE5}
+  .cblock b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.8px;color:var(--sage-mid);margin-bottom:4px}
+  .cblock p{margin:0;font-size:13.5px;line-height:1.7;letter-spacing:-.3px;color:#33413A;word-break:keep-all}
+  .cblock.cau b{color:var(--clay)}
+  .cblock.cau p{color:#6B4A3C}
+
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:16px;min-height:54px;border-radius:999px;
+    background:var(--sage);color:#fff;text-decoration:none;
+    font-size:15.5px;font-weight:800;letter-spacing:-.3px;
+    box-shadow:0 12px 24px -14px rgba(45,106,79,.85);
+  }
+  .cta:hover{background:var(--sage-deep)}
+  .cta:active{transform:translateY(1px)}
+  .cta span{font-size:13px;opacity:.75;font-weight:600}
+  .disc{margin:11px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-soft);letter-spacing:-.2px;text-align:center}
+  .disc2{font-size:10.5px;color:var(--ink-soft);margin:12px 0 0;line-height:1.65;letter-spacing:-.2px}
+
+  .alt-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 0 10px}
+  .alt-h .l{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--ink-soft);text-transform:uppercase}
+  .alt-h .r{font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .alts{border-top:1px solid var(--line)}
+  .alt{
+    display:flex;align-items:center;gap:11px;padding:13px 2px;
+    text-decoration:none;color:inherit;border-bottom:1px solid #F0EDE5;
+  }
+  .alt .at{
+    flex:none;font-size:9.5px;font-weight:800;letter-spacing:.2px;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:5px;padding:2px 6px;line-height:1.4;
+  }
+  .alt .a1{flex:1;min-width:0}
+  .alt .a1 b{
+    display:block;font-size:13px;font-weight:700;letter-spacing:-.4px;color:#2A2A24;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .alt .a1 small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:3px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+  .alt .go{flex:none;color:var(--sage);font-size:14px;opacity:.85}
+  .alt:active{background:#F5F8F5}
+
+  .alld{margin:14px 0 0}
+  .alld summary{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:11px 14px;border:1px solid var(--sage-line);border-radius:999px;
+    background:var(--surface);color:var(--sage);font-size:12px;font-weight:800;
+    letter-spacing:-.2px;cursor:pointer;list-style:none;
+  }
+  .alld summary::-webkit-details-marker{display:none}
+  .alld summary::after{content:"↓";font-size:10px;color:var(--ink-soft);margin-left:2px}
+  .alld[open] summary::after{content:"↑"}
+  .alld[open] summary{margin-bottom:2px}
+  .alld .alts{border-top:none}
+
+  .acts{display:grid;gap:9px;margin-top:26px}
+  .abtn{
+    min-height:52px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink-2);font-family:inherit;
+    font-size:14px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .abtn:active{transform:translateY(1px)}
+  .abtn.primary{background:var(--ink);border-color:var(--ink);color:#FBF9F4}
+  .abtn.primary:hover{background:#000}
+  .abtn.ghost{background:transparent;border-style:dashed;color:var(--ink-dim)}
+  .act2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+  .sharebox{margin-top:14px}
+  .sharebox summary{
+    font-size:11.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;
+    letter-spacing:-.2px;padding:8px 0;list-style:none;
+  }
+  .sharebox summary::-webkit-details-marker{display:none}
+  .sharebox summary::before{content:"› ";color:var(--sage)}
+  .sharebox pre{
+    margin:6px 0 0;padding:12px 13px;border:1px solid var(--line);border-radius:12px;
+    background:#F7F5EF;font-family:var(--sans);font-size:11.5px;line-height:1.7;
+    color:var(--ink-2);white-space:pre-wrap;word-break:break-all;letter-spacing:-.2px;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);
+    z-index:60;max-width:calc(100% - 40px);
+    background:var(--ink);color:#FBF9F4;border-radius:999px;
+    padding:12px 18px;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
+    box-shadow:0 16px 30px -14px rgba(0,0,0,.5);
+    opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+  footer p{margin:0 0 7px;font-size:10.5px;line-height:1.75;color:var(--ink-soft);letter-spacing:-.2px}
+  footer .fb{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#ADA797;text-transform:uppercase}
+  footer .flinks{margin-top:12px;font-size:11px;font-weight:700}
+  footer .flinks a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--sage-line)}
+
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sage-mid);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="tophead">
+    <div class="kicker">DAISSO · GIFT WORLD CUP</div>
+    <h1><span class="gi" aria-hidden="true">🎁</span> 선물 월드컵<br><em>7번만</em> 고르면 끝</h1>
+    <p class="lede">상황과 예산만 정하면 선물 후보가 8강 토너먼트로 좁혀집니다. 1:1로 하나씩 고르다 보면 마지막에 딱 하나만 남아요. 네이버 쇼핑 커넥트에서 확인한 선물용 상품으로만 구성했습니다.</p>
+    <div class="rule"></div>
+  </header>
+
+  <main id="app">
+    <section id="setupScreen" class="screen">
+      <div class="group">
+        <div class="glabel"><span class="gnum">1</span><span class="gname">누구·어떤 상황인가요?</span></div>
+        <div class="chips" id="sits"></div>
+      </div>
+      <div class="group">
+        <div class="glabel"><span class="gnum">2</span><span class="gname">예산은 얼마로 잡을까요?</span></div>
+        <div class="chips" id="buds"></div>
+      </div>
+      <div class="group">
+        <div class="glabel"><span class="gnum">3</span><span class="gname">몇 강으로 고를까요?</span></div>
+        <div class="chips" id="sizes"></div>
+      </div>
+
+      <div class="pool" id="pool">
+        <span class="pool-l">조건에 맞는 선물 <b id="poolN">0</b>개</span>
+        <span class="pool-h" id="poolHint"></span>
+      </div>
+
+      <button type="button" class="start" id="start">🎁 8강 시작하기</button>
+      <button type="button" class="quickstart" id="quick">조건 없이 바로 시작하기</button>
+
+      <p class="tip">가격은 2026-12-16 네이버 쇼핑 커넥트 기준입니다. 향·피부 적합성은 개인차가 있으니 결제 전 판매처 상세와 후기를 한 번 더 확인하세요.</p>
+    </section>
+
+    <section id="matchScreen" class="screen" hidden>
+      <div class="mbar">
+        <div class="mb-l">
+          <span class="mb-round" id="roundLabel">8강</span>
+          <span class="mb-match" id="matchLabel">1 / 4 경기</span>
+        </div>
+        <button type="button" class="mb-quit" id="quit">그만두기</button>
+      </div>
+      <div class="prog"><i id="barFill"></i></div>
+
+      <div class="mq">
+        <p class="mq-t">둘 중 <em>하나만</em> 받는다면?</p>
+        <p class="mq-d">카드를 탭하면 그 선물이 다음 라운드로 올라가요.</p>
+      </div>
+      <p class="notice" id="notice" hidden></p>
+      <div class="dotsrow"><span id="dotsLabel">남은 선물 8개</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+
+      <div id="pair"></div>
+
+      <div class="mfoot">
+        <button type="button" class="undo" id="undo" disabled>← 방금 선택 되돌리기</button>
+      </div>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </section>
+
+    <section id="resultScreen" class="screen" hidden>
+      <div id="resultBody"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="fb">DAISSO · GIFT WORLD CUP</p>
+    <p>가격은 2026-12-16 네이버 쇼핑 커넥트 기준이며 판매처 사정으로 바뀔 수 있습니다. 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p>이 페이지의 상품 링크는 네이버 쇼핑 커넥트 활동 링크입니다. 이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+    <p>추천은 가격대·용도 기준이며, 향·피부 적합성은 개인차가 있습니다. 선물 전에 판매처 상세와 후기를 한 번 더 확인하세요.</p>
+    <p class="flinks"><a href="./index.html">추천템 필터</a> · <a href="./skin.html">피부타입 처방기</a></p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ITEMS = [{"id":"sunyul","name":"순율 크림 50ml, 3개 세트 (율무·나이아신아마이드)","price":105000,"cat":"cream","fam":"sunyul","sit":["family","house","birthday"],"fit":"건조한 부모님이나 집들이 주인에게 3개 세트로 드리는 실속 보습","cau":"한 사람이 쓰기엔 3개는 과해서 나눔 전제","url":"https://naver.me/5Qsy9mBZ"},{"id":"glowtoner","name":"나이아신아마이드 10% 글로우 톤업 토너","price":40000,"cat":"serum","fam":"glowtoner","sit":["birthday","job"],"fit":"칙칙한 톤 관리하는 분께 매일 쓰는 토너","cau":"고농도 나이아신이라 처음 쓰면 따가울 수 있음","url":"https://naver.me/xQJcLnx3"},{"id":"chun_hand_wood","name":"춘몽 도플 퍼퓸 레티놀 핸드크림 오드우드 50ml","price":24000,"cat":"hand","fam":"chunmong-hand","sit":["couple","birthday","family","job"],"fit":"겨울 사무실·가방에 두는 향 핸드크림, 우드 향 좋아하는 분","cau":"레티놀·향 들어가 민감한 손엔 무향이 나음","url":"https://naver.me/Fet46m8f"},{"id":"chun_hand_tea","name":"춘몽 도플 퍼퓸 레티놀 핸드크림 떼마차 50ml","price":24000,"cat":"hand","fam":"chunmong-hand","sit":["couple","birthday","family","job"],"fit":"차 향 계열 은은한 핸드크림, 진한 향 싫어하는 분","cau":"향이 약해 선물 존재감은 적음","url":"https://naver.me/5xg1wR1t"},{"id":"miraclemuse","name":"미라클뮤즈 아하바하 메디크림 (약국 보습 라인)","price":149800,"cat":"cream","fam":"miraclemuse","sit":["family","birthday"],"fit":"각질·건조 심한 부모님께 프리미엄 보습 카드로","cau":"가격 높고 자극 가능성, 민감 피부는 패치 먼저","url":"https://naver.me/5PWdwXjw"},{"id":"abifarm","name":"에이비팜 더마 솔트크림 120ml (패밀리용)","price":89000,"cat":"cream","fam":"abifarm","sit":["family","house","birthday"],"fit":"온 가족이 같이 쓰는 120ml 보습 크림","cau":"솔트 성분이라 상처 난 피부엔 따끔할 수 있음","url":"https://naver.me/50ByEPpG"},{"id":"obbo","name":"오브보 프리미엄 디퓨저 시그니처, 1개","price":63100,"cat":"scent","fam":"obbo","sit":["house","family","birthday"],"fit":"욕실·옷장 냄새까지 잡고 싶은 집들이 주인","cau":"향이 진한 편, 무향 집엔 부담","url":"https://naver.me/FsoITjNj"},{"id":"daera_sunset","name":"대라 두부 선 쿠션 15g SPF40 PA++ (본품+리필 세트)","price":48000,"cat":"makeup","fam":"daera-sun","sit":["birthday","couple"],"fit":"물광 베이스 좋아하는 분께 리필까지 오래 쓰는 구성","cau":"톤 선택 실수 위험, 피부톤 먼저 확인","url":"https://naver.me/Gy3a0WDu"},{"id":"daera_lip_set","name":"캉 드 셀페 립 코어 라이너 2종 세트 9g","price":38000,"cat":"makeup","fam":"daera-lipset","sit":["couple","birthday"],"fit":"립 메이크업 챙기는 분께 2종 세트","cau":"컬러 취향 안 맞으면 반만 쓰게 됨","url":"https://naver.me/G4dUHX4L"},{"id":"daera_pore_l","name":"대라 포어 블러 쿠션 팩트 12g, 라이트","price":34000,"cat":"makeup","fam":"daera-pore","sit":["birthday"],"fit":"모공·유분 고민에 밝은 톤인 분께 워터프루프 쿠션","cau":"라이트 톤 전용, 21호 넘으면 안 맞음","url":"https://naver.me/5PWdwLbK"},{"id":"daera_pore_f","name":"대라 포어 블러 쿠션 팩트 12g, 페어","price":34000,"cat":"makeup","fam":"daera-pore","sit":["birthday"],"fit":"모공·유분 고민에 중간 톤인 분께","cau":"페어 톤 전용, 밝은 톤 선호면 비추","url":"https://naver.me/FmGytBhO"},{"id":"daera_sun1","name":"대라 두부 선 쿠션 15g SPF40 PA++ (본품)","price":29900,"cat":"makeup","fam":"daera-sun","sit":["birthday","couple"],"fit":"부담 없이 물광 쿠션 맛보기로 주는 선물","cau":"리필 없어 금방 닳음","url":"https://naver.me/5NeIg4g2"},{"id":"daera_lip_cherry","name":"대라 캉 드 셀페 립 4.5g, 쿨체리","price":19000,"cat":"makeup","fam":"daera-lip","sit":["couple","birthday"],"fit":"쿨톤 립 좋아하는 분께 촉촉한 립타투","cau":"쿨톤 전용 컬러, 웜톤엔 어색","url":"https://naver.me/FmGytB68"},{"id":"daera_lip_coral","name":"대라 캉 드 셀페 립 4.5g, 웜코랄","price":19000,"cat":"makeup","fam":"daera-lip","sit":["couple","birthday"],"fit":"웜톤 립 좋아하는 분께 데일리 코랄","cau":"웜톤 전용 컬러, 쿨톤엔 붕뜸","url":"https://naver.me/xG01tQhh"},{"id":"pearly2","name":"펄리 엑소좀 재생크림 40ml, 2개","price":83000,"cat":"cream","fam":"pearly","sit":["birthday","family"],"fit":"겨울 건조 피부 부모님·언니께 2개로 나눠 드리는 재생크림","cau":"엑소좀 표기는 마케팅 영역, 효능 기대는 낮추기","url":"https://naver.me/FbV3CT48"},{"id":"sikassi","name":"시카씨 히알루론산 카밍크림 100ml, 1+1","price":76000,"cat":"cream","fam":"sikassi","sit":["birthday","job","family"],"fit":"진정 수분크림 좋아하는 분께 100ml 대용량","cau":"대용량이라 향·제형 취향 확인이 먼저","url":"https://naver.me/5FDznWAy"},{"id":"purefore_teen","name":"퓨어포레 센텔라 청소년 토너 150ml, 2개","price":56000,"cat":"serum","fam":"purefore-teen","sit":["job","birthday"],"fit":"수험생·사춘기 학생에게 순한 시카 토너 2개","cau":"청소년용 컨셉이라 성인에겐 심심","url":"https://naver.me/xbKuP1i7"},{"id":"rememberiri","name":"리멤버리리 마린오키드 오드퍼퓸 50ml","price":56000,"cat":"perfume","fam":"rememberiri","sit":["couple","birthday"],"fit":"기념일에 격식 있는 50ml 본품 향수 원하는 분","cau":"향수는 취향 싸움, 시트러스 선호면 비추","url":"https://naver.me/xgX61QWD"},{"id":"fognu","name":"포그누 세라믹 코팅 텀블러 600ml (완전밀폐·보온보냉)","price":54900,"cat":"tumbler","fam":"fognu","sit":["job","house","birthday"],"fit":"차에서·사무실에서 계속 물 마시는 분께","cau":"부피 커서 작은 가방엔 부담","url":"https://naver.me/5suNtZvl"},{"id":"arencia_cleanser2","name":"아렌시아 프레시 그린 떡솝 클렌저 120g, 2개","price":46000,"cat":"cleanser","fam":"arencia-tteoksop","sit":["birthday","job"],"fit":"피지·각질 고민하는 분께 떡솝 클렌저 2개","cau":"고체 타입이라 거품 적응 필요","url":"https://naver.me/FlBCtEbI"},{"id":"anna_mask","name":"안나홀츠 순면 에센스 마스크팩 4종, 100매","price":45000,"cat":"cleanser","fam":"annaholtz-mask","sit":["family","house","birthday"],"fit":"마스크팩 자주 붙이는 엄마·가족에게 100매 실속","cau":"100매 보관 자리 차지, 유통기한 확인","url":"https://naver.me/5WUJNKdZ"},{"id":"pearly1","name":"펄리 엑소좀 재생크림 40ml, 1개","price":43000,"cat":"cream","fam":"pearly","sit":["birthday","family"],"fit":"부담 없는 가격으로 프리미엄 크림 라인 선물","cau":"40ml는 금방 닳음","url":"https://naver.me/xVRiUNM9"},{"id":"arencia_artisan","name":"아렌시아 그린 아르티장 떡솝 클렌저 120g","price":43000,"cat":"cleanser","fam":"arencia-artisan","sit":["birthday","job"],"fit":"클렌저는 제대로 쓰는 분께 아르티장 라인","cau":"이름이 낯설어 브랜드 선물 느낌은 약함","url":"https://naver.me/Fc6hPdR9"},{"id":"arencia_serum","name":"아렌시아 홀리 히솝 세럼 30 (50g)","price":42000,"cat":"serum","fam":"arencia-serum","sit":["birthday","job"],"fit":"톤·잡티 관리 진짜 하는 분께 50g 대용량 세럼","cau":"향·제형 호불호 갈림","url":"https://naver.me/5mvd6Dpt"},{"id":"anna_foam","name":"안나홀츠 리터폼 약산성 클렌징폼 1000ml","price":39000,"cat":"cleanser","fam":"annaholtz-foam","sit":["family","job"],"fit":"클렌저 자주 쓰는 가족에게 1L 대용량","cau":"1L는 웬만해선 다 못 쓰고 남음","url":"https://naver.me/GGGIWXU4"},{"id":"benton_vitc","name":"벤튼 비타민C 세럼 30ml","price":36000,"cat":"serum","fam":"benton-vitc","sit":["birthday","job"],"fit":"아침 루틴 챙기는 분께 비타민C 앰플","cau":"산화 빨라 개봉 후 빨리 써야","url":"https://naver.me/5fdigfFH"},{"id":"benton_baku","name":"벤튼 바쿠치올 세럼 35ml","price":28000,"cat":"serum","fam":"benton-baku","sit":["birthday","job"],"fit":"레티놀은 부담스러운 분께 순한 대체 세럼","cau":"레티놀만큼 확실한 체감은 아님","url":"https://naver.me/Gwfioq2F"},{"id":"benton_guava","name":"벤튼 구아바 수분 진정 크림 80ml","price":28000,"cat":"cream","fam":"benton-guava","sit":["birthday","job"],"fit":"속건조 고민하는 분께 80ml 넉넉한 수분 크림","cau":"진정 위주라 탄력·미백 기대엔 부족","url":"https://naver.me/xiL4kRjY"},{"id":"benton_sun","name":"벤튼 시카 수분 선세럼 50ml (이지워시)","price":28000,"cat":"sun","fam":"benton-sun","sit":["job","birthday"],"fit":"선크림 잘 안 바르는 분께 이지워시 선세럼","cau":"유기자차라 예민한 눈엔 따가울 수 있음","url":"https://naver.me/GXFjI1Yr"},{"id":"arencia_sun","name":"아렌시아 PDRN 딥워터 써지 선세럼 50ml","price":25000,"cat":"sun","fam":"arencia-sun","sit":["job","birthday"],"fit":"수분감 있는 선케어 원하는 분께 50ml 선세럼","cau":"이름이 낯설어 브랜드 선물 느낌은 약함","url":"https://naver.me/5l25OrjY"},{"id":"benton_mineral","name":"벤튼 스킨핏 미네랄 톤업 선크림 50ml","price":20000,"cat":"sun","fam":"benton-mineral","sit":["job","birthday"],"fit":"민감 피부인 분께 무기자차 톤업 선크림","cau":"톤업이 하얗게 뜨는 걸 싫어하면 비추","url":"https://naver.me/FQurpkOf"},{"id":"dearloren3","name":"디어로렌 인텐시브 세라마이드 크림 50ml, 3개","price":147000,"cat":"cream","fam":"dearloren","sit":["family","birthday"],"fit":"부모님·가족에게 나눠 드리는 세라마이드 크림 3개","cau":"3개 묶음이라 한 분 선물로는 과함","url":"https://naver.me/xUZxUVvz"},{"id":"ondasup2","name":"온다숲 힐링 탈취제 고체 디퓨저 330g, 2개","price":129000,"cat":"scent","fam":"ondasup","sit":["house","family"],"fit":"화장실·옷장 냄새 오래 잡는 고체 디퓨저, 손 안 가는 선물","cau":"디자인이 무난해 선물 티는 덜 남","url":"https://naver.me/GP2ZsYBZ"},{"id":"tura","name":"투라 뱀파이어 여신 쿠션팩트 21호 (물광 광채)","price":100000,"cat":"makeup","fam":"tura","sit":["birthday","couple"],"fit":"선물 티 확실히 내고 싶을 때 물광 쿠션","cau":"21호 단일, 톤 안 맞으면 못 씀","url":"https://naver.me/FQurpknG"},{"id":"ondasup3","name":"온다숲 힐링 탈취제 선물세트 330g, 3개입","price":99900,"cat":"scent","fam":"ondasup","sit":["house","family"],"fit":"포장 그대로 집들이·이사 선물로 주는 3개입 세트","cau":"같은 냄새 3개라 취향 안 맞으면 남음","url":"https://naver.me/FUi2qTio"},{"id":"pullas","name":"풀라스 UV살균 미니가습기 (무선·책상용)","price":79890,"cat":"humi","fam":"pullas","sit":["house","job","family"],"fit":"원룸·책상에 두는 무선 미니 가습기, 신입·학생에게 실용","cau":"미니 용량이라 넓은 방엔 부족","url":"https://naver.me/FCZm5WJn"},{"id":"koi2","name":"코이 블룸 글로우 에센스 선크림 30ml, 2개","price":74000,"cat":"sun","fam":"koi","sit":["birthday","job"],"fit":"겨울에도 자외선 챙기는 분께 에센스 선크림 2개","cau":"30ml 2개라 가격 대비 용량은 적음","url":"https://naver.me/xKyT3Aw8"},{"id":"adelp","name":"아델프 오브제 리드 디퓨저 플로럴 린넨 360ml","price":69000,"cat":"scent","fam":"adelp","sit":["house","family","birthday"],"fit":"이름부터 집들이선물, 360ml 오브제 디퓨저","cau":"플로럴 린넨 향 호불호, 리드는 뒤집어야","url":"https://naver.me/5JqbdfEP"},{"id":"twentyk_noni","name":"트웬티케이 노니 앰플세럼 60ml","price":65500,"cat":"serum","fam":"twentyk","sit":["birthday","family"],"fit":"루틴 제대로 하는 분께 60ml 대용량 앰플세럼","cau":"앰플 제형이라 흡수 느린 편","url":"https://naver.me/x1ubxWhj"},{"id":"noncomedo","name":"논코메도제닉 올인원 로션 200ml","price":60000,"cat":"cream","fam":"noncomedo","sit":["job","birthday"],"fit":"여드름·번들 피부 학생에게 순한 올인원 로션","cau":"올인원은 성인 건성 피부엔 부족","url":"https://naver.me/GVVJnRqd"},{"id":"deepnich","name":"딥 니치퍼퓸 화병 세트 소피데빌 디퓨저","price":59000,"cat":"scent","fam":"deepnich","sit":["house","couple"],"fit":"향 다 써도 화병으로 남는 디자인 선물","cau":"향 이름이 낯설어 실물 확인 없이 고르면 실패 위험","url":"https://naver.me/x52idfye"},{"id":"dearloren1","name":"디어로렌 인텐시브 세라마이드 크림 50ml, 1개","price":49000,"cat":"cream","fam":"dearloren","sit":["birthday","family","job"],"fit":"저자극 세라마이드 크림, 무난하게 실패 없는 선물","cau":"무난한 만큼 특별함은 덜함","url":"https://naver.me/G9UHOHzG"},{"id":"sache","name":"사쉐 고체 방향제 천연나무칩, 7개","price":48300,"cat":"scent","fam":"sache","sit":["house","family"],"fit":"옷장·서랍 7곳에 나눠 넣는 실용 방향제","cau":"향 강한 걸 싫어하면 옷에 냄새 밸 수 있음","url":"https://naver.me/FoXmSYoD"},{"id":"koi1","name":"코이 블룸 글로우 에센스 선크림 30ml, 1개","price":37000,"cat":"sun","fam":"koi","sit":["birthday","job"],"fit":"선크림 한 개만 부담 없이 선물할 때","cau":"30ml라 금방 닳음","url":"https://naver.me/Gzdv08Nn"},{"id":"exoliz","name":"엑소리쥬 파데프리 무기자차 톤업 선크림 30ml","price":36000,"cat":"sun","fam":"exoliz","sit":["job","birthday"],"fit":"메이크업 안 하는 날 쓰는 톤업 선크림","cau":"톤업은 피부톤 따라 뜸","url":"https://naver.me/GUTiD6Hw"},{"id":"twentyk_vitc","name":"트웬티케이 비타민C 앰플세럼 60ml","price":33000,"cat":"serum","fam":"twentyk","sit":["birthday","job"],"fit":"비타민C를 대용량으로 오래 쓰고 싶은 분께","cau":"산화 주의, 개봉 후 빠르게 사용","url":"https://naver.me/5CCt3O6G"},{"id":"belus_bam","name":"더벨루스 밤쉘 퍼퓸 30ml, 1+1","price":30000,"cat":"perfume","fam":"belus","sit":["couple","birthday","job"],"fit":"하나는 쓰고 하나는 선물하는 1+1 퍼퓸","cau":"30ml 소용량, 브랜드 선물 느낌은 약함","url":"https://naver.me/F05yDsqW"},{"id":"belus_tulip","name":"더벨루스 라튤립 퍼퓸 30ml, 1+1","price":30000,"cat":"perfume","fam":"belus","sit":["couple","birthday","job"],"fit":"튤립 계열 플로럴 좋아하는 분께 1+1로","cau":"플로럴 싫어하면 비추","url":"https://naver.me/GkIP2Z5O"},{"id":"purefore1l","name":"퓨어포레 약산성 스킨토너 1000ml (히알루론산)","price":30000,"cat":"serum","fam":"purefore-toner","sit":["family","house","job"],"fit":"온 가족이 같이 쓰는 1L 스킨토너","cau":"1L는 1인 가구엔 과함","url":"https://naver.me/xLNGYQob"},{"id":"palmtree","name":"팜트리 데일리 핸드크림 60g, 3개","price":29000,"cat":"hand","fam":"palmtree","sit":["family","birthday","job"],"fit":"부모님·직장 동료 여럿에게 나눠 드리는 핸드크림 3개","cau":"'주름개선' 표기는 기능성 화장품 문구, 기대 크면 실망","url":"https://naver.me/GprkuWta"},{"id":"easymind","name":"이지마인드 고체향수 솔리드퍼퓸 30ml","price":23000,"cat":"perfume","fam":"easymind","sit":["birthday","couple","job"],"fit":"가방에 넣고 다니는 고체향수, 발향 부담 없는 선물","cau":"발향 약해 향수 기대하면 아쉬움","url":"https://naver.me/FOR8T1XI"},{"id":"arencia_cleanser1","name":"아렌시아 프레시 그린 떡솝 클렌저 120g, 1개","price":23000,"cat":"cleanser","fam":"arencia-tteoksop","sit":["birthday","job"],"fit":"떡솝 클렌저 맛보기로 주는 1개 구성","cau":"고체 타입 적응 필요","url":"https://naver.me/xJcyfrcI"},{"id":"jinblanc","name":"진블랑 블랑쉬 오 드 퍼퓸 30ml","price":22000,"cat":"perfume","fam":"jinblanc","sit":["birthday","couple","job"],"fit":"비누향·살냄새 계열 무난한 향 원하는 분","cau":"듀퓨 계열이라 지속력 짧음","url":"https://naver.me/51uVsbRr"},{"id":"scotch","name":"스콧해미쉬 클레이모어 모이스처 핸드크림 50ml","price":22000,"cat":"hand","fam":"scotch","sit":["birthday","couple","job"],"fit":"향 부담 없는 데일리 핸드크림, 남녀공용","cau":"디자인이 담백해 선물 티는 적음","url":"https://naver.me/G9UHOyFC"},{"id":"chun_bam","name":"춘몽 도플 퍼퓸 밤쉘 15ml","price":20000,"cat":"perfume","fam":"chunmong-perfume","sit":["couple","birthday"],"fit":"여러 향 비교하며 고르는 15ml 미니 퍼퓸","cau":"15ml는 금방 닳고 호불호 있음","url":"https://naver.me/Gi02AX1X"},{"id":"fleur","name":"플레르드뽀 도플 퍼퓸 머스크향 15ml","price":20000,"cat":"perfume","fam":"fleurddepo","sit":["couple","birthday"],"fit":"포근한 머스크 향 좋아하는 분께","cau":"듀퓨 향이라 퍼스널 취향 차 큼","url":"https://naver.me/xRgw17nH"},{"id":"chun_valda","name":"춘몽 도플 퍼퓸 발다프리크 15ml","price":20000,"cat":"perfume","fam":"chunmong-perfume","sit":["couple","birthday"],"fit":"독특한 니치 향 원하는 분께 15ml","cau":"향 호불호가 가장 큰 라인","url":"https://naver.me/FYrZL4b0"},{"id":"chun_gipsy","name":"춘몽 도플 퍼퓸 집시워터 15ml","price":20000,"cat":"perfume","fam":"chunmong-perfume","sit":["couple","birthday"],"fit":"청량한 향 좋아하는 분께 15ml","cau":"지속력 짧음","url":"https://naver.me/5mvd6CcM"}];
+  var CATS = {"scent":{"label":"디퓨저·방향제","icon":"🕯️"},"perfume":{"label":"향수","icon":"🌸"},"hand":{"label":"핸드크림","icon":"🤲"},"cream":{"label":"크림·보습","icon":"🫙"},"tumbler":{"label":"텀블러","icon":"☕"},"humi":{"label":"가습기","icon":"💧"},"serum":{"label":"토너·세럼","icon":"✨"},"sun":{"label":"선크림","icon":"☀️"},"cleanser":{"label":"클렌저·마스크팩","icon":"🫧"},"makeup":{"label":"베이스·립","icon":"💄"}};
+
+  var SITS = [
+    {v:"all", t:"전체"},
+    {v:"birthday", t:"🎂 생일"},
+    {v:"house", t:"🏠 집들이"},
+    {v:"couple", t:"💑 연인·기념일"},
+    {v:"job", t:"🎓 취업·졸업"},
+    {v:"family", t:"💐 부모님·가족"}
+  ];
+  var BUDS = [
+    {v:"all", t:"전체", min:0, max:Infinity},
+    {v:"b1", t:"2~3만 원", min:0, max:30000},
+    {v:"b2", t:"3~5만 원", min:30000, max:50000},
+    {v:"b3", t:"5~10만 원", min:50000, max:100000},
+    {v:"b4", t:"10만 원+", min:100000, max:Infinity}
+  ];
+  var SIZES = [4, 8, 16];
+  var DISC = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
+
+  var ui = {sit:"all", bud:"all", size:8};
+  var game = null;
+  var undoStack = [];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function won(n){ return comma(n) + "원"; }
+  function pickBy(arr, key, val){
+    for(var i=0;i<arr.length;i++){ if(arr[i][key]===val) return arr[i]; }
+    return null;
+  }
+  function sitLabel(v){ var o = pickBy(SITS,"v",v); return o ? o.t : "전체"; }
+  function budLabel(v){ var o = pickBy(BUDS,"v",v); return o ? o.t : "전체"; }
+  function budRange(v){ return pickBy(BUDS,"v",v) || BUDS[0]; }
+  function rLabel(n){
+    if(n>=16) return "16강";
+    if(n===8) return "8강";
+    if(n===4) return "준결승";
+    if(n===2) return "결승";
+    return n + "강";
+  }
+  function matchSit(it, sit){ return sit === "all" || it.sit.indexOf(sit) > -1; }
+  function matchBud(it, bud){
+    if(bud === "all") return true;
+    var b = budRange(bud);
+    return it.price >= b.min && it.price < b.max;
+  }
+  function filterItems(sit, bud){
+    return ITEMS.filter(function(it){ return matchSit(it, sit) && matchBud(it, bud); });
+  }
+  function scrollTop(){
+    try { window.scrollTo({top:0, left:0, behavior:"auto"}); }
+    catch(e){ window.scrollTo(0,0); }
+  }
+
+  /* ── setup ── */
+  function renderSetup(){
+    var h = "";
+    SITS.forEach(function(o){
+      var on = ui.sit === o.v;
+      h += '<button type="button" class="chip' + (on ? " on" : "") + '" data-sit="' + o.v + '" aria-pressed="' + on + '">' + esc(o.t) + '</button>';
+    });
+    $("sits").innerHTML = h;
+
+    h = "";
+    BUDS.forEach(function(o){
+      var on = ui.bud === o.v;
+      h += '<button type="button" class="chip' + (on ? " on" : "") + '" data-bud="' + o.v + '" aria-pressed="' + on + '">' + esc(o.t) + '</button>';
+    });
+    $("buds").innerHTML = h;
+
+    h = "";
+    SIZES.forEach(function(n){
+      var on = ui.size === n;
+      h += '<button type="button" class="chip' + (on ? " on" : "") + '" data-size="' + n + '" aria-pressed="' + on + '">' + n + '강</button>';
+    });
+    $("sizes").innerHTML = h;
+
+    $("start").textContent = "🎁 " + ui.size + "강 시작하기";
+    updatePool();
+  }
+  function updatePool(){
+    var n = filterItems(ui.sit, ui.bud).length;
+    var enough = n >= ui.size;
+    $("pool").className = "pool" + (enough ? "" : " short");
+    $("poolN").textContent = n;
+    $("poolHint").textContent = enough
+      ? n + "개 후보 중 " + ui.size + "개를 뽑아 " + (ui.size - 1) + "경기로 좁혀요"
+      : "후보가 " + n + "개뿐이라 비슷한 가격대에서 채워요";
+  }
+
+  /* ── bracket ── */
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random() * (i+1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildPool(prim, want){
+    var list = prim.slice(), notice = "";
+    if(list.length < want){
+      var b = budRange(ui.bud);
+      var center = (ui.bud === "all") ? 60000 : ((isFinite(b.max) ? b.max : 300000) + b.min) / 2;
+      var near = ITEMS.filter(function(it){
+        return matchSit(it, ui.sit) && list.indexOf(it) < 0;
+      }).sort(function(x, y){
+        return Math.abs(x.price - center) - Math.abs(y.price - center);
+      });
+      list = list.concat(near);
+    }
+    if(list.length < want){
+      ITEMS.forEach(function(it){ if(list.indexOf(it) < 0) list.push(it); });
+    }
+    if(prim.length < want){
+      notice = "조건에 맞는 선물이 " + prim.length + "개라 비슷한 가격대에서 "
+        + Math.max(0, Math.min(want, list.length) - prim.length) + "개를 더 채웠어요.";
+    }
+    return {list:list, notice:notice};
+  }
+  function choose(list, want){
+    var sh = shuffle(list.slice()), out = [], seen = {};
+    sh.forEach(function(it){
+      if(out.length < want && !seen[it.fam]){ seen[it.fam] = 1; out.push(it); }
+    });
+    if(out.length < want){
+      sh.forEach(function(it){
+        if(out.length < want && out.indexOf(it) < 0) out.push(it);
+      });
+    }
+    return shuffle(out);
+  }
+
+  function startGame(){
+    var want = ui.size;
+    var prim = filterItems(ui.sit, ui.bud);
+    var built = buildPool(prim, want);
+    var cands = choose(built.list, want);
+    var n = 1;
+    while(n * 2 <= cands.length && n < want) n *= 2;
+    cands = cands.slice(0, n);
+    if(n < 2) return;
+
+    game = {
+      n: n,
+      sit: ui.sit,
+      bud: ui.bud,
+      current: cands.slice(),
+      winners: [],
+      matchIndex: 0,
+      losers: {},
+      notice: built.notice
+    };
+    undoStack = [];
+    document.body.classList.add("playing");
+    $("setupScreen").hidden = true;
+    $("resultScreen").hidden = true;
+    $("matchScreen").hidden = false;
+    renderMatch();
+  }
+
+  function cardHTML(it, idx, roundN){
+    var c = CATS[it.cat] || {label:"선물", icon:"🎁"};
+    return '<button type="button" class="pick-card" data-pick="' + idx + '" aria-label="' + esc(it.name) + ', ' + won(it.price) + ' 선택">'
+      + '<span class="pc-top">'
+      +   '<span class="pc-cat"><span class="ic" aria-hidden="true">' + c.icon + '</span>' + esc(c.label) + '</span>'
+      +   '<span class="pc-mall">네이버</span>'
+      + '</span>'
+      + '<span class="pc-name">' + esc(it.name) + '</span>'
+      + '<span class="pc-price">' + won(it.price) + '</span>'
+      + '<span class="pc-fit"><b>이런 분께 딱</b>' + esc(it.fit) + '</span>'
+      + '<span class="pc-cau"><b>이런 분은 비추</b>' + esc(it.cau) + '</span>'
+      + '<span class="pc-go">' + (roundN === 2 ? "이 선물이 우승" : "이 선물 선택") + ' <em aria-hidden="true">→</em></span>'
+      + '</button>';
+  }
+
+  function renderMatch(){
+    var cur = game.current;
+    var i = game.matchIndex * 2;
+    var a = cur[i], b = cur[i + 1];
+    var perRound = cur.length / 2;
+
+    $("roundLabel").textContent = rLabel(cur.length);
+    $("matchLabel").textContent = (game.matchIndex + 1) + " / " + perRound + " 경기";
+    $("barFill").style.width = (game.matchIndex / perRound * 100).toFixed(1) + "%";
+    var remain = cur.length - game.matchIndex;
+    $("dotsLabel").textContent = "남은 선물 " + remain + "개";
+    var dots = "";
+    for(var k=0;k<Math.min(remain, 16);k++) dots += "<i></i>";
+    $("dots").innerHTML = dots;
+
+    var nt = $("notice");
+    if(game.notice){ nt.textContent = game.notice; nt.hidden = false; }
+    else { nt.textContent = ""; nt.hidden = true; }
+
+    $("pair").innerHTML = cardHTML(a, 0, cur.length)
+      + '<div class="vs"><span>VS</span></div>'
+      + cardHTML(b, 1, cur.length);
+
+    $("undo").disabled = undoStack.length === 0;
+    $("live").textContent = rLabel(cur.length) + " " + (game.matchIndex + 1) + "경기. "
+      + a.name + " 또는 " + b.name + " 중에서 고르세요.";
+    scrollTop();
+  }
+
+  function snapshot(){
+    var lo = {};
+    for(var k in game.losers){
+      if(Object.prototype.hasOwnProperty.call(game.losers, k)) lo[k] = game.losers[k].slice();
+    }
+    return {current:game.current.slice(), winners:game.winners.slice(), matchIndex:game.matchIndex, losers:lo};
+  }
+
+  function pick(idx){
+    var cur = game.current, start = game.matchIndex * 2;
+    var chosen = cur[start + idx];
+    var other = cur[start + (idx === 0 ? 1 : 0)];
+
+    undoStack.push(snapshot());
+    game.winners.push(chosen);
+    var key = String(cur.length);
+    if(!game.losers[key]) game.losers[key] = [];
+    game.losers[key].push(other);
+    game.matchIndex++;
+
+    if(game.matchIndex * 2 >= cur.length){
+      if(game.winners.length === 1){ showResult(); return; }
+      game.current = game.winners.slice();
+      game.winners = [];
+      game.matchIndex = 0;
+    }
+    renderMatch();
+  }
+
+  function undo(){
+    if(!undoStack.length) return;
+    var s = undoStack.pop();
+    game.current = s.current;
+    game.winners = s.winners;
+    game.matchIndex = s.matchIndex;
+    game.losers = s.losers;
+    $("resultScreen").hidden = true;
+    $("matchScreen").hidden = false;
+    renderMatch();
+  }
+
+  function shareText(it){
+    var lines = [];
+    lines.push("🎁 선물 월드컵 결과 — " + it.name + " (" + won(it.price) + ")");
+    lines.push("조건: " + sitLabel(game.sit) + " · " + budLabel(game.bud) + " · " + game.n + "강 토너먼트");
+    lines.push(it.fit);
+    lines.push(it.url);
+    lines.push(DISC);
+    return lines.join("\n");
+  }
+
+  function altRow(it, tag){
+    return '<a class="alt" href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow sponsored">'
+      + (tag ? '<span class="at">' + tag + '</span>' : '')
+      + '<span class="a1"><b>' + esc(it.name) + '</b><small>' + won(it.price) + '</small></span>'
+      + '<span class="go" aria-hidden="true">→</span></a>';
+  }
+
+  function showResult(){
+    var win = game.winners[0];
+    var runner = (game.losers["2"] && game.losers["2"].length) ? game.losers["2"][0] : null;
+    var semi = game.losers["4"] || [];
+    var qt = game.losers["8"] || [];
+    var c = CATS[win.cat] || {label:"선물", icon:"🎁"};
+    var h = "";
+
+    h += '<div class="champ">';
+    h += '<p class="champ-k">🏆 선물 월드컵 1위</p>';
+    h += '<div class="champ-cat"><span aria-hidden="true">' + c.icon + '</span>' + esc(c.label) + '</div>';
+    h += '<h2 class="champ-name">' + esc(win.name) + '</h2>';
+    h += '<p class="champ-price">' + won(win.price) + '</p>';
+    h += '<div class="cblock"><b>이런 분께 딱</b><p>' + esc(win.fit) + '</p></div>';
+    h += '<div class="cblock cau"><b>이런 분은 비추</b><p>' + esc(win.cau) + '</p></div>';
+    h += '<a class="cta" href="' + esc(win.url) + '" target="_blank" rel="noopener nofollow sponsored">네이버에서 보기 <span aria-hidden="true">→</span></a>';
+    h += '<p class="disc">' + esc(DISC) + '</p>';
+    h += '</div>';
+
+    var rows = [];
+    if(runner) rows.push({it:runner, tag:"준우승"});
+    semi.forEach(function(it){ rows.push({it:it, tag:"4강"}); });
+
+    if(rows.length){
+      h += '<div class="alt-h"><span class="l">결승·4강까지 올라온 선물</span><span class="r">' + game.n + '강</span></div>';
+      h += '<div class="alts">';
+      rows.forEach(function(r){ h += altRow(r.it, r.tag); });
+      h += '</div>';
+      h += '<p class="disc2">위 후보 링크도 네이버 쇼핑 커넥트 활동 링크예요. 이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>';
+    }
+
+    if(qt.length){
+      h += '<details class="alld"><summary>8강에서 만난 선물 ' + qt.length + '개 더 보기</summary><div class="alts">';
+      qt.forEach(function(it){ h += altRow(it, ""); });
+      h += '</div></details>';
+    }
+
+    h += '<div class="acts">';
+    h += '<button type="button" class="abtn primary" data-act="again">같은 조건으로 다시 고르기</button>';
+    h += '<div class="act2">';
+    h += '<button type="button" class="abtn" data-act="copy">결과 문구 복사</button>';
+    h += '<button type="button" class="abtn ghost" data-act="setup">조건 바꾸기</button>';
+    h += '</div></div>';
+
+    h += '<details class="sharebox"><summary>공유 문구 보기</summary><pre id="shareText">' + esc(shareText(win)) + '</pre></details>';
+
+    $("resultBody").innerHTML = h;
+    document.body.classList.add("playing");
+    $("matchScreen").hidden = true;
+    $("resultScreen").hidden = false;
+    scrollTop();
+  }
+
+  /* ── actions ── */
+  function backToSetup(){
+    game = null;
+    undoStack = [];
+    document.body.classList.remove("playing");
+    $("matchScreen").hidden = true;
+    $("resultScreen").hidden = true;
+    $("setupScreen").hidden = false;
+    renderSetup();
+    scrollTop();
+  }
+
+  function legacyCopy(txt, ok, fail){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.position = "fixed";
+    ta.style.top = "-2000px";
+    ta.style.left = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var good = false;
+    try { good = document.execCommand("copy"); } catch(err){ good = false; }
+    document.body.removeChild(ta);
+    if(good) ok(); else fail();
+  }
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){
+      t.classList.remove("on");
+      t.hidden = true;
+    }, 2800);
+  }
+
+  function copyShare(){
+    if(!game || !game.winners.length) return;
+    var txt = shareText(game.winners[0]);
+    function ok(){ toast("공유 문구를 복사했어요. 붙여넣기만 하면 돼요."); }
+    function fail(){ toast("복사가 막혔어요. ‘공유 문구 보기’에서 직접 복사해 주세요."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ legacyCopy(txt, ok, fail); });
+    } else {
+      legacyCopy(txt, ok, fail);
+    }
+  }
+
+  /* ── events ── */
+  $("app").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if(!b) return;
+    if(b.hasAttribute("data-sit")){ ui.sit = b.getAttribute("data-sit"); renderSetup(); return; }
+    if(b.hasAttribute("data-bud")){ ui.bud = b.getAttribute("data-bud"); renderSetup(); return; }
+    if(b.hasAttribute("data-size")){ ui.size = parseInt(b.getAttribute("data-size"), 10); renderSetup(); return; }
+    if(b.hasAttribute("data-pick")){ pick(parseInt(b.getAttribute("data-pick"), 10)); return; }
+    var act = b.getAttribute("data-act");
+    if(act === "again"){ startGame(); return; }
+    if(act === "copy"){ copyShare(); return; }
+    if(act === "setup"){ backToSetup(); return; }
+  });
+
+  $("start").addEventListener("click", startGame);
+  $("quick").addEventListener("click", function(){
+    ui.sit = "all"; ui.bud = "all";
+    renderSetup();
+    startGame();
+  });
+  $("quit").addEventListener("click", backToSetup);
+  $("undo").addEventListener("click", undo);
+
+  renderSetup();
+})();
+</script>
+</body>
+</html>
