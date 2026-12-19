@@ -455,6 +455,37 @@
     font-family:var(--mono); font-size:9.5px; font-weight:800;
   }
 
+  /* serving toggle + amounts */
+  .m-sec.amt-sec{align-items:center; justify-content:space-between}
+  .amt-sec .sec-l{display:flex; align-items:baseline; gap:6px; min-width:0}
+  .srv-toggle{display:inline-flex; flex:0 0 auto; background:var(--card); border:1.5px solid var(--line); border-radius:9px; padding:2px; gap:2px; box-shadow:0 1.5px 0 var(--line)}
+  .srv-toggle button{
+    border:0; background:transparent; font-family:var(--sans); font-size:11px; font-weight:900;
+    padding:3px 10px; border-radius:6px; color:var(--soft); cursor:pointer; letter-spacing:-.2px;
+  }
+  .srv-toggle button:active{transform:translateY(1px)}
+  .srv-toggle button[aria-pressed="true"]{background:var(--ink); color:var(--butter)}
+  .amt-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; align-items:start}
+  .amt-grid.single{grid-template-columns:1fr}
+  .amt-card{background:var(--card); border:1.5px solid rgba(42,40,48,.25); border-radius:10px; overflow:hidden}
+  .amt-card.base{background:#F1FAF4; border-color:rgba(47,125,93,.45)}
+  .amt-card h4{
+    margin:0; padding:4px 8px; font-family:var(--mono); font-size:9.5px; font-weight:800;
+    letter-spacing:.5px; color:var(--soft); background:rgba(42,40,48,.06);
+    display:flex; align-items:center; justify-content:space-between; gap:4px;
+  }
+  .amt-card.base h4{color:#2F7D5D; background:rgba(143,227,192,.28)}
+  .amt-card h4 b{font-family:var(--mono); font-size:9.5px; font-weight:800}
+  .amt-card ul{list-style:none; margin:0; padding:4px 8px 6px; display:flex; flex-direction:column; gap:3px}
+  .amt-card li{
+    display:flex; align-items:baseline; justify-content:space-between; gap:4px;
+    font-size:11.5px; line-height:1.35; letter-spacing:-.25px;
+  }
+  .amt-card li .n{min-width:0; font-weight:800; color:var(--ink); word-break:keep-all}
+  .amt-card li .q{flex:0 0 auto; font-family:var(--mono); font-size:10.5px; font-weight:800; color:#B23A1C; white-space:nowrap}
+  .amt-card.base li .q{color:#2F7D5D}
+  .amt-card li.null .q{font-family:var(--sans); font-size:10.5px; font-weight:800; color:var(--soft)}
+
   /* timer */
   .timer-box{
     display:flex; flex-direction:column; gap:6px; margin-top:12px;
@@ -668,7 +699,16 @@
     <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>매칭에서 빼고 계산해요</small></div>
     <div class="pantry-chips" id="mPantry" hidden></div>
 
-    <div class="m-sec">조리법</div>
+    <div class="m-sec amt-sec">
+      <span class="sec-l">재료 계량 <small id="mSrvNote">1인분 기준</small></span>
+      <div class="srv-toggle" role="group" aria-label="인분 선택">
+        <button type="button" class="srv" data-srv="1" aria-pressed="true">1인분</button>
+        <button type="button" class="srv" data-srv="2" aria-pressed="false">2인분</button>
+      </div>
+    </div>
+    <div class="amt-grid" id="mAmounts"></div>
+
+    <div class="m-sec">조리법 <small>어디에 · 어떻게 · 얼마나 · 몇 분</small></div>
     <ol class="steps" id="mSteps"></ol>
     <div class="safety" id="mSafety" hidden></div>
 
@@ -706,7 +746,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=ee36065a01";
+  var DATA_URL = "./data/recipes.json?v=f0768516ad";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -718,6 +758,7 @@
 
   var state = { picked: new Set(), filter: "all", expanded: false, started: false, showAll: false };
   var current = null;
+  var serving = 1;
   var timer = { sec:0, left:0, endAt:0, id:null, running:false, done:false };
   var toastId = null;
 
@@ -1133,6 +1174,58 @@
     timer.id = setInterval(tick, 200);
   }
 
+  function cleanNum(v){
+    if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+    return String(Math.round(v * 100) / 100).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+  }
+  function fmtQty(a, srv){
+    if (a.qty === null || a.qty === undefined) return a.unit;
+    var unit = String(a.unit).replace(/\((\d+(?:\.\d+)?)\s*(g|ml)\)/g, function(_, n, u){
+      return "(" + cleanNum(Number(n) * srv) + u + ")";
+    });
+    return cleanNum(a.qty * srv) + unit;
+  }
+  function buildAmounts(r){
+    var box = $("mAmounts");
+    box.textContent = "";
+    var am = r.amounts || [];
+    var main = am.filter(function(a){ return !a.base; });
+    var base = am.filter(function(a){ return a.base; });
+    $("mSrvNote").textContent = serving + "인분 기준";
+    var groups = [];
+    if (main.length) groups.push({ title:"주재료", list:main, cls:"" });
+    if (base.length) groups.push({ title:"양념·기름", list:base, cls:"base" });
+    box.classList.toggle("single", groups.length < 2);
+    groups.forEach(function(g){
+      var card = el("div", "amt-card " + g.cls);
+      var h = el("h4");
+      h.appendChild(el("span", null, g.title));
+      h.appendChild(el("b", null, g.list.length + "종"));
+      card.appendChild(h);
+      var ul = el("ul");
+      g.list.forEach(function(a){
+        var li = el("li");
+        if (a.qty === null || a.qty === undefined) li.classList.add("null");
+        li.appendChild(el("span", "n", a.name));
+        li.appendChild(el("span", "q", fmtQty(a, serving)));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      box.appendChild(card);
+    });
+  }
+  function syncServingBtns(){
+    var btns = document.querySelectorAll(".srv-toggle .srv");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed", String(Number(btns[i].dataset.srv) === serving));
+    }
+  }
+  function setServing(n){
+    serving = n;
+    syncServingBtns();
+    if (current) buildAmounts(current);
+  }
+
   function buildIngList(r, m){
     var ul = $("mIng");
     ul.textContent = "";
@@ -1249,6 +1342,9 @@
 
     buildIngList(r, m);
     buildPantry(r);
+    serving = 1;
+    syncServingBtns();
+    buildAmounts(r);
 
     var ol = $("mSteps");
     ol.textContent = "";
@@ -1389,6 +1485,13 @@
     if (!arr.length) arr = RECIPES.map(function(r){ return { r:r }; });
     var pick = arr[Math.floor(Math.random() * arr.length)].r;
     openModal(pick.id);
+  });
+
+  var srvToggle = document.querySelector(".srv-toggle");
+  if (srvToggle) srvToggle.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".srv") : null;
+    if (!b) return;
+    setServing(Number(b.dataset.srv));
   });
 
   $("mClose").addEventListener("click", closeModal);
