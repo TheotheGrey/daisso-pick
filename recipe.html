@@ -388,7 +388,7 @@
     box-shadow:0 -6px 0 rgba(27,26,33,.25);
   }
   .sheet-top{display:flex; align-items:flex-start; gap:10px}
-  .sheet-top > div{flex:1; min-width:0}
+  .sheet-top > div:first-child{flex:1; min-width:0}
   .m-tag{font-size:11px; font-weight:800; color:var(--coral); letter-spacing:-.2px}
   h2{margin:1px 0 0; font-size:21px; line-height:1.22; font-weight:900; letter-spacing:-.8px; word-break:keep-all}
   .x{
@@ -567,6 +567,194 @@
   }
   .toast.show{opacity:1; transform:translate(-50%, 0)}
 
+  /* ── v8: 포켓 게임기 LCD 도트 요리 애니메이션 ── */
+  .cook-lcd{
+    margin:0 0 7px; padding:6px; background:#2B3A2E; border:2px solid var(--ink2); border-radius:13px;
+    box-shadow:0 3px 0 rgba(27,26,33,.35);
+  }
+  .lcd-inner{
+    display:flex; align-items:stretch; gap:4px; height:104px;
+    background:#DDE8B9; border:1.5px solid #2B3A2E; border-radius:7px; overflow:hidden;
+  }
+  .lcd-side{display:flex; flex-direction:column; justify-content:center; gap:3px; padding:4px 5px; min-width:0}
+  .lcd-l{flex:0 0 62px; align-items:center; border-right:1.5px dashed rgba(43,58,46,.45); background:#EAF3D8}
+  .lcd-r{flex:0 0 88px; align-items:flex-start; border-left:1.5px dashed rgba(43,58,46,.45); background:#EAF3D8; padding-left:7px}
+  .lcd-step{font-family:var(--mono); font-size:21px; font-weight:900; line-height:1; color:#2B3A2E; letter-spacing:-1px}
+  .lcd-name{font-size:8.5px; font-weight:900; color:#2B3A2E; letter-spacing:-.4px; text-align:center; word-break:keep-all; line-height:1.15}
+  .lcd-mid{flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; background:#DDE8B9}
+  .lcd-svg{display:none; width:100%; height:96px; image-rendering:pixelated; shape-rendering:crispEdges}
+  .lcd-svg.on{display:block}
+  .lcd-sfx{font-family:var(--mono); font-size:12.5px; font-weight:900; color:#E4572E; line-height:1.15; letter-spacing:-.3px; white-space:nowrap; animation:lcdSfxPop .5s steps(1) infinite}
+  .lcd-copy{font-size:10px; font-weight:900; color:#2B3A2E; line-height:1.25; letter-spacing:-.3px; word-break:keep-all}
+  .lcd-ctrl{display:flex; gap:5px; margin:0 0 9px}
+  .lcd-ctrl button{
+    flex:1; background:var(--card); border:2px solid var(--line); border-radius:9px; padding:7px 3px;
+    font-family:var(--mono); font-size:10.5px; font-weight:800; color:var(--ink);
+    box-shadow:0 2px 0 var(--line); cursor:pointer; letter-spacing:-.2px; white-space:nowrap;
+  }
+  .lcd-ctrl button:active{transform:translateY(2px); box-shadow:none}
+  .lcd-ctrl button:disabled{opacity:.35; cursor:default; box-shadow:none; transform:none}
+  .lcd-ctrl .lcd-clear{flex:1.2; background:var(--butter); font-family:var(--sans); font-size:11.5px; font-weight:900}
+  .lcd-ctrl .lcd-clear.on{background:var(--mint)}
+
+  /* 단계 탭 활성 하이라이트 */
+  .steps li{cursor:pointer; padding:3px 4px 3px 27px; margin:0 -4px; border-radius:8px}
+  .steps li::before{left:3px; top:4px}
+  .steps li:focus-visible{outline:2px solid var(--coral); outline-offset:1px}
+  .steps li.active{background:#FFE9A8; box-shadow:0 1.5px 0 var(--line)}
+  .steps li.active::before{background:var(--coral); color:var(--ink)}
+
+  /* 하트 */
+  .hearts{flex:0 0 auto; display:flex; align-items:center; gap:1px; padding-top:3px; font-size:19px; line-height:1; font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif}
+  .hearts .hrt{color:#E4572E; text-shadow:1.5px 1.5px 0 #2B3A2E; letter-spacing:-1px}
+  .hearts .hrt.off{color:#FFFDF7; text-shadow:1.5px 1.5px 0 #8C8676; opacity:.9}
+  .hearts.beat{animation:heartPop .35s steps(2)}
+
+  /* 비상탈출 버튼 (sticky) */
+  .escape-bar{
+    position:sticky; bottom:0; z-index:6; display:flex; justify-content:center;
+    margin:10px -14px -18px; padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--paper) 72%, rgba(251,243,226,0)); pointer-events:none;
+  }
+  .escape-btn{
+    pointer-events:auto; background:#E4572E; color:#FFF6E5; border:2px solid var(--line); border-radius:10px;
+    padding:8px 14px; font-family:var(--sans); font-size:12.5px; font-weight:900; letter-spacing:-.3px;
+    box-shadow:0 3px 0 var(--line); cursor:pointer;
+  }
+  .escape-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+
+  /* 1차 포기 · GAME OVER 팝업 */
+  .pop{position:fixed; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; padding:16px}
+  .pop-back{position:absolute; inset:0; background:rgba(27,26,33,.68)}
+  .pop-card{
+    position:relative; z-index:1; width:min(100%, 380px); max-height:86svh; overflow-y:auto;
+    background:var(--paper); border:2px solid var(--ink2); border-radius:18px; padding:16px 14px 14px;
+    box-shadow:0 6px 0 var(--ink2);
+  }
+  .pop-x{
+    position:absolute; right:10px; top:10px; width:28px; height:28px; border-radius:8px;
+    border:2px solid var(--line); background:var(--card); box-shadow:0 2px 0 var(--line);
+    font-family:var(--mono); font-size:11px; font-weight:800; cursor:pointer;
+  }
+  .pop-x:active{transform:translateY(2px); box-shadow:none}
+  .pop-kicker{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:1px; color:#E4572E; margin:0 0 4px}
+  .pop-title{margin:0 0 10px; font-size:17.5px; line-height:1.28; font-weight:900; letter-spacing:-.6px; word-break:keep-all; padding-right:26px}
+  .ins-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .ins-btn{
+    display:flex; align-items:center; gap:6px; text-decoration:none; color:var(--ink);
+    background:var(--card); border:2px solid var(--line); border-radius:10px; padding:7px 7px;
+    box-shadow:0 2px 0 var(--line); min-width:0;
+  }
+  .ins-btn:active{transform:translateY(2px); box-shadow:none}
+  .ins-btn .em{font-size:18px; line-height:1; flex:0 0 auto}
+  .ins-btn .tx{display:flex; flex-direction:column; min-width:0; flex:1}
+  .ins-btn b{font-size:12px; font-weight:900; letter-spacing:-.3px; white-space:nowrap}
+  .ins-btn small{font-size:9px; font-weight:700; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ins-btn .go{font-family:var(--mono); font-size:9px; font-weight:900; color:#E4572E; flex:0 0 auto}
+  .pop-aff{margin:8px 0; font-size:8.5px; letter-spacing:-.3px; line-height:1.4; color:var(--soft); text-align:center; white-space:nowrap}
+  .pop-doom{display:block; width:100%; background:transparent; border:2px dashed var(--line); border-radius:10px; padding:8px 10px; font-family:var(--sans); font-size:12px; font-weight:800; color:var(--soft); cursor:pointer}
+  .pop-doom:active{transform:translateY(1px)}
+  .go-card{text-align:center}
+  .go-card .pop-title{padding:0; font-size:17.5px; margin:0 0 4px; color:var(--ink)}
+  .go-sub{margin:0 0 6px; font-size:11.5px; font-weight:800; color:var(--soft)}
+  .go-hearts{font-size:20px; letter-spacing:2px; color:#8C8676; margin:0 0 10px}
+  .go-links{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0 0 8px}
+  .go-link{
+    display:block; text-decoration:none; text-align:center; padding:10px 6px;
+    border:2px solid var(--line); border-radius:11px; font-size:13px; font-weight:900; color:var(--ink);
+    box-shadow:0 3px 0 var(--line); background:var(--card);
+  }
+  .go-link.baemin{background:#7FC8BC}
+  .go-link.eats{background:#F2A03D}
+  .go-link:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .go-copy{
+    display:block; width:100%; background:var(--card); border:2px solid var(--line); border-radius:10px;
+    padding:8px 9px; font-family:var(--sans); font-size:11px; font-weight:800; color:var(--ink);
+    box-shadow:0 2px 0 var(--line); cursor:pointer; word-break:keep-all; line-height:1.4;
+  }
+  .go-copy:active{transform:translateY(2px); box-shadow:none}
+  .go-retry{
+    display:block; width:100%; margin-top:7px; background:var(--butter); border:2px solid var(--line); border-radius:11px;
+    padding:10px; font-family:var(--sans); font-size:13.5px; font-weight:900; color:var(--ink);
+    box-shadow:0 3px 0 var(--line); cursor:pointer;
+  }
+  .go-retry:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .go-note{margin:8px 0 0; font-size:9.5px; color:var(--soft); line-height:1.4}
+
+  /* LCD 8장면 4프레임(8fps) 애니메이션 */
+  @keyframes lcdSfxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  @keyframes lcdBlink{0%,50%{opacity:1}25%,75%{opacity:.15}}
+  @keyframes lcdBob4{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px)}50%{transform:translateY(1px)}75%{transform:translateY(-2px)}}
+  @keyframes lcdChopKnife{0%,100%{transform:translateY(0)}25%{transform:translateY(9px)}50%{transform:translateY(2px)}75%{transform:translateY(9px)}}
+  @keyframes mwSpin4{0%,100%{transform:rotate(0deg)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}}
+  @keyframes mwDing{0%,50%{opacity:.2}75%{opacity:1}100%{opacity:.2}}
+  @keyframes afWiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}50%{transform:translateX(0)}75%{transform:translateX(1.5px)}}
+  @keyframes afRise{0%{transform:translateY(2px); opacity:.2}25%{transform:translateY(0); opacity:1}50%{transform:translateY(-3px); opacity:.8}75%{transform:translateY(-5px); opacity:.35}100%{transform:translateY(2px); opacity:.2}}
+  @keyframes boilLid{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px)}50%{transform:translateY(1px)}75%{transform:translateY(-1px)}}
+  @keyframes boilBub{0%{transform:translateY(3px); opacity:1}25%{transform:translateY(0); opacity:1}50%{transform:translateY(-4px); opacity:.85}75%{transform:translateY(-8px); opacity:.3}100%{transform:translateY(3px); opacity:0}}
+  @keyframes steamRise{0%{transform:translateY(3px); opacity:.15}25%{transform:translateY(0); opacity:.9}50%{transform:translateY(-3px); opacity:.7}75%{transform:translateY(-6px); opacity:.35}100%{transform:translateY(3px); opacity:.15}}
+  @keyframes grillFlip{
+    0%,100%{transform:translate(0,0) rotate(0deg)}
+    25%{transform:translate(11px,-16px) rotate(90deg)}
+    50%{transform:translate(22px,0) rotate(180deg)}
+    75%{transform:translate(11px,-16px) rotate(270deg)}
+  }
+  @keyframes flameFlick{0%,100%{transform:scaleY(1); opacity:1}25%{transform:scaleY(1.25); opacity:1}50%{transform:scaleY(.75); opacity:.85}75%{transform:scaleY(1.1); opacity:1}}
+  @keyframes sootRise{0%{transform:translateY(2px); opacity:0}25%{transform:translateY(0); opacity:1}50%{transform:translateY(-3px); opacity:.8}75%{transform:translateY(-6px); opacity:.35}100%{transform:translateY(2px); opacity:0}}
+  @keyframes fryJump{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-11px)}50%{transform:translate(5px,-4px)}75%{transform:translate(2px,-8px)}}
+  @keyframes mixStir{0%,100%{transform:translate(-10px,1px) rotate(-18deg)}25%{transform:translate(0,-2px) rotate(0deg)}50%{transform:translate(10px,1px) rotate(18deg)}75%{transform:translate(0,3px) rotate(0deg)}}
+  @keyframes doneSpark{0%,100%{transform:scale(.6); opacity:.3}25%{transform:scale(1.15); opacity:1}50%{transform:scale(.85); opacity:.85}75%{transform:scale(1.05); opacity:1}}
+  @keyframes doneConf{0%{transform:translateY(-2px); opacity:0}25%{transform:translateY(2px); opacity:1}50%{transform:translateY(7px); opacity:.9}75%{transform:translateY(11px); opacity:.4}100%{transform:translateY(-2px); opacity:0}}
+  @keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.28)}100%{transform:scale(1)}}
+
+  .chop-knife{animation:lcdChopKnife .5s steps(1) infinite}
+  .chop-bits{animation:lcdBob4 .5s steps(1) infinite}
+  .chop-bits.b{animation-delay:-.25s}
+  .chop-spark{animation:lcdBlink .5s steps(1) infinite}
+  .mw-spin{transform-box:fill-box; transform-origin:center; animation:mwSpin4 1s steps(1) infinite}
+  .mw-blink{animation:lcdBlink .5s steps(1) infinite}
+  .mw-ding{animation:mwDing 1s steps(1) infinite}
+  .af-basket{animation:afWiggle .5s steps(1) infinite}
+  .af-wave{animation:afRise 1s steps(1) infinite}
+  .af-wave.w2{animation-delay:-.33s}
+  .af-wave.w3{animation-delay:-.66s}
+  .af-led{animation:lcdBlink .5s steps(1) infinite}
+  .boil-lid{animation:boilLid .5s steps(1) infinite}
+  .boil-bub{animation:boilBub .75s steps(1) infinite}
+  .boil-bub.b2{animation-delay:-.25s}
+  .boil-bub.b3{animation-delay:-.5s}
+  .boil-bit{animation:lcdBob4 .5s steps(1) infinite}
+  .boil-bit.b{animation-delay:-.25s}
+  .boil-steam{animation:steamRise 1.2s steps(1) infinite}
+  .boil-steam.s2{animation-delay:-.4s}
+  .boil-steam.s3{animation-delay:-.8s}
+  .grill-food{transform-box:fill-box; transform-origin:center; animation:grillFlip 1s steps(1) infinite}
+  .grill-flame, .fry-flame{transform-box:fill-box; transform-origin:bottom; animation:flameFlick .5s steps(1) infinite}
+  .grill-flame.f2, .fry-flame.f2{animation-delay:-.15s}
+  .grill-flame.f3, .fry-flame.f3{animation-delay:-.3s}
+  .grill-flame.f4{animation-delay:-.4s}
+  .grill-soot{animation:sootRise 1s steps(1) infinite}
+  .grill-soot.p2{animation-delay:-.33s}
+  .grill-soot.p3{animation-delay:-.66s}
+  .fry-bit{animation:fryJump .75s steps(1) infinite}
+  .fry-bit.b{animation-delay:-.19s}
+  .fry-bit.c{animation-delay:-.38s}
+  .fry-bit.d{animation-delay:-.56s}
+  .fry-steam{animation:steamRise 1.2s steps(1) infinite}
+  .fry-steam.s2{animation-delay:-.6s}
+  .mix-spoon{transform-box:fill-box; transform-origin:center; animation:mixStir 1s steps(1) infinite}
+  .mix-bits{animation:lcdBob4 .5s steps(1) infinite}
+  .mix-spark{animation:lcdBlink .75s steps(1) infinite}
+  .mix-spark.s2{animation-delay:-.25s}
+  .mix-spark.s3{animation-delay:-.5s}
+  .done-spark{transform-box:fill-box; transform-origin:center; animation:doneSpark .75s steps(1) infinite}
+  .done-spark.s2{animation-delay:-.25s}
+  .done-spark.s3{animation-delay:-.5s}
+  .done-conf{animation:doneConf 1s steps(1) infinite}
+  .done-conf.c2{animation-delay:-.25s}
+  .done-conf.c3{animation-delay:-.5s}
+  .done-conf.c4{animation-delay:-.75s}
+
   @media (max-width:350px){
     .slots{gap:4px}
     .slot .nm{font-size:10px}
@@ -684,6 +872,7 @@
         <div class="m-tag" id="mTag"></div>
         <h2 id="mTitle"></h2>
       </div>
+      <div class="hearts" id="hearts" role="img" aria-label="하트 3개 중 3개 남음" data-state="❤️❤️❤️"><span class="hrt">♥</span><span class="hrt">♥</span><span class="hrt">♥</span></div>
       <button type="button" class="x" id="mClose" aria-label="닫기">✕</button>
     </div>
     <div class="m-meta">
@@ -709,6 +898,176 @@
     <div class="amt-grid" id="mAmounts"></div>
 
     <div class="m-sec">조리법 <small>어디에 · 어떻게 · 얼마나 · 몇 분</small></div>
+    <div class="cook-lcd" id="cookLcd" data-scene="fry" aria-label="포켓 게임기 요리 애니메이션">
+      <div class="lcd-inner">
+        <div class="lcd-side lcd-l">
+          <span class="lcd-step" id="lcdStep">01</span>
+          <span class="lcd-name" id="lcdName">볶기</span>
+        </div>
+        <div class="lcd-mid" id="lcdMid">
+          <svg class="lcd-svg scene" data-scene="chop" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <rect x="12" y="50" width="72" height="12" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="12" y="50" width="72" height="3" fill="#F2A03D"/>
+            <rect x="28" y="42" width="14" height="7" fill="#E4572E" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="42" y="40" width="5" height="5" fill="#7FB069"/>
+            <g class="chop-bits">
+              <rect x="52" y="46" width="4" height="4" fill="#E4572E"/>
+              <rect x="60" y="44" width="4" height="4" fill="#F2A03D"/>
+              <rect x="68" y="47" width="3" height="3" fill="#7FB069"/>
+            </g>
+            <g class="chop-bits b">
+              <rect x="56" y="52" width="3" height="3" fill="#F2A03D"/>
+              <rect x="65" y="52" width="3" height="3" fill="#E4572E"/>
+            </g>
+            <rect x="74" y="41" width="8" height="7" fill="#7FB069" stroke="#2B3A2E" stroke-width="1"/>
+            <g class="chop-knife">
+              <rect x="20" y="8" width="5" height="12" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+              <rect x="19" y="20" width="8" height="20" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1"/>
+              <rect x="26" y="22" width="2" height="16" fill="#7FC8BC"/>
+            </g>
+            <rect class="chop-spark" x="32" y="30" width="3" height="3" fill="#FFD23F"/>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="microwave" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <rect x="12" y="14" width="72" height="48" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="17" y="20" width="44" height="34" fill="#7FC8BC" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="20" y="23" width="8" height="3" fill="#EAF3D8" opacity=".7"/>
+            <g class="mw-spin">
+              <rect x="31" y="40" width="16" height="8" fill="#FFF6E5"/>
+              <rect x="36" y="38" width="7" height="6" fill="#F2A03D" stroke="#2B3A2E" stroke-width="1"/>
+              <rect x="34" y="43" width="3" height="3" fill="#E4572E"/>
+            </g>
+            <rect x="65" y="20" width="14" height="34" fill="#EAF3D8" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="67" y="23" width="10" height="7" fill="#2B3A2E"/>
+            <rect class="mw-blink" x="69" y="25" width="6" height="3" fill="#FFD23F"/>
+            <rect x="68" y="34" width="4" height="4" fill="#7FB069"/>
+            <rect x="74" y="34" width="4" height="4" fill="#7FB069"/>
+            <rect x="68" y="42" width="10" height="3" fill="#2B3A2E"/>
+            <g class="mw-ding">
+              <rect x="58" y="10" width="3" height="3" fill="#FFD23F"/>
+              <rect x="64" y="5" width="4" height="4" fill="#FFD23F"/>
+              <rect x="71" y="10" width="3" height="3" fill="#F2A03D"/>
+            </g>
+            <rect x="18" y="62" width="8" height="3" fill="#2B3A2E"/>
+            <rect x="70" y="62" width="8" height="3" fill="#2B3A2E"/>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="airfry" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <rect x="24" y="18" width="48" height="42" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="24" y="18" width="48" height="10" fill="#7FB069" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="28" y="20" width="10" height="4" fill="#EAF3D8"/>
+            <rect class="af-led" x="64" y="20" width="4" height="4" fill="#FFD23F"/>
+            <g class="af-basket">
+              <rect x="28" y="34" width="40" height="22" fill="#F2A03D" stroke="#2B3A2E" stroke-width="1.5"/>
+              <rect x="32" y="38" width="32" height="6" fill="#8B5E34"/>
+              <rect x="36" y="48" width="24" height="5" fill="#E4572E" opacity=".85"/>
+              <rect x="41" y="26" width="14" height="7" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+            </g>
+            <g class="af-wave w1"><path d="M28 12 h4 v-3 h4 v3 h4" fill="none" stroke="#E4572E" stroke-width="2"/></g>
+            <g class="af-wave w2"><path d="M44 10 h4 v-3 h4 v3 h4" fill="none" stroke="#F2A03D" stroke-width="2"/></g>
+            <g class="af-wave w3"><path d="M58 12 h4 v-3 h4 v3 h4" fill="none" stroke="#E4572E" stroke-width="2"/></g>
+            <rect x="30" y="60" width="8" height="3" fill="#2B3A2E"/>
+            <rect x="58" y="60" width="8" height="3" fill="#2B3A2E"/>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="boil" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <rect x="20" y="34" width="56" height="26" fill="#7FC8BC" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="26" y="38" width="44" height="4" fill="#EAF3D8" opacity=".9"/>
+            <rect x="12" y="40" width="8" height="5" fill="#2B3A2E"/>
+            <rect x="76" y="40" width="8" height="5" fill="#2B3A2E"/>
+            <g class="boil-bub b1"><rect x="30" y="50" width="4" height="4" fill="#FFF6E5"/></g>
+            <g class="boil-bub b2"><rect x="44" y="52" width="5" height="5" fill="#FFF6E5"/></g>
+            <g class="boil-bub b3"><rect x="58" y="49" width="4" height="4" fill="#FFF6E5"/></g>
+            <rect class="boil-bit" x="36" y="47" width="6" height="4" fill="#F2A03D"/>
+            <rect class="boil-bit b" x="52" y="46" width="5" height="4" fill="#E4572E"/>
+            <g class="boil-lid">
+              <rect x="18" y="27" width="60" height="7" fill="#F2A03D" stroke="#2B3A2E" stroke-width="1.5"/>
+              <rect x="44" y="20" width="8" height="7" fill="#E4572E" stroke="#2B3A2E" stroke-width="1"/>
+            </g>
+            <g class="boil-steam s1"><rect x="30" y="10" width="4" height="6" fill="#EAF3D8"/></g>
+            <g class="boil-steam s2"><rect x="46" y="6" width="4" height="8" fill="#FFF6E5"/></g>
+            <g class="boil-steam s3"><rect x="60" y="11" width="4" height="6" fill="#EAF3D8"/></g>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="grill" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <g class="grill-flame f1"><rect x="20" y="58" width="4" height="5" fill="#E4572E"/></g>
+            <g class="grill-flame f2"><rect x="30" y="57" width="4" height="6" fill="#F2A03D"/></g>
+            <g class="grill-flame f3"><rect x="42" y="58" width="4" height="5" fill="#E4572E"/></g>
+            <g class="grill-flame f4"><rect x="52" y="57" width="4" height="6" fill="#FFD23F"/></g>
+            <rect x="12" y="42" width="56" height="10" fill="#2B3A2E"/>
+            <rect x="16" y="42" width="48" height="3" fill="#8B5E34"/>
+            <rect x="68" y="44" width="20" height="5" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+            <g class="grill-food">
+              <rect x="24" y="34" width="20" height="8" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+              <rect x="27" y="36" width="14" height="2" fill="#F2A03D"/>
+            </g>
+            <g class="grill-soot p1"><rect x="18" y="26" width="3" height="3" fill="#2B3A2E"/></g>
+            <g class="grill-soot p2"><rect x="34" y="20" width="3" height="3" fill="#E4572E"/></g>
+            <g class="grill-soot p3"><rect x="50" y="24" width="3" height="3" fill="#2B3A2E"/></g>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="fry" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <g class="fry-flame f1"><rect x="22" y="56" width="5" height="7" fill="#E4572E"/></g>
+            <g class="fry-flame f2"><rect x="34" y="54" width="5" height="9" fill="#F2A03D"/></g>
+            <g class="fry-flame f3"><rect x="46" y="56" width="5" height="7" fill="#E4572E"/></g>
+            <rect x="10" y="42" width="56" height="10" fill="#2B3A2E"/>
+            <rect x="10" y="42" width="56" height="4" fill="#8B5E34"/>
+            <rect x="66" y="44" width="22" height="5" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+            <g class="fry-bit a"><rect x="20" y="36" width="5" height="5" fill="#F2A03D"/></g>
+            <g class="fry-bit b"><rect x="32" y="34" width="5" height="5" fill="#7FB069"/></g>
+            <g class="fry-bit c"><rect x="44" y="36" width="5" height="5" fill="#E4572E"/></g>
+            <g class="fry-bit d"><rect x="54" y="35" width="4" height="4" fill="#F4A7B9"/></g>
+            <g class="fry-steam s1"><rect x="26" y="16" width="4" height="8" fill="#FFF6E5"/></g>
+            <g class="fry-steam s2"><rect x="46" y="10" width="4" height="10" fill="#EAF3D8"/></g>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="mix" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <rect x="18" y="34" width="60" height="8" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="22" y="42" width="52" height="10" fill="#7FC8BC" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="30" y="52" width="36" height="6" fill="#7FC8BC" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="38" y="58" width="20" height="4" fill="#7FC8BC" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="26" y="34" width="8" height="4" fill="#F2A03D"/>
+            <rect x="40" y="33" width="8" height="5" fill="#7FB069"/>
+            <rect x="54" y="34" width="8" height="4" fill="#E4572E"/>
+            <rect class="mix-bits" x="46" y="36" width="6" height="4" fill="#F4A7B9"/>
+            <g class="mix-spoon">
+              <rect x="45" y="8" width="5" height="20" fill="#8B5E34" stroke="#2B3A2E" stroke-width="1"/>
+              <rect x="41" y="26" width="13" height="7" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1"/>
+            </g>
+            <rect class="mix-spark s1" x="16" y="24" width="3" height="3" fill="#FFD23F"/>
+            <rect class="mix-spark s2" x="76" y="22" width="3" height="3" fill="#FFD23F"/>
+            <rect class="mix-spark s3" x="70" y="40" width="3" height="3" fill="#FFD23F"/>
+          </svg>
+          <svg class="lcd-svg scene" data-scene="done" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
+            <rect x="14" y="48" width="68" height="7" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="24" y="55" width="48" height="4" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
+            <rect x="30" y="50" width="36" height="3" fill="#DDE8B9"/>
+            <rect x="34" y="38" width="28" height="10" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="38" y="32" width="20" height="7" fill="#FFD23F" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="42" y="29" width="6" height="4" fill="#E4572E"/>
+            <rect x="50" y="29" width="6" height="4" fill="#7FB069"/>
+            <g class="done-spark s1"><rect x="20" y="22" width="3" height="9" fill="#FFD23F"/><rect x="17" y="25" width="9" height="3" fill="#FFD23F"/></g>
+            <g class="done-spark s2"><rect x="70" y="16" width="3" height="9" fill="#FFF6E5"/><rect x="67" y="19" width="9" height="3" fill="#FFF6E5"/></g>
+            <g class="done-spark s3"><rect x="78" y="34" width="6" height="6" fill="#FFD23F"/></g>
+            <g class="done-conf c1"><rect x="12" y="8" width="4" height="4" fill="#E4572E"/></g>
+            <g class="done-conf c2"><rect x="30" y="4" width="4" height="4" fill="#7FC8BC"/></g>
+            <g class="done-conf c3"><rect x="56" y="6" width="4" height="4" fill="#F4A7B9"/></g>
+            <g class="done-conf c4"><rect x="80" y="10" width="4" height="4" fill="#7FB069"/></g>
+          </svg>
+        </div>
+        <div class="lcd-side lcd-r">
+          <b class="lcd-sfx" id="lcdSfx">치이익!</b>
+          <span class="lcd-copy" id="lcdCopy">팬 위에서 변신 중</span>
+        </div>
+      </div>
+    </div>
+    <div class="lcd-ctrl">
+      <button type="button" class="lcd-nav" id="lcdPrev">◀ 이전</button>
+      <button type="button" class="lcd-clear" id="lcdClear">✅ 완성! CLEAR</button>
+      <button type="button" class="lcd-nav" id="lcdNext">다음 ▶</button>
+    </div>
     <ol class="steps" id="mSteps"></ol>
     <div class="safety" id="mSafety" hidden></div>
 
@@ -738,6 +1097,38 @@
     <div class="m-foot">
       <button type="button" class="share" id="shareBtn">📋 공유하기</button>
     </div>
+
+    <div class="escape-bar" id="escapeBar" hidden>
+      <button type="button" class="escape-btn" id="escapeBtn">🏳️ 귀찮아, 그냥 시키기</button>
+    </div>
+  </div>
+
+  <div class="pop" id="popInstant" hidden role="dialog" aria-modal="true" aria-labelledby="popInsTitle">
+    <div class="pop-back" id="popInsBack"></div>
+    <div class="pop-card">
+      <button type="button" class="pop-x" id="popInsClose" aria-label="닫고 계속 요리하기">✕</button>
+      <div class="pop-kicker">1 / 3 · 하트 1개 남음</div>
+      <h3 class="pop-title" id="popInsTitle">잠깐! 배달 2만원 쓰기 전, 3분 컷은?</h3>
+      <div class="ins-grid" id="insGrid"></div>
+      <p class="pop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <button type="button" class="pop-doom" id="popGiveUp">이것마저 귀찮아… 포기할래</button>
+    </div>
+  </div>
+
+  <div class="pop pop-over" id="popGameover" hidden role="dialog" aria-modal="true" aria-labelledby="popGoTitle">
+    <div class="pop-back"></div>
+    <div class="pop-card go-card">
+      <h3 class="pop-title" id="popGoTitle">GAME OVER · 오늘도 배달의 승리</h3>
+      <p class="go-sub">내 방어력: ₩0 (이번 판은 졌다…)</p>
+      <div class="go-hearts" id="goHearts" aria-hidden="true">♡♡♡</div>
+      <div class="go-links">
+        <a class="go-link baemin" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">🛵 배달의민족</a>
+        <a class="go-link eats" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">🍗 쿠팡이츠</a>
+      </div>
+      <button type="button" class="go-copy" id="goCopy">📋 "오늘 냉파 퀘스트 하트 0개로 패배함 ㅋㅋ (recipe.html)" 복사</button>
+      <button type="button" class="go-retry" id="goRetry">↺ 다시 도전 (하트 3개 복구)</button>
+      <p class="go-note">배달의민족·쿠팡이츠는 제휴 링크가 아니에요.</p>
+    </div>
   </div>
 </div>
 
@@ -761,6 +1152,170 @@
   var serving = 1;
   var timer = { sec:0, left:0, endAt:0, id:null, running:false, done:false };
   var toastId = null;
+
+  /* ── v8: 포켓 게임기 LCD 도트 요리 장면 · 3하트 포기 동선 ── */
+  var SCENES = {
+    chop:{ name:"썰기", sfx:"착착!", copy:"재료 준비 완료" },
+    microwave:{ name:"전자레인지", sfx:"위이잉…띵!", copy:"간편 조리 시작" },
+    airfry:{ name:"에어프라이어", sfx:"위잉—!", copy:"바삭함 충전 중" },
+    boil:{ name:"끓이기", sfx:"보글보글", copy:"국물이 끓어요" },
+    grill:{ name:"굽기", sfx:"치익—탁!", copy:"뒤집을 타이밍!" },
+    fry:{ name:"볶기", sfx:"치이익!", copy:"팬 위에서 변신 중" },
+    mix:{ name:"비비기", sfx:"슥슥!", copy:"양념과 하나로" },
+    done:{ name:"완성", sfx:"딩동!", copy:"QUEST CLEAR!" }
+  };
+  var SCENE_RULES = [
+    ["chop", ["썰","썬","다지","채","자르","잘라","깍둑","손질","찢","눌러","씻","헹궈"]],
+    ["microwave", ["전자레인지","전자렌지","700w","랩","돌려","돌린"]],
+    ["airfry", ["에어프라이어","에프","바스켓","180℃","180도"]],
+    ["boil", ["끓","삶","우러","육수","물 넣고","졸여","조려","졸인","익혀","익히","익힌","데쳐","불려","쪄"]],
+    ["grill", ["굽","구워","뒤집","앞뒤","노릇하게 구"]],
+    ["fry", ["볶","팬","기름","지글","스크램블","부쳐","부치","녹여","튀겨"]],
+    ["mix", ["비비","비벼","섞","무치","무쳐","풀","버무리","버무려","바르","발라","반죽","저어","뭉쳐","말아","으깨","으깬","재워","묻혀","띄워","부어"]],
+    ["done", ["완성","담아","담고","담기","담은","뿌리","뿌려","마무리","꺼내","올려","올리고","얹","덮어","토핑"]]
+  ];
+  function detectScene(text, mode){
+    var s = String(text || "").toLowerCase();
+    var best = null, bestPos = -1, bestOrder = 99;
+    for (var i = 0; i < SCENE_RULES.length; i++){
+      var key = SCENE_RULES[i][0], kws = SCENE_RULES[i][1];
+      for (var j = 0; j < kws.length; j++){
+        var p = s.lastIndexOf(kws[j]);
+        if (p !== -1 && (p > bestPos || (p === bestPos && i < bestOrder))){
+          best = key; bestPos = p; bestOrder = i;
+        }
+      }
+    }
+    if (!best) return "mix";
+    var device = /에어프라이어|바스켓|180℃|180도|에프/.test(s) ? "airfry"
+               : (/전자레인지|전자렌지|700w|랩|돌려|돌린/.test(s) ? "microwave" : null);
+    var finish = /꺼내|완성|마무리|뿌려|뿌리|얹|토핑/.test(s);
+    if (device && !finish && !/뒤집|앞뒤/.test(s)) return device;
+    if (best === "grill" && /뒤집|앞뒤|노릇/.test(s)) return "grill";
+    if (mode === "에어프라이어" && device === "airfry") return "airfry";
+    if (mode === "에어프라이어" && /구워|굽/.test(s)) return "airfry";
+    return best;
+  }
+  var INSTANT_IDS = [["ramen","라면"],["rice","햇반"],["dumpling","냉동만두"],["udon","우동"],["chicken","닭가슴살"],["tteok","떡볶이"]];
+  var DEFEAT_TEXT = "오늘 냉파 퀘스트 하트 0개로 패배함 ㅋㅋ (recipe.html)";
+  var hearts = 3, selectedStep = 0, clearMode = false, stepEls = [];
+  function heartStr(n){
+    var s = "";
+    for (var i = 0; i < 3; i++) s += i < n ? "❤️" : "♡";
+    return s;
+  }
+  function renderHearts(pop){
+    var box = $("hearts");
+    if (!box) return;
+    box.textContent = "";
+    for (var i = 0; i < 3; i++){
+      box.appendChild(el("span", "hrt" + (i < hearts ? "" : " off"), i < hearts ? "♥" : "♡"));
+    }
+    box.dataset.state = heartStr(hearts);
+    box.setAttribute("aria-label", "하트 3개 중 " + hearts + "개 남음");
+    if (pop){
+      box.classList.remove("beat"); void box.offsetWidth; box.classList.add("beat");
+    }
+  }
+  function updateEscape(){
+    var show = !!current && !$("modal").hidden && hearts <= 2 && hearts >= 1;
+    $("escapeBar").hidden = !show;
+  }
+  function buildInstant(){
+    var grid = $("insGrid");
+    grid.textContent = "";
+    INSTANT_IDS.forEach(function(pair){
+      var id = pair[0], label = pair[1];
+      var ing = ING_MAP[id];
+      if (!ing) return;
+      var a = el("a", "ins-btn");
+      a.href = ing.u || STORE;
+      a.target = "_blank";
+      a.rel = "sponsored nofollow noopener";
+      a.dataset.id = id;
+      a.appendChild(el("span", "em", ing.em || "🛒"));
+      var tx = el("span", "tx");
+      tx.appendChild(el("b", null, label));
+      tx.appendChild(el("small", null, ing.un || ing.nm));
+      a.appendChild(tx);
+      a.appendChild(el("span", "go", "GO"));
+      grid.appendChild(a);
+    });
+  }
+  function closePops(){
+    $("popInstant").hidden = true;
+    $("popGameover").hidden = true;
+  }
+  function resetHearts(){
+    hearts = 3;
+    renderHearts(false);
+    updateEscape();
+    closePops();
+  }
+  function startCooking(){
+    if (hearts === 3){
+      hearts = 2;
+      renderHearts(true);
+      updateEscape();
+    }
+  }
+  function loseHeart(){
+    if (hearts > 0) hearts--;
+    renderHearts(true);
+    updateEscape();
+    return hearts;
+  }
+  function openInstant(){
+    buildInstant();
+    $("popInstant").hidden = false;
+    var card = $("popInstant").querySelector(".pop-card");
+    if (card) card.scrollTop = 0;
+  }
+  function openGameover(){
+    $("popInstant").hidden = true;
+    $("goHearts").textContent = "♡♡♡";
+    $("popGameover").hidden = false;
+  }
+  function showSceneKey(key, stepLabel){
+    var sc = SCENES[key] || SCENES.mix;
+    var svgs = document.querySelectorAll(".lcd-svg");
+    for (var i = 0; i < svgs.length; i++){
+      svgs[i].classList.toggle("on", svgs[i].dataset.scene === key);
+    }
+    $("cookLcd").dataset.scene = key;
+    $("lcdStep").textContent = stepLabel || "";
+    $("lcdName").textContent = sc.name;
+    $("lcdSfx").textContent = sc.sfx;
+    $("lcdCopy").textContent = sc.copy;
+  }
+  function syncStepNav(){
+    var last = current ? current.steps.length - 1 : 0;
+    $("lcdPrev").disabled = selectedStep <= 0 && !clearMode;
+    $("lcdNext").disabled = selectedStep >= last && !clearMode;
+    $("lcdClear").classList.toggle("on", clearMode);
+  }
+  function selectStep(i){
+    if (!current) return;
+    var last = current.steps.length - 1;
+    if (i < 0) i = 0;
+    if (i > last) i = last;
+    selectedStep = i;
+    clearMode = false;
+    for (var k = 0; k < stepEls.length; k++){
+      stepEls[k].classList.toggle("active", k === i);
+      stepEls[k].setAttribute("aria-current", k === i ? "step" : "false");
+    }
+    var key = detectScene(current.steps[i], current.mode);
+    showSceneKey(key, String(i + 1).padStart(2, "0"));
+    syncStepNav();
+  }
+  function showClearScene(){
+    if (!current) return;
+    clearMode = true;
+    for (var k = 0; k < stepEls.length; k++) stepEls[k].classList.remove("active");
+    showSceneKey("done", "★");
+    syncStepNav();
+  }
 
   /* ── helpers ── */
   function el(tag, cls, text){
@@ -1149,6 +1704,7 @@
       cm.textContent = "STAGE CLEAR! " + clearFor(current);
       cm.hidden = false;
       cm.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (current) showClearScene();
       if (navigator.vibrate) { try { navigator.vibrate(180); } catch(e){} }
     }
   }
@@ -1170,6 +1726,7 @@
     }
     timer.endAt = Date.now() + timer.left * 1000;
     timer.running = true;
+    startCooking();
     $("timerBtn").textContent = "❚❚ PAUSE";
     timer.id = setInterval(tick, 200);
   }
@@ -1324,7 +1881,7 @@
     });
   }
 
-  function openModal(id){
+  function openModal(id, opts){
     var r = null;
     for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) r = RECIPES[i];
     if (!r) return;
@@ -1348,7 +1905,20 @@
 
     var ol = $("mSteps");
     ol.textContent = "";
-    r.steps.forEach(function(s){ ol.appendChild(el("li", null, s)); });
+    stepEls = [];
+    r.steps.forEach(function(s, idx){
+      var li = el("li", null, s);
+      li.dataset.idx = String(idx);
+      li.setAttribute("role", "button");
+      li.setAttribute("tabindex", "0");
+      li.setAttribute("aria-label", "0" + (idx + 1) + "단계: " + s);
+      li.addEventListener("click", function(){ selectStep(idx); });
+      li.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); selectStep(idx); }
+      });
+      ol.appendChild(li);
+      stepEls.push(li);
+    });
 
     var sf = $("mSafety");
     var microwaveRisk = (r.mode === "전자레인지") || /전자레인지|전자렌지|랩/.test(r.steps.join(" "));
@@ -1362,6 +1932,10 @@
     $("timerLabel").textContent = timerLabelFor(r);
     $("timerLabel").title = "이 레시피의 총 조리시간(" + r.timeMin + "분)을 재는 타이머예요";
     resetTimerState();
+    hearts = 3; selectedStep = 0; clearMode = false;
+    closePops();
+    renderHearts(false);
+    selectStep(0);
 
     $("mTip").textContent = "";
     $("mTip").appendChild(el("b", null, "TIP"));
@@ -1378,12 +1952,18 @@
     $("sheetTopFocus") && $("sheetTopFocus").focus();
     var sheet = document.querySelector(".sheet");
     if (sheet) sheet.scrollTop = 0;
+    if (opts && opts.cookStart) startCooking();
+    updateEscape();
   }
 
   function closeModal(){
     $("modal").hidden = true;
     document.body.style.overflow = "";
     stopTimer(false);
+    closePops();
+    hearts = 3;
+    renderHearts(false);
+    updateEscape();
     current = null;
   }
 
@@ -1455,7 +2035,7 @@
   });
 
   $("spotOpen").addEventListener("click", function(){
-    if (this.dataset.id) openModal(this.dataset.id);
+    if (this.dataset.id) openModal(this.dataset.id, { cookStart: true });
   });
 
   $("spotCopy").addEventListener("click", function(){
@@ -1497,12 +2077,52 @@
   $("mClose").addEventListener("click", closeModal);
   $("backdrop").addEventListener("click", closeModal);
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !$("modal").hidden) closeModal();
+    if (e.key !== "Escape" || $("modal").hidden) return;
+    if (!$("popInstant").hidden){ $("popInstant").hidden = true; return; }
+    if (!$("popGameover").hidden) return;
+    closeModal();
   });
 
   $("timerBtn").addEventListener("click", timerToggle);
   $("timerReset").addEventListener("click", function(){
     resetTimerState();
+  });
+
+  /* v8: LCD 단계 이동 · 완성 · 3하트 포기 동선 */
+  $("lcdPrev").addEventListener("click", function(){
+    if (!current) return;
+    selectStep(clearMode ? selectedStep : selectedStep - 1);
+  });
+  $("lcdNext").addEventListener("click", function(){
+    if (!current) return;
+    selectStep(clearMode ? Math.min(current.steps.length - 1, selectedStep + 1) : selectedStep + 1);
+  });
+  $("lcdClear").addEventListener("click", function(){
+    if (!current) return;
+    if (clearMode) selectStep(selectedStep); else showClearScene();
+  });
+  $("escapeBtn").addEventListener("click", function(){
+    if (!current) return;
+    loseHeart();
+    if (hearts === 1) openInstant();
+    else if (hearts === 0) openGameover();
+  });
+  $("popInsClose").addEventListener("click", function(){ $("popInstant").hidden = true; });
+  $("popInsBack").addEventListener("click", function(){ $("popInstant").hidden = true; });
+  $("popGiveUp").addEventListener("click", function(){
+    if (hearts > 0) hearts--;
+    renderHearts(true);
+    updateEscape();
+    openGameover();
+  });
+  $("goRetry").addEventListener("click", function(){
+    resetHearts();
+    toast("하트 3개 복구! 다시 도전!");
+  });
+  $("goCopy").addEventListener("click", function(){
+    copyText(DEFEAT_TEXT).then(function(ok){
+      toast(ok ? "패배 문구 복사됨! ㅋㅋ" : "복사 실패 · 길게 눌러 복사해 주세요");
+    });
   });
 
   $("shareBtn").addEventListener("click", function(){
