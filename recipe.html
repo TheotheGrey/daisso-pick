@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9 -->
-<html lang="ko" data-recipe-version="9">
+<!-- FRIDGE QUEST · recipe.html v9.1 -->
+<html lang="ko" data-recipe-version="9.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9">
+<meta name="recipe-version" content="9.1">
 <title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -590,12 +590,12 @@
     box-shadow:0 3px 0 rgba(27,26,33,.35);
   }
   .lcd-inner{
-    display:flex; align-items:stretch; gap:4px; height:104px;
+    display:flex; align-items:stretch; gap:0; height:104px;
     background:#DDE8B9; border:1.5px solid #2B3A2E; border-radius:7px; overflow:hidden;
   }
-  .lcd-side{display:flex; flex-direction:column; justify-content:center; gap:3px; padding:4px 5px; min-width:0}
-  .lcd-l{flex:0 0 62px; align-items:center; border-right:1.5px dashed rgba(43,58,46,.45); background:#EAF3D8}
-  .lcd-r{flex:0 0 88px; align-items:flex-start; border-left:1.5px dashed rgba(43,58,46,.45); background:#EAF3D8; padding-left:7px}
+  .lcd-side{display:flex; flex-direction:column; justify-content:center; gap:3px; padding:4px 5px; min-width:0; background:#DDE8B9}
+  .lcd-l{flex:0 0 62px; align-items:center; border-right:1px dashed #B6C58D}
+  .lcd-r{flex:0 0 88px; align-items:flex-start; border-left:1px dashed #B6C58D; padding-left:7px}
   .lcd-step{font-family:var(--mono); font-size:21px; font-weight:900; line-height:1; color:#2B3A2E; letter-spacing:-1px}
   .lcd-name{font-size:8.5px; font-weight:900; color:#2B3A2E; letter-spacing:-.4px; text-align:center; word-break:keep-all; line-height:1.15}
   .lcd-mid{flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; background:#DDE8B9}
@@ -612,8 +612,11 @@
   }
   .lcd-ctrl button:active{transform:translateY(2px); box-shadow:none}
   .lcd-ctrl button:disabled{opacity:.35; cursor:default; box-shadow:none; transform:none}
-  .lcd-ctrl .lcd-clear{flex:1.2; background:var(--butter); font-family:var(--sans); font-size:11.5px; font-weight:900}
+  .lcd-ctrl .lcd-clear{flex:1.2; gap:4px; background:var(--butter); font-family:var(--sans); font-size:11.5px; font-weight:900}
   .lcd-ctrl .lcd-clear.on{background:var(--mint)}
+  .lcd-ctrl .lcd-clear .ico-check{display:block; flex:0 0 auto; color:#2B3A2E}
+  .lcd-ctrl .lcd-clear.on .ico-check{display:none}
+  .lcd-ctrl .lcd-clear svg{shape-rendering:crispEdges}
 
   /* 단계 탭 활성 하이라이트 */
   .steps li{cursor:pointer; padding:3px 4px 3px 27px; margin:0 -4px; border-radius:8px}
@@ -656,8 +659,12 @@
     font-family:var(--mono); font-size:12px; font-weight:800; cursor:pointer;
   }
   .pop-x:active{transform:translateY(2px); box-shadow:none}
-  .pop-kicker{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:1px; color:#B83818; margin:0 0 4px}
-  .pop-title{margin:0 0 10px; font-size:17.5px; line-height:1.28; font-weight:900; letter-spacing:-.6px; word-break:keep-all; padding-right:44px}
+  .pop-kicker{display:flex; align-items:center; gap:2px; margin:0 0 5px; font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:1px; color:#B83818}
+  .pop-kicker .hrt{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif; font-size:15px; line-height:1; letter-spacing:-1px; color:#C63F1D; text-shadow:1.5px 1.5px 0 #2B3A2E}
+  .pop-kicker .hrt.off{color:#FFFDF7; text-shadow:1.5px 1.5px 0 #8C8676; opacity:.9}
+  .pop-kicker .kt{margin-left:4px}
+  .pop-title{margin:0 0 3px; font-size:17.5px; line-height:1.28; font-weight:900; letter-spacing:-.6px; word-break:keep-all; padding-right:44px}
+  .pop-sub{margin:0 0 10px; font-size:11.5px; font-weight:800; letter-spacing:-.25px; color:var(--soft); word-break:keep-all}
   .ins-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
   .ins-btn{
     display:flex; align-items:center; gap:6px; text-decoration:none; color:var(--ink);
@@ -665,11 +672,19 @@
     box-shadow:0 2px 0 var(--line); min-width:0;
   }
   .ins-btn:active{transform:translateY(2px); box-shadow:none}
-  .ins-btn .em{font-size:18px; line-height:1; flex:0 0 auto}
+  .ins-btn .ic{flex:0 0 22px; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center}
+  .ins-btn .ic svg{display:block; width:22px; height:22px}
   .ins-btn .tx{display:flex; flex-direction:column; min-width:0; flex:1}
   .ins-btn b{font-size:12px; font-weight:900; letter-spacing:-.3px; white-space:nowrap}
-  .ins-btn small{font-size:9px; font-weight:700; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ins-btn small{font-size:9px; font-weight:700; letter-spacing:-.25px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .ins-btn .go{font-family:var(--mono); font-size:9px; font-weight:900; color:#B83818; flex:0 0 auto}
+  /* 마지막 찬스(하트 1개) 상태: 6종 한 번 더 눈에 띄게 */
+  .pop-card.last{border-color:#B83818}
+  .pop-card.last .pop-title{color:#B83818}
+  .pop-card.last .ins-grid{outline:2px dashed #B83818; outline-offset:4px; border-radius:12px; animation:lastPulse 1s steps(2) infinite}
+  .pop-card.last .ins-btn{border-color:#B83818; box-shadow:0 2px 0 #B83818}
+  .pop-card.last .pop-doom{border-color:#B83818; color:#B83818; font-weight:900}
+  @keyframes lastPulse{0%,100%{outline-color:#B83818}50%{outline-color:#F2A03D}}
   .pop-aff{margin:8px 0; font-size:9.5px; letter-spacing:-.2px; line-height:1.45; color:var(--soft); text-align:center; white-space:normal; word-break:keep-all}
   .pop-doom{display:block; width:100%; background:transparent; border:2px dashed var(--line); border-radius:10px; padding:8px 10px; font-family:var(--sans); font-size:12px; font-weight:800; color:var(--soft); cursor:pointer}
   .pop-doom:active{transform:translateY(1px)}
@@ -774,6 +789,9 @@
   .done-conf.c2{animation-delay:-.25s}
   .done-conf.c3{animation-delay:-.5s}
   .done-conf.c4{animation-delay:-.75s}
+  .done-steam{animation:steamRise 1.2s steps(1) infinite}
+  .done-steam.s2{animation-delay:-.4s}
+  .done-steam.s3{animation-delay:-.8s}
 
   @media (max-width:380px){
     .tabs{gap:3px}
@@ -1067,20 +1085,47 @@
           </svg>
           <svg class="lcd-svg scene" data-scene="done" viewBox="0 0 96 72" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
             <rect x="8" y="64" width="80" height="2" fill="#7FB069" opacity=".55"/>
-            <rect x="14" y="48" width="68" height="7" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
-            <rect x="24" y="55" width="48" height="4" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.5"/>
-            <rect x="30" y="50" width="36" height="3" fill="#DDE8B9"/>
-            <rect x="34" y="38" width="28" height="10" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1"/>
-            <rect x="38" y="32" width="20" height="7" fill="#FFD23F" stroke="#2B3A2E" stroke-width="1"/>
-            <rect x="42" y="29" width="6" height="4" fill="#E4572E"/>
-            <rect x="50" y="29" width="6" height="4" fill="#7FB069"/>
-            <g class="done-spark s1"><rect x="20" y="22" width="3" height="9" fill="#FFD23F"/><rect x="17" y="25" width="9" height="3" fill="#FFD23F"/></g>
-            <g class="done-spark s2"><rect x="70" y="16" width="3" height="9" fill="#FFF6E5"/><rect x="67" y="19" width="9" height="3" fill="#FFF6E5"/></g>
+            <!-- 따뜻한 접시 -->
+            <rect x="36" y="60" width="24" height="4" fill="#E8D3AA" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="14" y="54" width="68" height="6" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1.4"/>
+            <rect x="20" y="56" width="56" height="2" fill="#F3D9A4"/>
+            <!-- 밥그릇 -->
+            <rect x="34" y="48" width="28" height="6" fill="#E8942E" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="30" y="42" width="36" height="6" fill="#F2A03D" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="26" y="37" width="44" height="5" fill="#FFD23F" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="34" y="44" width="7" height="2" fill="#FFE9A8"/>
+            <!-- 도트 요리 -->
+            <rect x="32" y="32" width="32" height="5" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="38" y="27" width="20" height="5" fill="#FFF6E5" stroke="#2B3A2E" stroke-width="1"/>
+            <rect x="35" y="32" width="6" height="3" fill="#E4572E"/>
+            <rect x="45" y="28" width="6" height="4" fill="#7FB069"/>
+            <rect x="52" y="32" width="6" height="3" fill="#FFD23F"/>
+            <rect x="41" y="33" width="4" height="2" fill="#F2A03D"/>
+            <!-- 김이 모락모락 -->
+            <g class="done-steam s1">
+              <rect x="32" y="21" width="4" height="5" fill="#FFF6E5"/>
+              <rect x="36" y="16" width="4" height="5" fill="#FFF6E5"/>
+              <rect x="32" y="11" width="4" height="5" fill="#FFF6E5"/>
+            </g>
+            <g class="done-steam s2">
+              <rect x="46" y="18" width="4" height="5" fill="#FFF6E5"/>
+              <rect x="42" y="13" width="4" height="5" fill="#FFF6E5"/>
+              <rect x="46" y="8" width="4" height="5" fill="#FFF6E5"/>
+            </g>
+            <g class="done-steam s3">
+              <rect x="60" y="21" width="4" height="5" fill="#FFF6E5"/>
+              <rect x="56" y="16" width="4" height="5" fill="#FFF6E5"/>
+              <rect x="60" y="11" width="4" height="5" fill="#FFF6E5"/>
+            </g>
+            <!-- 반짝임 별 -->
+            <g class="done-spark s1"><rect x="16" y="14" width="3" height="11" fill="#FFD23F"/><rect x="12" y="18" width="11" height="3" fill="#FFD23F"/></g>
+            <g class="done-spark s2"><rect x="76" y="10" width="3" height="11" fill="#FFF6E5"/><rect x="72" y="14" width="11" height="3" fill="#FFF6E5"/></g>
             <g class="done-spark s3"><rect x="78" y="34" width="6" height="6" fill="#FFD23F"/></g>
-            <g class="done-conf c1"><rect x="12" y="8" width="4" height="4" fill="#E4572E"/></g>
-            <g class="done-conf c2"><rect x="30" y="4" width="4" height="4" fill="#7FC8BC"/></g>
-            <g class="done-conf c3"><rect x="56" y="6" width="4" height="4" fill="#F4A7B9"/></g>
-            <g class="done-conf c4"><rect x="80" y="10" width="4" height="4" fill="#7FB069"/></g>
+            <!-- 축하 픽셀 -->
+            <g class="done-conf c1"><rect x="9" y="7" width="4" height="4" fill="#E4572E"/></g>
+            <g class="done-conf c2"><rect x="22" y="3" width="4" height="4" fill="#7FC8BC"/></g>
+            <g class="done-conf c3"><rect x="66" y="4" width="4" height="4" fill="#F4A7B9"/></g>
+            <g class="done-conf c4"><rect x="84" y="26" width="4" height="4" fill="#7FB069"/></g>
           </svg>
         </div>
         <div class="lcd-side lcd-r">
@@ -1091,7 +1136,10 @@
     </div>
     <div class="lcd-ctrl">
       <button type="button" class="lcd-nav" id="lcdPrev">◀ 이전</button>
-      <button type="button" class="lcd-clear" id="lcdClear">✅ 완성! CLEAR</button>
+      <button type="button" class="lcd-clear" id="lcdClear" aria-pressed="false">
+        <svg class="ico-check" viewBox="0 0 14 10" width="13" height="10" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="4" width="2" height="2" fill="currentColor"/><rect x="2" y="6" width="2" height="2" fill="currentColor"/><rect x="4" y="8" width="2" height="2" fill="currentColor"/><rect x="6" y="6" width="2" height="2" fill="currentColor"/><rect x="8" y="4" width="2" height="2" fill="currentColor"/><rect x="10" y="2" width="2" height="2" fill="currentColor"/><rect x="12" y="0" width="2" height="2" fill="currentColor"/></svg>
+        <span id="lcdClearTxt">완성! CLEAR</span>
+      </button>
       <button type="button" class="lcd-nav" id="lcdNext">다음 ▶</button>
     </div>
     <ol class="steps" id="mSteps"></ol>
@@ -1129,12 +1177,13 @@
     </div>
   </div>
 
-  <div class="pop" id="popInstant" hidden role="dialog" aria-modal="true" aria-labelledby="popInsTitle">
+  <div class="pop" id="popInstant" hidden role="dialog" aria-modal="true" aria-labelledby="popInsTitle" data-state="first">
     <div class="pop-back" id="popInsBack"></div>
     <div class="pop-card">
       <button type="button" class="pop-x" id="popInsClose" aria-label="닫고 계속 요리하기">✕</button>
-      <div class="pop-kicker">1 / 3 · 하트 1개 남음</div>
-      <h3 class="pop-title" id="popInsTitle">잠깐! 배달 2만원 쓰기 전, 3분 컷은?</h3>
+      <div class="pop-kicker" id="popInsKicker" role="img" aria-label="하트 3개 중 2개 남음"><span class="hrt">♥</span><span class="hrt">♥</span><span class="hrt off">♡</span><span class="kt">· 2/3 남음</span></div>
+      <h3 class="pop-title" id="popInsTitle">잠깐! 배달 대신 쟁여둘 비상식량?</h3>
+      <p class="pop-sub" id="popInsSub">집에 쟁여두면 귀찮은 날 3분 컷</p>
       <div class="ins-grid" id="insGrid"></div>
       <p class="pop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <button type="button" class="pop-doom" id="popGiveUp">이것마저 귀찮아… 포기할래</button>
@@ -1224,6 +1273,22 @@
     return best;
   }
   var INSTANT_IDS = [["ramen","라면"],["rice","햇반"],["dumpling","냉동만두"],["udon","우동"],["chicken","닭가슴살"],["tteok","떡볶이"]];
+  var INSTANT_SUB = {
+    ramen:"신라면 멀티팩 · 대용량",
+    rice:"햇반 · 쿠팡 검색",
+    dumpling:"고향만두 냉동",
+    udon:"사누끼 우동면 5입",
+    chicken:"통살 닭가슴살",
+    tteok:"국대떡볶이 밀떡"
+  };
+  var INSTANT_ICON = {
+    ramen:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z" fill="#F2A03D" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.6 14.6c1.2-1.4 2.4-1.4 3.6 0s2.4 1.4 3.6 0 2.4-1.4 3.6 0" fill="none" stroke="#FFFDF7" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="17" r="1.6" fill="#FFFDF7" stroke="#E4572E" stroke-width="1"/><path d="M8 9c-.8-.8-.8-1.8 0-2.6M12 9c-.8-.8-.8-2 0-3M16 9c-.8-.8-.8-1.8 0-2.6" fill="none" stroke="#7FB069" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 21.3h5" fill="none" stroke="#2A2830" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    rice:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 12c0-3.8 2.9-6.8 6.8-6.8s6.8 3 6.8 6.8z" fill="#FFFDF7" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 12h16a8 8 0 0 1-16 0z" fill="#7FC8BC" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="8.8" r=".7" fill="#D8CCB2"/><circle cx="13.5" cy="9.6" r=".7" fill="#D8CCB2"/><circle cx="12" cy="7" r=".7" fill="#D8CCB2"/><path d="M9.5 21.3h5" fill="none" stroke="#2A2830" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    dumpling:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 14.8c0-5 3.9-9 8.5-9s8.5 4 8.5 9v2.4c0 1.2-1 2.1-2.1 2.1H5.6c-1.2 0-2.1-.9-2.1-2.1z" fill="#FFF0D2" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 9.2c-.7 1.6-.9 3.2-.7 5M10.2 7.2c-.4 1.7-.4 3.6 0 5.5M13.8 7.2c.4 1.7.4 3.6 0 5.5M17 9.2c.7 1.6.9 3.2.7 5" fill="none" stroke="#C98A3C" stroke-width="1.4" stroke-linecap="round"/><path d="M5 17.6h14" fill="none" stroke="#C98A3C" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg>',
+    udon:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z" fill="#7FC8BC" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.4 14.4c1.4-1.5 2.8-1.5 4.2 0s2.8 1.5 4.2 0 2.6-1.3 3.6-.3" fill="none" stroke="#FFFDF7" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.2" cy="17.2" r="1.6" fill="#FFFDF7" stroke="#E4572E" stroke-width="1.1"/><path d="M8 9c-.8-.8-.8-1.8 0-2.6M12 9c-.8-.8-.8-2 0-3M16 9c-.8-.8-.8-1.8 0-2.6" fill="none" stroke="#7FB069" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 21.3h5" fill="none" stroke="#2A2830" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    chicken:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 13.4c0-4.2 3.2-7.4 7.8-7.4 4.2 0 7 2.8 7 6.5 0 4.3-3.4 7.3-8 7.3-4.1 0-6.8-2.3-6.8-6.4z" fill="#FBD5C0" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 12.2l4.4 4.8M12 10.8l4.2 4.6" fill="none" stroke="#E08C6A" stroke-width="1.5" stroke-linecap="round"/><path d="M16.2 5.4c1.5-.4 2.7.1 3.4 1.5-1.5.5-2.7 0-3.4-1.5z" fill="#7FB069" stroke="#2A2830" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+    tteok:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.2" y="7.4" width="3" height="7" rx="1.5" fill="#FFFDF7" stroke="#2A2830" stroke-width="1.4" transform="rotate(-12 9.7 10.9)"/><rect x="13" y="7" width="3" height="7" rx="1.5" fill="#FFFDF7" stroke="#2A2830" stroke-width="1.4" transform="rotate(14 14.5 10.5)"/><path d="M3.5 12.2h17a8.5 8.5 0 0 1-17 0z" fill="#FFFDF7" stroke="#2A2830" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.2 12.2c1.2-1.6 2.4-1.6 3.6 0s2.4 1.6 3.2 0 2.4-1.6 3.6 0 2.4 1.6 3.2 0" fill="none" stroke="#E4572E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 21.3h5" fill="none" stroke="#2A2830" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
   var DEFEAT_TEXT = "오늘 냉파 퀘스트 하트 0개로 패배함 ㅋㅋ (recipe.html)";
   var hearts = 3, selectedStep = 0, clearMode = false, stepEls = [], lastFocused = null;
   function heartStr(n){
@@ -1244,8 +1309,10 @@
       box.classList.remove("beat"); void box.offsetWidth; box.classList.add("beat");
     }
   }
+  /* v9.1: 조리 시작(▶ START)은 하트 3/3 유지 · '귀찮아' 누를 때만 -1 (3→2→1→0)
+     탈출 버튼은 모달이 열려 있으면(하트 3/3 포함) 항상 접근 가능 · 하트 0이면 GAME OVER 다시 열기 */
   function updateEscape(){
-    var show = !!current && !$("modal").hidden && hearts <= 2;
+    var show = !!current && !$("modal").hidden;
     $("escapeBar").hidden = !show;
   }
   function buildInstant(){
@@ -1260,10 +1327,12 @@
       a.target = "_blank";
       a.rel = "sponsored nofollow noopener";
       a.dataset.id = id;
-      a.appendChild(el("span", "em", ing.em || "🛒"));
+      var ic = el("span", "ic");
+      ic.innerHTML = INSTANT_ICON[id] || "";
+      a.appendChild(ic);
       var tx = el("span", "tx");
       tx.appendChild(el("b", null, label));
-      tx.appendChild(el("small", null, ing.un || ing.nm));
+      tx.appendChild(el("small", null, INSTANT_SUB[id] || ing.un || ing.nm));
       a.appendChild(tx);
       a.appendChild(el("span", "go", "GO"));
       grid.appendChild(a);
@@ -1279,21 +1348,39 @@
     updateEscape();
     closePops();
   }
-  function startCooking(){
-    if (hearts === 3){
-      hearts = 2;
-      renderHearts(true);
-      updateEscape();
-    }
-  }
   function loseHeart(){
     if (hearts > 0) hearts--;
     renderHearts(true);
     updateEscape();
     return hearts;
   }
+  function renderInstantKicker(){
+    var box = $("popInsKicker");
+    if (!box) return;
+    box.textContent = "";
+    for (var i = 0; i < 3; i++){
+      box.appendChild(el("span", "hrt" + (i < hearts ? "" : " off"), i < hearts ? "♥" : "♡"));
+    }
+    var last = hearts <= 1;
+    box.appendChild(el("span", "kt", last ? "· 마지막 하트 1개!" : "· " + hearts + "/3 남음"));
+    box.dataset.state = heartStr(hearts);
+    box.setAttribute("aria-label", "하트 3개 중 " + hearts + "개 남음" + (last ? " · 마지막 하트 1개!" : ""));
+  }
+  function applyInstantMode(){
+    var last = hearts <= 1;
+    var pop = $("popInstant");
+    var card = pop.querySelector(".pop-card");
+    if (card) card.classList.toggle("last", last);
+    pop.dataset.state = last ? "last" : "first";
+    $("popInsTitle").textContent = last ? "배달 2만원 진짜 쓸래요?" : "잠깐! 배달 대신 쟁여둘 비상식량?";
+    $("popInsSub").textContent = "집에 쟁여두면 귀찮은 날 3분 컷";
+    $("popGiveUp").textContent = last ? "진짜 포기 → 배달 보기" : "이것마저 귀찮아… 포기할래";
+    $("popInsClose").setAttribute("aria-label", last ? "닫고 마지막 하트 지키기" : "닫고 계속 요리하기");
+    renderInstantKicker();
+  }
   function openInstant(){
     buildInstant();
+    applyInstantMode();
     $("popInstant").hidden = false;
     var card = $("popInstant").querySelector(".pop-card");
     if (card) card.scrollTop = 0;
@@ -1302,6 +1389,7 @@
     $("popInstant").hidden = true;
     $("goHearts").textContent = "♡♡♡";
     $("popGameover").hidden = false;
+    updateEscape();
     var rb = $("goRetry");
     if (rb && rb.focus){ try{ rb.focus({ preventScroll: true }); }catch(e){} }
   }
@@ -1321,7 +1409,11 @@
     var last = current ? current.steps.length - 1 : 0;
     $("lcdPrev").disabled = selectedStep <= 0 && !clearMode;
     $("lcdNext").disabled = selectedStep >= last && !clearMode;
-    $("lcdClear").classList.toggle("on", clearMode);
+    var cb = $("lcdClear");
+    cb.classList.toggle("on", clearMode);
+    cb.setAttribute("aria-pressed", clearMode ? "true" : "false");
+    cb.setAttribute("aria-label", clearMode ? "완성 화면 닫고 " + (selectedStep + 1) + "단계로 돌아가기" : "완성! CLEAR 단계 보기");
+    $("lcdClearTxt").textContent = clearMode ? ("↺ " + (selectedStep + 1) + "단계로") : "완성! CLEAR";
   }
   function selectStep(i){
     if (!current) return;
@@ -1762,7 +1854,6 @@
     }
     timer.endAt = Date.now() + timer.left * 1000;
     timer.running = true;
-    startCooking();
     $("timerBtn").textContent = "❚❚ PAUSE";
     timer.id = setInterval(tick, 200);
   }
@@ -2021,7 +2112,6 @@
     if (mc && mc.focus){ try{ mc.focus({ preventScroll: true }); }catch(e){} }
     var sheet = document.querySelector(".sheet");
     if (sheet) sheet.scrollTop = 0;
-    if (opts && opts.cookStart) startCooking();
     updateEscape();
   }
 
@@ -2173,19 +2263,24 @@
     if (!current) return;
     if (clearMode) selectStep(selectedStep); else showClearScene();
   });
+  /* v9.1: '귀찮아, 그냥 시키기' 누를 때만 하트 -1 (3→2→1→0) */
   $("escapeBtn").addEventListener("click", function(){
     if (!current) return;
-    loseHeart();
-    if (hearts === 1) openInstant();
-    else if (hearts === 0) openGameover();
+    var left = loseHeart();
+    if (left <= 0){ openGameover(); return; }
+    openInstant();
   });
   $("popInsClose").addEventListener("click", function(){ $("popInstant").hidden = true; });
   $("popInsBack").addEventListener("click", function(){ $("popInstant").hidden = true; });
   $("popGiveUp").addEventListener("click", function(){
-    if (hearts > 0) hearts--;
-    renderHearts(true);
-    updateEscape();
-    openGameover();
+    if (!current) return;
+    var left = loseHeart();
+    if (left <= 0){ openGameover(); return; }
+    applyInstantMode();
+    var card = $("popInstant").querySelector(".pop-card");
+    if (card) card.scrollTop = 0;
+    var gb = $("popGiveUp");
+    if (gb && gb.focus){ try{ gb.focus({ preventScroll: true }); }catch(e){} }
   });
   $("popGoClose").addEventListener("click", function(){ $("popGameover").hidden = true; });
   $("popGoBack").addEventListener("click", function(){ $("popGameover").hidden = true; });
