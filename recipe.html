@@ -115,7 +115,12 @@
     cursor:pointer; user-select:none;
     transition:transform .06s ease, box-shadow .06s ease, background .1s ease;
   }
-  .slot .em{font-size:21px; line-height:1.05; pointer-events:none}
+  .slot .em{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:24px; height:22px;
+    font-size:21px; line-height:1.05; pointer-events:none;
+  }
+  .slot .em svg{width:22px; height:22px; display:block}
   .slot .nm{font-size:11.5px; font-weight:800; letter-spacing:-.5px; white-space:nowrap; pointer-events:none}
   .slot:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
   .slot[aria-pressed="true"]{
@@ -126,6 +131,13 @@
     content:"✓"; position:absolute; top:1px; right:4px;
     font-family:var(--mono); font-size:10px; font-weight:900; color:var(--ink);
   }
+  .more-ing{
+    display:block; width:100%; margin-top:7px; padding:7px 8px;
+    background:var(--paper); border:2px dashed var(--line); border-radius:10px;
+    font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.2px;
+    color:var(--ink); cursor:pointer;
+  }
+  .more-ing:active{transform:translateY(2px)}
 
   /* ── filter tabs ── */
   .tabs{display:flex; gap:4px; flex-wrap:nowrap; margin:11px 0 8px}
@@ -142,6 +154,18 @@
   }
   .tab:first-child{padding-left:9px; padding-right:9px}
   .tab:last-child{padding-left:9px; padding-right:9px}
+
+  /* ── filter hint (다른 필터에 바로 가능한 레시피가 있을 때) ── */
+  .hint{
+    display:block; width:100%; margin:0 0 9px; padding:7px 8px;
+    background:#FFF7DC; border:2px solid var(--line); border-radius:11px;
+    box-shadow:0 3px 0 var(--line);
+    font-family:var(--sans); font-size:11px; font-weight:900; letter-spacing:-.4px;
+    color:var(--ink); text-align:left; cursor:pointer; word-break:keep-all; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis;
+  }
+  .hint:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .hint b{color:#B23A1C}
 
   /* ── START / result ── */
   .start{
@@ -181,6 +205,8 @@
     box-shadow:2px 2px 0 var(--line);
     font-size:11.5px; font-weight:900; letter-spacing:-.3px;
   }
+  .combo .ico{display:inline-block; vertical-align:-2px; line-height:1}
+  .combo .ico svg{width:14px; height:14px; display:block}
   .spot-lock{
     margin-top:8px; padding:6px 8px; border-radius:8px;
     background:#FFF2EC; border:2px solid var(--coral);
@@ -394,6 +420,15 @@
   .buy-sub{font-size:11px; font-weight:700; color:#4A2C22; text-align:center; line-height:1.35; letter-spacing:-.2px}
   .aff{margin:7px 0 0; font-size:10px; line-height:1.45; color:var(--soft); text-align:center}
   .m-foot{display:flex; gap:6px; margin-top:10px}
+  .yt{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-top:10px; padding:9px 10px; text-decoration:none; text-align:center;
+    background:var(--paper); border:2px solid var(--line); border-radius:11px;
+    font-size:12.5px; font-weight:900; letter-spacing:-.3px; color:var(--ink);
+    box-shadow:0 3px 0 var(--line);
+  }
+  .yt:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .yt small{font-family:var(--mono); font-size:9.5px; font-weight:800; color:var(--soft); letter-spacing:.2px}
   .share{
     flex:1; background:var(--card); border:2px solid var(--line); border-radius:10px;
     padding:8px 10px; font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 0 var(--line);
@@ -436,6 +471,7 @@
     <section aria-label="냉장고 재료">
       <div class="sec-head"><span>냉장고 재료 · 탭해서 장착</span><button type="button" class="mini" id="clearPick" hidden>비우기</button></div>
       <div class="slots" id="slots"></div>
+      <button type="button" class="more-ing" id="moreIngBtn" aria-expanded="false" aria-controls="slots"></button>
     </section>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="조리 도구 필터">
@@ -445,6 +481,8 @@
       <button type="button" class="tab" role="tab" data-m="air" aria-selected="false">에어프라이어</button>
       <button type="button" class="tab" role="tab" data-m="pan" aria-selected="false">원팬</button>
     </nav>
+
+    <button type="button" class="hint" id="filterHint" hidden></button>
 
     <button type="button" class="start" id="startBtn" aria-label="START, 고른 재료로 레시피 찾기">▶ START</button>
 
@@ -520,6 +558,8 @@
     <div class="tip" id="mTip"></div>
     <div class="tools-line" id="mTools" hidden></div>
 
+    <a class="yt" id="ytBtn" target="_blank" rel="noopener noreferrer">▶ 유튜브 인기 영상 보기 <small>조회수순</small></a>
+
     <a class="buy" id="buyBtn" target="_blank" rel="noopener nofollow sponsored">
       <span class="buy-main">🛒 쿠팡에서 획득</span>
       <span class="buy-sub" id="buySub"></span>
@@ -537,14 +577,14 @@
 <script>
 (function(){
   "use strict";
-  var DATA = {"meta": {"title": "FRIDGE QUEST · 냉장고 파먹기 10초 레시피", "built": "2026-12-19", "version": 1}, "store_url": "https://influencers.coupang.com/s/daisso", "ingredients": [{"id": "egg", "em": "🥚", "nm": "계란"}, {"id": "kimchi", "em": "🥬", "nm": "김치"}, {"id": "tuna", "em": "🐟", "nm": "참치캔"}, {"id": "spam", "em": "🥫", "nm": "스팸"}, {"id": "ramen", "em": "🍜", "nm": "라면", "u": "https://link.coupang.com/a/jot4N9pxBI", "un": "신라면 120g 40개 (개당 746원)"}, {"id": "tofu", "em": "⬜", "nm": "두부"}, {"id": "bread", "em": "🍞", "nm": "식빵"}, {"id": "rice", "em": "🍚", "nm": "밥"}, {"id": "onion", "em": "🧅", "nm": "양파"}, {"id": "greenon", "em": "🌿", "nm": "대파"}, {"id": "garlic", "em": "🧄", "nm": "마늘"}, {"id": "milk", "em": "🥛", "nm": "우유"}, {"id": "cheese", "em": "🧀", "nm": "치즈"}, {"id": "potato", "em": "🥔", "nm": "감자"}, {"id": "butter", "em": "🧈", "nm": "버터"}, {"id": "pork", "em": "🥓", "nm": "삼겹살"}, {"id": "chicken", "em": "🍗", "nm": "닭가슴살", "u": "https://link.coupang.com/a/jbdXuNG3wG", "un": "한끼통살 통살 소스 닭가슴살 14종 세트"}, {"id": "fishcake", "em": "🍢", "nm": "어묵"}, {"id": "tteok", "em": "🍡", "nm": "떡"}, {"id": "dumpling", "em": "🥟", "nm": "만두"}, {"id": "beansprout", "em": "🌱", "nm": "콩나물"}, {"id": "ham", "em": "🌭", "nm": "햄"}, {"id": "sauce", "em": "🫙", "nm": "고추장"}], "tools": {"pan": {"nm": "테팔 인덕션 프라이팬 20cm", "u": "https://link.coupang.com/a/joKVDuDxL2", "price": "26,900원"}, "airfryer": {"nm": "라쿠진 에어프라이어 3L", "u": "https://link.coupang.com/a/jyDDMrVlrE", "price": "51,900원"}, "microwave": {"nm": "LG전자 23L 전자레인지", "u": "https://link.coupang.com/a/jyDEZt1uJo", "price": "209,900원"}, "steamer": {"nm": "Bear 7구 계란찜기", "u": "https://link.coupang.com/a/jyDzgnyaTk", "price": "28,200원"}, "kimchitong": {"nm": "락앤락 숨쉬는 김치통 6L", "u": "https://link.coupang.com/a/jyDwQfIxNY", "price": "29,500원"}, "container": {"nm": "락앤락 비스프리 밀폐용기 4개", "u": "https://link.coupang.com/a/jqEVcfhYgS", "price": "21,100원"}, "grill": {"nm": "도무스 낭만 전기그릴", "u": "https://link.coupang.com/a/jyD4HY53sq", "price": "18,920원"}, "toaster": {"nm": "테팔 토스터 비보 TT3408KR", "u": "https://link.coupang.com/a/jyDFF3m00O", "price": "27,530원"}, "pot": {"nm": "필립스 무선 전기포트", "u": "https://link.coupang.com/a/jyDFjD4G28", "price": "38,710원"}}, "recipes": [{"id": "kimchi-fried-rice", "name": "김치계란볶음밥", "tag": "냉장고 정리 끝판왕", "time": 7, "lv": 2, "methods": ["pan"], "need": ["rice", "kimchi", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "중불 볶기 3분", "sec": 180}, "steps": ["김치와 대파를 잘게 썰고, 팬에 기름을 둘러 1분 볶아요.", "김치 국물 2숟가락과 밥을 넣어 고루 섞어요.", "가운데를 비우고 계란을 풀어 스크램블처럼 볶아요.", "간장 반 숟가락으로 간을 맞추고 불을 꺼요."], "tip": "김치 국물 2숟가락이 간의 8할, 소금은 마지막에.", "clear": "🔥 지금 불 끄세요!"}, {"id": "micro-egg-ggim", "name": "전자레인지 계란찜", "tag": "설거지 1개", "time": 5, "lv": 1, "methods": ["5", "micro"], "need": ["egg", "greenon"], "tools": ["microwave", "steamer"], "timer": {"label": "전자레인지 3분", "sec": 180}, "steps": ["볼에 계란 2개, 물 4숟가락, 소금 한 꼬집을 넣고 잘 풀어요.", "전자레인지용 용기에 옮기고 랩을 씌워 구멍을 뚫어요.", "3분 돌리고 대파를 뿌려요.", "참기름 한 방울 떨어뜨리면 끝."], "tip": "물은 계란 1개당 2숟가락. 넘치면 전자레인지 청소하게 돼요.", "clear": "🍳 전자레인지 문 열고 꺼내세요!"}, {"id": "tuna-mayo-rice", "name": "참치마요덮밥", "tag": "월급 전날 필수", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["tuna", "rice", "egg"], "tools": ["pan"], "timer": {"label": "계란 프라이 2분", "sec": 120}, "steps": ["참치캔 기름을 꽉 짜고 마요네즈 2숟가락, 간장 1숟가락에 비벼요.", "밥 위에 참치마요를 올려요.", "계란 프라이를 얹고 대파를 뿌려요."], "tip": "참치 기름을 짜야 밥이 처지지 않아요.", "clear": "🍳 계란 노른자 터뜨리고 비비세요!"}, {"id": "spam-egg-fry", "name": "스팸계란프라이", "tag": "야식 국룰", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["spam", "egg"], "tools": ["pan"], "timer": {"label": "약불 굽기 3분", "sec": 180}, "steps": ["스팸을 한입 크기로 썰어 팬에 약불로 올려요.", "가장자리가 노릇해지면 계란을 옆에 깨 넣어요.", "계란 흰자가 익으면 밥 위에 올리거나 그대로 먹어요."], "tip": "스팸은 마른 팬에 구워야 겉이 바삭해요.", "clear": "🔥 지금 불 끄세요!"}, {"id": "budae-jjigae-1in", "name": "1인 부대찌개", "tag": "배달비 2만원 방어", "time": 15, "lv": 2, "methods": ["pan"], "need": ["spam", "kimchi", "ramen", "tofu", "greenon"], "tools": ["pan", "kimchitong"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["냄비에 김치, 스팸, 두부, 대파를 먹기 좋게 썰어 넣어요.", "고춧가루 1숟가락, 간장 1숟가락, 물 500ml를 부어요.", "센 불에서 끓어오르면 라면 사리를 넣고 4분 끓여요.", "라면이 풀리면 계란을 넣고 1분 더."], "tip": "라면 사리는 반으로 쪼개야 국물이 안 불어요.", "clear": "🔥 라면 불어요, 지금 드세요!"}, {"id": "kimchi-tuna-jjigae", "name": "참치김치찌개", "tag": "밥도둑 국룰", "time": 12, "lv": 2, "methods": ["pan"], "need": ["kimchi", "tuna", "tofu", "greenon"], "tools": ["pan", "kimchitong"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["냄비에 김치와 참치 기름을 넣고 2분 볶아요.", "물 400ml를 붓고 두부와 대파를 넣어요.", "센 불로 끓여오르면 중불로 줄여 5분 끓여요.", "간장 한 숟가락으로 간을 맞춰요."], "tip": "김치가 시면 설탕 반 숟가락이 산미를 잡아줘요.", "clear": "🍚 밥 한 공기 가져오세요!"}, {"id": "tofu-egg-rice-bowl", "name": "두부계란덮밥", "tag": "부드러운 한 그릇", "time": 8, "lv": 2, "methods": ["pan"], "need": ["tofu", "egg", "onion", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 3분", "sec": 180}, "steps": ["두부와 양파를 한입 크기로 썰어요.", "팬에 간장 1숟가락, 설탕 반 숟가락, 물 100ml를 끓여요.", "두부와 양파를 넣고 2분 끓인 뒤 계란을 풀어 넣어요.", "계란이 반쯤 익으면 밥 위에 올려요."], "tip": "계란은 마지막에 넣고 젓지 않아야 부드러워요.", "clear": "🍚 뜨거울 때 비비세요!"}, {"id": "egg-ramen", "name": "대파계란라면", "tag": "자취생 생존기", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 500ml를 끓여 라면과 스프를 넣어요.", "2분 뒤 계란을 터뜨리고 대파를 넣어요.", "면이 살짝 남았을 때 불을 꺼요."], "tip": "계란은 완전히 풀지 말고 반숙으로 두면 국물이 진해요.", "clear": "🔥 면 불어요, 바로 드세요!"}, {"id": "cheese-ramen", "name": "치즈라면", "tag": "국물이 부드러워져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "cheese", "egg"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 450ml에 라면을 끓여요.", "불을 끄고 체다 슬라이스 치즈를 올려 녹여요.", "계란을 반숙으로 풀어 넣고 먹어요."], "tip": "치즈가 짜니까 스프는 3분의 2만 넣어요.", "clear": "🔥 치즈는 꼭 불 끄고 녹이세요!"}, {"id": "tteokbokki", "name": "고추장 떡볶이", "tag": "배달비 2만원 방어", "time": 10, "lv": 2, "methods": ["pan"], "need": ["tteok", "fishcake", "greenon", "sauce"], "tools": ["pan", "pot"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 400ml에 고추장 2숟가락, 설탕 1숟가락, 간장 1숟가락을 풀어요.", "떡과 어묵을 넣고 센 불로 끓여요.", "끓어오르면 중불로 줄여 5분 끓여요.", "대파를 넣고 국물이 걸쭉해지면 꺼요."], "tip": "떡이 냉동이면 물에 10분 담가 두고 넣어야 속까지 부드러워요.", "clear": "🔥 국물이 졸았어요, 불 끄세요!"}, {"id": "fishcake-soup", "name": "어묵 대파탕", "tag": "출출할 때 5분", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["fishcake", "greenon", "garlic"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 500ml에 마늘을 얇게 썰어 넣고 끓여요.", "어묵을 먹기 좋게 썰어 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집, 대파를 넣어요."], "tip": "어묵을 먼저 데치면 비린내가 빠져요.", "clear": "🍢 후후 불며 드세요!"}, {"id": "dumpling-egg-soup", "name": "만두계란탕", "tag": "해장 한 그릇", "time": 8, "lv": 1, "methods": ["pan"], "need": ["dumpling", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 500ml에 만두를 넣고 4분 끓여요.", "계란을 풀어 넣고 대파를 넣어요.", "간장 반 숟가락으로 간을 맞춰요."], "tip": "만두가 떠오르면 다 익은 거예요.", "clear": "🥟 뜨거워요, 천천히!"}, {"id": "airfried-dumplings", "name": "에어프라이어 군만두", "tag": "설거지 1개", "time": 10, "lv": 1, "methods": ["air"], "need": ["dumpling"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 8분", "sec": 480}, "steps": ["만두에 식용유를 살짝 발라요.", "에어프라이어 180도로 8분 돌려요.", "중간에 한 번 뒤집어요."], "tip": "만두를 겹치지 않게 펴 놓아야 윗면까지 바삭해요.", "clear": "🥟 바삭한 소리부터 확인!"}, {"id": "airfried-pork", "name": "에어프라이어 삼겹살", "tag": "기름 튀김 없는 고기", "time": 20, "lv": 1, "methods": ["air"], "need": ["pork", "garlic"], "tools": ["airfryer", "grill"], "timer": {"label": "에어프라이어 15분", "sec": 900}, "steps": ["삼겹살에 소금과 마늘을 올려요.", "에어프라이어 180도로 10분 돌려요.", "뒤집고 마늘을 넣어 5분 더 돌려요."], "tip": "고기가 기름 빠지는 구멍을 막지 않게 놓아야 기름이 안 고여요.", "clear": "🥓 앞뒤로 한 번만 뒤집었죠!"}, {"id": "butter-potato", "name": "버터감자구이", "tag": "버터+감자는 반칙", "time": 15, "lv": 1, "methods": ["air", "pan"], "need": ["potato", "butter"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 12분", "sec": 720}, "steps": ["감자를 깨끗이 씻어 한입 크기로 썰어요.", "버터를 녹여 감자에 고루 발라요.", "소금 한 꼬집 뿌리고 에어프라이어 180도로 12분 돌려요."], "tip": "감자를 물에 5분 담갔다가 물기를 빼면 더 바삭해요.", "clear": "🥔 버터 향 나면 꺼내세요!"}, {"id": "micro-potato-salad", "name": "전자레인지 감자샐러드", "tag": "포테이토의 정석", "time": 10, "lv": 2, "methods": ["micro"], "need": ["potato", "egg", "onion"], "tools": ["microwave"], "timer": {"label": "전자레인지 6분", "sec": 360}, "steps": ["감자를 썰어 전자레인지용 그릇에 담고 랩을 씌워 6분 돌려요.", "계란은 그릇에 깨서 1분 돌려요.", "감자가 익으면 으깨고 계란과 양파를 잘게 썰어 섞어요.", "마요네즈 1숟가락, 소금 한 꼬집으로 간해요."], "tip": "감자를 뜨거울 때 으깨면 매끈해져요.", "clear": "🥔 한 김 식혀서 드세요!"}, {"id": "beansprout-soup-rice", "name": "콩나물국밥", "tag": "해장 한 그릇", "time": 10, "lv": 2, "methods": ["pan"], "need": ["beansprout", "rice", "greenon", "garlic"], "tools": ["pan"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["물 600ml에 마늘과 콩나물을 넣고 5분 끓여요.", "간장 1숟가락, 소금으로 간을 맞춰요.", "밥을 넣고 1분 더 끓여요.", "대파를 넣고 불을 꺼요."], "tip": "콩나물 비린내가 나면 뚜껑을 덮지 말고 끓여요.", "clear": "🍚 아침 속이 편해져요!"}, {"id": "beansprout-muchim", "name": "콩나물무침", "tag": "반찬 뚝딱", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["beansprout", "garlic", "greenon"], "tools": ["pan"], "timer": {"label": "데치기 3분", "sec": 180}, "steps": ["끓는 물에 콩나물을 3분 데쳐요.", "찬물에 헹궈 물기를 빼요.", "마늘, 간장 1숟가락, 참기름, 대파를 넣고 무쳐요."], "tip": "데친 뒤 바로 찬물에 헹궈야 아삭함이 남아요.", "clear": "🌱 무쳐서 냉장고에 넣어두세요!"}, {"id": "tofu-buchim", "name": "두부부침", "tag": "반찬 기본템", "time": 7, "lv": 1, "methods": ["pan"], "need": ["tofu"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 4분", "sec": 240}, "steps": ["두부를 1cm 두께로 썰어 키친타월로 물기를 빼요.", "소금을 살짝 뿌려요.", "달군 팬에 기름을 두르고 앞뒤로 노릇하게 구워요."], "tip": "물기를 빼야 팬에서 튀지 않고 겉이 바삭해요.", "clear": "🔥 노릇해졌으면 꺼내세요!"}, {"id": "onion-egg-soup", "name": "양파계란국", "tag": "맑은 국물 한 숟갈", "time": 7, "lv": 1, "methods": ["pan"], "need": ["onion", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["양파를 채 썰어 물 500ml에 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집으로 간해요.", "계란을 풀어 넣고 대파를 뿌려요."], "tip": "계란을 넣고 젓지 말고 10초 기다리면 국물이 맑아요.", "clear": "🥚 계란 익으면 불 끄세요!"}, {"id": "potato-jeon", "name": "감자채전", "tag": "감자 하나로 부침개", "time": 10, "lv": 2, "methods": ["pan"], "need": ["potato", "onion"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 5분", "sec": 300}, "steps": ["감자와 양파를 채 썰어요.", "부침가루 3숟가락, 물 4숟가락으로 반죽해요.", "팬에 기름을 넉넉히 두르고 앞뒤로 노릇하게 부쳐요."], "tip": "감자를 썬 뒤 물에 헹구지 않고 바로 반죽해야 바삭해요.", "clear": "🥔 뒤집기 성공!"}, {"id": "french-toast", "name": "우유 프렌치토스트", "tag": "냉장고 털이 아침", "time": 7, "lv": 2, "methods": ["pan"], "need": ["bread", "milk", "egg", "butter"], "tools": ["pan", "toaster"], "timer": {"label": "앞뒤 굽기 4분", "sec": 240}, "steps": ["달걀 1개, 우유 100ml, 설탕 1숟가락을 섞어요.", "식빵을 적셔요.", "버터 두른 팬에 앞뒤로 노릇하게 구워요."], "tip": "식빵을 10초만 적셔야 가운데가 안 질어요.", "clear": "🍞 시럽은 선택!"}, {"id": "airfryer-cheese-toast", "name": "에어프라이어 치즈토스트", "tag": "10분 브런치", "time": 8, "lv": 1, "methods": ["air"], "need": ["bread", "cheese", "butter"], "tools": ["airfryer", "toaster"], "timer": {"label": "에어프라이어 5분", "sec": 300}, "steps": ["식빵 두 장 사이에 치즈를 넣어요.", "겉면에 녹인 버터를 발라요.", "에어프라이어 180도로 5분 돌려요."], "tip": "치즈가 흘러내리지 않게 식빵 가장자리를 눌러 주세요.", "clear": "🧀 치즈 늘어나는 소리 확인!"}, {"id": "bread-pizza", "name": "식빵 피자", "tag": "남은 재료 다 올려", "time": 8, "lv": 1, "methods": ["air", "micro"], "need": ["bread", "cheese", "spam", "onion"], "tools": ["airfryer", "microwave"], "timer": {"label": "에어프라이어 5분", "sec": 300}, "steps": ["식빵에 케첩을 얇게 펴요.", "스팸과 양파를 잘게 썰어 올리고 치즈를 덮어요.", "에어프라이어 180도로 5분 돌려요."], "tip": "토핑을 너무 많이 올리면 빵 가운데가 처져요.", "clear": "🍕 치즈가 노릇해지면 꺼내세요!"}, {"id": "chicken-fried-rice", "name": "닭가슴살 볶음밥", "tag": "단백질 챙긴 한 끼", "time": 10, "lv": 2, "methods": ["pan"], "need": ["chicken", "rice", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "볶기 4분", "sec": 240}, "steps": ["닭가슴살과 대파를 작게 썰어요.", "팬에 닭가슴살을 넣고 2분 볶아요.", "밥과 계란을 넣고 고루 볶아요.", "굴소스나 간장 1숟가락으로 간해요."], "tip": "닭가슴살은 먹기 좋게 썰어야 속까지 빨리 익어요.", "clear": "🍗 단백질 충전 완료!"}, {"id": "chicken-butter-garlic", "name": "닭가슴살 버터구이", "tag": "밥 없이도 든든", "time": 10, "lv": 2, "methods": ["pan"], "need": ["chicken", "butter", "garlic"], "tools": ["pan"], "timer": {"label": "약불 굽기 6분", "sec": 360}, "steps": ["닭가슴살에 소금, 후추를 앞뒤로 뿌려요.", "버터와 편 마늘을 팬에 녹여요.", "닭가슴살을 넣고 약불에서 앞뒤 3분씩 구워요."], "tip": "센 불에 구우면 겉만 타고 속이 안 익어요. 약불로 천천히.", "clear": "🍗 속까지 익었는지 확인!"}, {"id": "tteok-guk-quick", "name": "간단 떡국", "tag": "설날 아닌 날에도", "time": 10, "lv": 1, "methods": ["pan"], "need": ["tteok", "egg", "greenon"], "tools": ["pan", "pot"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["물 500ml에 떡을 넣고 5분 끓여요.", "간장 1숟가락, 소금으로 간해요.", "계란 지단과 대파를 올려요."], "tip": "떡은 찬물에 헹궈 넣으면 덜 붙어요.", "clear": "🍡 떡이 떠오르면 완성!"}, {"id": "airfryer-tteok-butter", "name": "버터떡구이", "tag": "설거지 1개", "time": 8, "lv": 1, "methods": ["air"], "need": ["tteok", "butter"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 6분", "sec": 360}, "steps": ["떡을 한입 크기로 썰어요.", "녹인 버터를 떡에 고루 발라요.", "에어프라이어 180도로 6분 돌려요."], "tip": "떡이 부풀어 오르면 다 구운 거예요.", "clear": "🍡 떡이 부풀면 꺼내세요!"}, {"id": "tuna-ramen", "name": "참치라면", "tag": "국물이 진해져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "tuna", "egg"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["참치캔 기름을 빼고 냄비에 물 500ml와 함께 끓여요.", "끓어오르면 라면과 스프를 넣어요.", "2분 뒤 계란을 풀어 넣고 면이 살짝 남았을 때 꺼요."], "tip": "참치 기름을 넣으면 비린내가 나요. 기름은 빼고 살만 넣으세요.", "clear": "🔥 면 불어요, 바로 드세요!"}, {"id": "tuna-onion-salad", "name": "참치양파 샐러드", "tag": "삶기만 하면 끝", "time": 10, "lv": 1, "methods": ["pan"], "need": ["tuna", "onion", "egg"], "tools": ["pan", "container"], "timer": {"label": "계란 삶기 6분", "sec": 360}, "steps": ["냄비에 계란을 넣고 물을 잠길 만큼 부어 6분 삶아요.", "그동안 양파를 얇게 썰어 찬물에 5분 담가요.", "참치 기름을 짜고 삶은 계란과 양파를 섞어요.", "마요네즈 1숟가락, 후추 한 꼬집으로 간해요."], "tip": "양파를 찬물에 담그면 매운맛이 빠져요.", "clear": "🥗 삶은 계란 껍질 까고 섞으세요!"}]};
+  var DATA = {"meta": {"title": "FRIDGE QUEST · 냉장고 파먹기 10초 레시피", "built": "2026-12-20", "version": 3}, "store_url": "https://influencers.coupang.com/s/daisso", "ingredients": [{"id": "egg", "em": "🥚", "nm": "계란", "core": true}, {"id": "kimchi", "em": "🥬", "nm": "김치", "core": true}, {"id": "tuna", "em": "🐟", "nm": "참치캔", "core": true}, {"id": "spam", "em": "🥫", "nm": "스팸", "core": true}, {"id": "ramen", "em": "🍜", "nm": "라면", "u": "https://link.coupang.com/a/jot4N9pxBI", "un": "신라면 120g 40개 (개당 746원)", "core": true}, {"id": "tofu", "em": "🧊", "nm": "두부", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.5 8.5 8 4h12l-4.5 4.5z\" fill=\"#FFF7DC\" stroke=\"#2A2830\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M15.5 8.5 20 4v12l-4.5 4.5z\" fill=\"#EADFC8\" stroke=\"#2A2830\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><rect x=\"3.5\" y=\"8.5\" width=\"12\" height=\"11.5\" rx=\"1.2\" fill=\"#FFFDF7\" stroke=\"#2A2830\" stroke-width=\"1.8\"/><circle cx=\"7.3\" cy=\"13.2\" r=\"1\" fill=\"#2A2830\"/><circle cx=\"11.7\" cy=\"13.2\" r=\"1\" fill=\"#2A2830\"/><path d=\"M8 15.9c1.1 1 2.9 1 4 0\" fill=\"none\" stroke=\"#2A2830\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"5.9\" cy=\"14.9\" r=\".8\" fill=\"#FFB4A0\"/><circle cx=\"13.1\" cy=\"14.9\" r=\".8\" fill=\"#FFB4A0\"/><\/svg>", "core": true}, {"id": "bread", "em": "🍞", "nm": "식빵", "core": true}, {"id": "rice", "em": "🍚", "nm": "밥", "core": true}, {"id": "onion", "em": "🧅", "nm": "양파", "core": true}, {"id": "greenon", "em": "🌿", "nm": "대파", "core": true}, {"id": "garlic", "em": "🧄", "nm": "마늘", "core": true}, {"id": "milk", "em": "🥛", "nm": "우유", "core": true}, {"id": "cheese", "em": "🧀", "nm": "치즈", "core": true}, {"id": "potato", "em": "🥔", "nm": "감자", "core": true}, {"id": "butter", "em": "🧈", "nm": "버터", "core": true}, {"id": "pork", "em": "🥩", "nm": "삼겹살", "core": true}, {"id": "chicken", "em": "🍗", "nm": "닭가슴살", "u": "https://link.coupang.com/a/jbdXuNG3wG", "un": "한끼통살 통살 소스 닭가슴살 14종 세트", "core": true}, {"id": "fishcake", "em": "🍢", "nm": "어묵", "core": true}, {"id": "tteok", "em": "🍡", "nm": "떡", "core": true}, {"id": "dumpling", "em": "🥟", "nm": "만두", "core": true}, {"id": "beansprout", "em": "🌱", "nm": "콩나물", "core": false}, {"id": "ham", "em": "🍖", "nm": "햄", "core": false}, {"id": "sauce", "em": "🫙", "nm": "고추장", "core": false}, {"id": "bacon", "em": "🥓", "nm": "베이컨", "core": false}, {"id": "sausage", "em": "🌭", "nm": "소시지", "core": false}, {"id": "cabbage", "em": "🥦", "nm": "양배추", "core": false}, {"id": "zucchini", "em": "🥒", "nm": "애호박", "core": false}, {"id": "mushroom", "em": "🍄", "nm": "버섯", "core": false}, {"id": "carrot", "em": "🥕", "nm": "당근", "core": false}, {"id": "cucumber", "em": "🥒", "nm": "오이", "core": false}, {"id": "perilla", "em": "🍃", "nm": "깻잎", "core": false}, {"id": "cheongyang", "em": "🌶️", "nm": "청양고추", "core": false}, {"id": "tomato", "em": "🍅", "nm": "토마토", "core": false}, {"id": "corn", "em": "🌽", "nm": "콘옥수수", "core": false}, {"id": "pasta", "em": "🍝", "nm": "파스타면", "core": false}, {"id": "somyeon", "em": "🍲", "nm": "소면", "core": false}, {"id": "sprouts", "em": "🌱", "nm": "숙주", "core": false}, {"id": "oyster", "em": "🦪", "nm": "굴소스", "core": false}, {"id": "soy", "em": "🍶", "nm": "간장", "core": false}, {"id": "mayo", "em": "🧴", "nm": "마요네즈", "core": false}], "tools": {"pan": {"nm": "테팔 인덕션 프라이팬 20cm", "u": "https://link.coupang.com/a/joKVDuDxL2", "price": "26,900원"}, "airfryer": {"nm": "라쿠진 에어프라이어 3L", "u": "https://link.coupang.com/a/jyDDMrVlrE", "price": "51,900원"}, "microwave": {"nm": "LG전자 23L 전자레인지", "u": "https://link.coupang.com/a/jyDEZt1uJo", "price": "209,900원"}, "steamer": {"nm": "Bear 7구 계란찜기", "u": "https://link.coupang.com/a/jyDzgnyaTk", "price": "28,200원"}, "kimchitong": {"nm": "락앤락 숨쉬는 김치통 6L", "u": "https://link.coupang.com/a/jyDwQfIxNY", "price": "29,500원"}, "container": {"nm": "락앤락 비스프리 밀폐용기 4개", "u": "https://link.coupang.com/a/jqEVcfhYgS", "price": "21,100원"}, "grill": {"nm": "도무스 낭만 전기그릴", "u": "https://link.coupang.com/a/jyD4HY53sq", "price": "18,920원"}, "toaster": {"nm": "테팔 토스터 비보 TT3408KR", "u": "https://link.coupang.com/a/jyDFF3m00O", "price": "27,530원"}, "pot": {"nm": "필립스 무선 전기포트", "u": "https://link.coupang.com/a/jyDFjD4G28", "price": "38,710원"}}, "recipes": [{"id": "kimchi-fried-rice", "name": "김치계란볶음밥", "tag": "냉장고 정리 끝판왕", "time": 7, "lv": 2, "methods": ["pan"], "need": ["rice", "kimchi", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "중불 볶기 3분", "sec": 180}, "steps": ["김치와 대파를 잘게 썰고, 팬에 기름을 둘러 1분 볶아요.", "김치 국물 2숟가락과 밥을 넣어 고루 섞어요.", "가운데를 비우고 계란을 풀어 스크램블처럼 볶아요.", "간장 반 숟가락으로 간을 맞추고 불을 꺼요."], "tip": "김치 국물 2숟가락이 간의 8할, 소금은 마지막에.", "clear": "🔥 지금 불 끄세요!"}, {"id": "micro-egg-ggim", "name": "전자레인지 계란찜", "tag": "설거지 1개", "time": 5, "lv": 1, "methods": ["5", "micro"], "need": ["egg", "greenon"], "tools": ["microwave", "steamer"], "timer": {"label": "전자레인지 3분", "sec": 180}, "steps": ["볼에 계란 2개, 물 4숟가락, 소금 한 꼬집을 넣고 잘 풀어요.", "전자레인지용 용기에 옮기고 랩을 씌워 구멍을 뚫어요.", "3분 돌리고 대파를 뿌려요.", "참기름 한 방울 떨어뜨리면 끝."], "tip": "물은 계란 1개당 2숟가락. 넘치면 전자레인지 청소하게 돼요.", "clear": "🍳 전자레인지 문 열고 꺼내세요!"}, {"id": "tuna-mayo-rice", "name": "참치마요덮밥", "tag": "월급 전날 필수", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["tuna", "rice", "egg"], "tools": ["pan"], "timer": {"label": "계란 프라이 2분", "sec": 120}, "steps": ["참치캔 기름을 꽉 짜고 마요네즈 2숟가락, 간장 1숟가락에 비벼요.", "밥 위에 참치마요를 올려요.", "계란 프라이를 얹고 대파를 뿌려요."], "tip": "참치 기름을 짜야 밥이 처지지 않아요.", "clear": "🍳 계란 노른자 터뜨리고 비비세요!"}, {"id": "spam-egg-fry", "name": "스팸계란프라이", "tag": "야식 국룰", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["spam", "egg"], "tools": ["pan"], "timer": {"label": "약불 굽기 3분", "sec": 180}, "steps": ["스팸을 한입 크기로 썰어 팬에 약불로 올려요.", "가장자리가 노릇해지면 계란을 옆에 깨 넣어요.", "계란 흰자가 익으면 밥 위에 올리거나 그대로 먹어요."], "tip": "스팸은 마른 팬에 구워야 겉이 바삭해요.", "clear": "🔥 지금 불 끄세요!"}, {"id": "budae-jjigae-1in", "name": "1인 부대찌개", "tag": "배달비 2만원 방어", "time": 15, "lv": 2, "methods": ["pan"], "need": ["spam", "kimchi", "ramen", "tofu", "greenon"], "tools": ["pan", "kimchitong"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["냄비에 김치, 스팸, 두부, 대파를 먹기 좋게 썰어 넣어요.", "고춧가루 1숟가락, 간장 1숟가락, 물 500ml를 부어요.", "센 불에서 끓어오르면 라면 사리를 넣고 4분 끓여요.", "라면이 풀리면 계란을 넣고 1분 더."], "tip": "라면 사리는 반으로 쪼개야 국물이 안 불어요.", "clear": "🔥 라면 불어요, 지금 드세요!"}, {"id": "kimchi-tuna-jjigae", "name": "참치김치찌개", "tag": "밥도둑 국룰", "time": 12, "lv": 2, "methods": ["pan"], "need": ["kimchi", "tuna", "tofu", "greenon"], "tools": ["pan", "kimchitong"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["냄비에 김치와 참치 기름을 넣고 2분 볶아요.", "물 400ml를 붓고 두부와 대파를 넣어요.", "센 불로 끓여오르면 중불로 줄여 5분 끓여요.", "간장 한 숟가락으로 간을 맞춰요."], "tip": "김치가 시면 설탕 반 숟가락이 산미를 잡아줘요.", "clear": "🍚 밥 한 공기 가져오세요!"}, {"id": "tofu-egg-rice-bowl", "name": "두부계란덮밥", "tag": "부드러운 한 그릇", "time": 8, "lv": 2, "methods": ["pan"], "need": ["tofu", "egg", "onion", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 3분", "sec": 180}, "steps": ["두부와 양파를 한입 크기로 썰어요.", "팬에 간장 1숟가락, 설탕 반 숟가락, 물 100ml를 끓여요.", "두부와 양파를 넣고 2분 끓인 뒤 계란을 풀어 넣어요.", "계란이 반쯤 익으면 밥 위에 올려요."], "tip": "계란은 마지막에 넣고 젓지 않아야 부드러워요.", "clear": "🍚 뜨거울 때 비비세요!"}, {"id": "egg-ramen", "name": "대파계란라면", "tag": "자취생 생존기", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 500ml를 끓여 라면과 스프를 넣어요.", "2분 뒤 계란을 터뜨리고 대파를 넣어요.", "면이 살짝 남았을 때 불을 꺼요."], "tip": "계란은 완전히 풀지 말고 반숙으로 두면 국물이 진해요.", "clear": "🔥 면 불어요, 바로 드세요!"}, {"id": "cheese-ramen", "name": "치즈라면", "tag": "국물이 부드러워져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "cheese", "egg"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 450ml에 라면을 끓여요.", "불을 끄고 체다 슬라이스 치즈를 올려 녹여요.", "계란을 반숙으로 풀어 넣고 먹어요."], "tip": "치즈가 짜니까 스프는 3분의 2만 넣어요.", "clear": "🔥 치즈는 꼭 불 끄고 녹이세요!"}, {"id": "tteokbokki", "name": "고추장 떡볶이", "tag": "배달비 2만원 방어", "time": 10, "lv": 2, "methods": ["pan"], "need": ["tteok", "fishcake", "greenon", "sauce"], "tools": ["pan", "pot"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 400ml에 고추장 2숟가락, 설탕 1숟가락, 간장 1숟가락을 풀어요.", "떡과 어묵을 넣고 센 불로 끓여요.", "끓어오르면 중불로 줄여 5분 끓여요.", "대파를 넣고 국물이 걸쭉해지면 꺼요."], "tip": "떡이 냉동이면 물에 10분 담가 두고 넣어야 속까지 부드러워요.", "clear": "🔥 국물이 졸았어요, 불 끄세요!"}, {"id": "fishcake-soup", "name": "어묵 대파탕", "tag": "출출할 때 5분", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["fishcake", "greenon", "garlic"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 500ml에 마늘을 얇게 썰어 넣고 끓여요.", "어묵을 먹기 좋게 썰어 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집, 대파를 넣어요."], "tip": "어묵을 먼저 데치면 비린내가 빠져요.", "clear": "🍢 후후 불며 드세요!"}, {"id": "dumpling-egg-soup", "name": "만두계란탕", "tag": "해장 한 그릇", "time": 8, "lv": 1, "methods": ["pan"], "need": ["dumpling", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 500ml에 만두를 넣고 4분 끓여요.", "계란을 풀어 넣고 대파를 넣어요.", "간장 반 숟가락으로 간을 맞춰요."], "tip": "만두가 떠오르면 다 익은 거예요.", "clear": "🥟 뜨거워요, 천천히!"}, {"id": "airfried-dumplings", "name": "에어프라이어 군만두", "tag": "설거지 1개", "time": 10, "lv": 1, "methods": ["air"], "need": ["dumpling"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 8분", "sec": 480}, "steps": ["만두에 식용유를 살짝 발라요.", "에어프라이어 180도로 8분 돌려요.", "중간에 한 번 뒤집어요."], "tip": "만두를 겹치지 않게 펴 놓아야 윗면까지 바삭해요.", "clear": "🥟 바삭한 소리부터 확인!"}, {"id": "airfried-pork", "name": "에어프라이어 삼겹살", "tag": "기름 튀김 없는 고기", "time": 20, "lv": 1, "methods": ["air"], "need": ["pork", "garlic"], "tools": ["airfryer", "grill"], "timer": {"label": "에어프라이어 15분", "sec": 900}, "steps": ["삼겹살에 소금과 마늘을 올려요.", "에어프라이어 180도로 10분 돌려요.", "뒤집고 마늘을 넣어 5분 더 돌려요."], "tip": "고기가 기름 빠지는 구멍을 막지 않게 놓아야 기름이 안 고여요.", "clear": "🥓 앞뒤로 한 번만 뒤집었죠!"}, {"id": "butter-potato", "name": "버터감자구이", "tag": "버터+감자는 반칙", "time": 15, "lv": 1, "methods": ["air", "pan"], "need": ["potato", "butter"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 12분", "sec": 720}, "steps": ["감자를 깨끗이 씻어 한입 크기로 썰어요.", "버터를 녹여 감자에 고루 발라요.", "소금 한 꼬집 뿌리고 에어프라이어 180도로 12분 돌려요."], "tip": "감자를 물에 5분 담갔다가 물기를 빼면 더 바삭해요.", "clear": "🥔 버터 향 나면 꺼내세요!"}, {"id": "micro-potato-salad", "name": "전자레인지 감자샐러드", "tag": "포테이토의 정석", "time": 10, "lv": 2, "methods": ["micro"], "need": ["potato", "egg", "onion"], "tools": ["microwave"], "timer": {"label": "전자레인지 6분", "sec": 360}, "steps": ["감자를 썰어 전자레인지용 그릇에 담고 랩을 씌워 6분 돌려요.", "계란은 그릇에 깨서 1분 돌려요.", "감자가 익으면 으깨고 계란과 양파를 잘게 썰어 섞어요.", "마요네즈 1숟가락, 소금 한 꼬집으로 간해요."], "tip": "감자를 뜨거울 때 으깨면 매끈해져요.", "clear": "🥔 한 김 식혀서 드세요!"}, {"id": "beansprout-soup-rice", "name": "콩나물국밥", "tag": "해장 한 그릇", "time": 10, "lv": 2, "methods": ["pan"], "need": ["beansprout", "rice", "greenon", "garlic"], "tools": ["pan"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["물 600ml에 마늘과 콩나물을 넣고 5분 끓여요.", "간장 1숟가락, 소금으로 간을 맞춰요.", "밥을 넣고 1분 더 끓여요.", "대파를 넣고 불을 꺼요."], "tip": "콩나물 비린내가 나면 뚜껑을 덮지 말고 끓여요.", "clear": "🍚 아침 속이 편해져요!"}, {"id": "beansprout-muchim", "name": "콩나물무침", "tag": "반찬 뚝딱", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["beansprout", "garlic", "greenon"], "tools": ["pan"], "timer": {"label": "데치기 3분", "sec": 180}, "steps": ["끓는 물에 콩나물을 3분 데쳐요.", "찬물에 헹궈 물기를 빼요.", "마늘, 간장 1숟가락, 참기름, 대파를 넣고 무쳐요."], "tip": "데친 뒤 바로 찬물에 헹궈야 아삭함이 남아요.", "clear": "🌱 무쳐서 냉장고에 넣어두세요!"}, {"id": "tofu-buchim", "name": "두부부침", "tag": "반찬 기본템", "time": 7, "lv": 1, "methods": ["pan"], "need": ["tofu"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 4분", "sec": 240}, "steps": ["두부를 1cm 두께로 썰어 키친타월로 물기를 빼요.", "소금을 살짝 뿌려요.", "달군 팬에 기름을 두르고 앞뒤로 노릇하게 구워요."], "tip": "물기를 빼야 팬에서 튀지 않고 겉이 바삭해요.", "clear": "🔥 노릇해졌으면 꺼내세요!"}, {"id": "onion-egg-soup", "name": "양파계란국", "tag": "맑은 국물 한 숟갈", "time": 7, "lv": 1, "methods": ["pan"], "need": ["onion", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["양파를 채 썰어 물 500ml에 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집으로 간해요.", "계란을 풀어 넣고 대파를 뿌려요."], "tip": "계란을 넣고 젓지 말고 10초 기다리면 국물이 맑아요.", "clear": "🥚 계란 익으면 불 끄세요!"}, {"id": "potato-jeon", "name": "감자채전", "tag": "감자 하나로 부침개", "time": 10, "lv": 2, "methods": ["pan"], "need": ["potato", "onion"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 5분", "sec": 300}, "steps": ["감자와 양파를 채 썰어요.", "부침가루 3숟가락, 물 4숟가락으로 반죽해요.", "팬에 기름을 넉넉히 두르고 앞뒤로 노릇하게 부쳐요."], "tip": "감자를 썬 뒤 물에 헹구지 않고 바로 반죽해야 바삭해요.", "clear": "🥔 뒤집기 성공!"}, {"id": "french-toast", "name": "우유 프렌치토스트", "tag": "냉장고 털이 아침", "time": 7, "lv": 2, "methods": ["pan"], "need": ["bread", "milk", "egg", "butter"], "tools": ["pan", "toaster"], "timer": {"label": "앞뒤 굽기 4분", "sec": 240}, "steps": ["달걀 1개, 우유 100ml, 설탕 1숟가락을 섞어요.", "식빵을 적셔요.", "버터 두른 팬에 앞뒤로 노릇하게 구워요."], "tip": "식빵을 10초만 적셔야 가운데가 안 질어요.", "clear": "🍞 시럽은 선택!"}, {"id": "airfryer-cheese-toast", "name": "에어프라이어 치즈토스트", "tag": "10분 브런치", "time": 8, "lv": 1, "methods": ["air"], "need": ["bread", "cheese", "butter"], "tools": ["airfryer", "toaster"], "timer": {"label": "에어프라이어 5분", "sec": 300}, "steps": ["식빵 두 장 사이에 치즈를 넣어요.", "겉면에 녹인 버터를 발라요.", "에어프라이어 180도로 5분 돌려요."], "tip": "치즈가 흘러내리지 않게 식빵 가장자리를 눌러 주세요.", "clear": "🧀 치즈 늘어나는 소리 확인!"}, {"id": "bread-pizza", "name": "식빵 피자", "tag": "남은 재료 다 올려", "time": 8, "lv": 1, "methods": ["air", "micro"], "need": ["bread", "cheese", "spam", "onion"], "tools": ["airfryer", "microwave"], "timer": {"label": "에어프라이어 5분", "sec": 300}, "steps": ["식빵에 케첩을 얇게 펴요.", "스팸과 양파를 잘게 썰어 올리고 치즈를 덮어요.", "에어프라이어 180도로 5분 돌려요."], "tip": "토핑을 너무 많이 올리면 빵 가운데가 처져요.", "clear": "🍕 치즈가 노릇해지면 꺼내세요!"}, {"id": "chicken-fried-rice", "name": "닭가슴살 볶음밥", "tag": "단백질 챙긴 한 끼", "time": 10, "lv": 2, "methods": ["pan"], "need": ["chicken", "rice", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "볶기 4분", "sec": 240}, "steps": ["닭가슴살과 대파를 작게 썰어요.", "팬에 닭가슴살을 넣고 2분 볶아요.", "밥과 계란을 넣고 고루 볶아요.", "굴소스나 간장 1숟가락으로 간해요."], "tip": "닭가슴살은 먹기 좋게 썰어야 속까지 빨리 익어요.", "clear": "🍗 단백질 충전 완료!"}, {"id": "chicken-butter-garlic", "name": "닭가슴살 버터구이", "tag": "밥 없이도 든든", "time": 10, "lv": 2, "methods": ["pan"], "need": ["chicken", "butter", "garlic"], "tools": ["pan"], "timer": {"label": "약불 굽기 6분", "sec": 360}, "steps": ["닭가슴살에 소금, 후추를 앞뒤로 뿌려요.", "버터와 편 마늘을 팬에 녹여요.", "닭가슴살을 넣고 약불에서 앞뒤 3분씩 구워요."], "tip": "센 불에 구우면 겉만 타고 속이 안 익어요. 약불로 천천히.", "clear": "🍗 속까지 익었는지 확인!"}, {"id": "tteok-guk-quick", "name": "간단 떡국", "tag": "설날 아닌 날에도", "time": 10, "lv": 1, "methods": ["pan"], "need": ["tteok", "egg", "greenon"], "tools": ["pan", "pot"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["물 500ml에 떡을 넣고 5분 끓여요.", "간장 1숟가락, 소금으로 간해요.", "계란 지단과 대파를 올려요."], "tip": "떡은 찬물에 헹궈 넣으면 덜 붙어요.", "clear": "🍡 떡이 떠오르면 완성!"}, {"id": "airfryer-tteok-butter", "name": "버터떡구이", "tag": "설거지 1개", "time": 8, "lv": 1, "methods": ["air"], "need": ["tteok", "butter"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 6분", "sec": 360}, "steps": ["떡을 한입 크기로 썰어요.", "녹인 버터를 떡에 고루 발라요.", "에어프라이어 180도로 6분 돌려요."], "tip": "떡이 부풀어 오르면 다 구운 거예요.", "clear": "🍡 떡이 부풀면 꺼내세요!"}, {"id": "tuna-ramen", "name": "참치라면", "tag": "국물이 진해져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "tuna", "egg"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["참치캔 기름을 빼고 냄비에 물 500ml와 함께 끓여요.", "끓어오르면 라면과 스프를 넣어요.", "2분 뒤 계란을 풀어 넣고 면이 살짝 남았을 때 꺼요."], "tip": "참치 기름을 넣으면 비린내가 나요. 기름은 빼고 살만 넣으세요.", "clear": "🔥 면 불어요, 바로 드세요!"}, {"id": "tuna-onion-salad", "name": "참치양파 샐러드", "tag": "삶기만 하면 끝", "time": 10, "lv": 1, "methods": ["pan"], "need": ["tuna", "onion", "egg"], "tools": ["pan", "container"], "timer": {"label": "계란 삶기 6분", "sec": 360}, "steps": ["냄비에 계란을 넣고 물을 잠길 만큼 부어 6분 삶아요.", "그동안 양파를 얇게 썰어 찬물에 5분 담가요.", "참치 기름을 짜고 삶은 계란과 양파를 섞어요.", "마요네즈 1숟가락, 후추 한 꼬집으로 간해요."], "tip": "양파를 찬물에 담그면 매운맛이 빠져요.", "clear": "🥗 삶은 계란 껍질 까고 섞으세요!"}, {"id": "cheese-egg-toast", "name": "치즈계란토스트", "tag": "식빵+계란+치즈 국룰", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["bread", "egg", "cheese"], "tools": ["pan"], "timer": {"label": "약불 굽기 3분", "sec": 180}, "steps": ["식빵 한 장 가운데를 숟가락으로 살짝 눌러 움푹하게 만들어요.", "움푹한 곳에 계란을 깨 넣고 가장자리에 치즈를 찢어 올려요.", "뚜껑을 덮고 약불에서 3분, 계란 흰자가 익으면 뒤집어 1분 더 구워요.", "후추 한 꼬집 뿌려 반으로 접어 먹어요."], "tip": "식빵 가장자리를 눌러 둬야 계란이 밖으로 새지 않아요.", "clear": "🍳 계란 노른자 터뜨리고 한입!"}, {"id": "micro-cheese-egg-bread", "name": "전자레인지 치즈에그빵", "tag": "전자레인지 3분 컷", "time": 5, "lv": 1, "methods": ["5", "micro"], "need": ["bread", "egg", "cheese"], "tools": ["microwave"], "timer": {"label": "전자레인지 2분 30초", "sec": 150}, "steps": ["전자레인지용 용기에 식빵을 한입 크기로 찢어 담아요.", "계란 1개를 풀어 붓고 치즈를 찢어 올려요.", "랩을 느슨하게 씌우거나 뚜껑을 살짝 얹고 2분 30초 돌려요.", "치즈가 녹아들면 후추 한 꼬집 뿌려 완성."], "tip": "계란을 먼저 풀어 넣어야 빵 가운데까지 고루 스며요.", "clear": "🔥 뜨거워요, 숟가락으로 떠서 드세요!"}, {"id": "butter-cheese-toast", "name": "버터 치즈토스트", "tag": "팬 하나로 카페 토스트", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["bread", "cheese", "butter"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 3분", "sec": 180}, "steps": ["식빵 두 장 사이에 치즈를 넣어요.", "버터를 녹인 팬에 식빵을 올리고 약불에서 1분 30초 구워요.", "뒤집어 1분 30초 더 구워 겉이 바삭해지면 꺼내요."], "tip": "치즈가 삐져나오면 뒤집개로 살짝 눌러 접어 주세요.", "clear": "🧀 치즈 늘어나는 순간!"}, {"id": "egg-toast", "name": "계란토스트", "tag": "식빵+계란 아침 1순위", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["bread", "egg"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 3분", "sec": 180}, "steps": ["식빵 한 장을 팬에 올려 약불로 1분 굽고 뒤집어요.", "구운 면 위에 계란을 깨 넣고 노른자를 살짝 터뜨려요.", "뒤집개로 빵을 반으로 접어 계란을 덮고 1분 더 구워요."], "tip": "마요네즈를 식빵 가장자리에 얇게 둘러 두면 계란이 흘러내리지 않아요.", "clear": "🍞 반으로 접어 노른자 터뜨리세요!"}, {"id": "ganjang-egg-rice", "name": "간장계란밥", "tag": "5분 컷 국룰", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["rice", "egg"], "tools": ["pan"], "timer": {"label": "계란 프라이 2분", "sec": 120}, "steps": ["팬에 기름을 두르고 계란 프라이를 만들어요.", "밥 한 공기 위에 프라이를 올리고 노른자를 살짝 터뜨려요.", "간장 1숟가락, 참기름 반 숟가락을 둘러 비벼요.", "대파가 있으면 송송 뿌려요."], "tip": "간장은 밥 옆면에 돌리듯 넣어야 짜지 않고 감칠맛만 남아요.", "clear": "🍚 노른자 터뜨리고 슥슥 비비세요!"}, {"id": "tuna-mayo-riceball", "name": "참치마요주먹밥", "tag": "손 안 더럽히는 한 끼", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["tuna", "rice"], "tools": ["pan", "container"], "timer": {"label": "양념 섞기 1분", "sec": 60}, "steps": ["참치캔 기름을 꽉 짜고 마요네즈 2숟가락, 간장 반 숟가락에 버무려요.", "따뜻한 밥에 참치마요를 넣고 주걱으로 고루 섞어요.", "한입 크기로 뭉쳐요. 팬에 살짝 구우면 겉이 더 고소해요."], "tip": "밥에 참기름 반 숟가락을 넣으면 뭉치기가 훨씬 쉬워요.", "clear": "🍙 동그랗게 뭉쳐 마무리!"}, {"id": "kimchi-egg-fry", "name": "김치계란볶음", "tag": "밥도둑 5분 반찬", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["kimchi", "egg"], "tools": ["pan", "kimchitong"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["김치를 잘게 썰어 팬에 기름을 두르고 2분 볶아요.", "김치를 한쪽으로 밀고 빈 곳에 계란을 풀어 넣어요.", "계란이 반쯤 익으면 김치와 함께 섞어 1분 더 볶아요."], "tip": "김치 국물은 반 숟가락만. 너무 넣으면 계란이 질어요.", "clear": "🍚 밥 위에 올려 드세요!"}, {"id": "tofu-egg-buchim", "name": "두부계란부침", "tag": "고단백 반찬 5분", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["tofu", "egg"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 3분", "sec": 180}, "steps": ["두부를 1cm 두께로 썰어 키친타월로 물기를 빼요.", "계란 1개를 풀고 소금 한 꼬집을 섞어요.", "두부를 계란물에 담갔다가 기름 두른 팬에 앞뒤로 노릇하게 구워요."], "tip": "물기를 꼭 빼야 계란 옷이 벗겨지지 않아요.", "clear": "🥚 노릇해지면 뒤집으세요!"}, {"id": "cheese-dumpling", "name": "치즈군만두", "tag": "만두+치즈 반칙 조합", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["dumpling", "cheese"], "tools": ["pan"], "timer": {"label": "약불 굽기 3분", "sec": 180}, "steps": ["팬에 만두를 겹치지 않게 펴고 물 3숟가락을 부어 뚜껑을 덮어요.", "중불에서 2분, 물이 거의 졸면 뚜껑을 열어요.", "가장자리에 치즈를 올리고 뚜껑을 덮어 1분 더 녹여요."], "tip": "치즈는 마지막에 넣어야 타지 않고 쭉 늘어나요.", "clear": "🧀 치즈가 녹으면 불 끄세요!"}, {"id": "airfryer-cheese-dumpling", "name": "에어프라이어 치즈만두", "tag": "설거지 1개", "time": 8, "lv": 1, "methods": ["air"], "need": ["dumpling", "cheese"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 6분", "sec": 360}, "steps": ["에어프라이어용 용기에 만두를 겹치지 않게 깔아요.", "식용유를 살짝 뿌리고 180도로 4분 돌려요.", "치즈를 올리고 180도로 2분 더 돌려 녹여요."], "tip": "치즈가 날아가지 않게 만두 위에만 올리고 종이호일을 깔아요.", "clear": "🧀 치즈가 녹으면 꺼내세요!"}, {"id": "cheese-scramble", "name": "치즈스크램블", "tag": "치즈 넣으면 고급져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["egg", "cheese"], "tools": ["pan"], "timer": {"label": "약불 익히기 3분", "sec": 180}, "steps": ["계란 2개에 소금 한 꼬집, 우유 1숟가락을 넣어 풀어요.", "약불로 달군 팬에 계란물을 붓고 주걱으로 천천히 밀어요.", "아직 살짝 물기가 있을 때 치즈를 찢어 넣고 한 번만 섞어요."], "tip": "불을 끈 뒤 치즈를 넣어도 잔열로 충분히 녹아요.", "clear": "🍳 반쯤 익었을 때 불 끄세요!"}, {"id": "spam-riceball", "name": "스팸마요주먹밥", "tag": "도시락 단골", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["spam", "rice"], "tools": ["pan"], "timer": {"label": "스팸 굽기 2분", "sec": 120}, "steps": ["스팸을 한입 크기로 썰어 마른 팬에 앞뒤로 구워요.", "밥에 마요네즈 1숟가락, 간장 반 숟가락을 넣고 섞어요.", "구운 스팸을 넣고 한입 크기로 뭉쳐요."], "tip": "스팸 기름이 나오면 키친타월로 살짝 닦아내면 뭉치기 좋아요.", "clear": "🍙 스팸 향 솔솔!"}, {"id": "ham-egg-fried-rice", "name": "햄계란볶음밥", "tag": "냉장고 털이 5분", "time": 5, "lv": 2, "methods": ["5", "pan"], "need": ["ham", "egg", "rice"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["햄과 대파를 잘게 썰어 팬에 1분 볶아요.", "밥을 넣고 주걱으로 눌러가며 고루 풀어요.", "가운데를 비우고 계란을 풀어 넣어 스크램블처럼 볶아요.", "간장 반 숟가락, 소금 한 꼬집으로 간해요."], "tip": "간장은 팬 가장자리에 둘러 넣어야 불 맛이 살아요.", "clear": "🍳 고슬고슬, 지금 드세요!"}, {"id": "tofu-kimchi", "name": "두부김치", "tag": "반찬도 안주도 국룰", "time": 10, "lv": 2, "methods": ["pan"], "need": ["tofu", "kimchi"], "tools": ["pan", "kimchitong"], "timer": {"label": "볶기 5분", "sec": 300}, "steps": ["두부를 1cm 두께로 썰어 끓는 물에 1분 데쳐요.", "팬에 김치를 넣고 기름 반 숟가락을 둘러 4분 볶아요.", "김치가 부드러워지면 설탕 반 꼬집, 참기름 한 방울로 마무리해요.", "접시에 두부를 깔고 볶은 김치를 올려요."], "tip": "두부를 데치면 물기가 빠지고 부서지지 않아요.", "clear": "🥬 두부 위에 김치 올려 완성!"}, {"id": "ham-cheese-toast", "name": "햄치즈토스트", "tag": "식빵+햄+치즈 5분", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["bread", "ham", "cheese"], "tools": ["pan", "toaster"], "timer": {"label": "앞뒤 굽기 3분", "sec": 180}, "steps": ["식빵 한 장에 치즈, 햄, 치즈 순서로 올려요.", "다른 식빵을 덮고 가장자리를 살짝 눌러요.", "버터 두른 팬에 약불로 앞뒤 1분 30초씩 구워요."], "tip": "햄을 먼저 마른 팬에 살짝 구우면 향이 훨씬 좋아요.", "clear": "🧀 치즈 흘러내리기 전에 꺼내세요!"}, {"id": "bacon-cabbage-stirfry", "name": "베이컨 양배추 볶음", "tag": "5분 반찬", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["cabbage", "bacon"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["양배추를 한입 크기로 썰고 베이컨은 2cm로 잘라요.", "마른 팬에 베이컨을 넣고 중불에서 2분 구워 기름을 내요.", "양배추를 넣고 3분 볶다가 소금 한 꼬집, 후추로 간해요."], "tip": "베이컨 기름만으로 볶아야 기름지지 않아요.", "clear": "🥬 양배추가 살짝 숨이 죽으면 완성!"}, {"id": "sausage-veg-stirfry", "name": "소시지 야채볶음", "tag": "냉장고 채소 정리", "time": 8, "lv": 1, "methods": ["pan"], "need": ["sausage", "zucchini", "carrot", "onion"], "tools": ["pan"], "timer": {"label": "볶기 4분", "sec": 240}, "steps": ["소시지, 애호박, 당근, 양파를 먹기 좋게 썰어요.", "달군 팬에 소시지와 당근을 먼저 2분 볶아요.", "애호박과 양파를 넣고 3분 더 볶아요.", "케첩 1숟가락, 소금 한 꼬집으로 간을 맞춰요."], "tip": "애호박은 마지막에 넣어야 물이 안 생겨요.", "clear": "🌭 채소가 아삭할 때 불 끄세요!"}, {"id": "zucchini-egg-jeon", "name": "애호박 계란전", "tag": "반찬 5분 대기", "time": 7, "lv": 1, "methods": ["pan"], "need": ["zucchini", "egg"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 3분", "sec": 180}, "steps": ["애호박을 0.5cm 두께로 썰어 소금을 살짝 뿌려요.", "계란 1개를 풀고 키친타월로 애호박 물기를 닦아요.", "애호박을 계란물에 담갔다가 기름 두른 팬에 앞뒤로 노릇하게 구워요."], "tip": "애호박 물기를 닦아야 계란 옷이 잘 붙어요.", "clear": "🥒 노릇해지면 꺼내세요!"}, {"id": "mushroom-soy-rice", "name": "버섯 간장밥", "tag": "5분 버섯밥", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["mushroom", "rice", "soy"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["버섯을 얇게 썰어요.", "팬에 기름을 살짝 두르고 버섯을 2분 볶아요.", "밥과 간장 1숟가락을 넣고 주걱으로 고루 섞어 1분 더 볶아요."], "tip": "간장은 밥 위에 바로 붓지 말고 가장자리에 둘러 넣어요.", "clear": "🍄 버섯 향 올라오면 완성!"}, {"id": "mushroom-egg-soup", "name": "버섯 계란탕", "tag": "맑은 국물 한 그릇", "time": 7, "lv": 1, "methods": ["pan"], "need": ["mushroom", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["버섯을 얇게 썰어 물 500ml에 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집으로 간해요.", "계란을 풀어 넣고 대파를 뿌려 1분 더 끓여요."], "tip": "계란을 넣은 뒤 젓지 말고 10초 기다리면 국물이 맑아요.", "clear": "🍄 따뜻할 때 드세요!"}, {"id": "cucumber-muchim", "name": "오이무침", "tag": "5분 새콤반찬", "time": 5, "lv": 1, "methods": ["5"], "need": ["cucumber", "garlic", "sauce"], "tools": ["container"], "timer": {"label": "절이기 2분", "sec": 120}, "steps": ["오이를 반달 모양으로 썰어 소금 한 꼬집에 2분 절여요.", "고추장 1숟가락, 식초 1숟가락, 다진 마늘, 설탕 반 숟가락을 섞어요.", "오이 물기를 살짝 짜고 양념에 버무려요."], "tip": "오이는 씨 부분을 살짝 도려내면 물이 안 생겨요.", "clear": "🥒 버무려서 바로 드세요!"}, {"id": "cucumber-corn-mayo-salad", "name": "오이 콘마요 샐러드", "tag": "초간단 샐러드", "time": 5, "lv": 1, "methods": ["5"], "need": ["cucumber", "corn", "mayo"], "tools": ["container"], "timer": {"label": "섞기 2분", "sec": 120}, "steps": ["오이를 깍둑썰기해요.", "볼에 오이, 콘옥수수, 마요네즈 2숟가락을 넣어요.", "후추 한 꼬집과 소금 한 꼬집을 넣고 가볍게 섞어요."], "tip": "마요네즈에 레몬즙 몇 방울 넣으면 느끼함이 줄어요.", "clear": "🌽 고루 섞으면 완성!"}, {"id": "perilla-egg-jeon", "name": "깻잎 계란전", "tag": "깻잎 향 솔솔", "time": 7, "lv": 1, "methods": ["pan"], "need": ["perilla", "egg"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 3분", "sec": 180}, "steps": ["깻잎을 씻어 물기를 빼요.", "계란 1개를 풀어 소금 한 꼬집을 섞어요.", "깻잎에 계란물을 입혀 기름 두른 팬에 앞뒤로 부쳐요."], "tip": "깻잎은 겹치지 않게 펴서 부쳐야 향이 날아가지 않아요.", "clear": "🍃 향이 퍼지면 꺼내세요!"}, {"id": "perilla-soy-rice", "name": "깻잎 간장밥", "tag": "5분 깻잎밥", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["perilla", "soy", "rice"], "tools": ["pan"], "timer": {"label": "볶기 2분", "sec": 120}, "steps": ["깻잎을 가늘게 채 썰어요.", "팬에 밥과 간장 1숟가락, 참기름 반 숟가락을 넣고 섞어요.", "깻잎을 넣고 1분만 볶아 불을 꺼요."], "tip": "깻잎은 마지막에 넣어야 향이 살아요.", "clear": "🍚 깻잎 향 나면 불 끄세요!"}, {"id": "cheongyang-tofu-jorim", "name": "청양고추 두부조림", "tag": "밥도둑 매콤조림", "time": 10, "lv": 2, "methods": ["pan"], "need": ["tofu", "cheongyang", "soy"], "tools": ["pan"], "timer": {"label": "졸이기 5분", "sec": 300}, "steps": ["두부를 1cm 두께로 썰어 키친타월로 물기를 빼요.", "달군 팬에 두부를 앞뒤로 노릇하게 구워요.", "간장 2숟가락, 물 3숟가락, 청양고추를 넣고 3분 끓여요.", "국물이 살짝 졸면 불을 꺼요."], "tip": "청양고추는 마지막에 넣어야 매운 향이 날아가지 않아요.", "clear": "🌶️ 국물이 졸면 바로 꺼요!"}, {"id": "cheongyang-egg-fried-rice", "name": "청양고추 계란볶음밥", "tag": "매콤 5분 한 끼", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["cheongyang", "egg", "rice"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["청양고추를 잘게 썰어요.", "달군 팬에 밥과 청양고추를 넣고 2분 볶아요.", "가운데를 비우고 계란을 풀어 스크램블처럼 볶아요.", "간장 반 숟가락으로 간해요."], "tip": "청양고추 양은 기호대로. 매운 게 싫으면 씨를 털어내요.", "clear": "🌶️ 매콤한 냄새 나면 완성!"}, {"id": "tomato-egg-stirfry", "name": "토마토 계란볶음", "tag": "5분 새콤달콤", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["tomato", "egg"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["토마토를 한입 크기로 썰고 계란 2개를 풀어요.", "달군 팬에 계란물을 부어 반쯤 익으면 그릇에 덜어요.", "같은 팬에 토마토를 넣고 2분 볶다가 계란을 돌려 넣어요.", "소금 한 꼬집, 설탕 반 숟가락으로 간해요."], "tip": "설탕 반 숟가락이 토마토 신맛을 잡아줘요.", "clear": "🍅 계란 돌려 넣고 바로 드세요!"}, {"id": "tomato-pasta", "name": "토마토 파스타", "tag": "팬 하나 파스타", "time": 12, "lv": 2, "methods": ["pan"], "need": ["pasta", "tomato", "garlic", "onion"], "tools": ["pan", "pot"], "timer": {"label": "볶기 8분", "sec": 480}, "steps": ["파스타 면을 끓는 물에 7분 삶아요.", "팬에 기름, 다진 마늘, 양파, 토마토를 넣고 5분 볶아요.", "삶은 면과 면수 2숟가락을 넣고 1분 더 볶아요.", "소금, 후추로 간해요."], "tip": "면수는 버리지 말고 2숟가락 남겨 소스에 넣어요.", "clear": "🍝 소스가 면에 배면 완성!"}, {"id": "corn-cheese", "name": "콘치즈", "tag": "5분 당충전", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["corn", "cheese", "mayo"], "tools": ["pan"], "timer": {"label": "약불 녹이기 3분", "sec": 180}, "steps": ["팬에 콘옥수수를 펴고 마요네즈 1숟가락을 섞어요.", "치즈를 올리고 뚜껑을 덮어 약불에서 3분 녹여요.", "치즈가 녹으면 뒤적이지 말고 숟가락으로 떠서 드세요."], "tip": "설탕 반 꼬집을 뿌리면 단짠이 딱 맞아요.", "clear": "🌽 치즈가 녹으면 불 끄세요!"}, {"id": "bacon-butter-pasta", "name": "베이컨 버터파스타", "tag": "한 그릇 파스타", "time": 12, "lv": 2, "methods": ["pan"], "need": ["pasta", "bacon", "butter"], "tools": ["pan", "pot"], "timer": {"label": "볶기 8분", "sec": 480}, "steps": ["파스타 면을 끓는 물에 7분 삶아요.", "팬에 버터를 녹이고 베이컨을 2분 구워요.", "삶은 면과 면수 2숟가락을 넣고 1분 볶아요.", "소금, 후추로 간해요."], "tip": "베이컨은 기름이 나올 때까지 구워야 고소해요.", "clear": "🥓 버터 향 나면 바로 드세요!"}, {"id": "soy-egg-somyeon", "name": "간장 계란 소면", "tag": "5분 자취 국룰", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["somyeon", "egg", "soy"], "tools": ["pan", "pot"], "timer": {"label": "삶기 3분", "sec": 180}, "steps": ["끓는 물에 소면을 2분 30초 삶아 찬물에 헹궈요.", "팬에 간장 1숟가락, 물 2숟가락, 설탕 반 숟가락을 끓여요.", "계란을 풀어 넣고 반숙이 되면 소면 위에 올려요."], "tip": "소면은 찬물에 헹궈야 면이 붙지 않아요.", "clear": "🍜 노른자 터뜨리고 비비세요!"}, {"id": "tuna-mayo-somyeon", "name": "참치마요 소면", "tag": "5분 비빔소면", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["somyeon", "tuna", "mayo"], "tools": ["pan", "pot", "container"], "timer": {"label": "삶기 3분", "sec": 180}, "steps": ["끓는 물에 소면을 2분 30초 삶아 찬물에 헹궈요.", "참치캔 기름을 짜고 마요네즈 2숟가락, 간장 반 숟가락에 버무려요.", "소면에 참치마요를 올리고 고루 비벼요."], "tip": "김가루가 있으면 솔솔 뿌려 주세요.", "clear": "🍜 고루 비벼서 바로 드세요!"}, {"id": "sprouts-muchim", "name": "숙주나물무침", "tag": "5분 아삭반찬", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["sprouts", "garlic", "soy"], "tools": ["pan", "container"], "timer": {"label": "데치기 2분", "sec": 120}, "steps": ["끓는 물에 숙주를 1분 데쳐 찬물에 헹궈요.", "물기를 꽉 짜요.", "간장 1숟가락, 다진 마늘, 참기름 반 숟가락을 넣고 무쳐요."], "tip": "숙주는 데치는 시간이 길면 숨이 죽으니 1분만.", "clear": "🌱 무쳐서 바로 드세요!"}, {"id": "sprouts-ramen", "name": "숙주라면", "tag": "5분 라면 업그레이드", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "sprouts"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 500ml를 끓여 라면과 스프를 넣어요.", "2분 뒤 숙주를 넣어요.", "면이 살짝 남았을 때 불을 꺼요."], "tip": "숙주는 마지막 1분에 넣어야 아삭해요.", "clear": "🍜 숙주 숨이 죽으면 불 끄세요!"}, {"id": "oyster-veg-stirfry", "name": "굴소스 야채볶음", "tag": "5분 중식풍 반찬", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["cabbage", "carrot", "oyster"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["양배추와 당근을 먹기 좋게 썰어요.", "달군 팬에 당근을 먼저 1분 볶아요.", "양배추를 넣고 2분 더 볶아요.", "굴소스 1숟가락을 넣고 고루 섞어요."], "tip": "굴소스가 짜니까 소금은 따로 넣지 않아요.", "clear": "🥬 양배추가 아삭할 때 불 끄세요!"}, {"id": "sausage-egg-rice", "name": "소시지 계란덮밥", "tag": "5분 든든 한 그릇", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["sausage", "egg", "rice"], "tools": ["pan"], "timer": {"label": "굽기 3분", "sec": 180}, "steps": ["소시지를 한입 크기로 썰어 팬에 2분 구워요.", "계란 2개를 풀어 넣고 반쯤 익으면 불을 꺼요.", "밥 위에 소시지 계란을 올리고 간장 반 숟가락을 둘러요."], "tip": "케첩을 살짝 곁들여도 잘 어울려요.", "clear": "🍚 노른자 터뜨리고 비비세요!"}, {"id": "oyster-mushroom-rice", "name": "굴소스 버섯밥", "tag": "5분 버섯 솥밥 느낌", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["mushroom", "rice", "oyster"], "tools": ["pan"], "timer": {"label": "볶기 3분", "sec": 180}, "steps": ["버섯을 얇게 썰어요.", "달군 팬에 버섯을 2분 볶아요.", "밥과 굴소스 1숟가락을 넣고 1분 더 볶아요."], "tip": "버섯은 물에 씻지 말고 키친타월로 닦아야 향이 남아요.", "clear": "🍄 고루 섞으면 완성!"}]};
   var ING = DATA.ingredients, RECIPES = DATA.recipes, TOOLS = DATA.tools, STORE = DATA.store_url;
   var ING_MAP = {}; ING.forEach(function(i){ ING_MAP[i.id] = i; });
   var METHOD_LABEL = { "5":"5분 컷", micro:"전자레인지", air:"에어프라이어", pan:"원팬" };
   var METHODS = ["5","micro","air","pan"];
   var $ = function(id){ return document.getElementById(id); };
 
-  var state = { picked: new Set(), filter: "all", expanded: false, started: false };
+  var state = { picked: new Set(), filter: "all", expanded: false, started: false, showAll: false };
   var current = null;
   var timer = { sec:0, left:0, endAt:0, id:null, running:false, done:false };
   var toastId = null;
@@ -568,6 +608,21 @@
     });
     return { got: got, total: r.need.length, missing: missing, full: missing.length === 0 };
   }
+  function isMainMatched(r){
+    return r.need.length > 0 && state.picked.has(r.need[0]);
+  }
+  function iconNode(i, cls){
+    var s = el("span", cls || "ico");
+    if (i.svg){
+      s.innerHTML = i.svg;
+      s.classList.add("svg-em");
+      s.setAttribute("role", "img");
+      s.setAttribute("aria-label", i.nm);
+    } else {
+      s.textContent = i.em;
+    }
+    return s;
+  }
   function visibleBase(){
     return RECIPES.filter(function(r){
       return state.filter === "all" || r.methods.indexOf(state.filter) !== -1;
@@ -586,9 +641,13 @@
         return 2;
       }
       arr.sort(function(a, b){
-        var ta = tier(a.m), tb = tier(b.m);
-        if (ta !== tb) return ta - tb;
+        // 1순위: 보유 재료를 최대한 많이 쓰는 요리 (got 개수)
         if (b.m.got !== a.m.got) return b.m.got - a.m.got;
+        // 0개 부족 → 부족한 개수 적은 순 (full 이 자연스럽게 앞으로)
+        if (a.m.missing.length !== b.m.missing.length) return a.m.missing.length - b.m.missing.length;
+        // 핵심 주재료(need 첫 번째)까지 고른 요리 우선 — 라면 없이 치즈라면이 앞서지 않게
+        var ma = isMainMatched(a.r) ? 0 : 1, mb = isMainMatched(b.r) ? 0 : 1;
+        if (ma !== mb) return ma - mb;
         var ra = a.m.got / a.m.total, rb = b.m.got / b.m.total;
         if (rb !== ra) return rb - ra;
         if (a.r.time !== b.r.time) return a.r.time - b.r.time;
@@ -607,7 +666,7 @@
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
       b.dataset.id = i.id;
-      b.appendChild(el("span", "em", i.em));
+      b.appendChild(iconNode(i, "em"));
       b.appendChild(el("span", "nm", i.nm));
       b.addEventListener("click", function(){
         if (state.picked.has(i.id)) state.picked.delete(i.id);
@@ -616,9 +675,23 @@
         if (state.picked.size === 0) state.started = false;
         update();
       });
+      if (!i.core){ b.classList.add("extra"); b.hidden = true; }
       slotEls[i.id] = b;
       box.appendChild(b);
     });
+  }
+  function syncIngToggle(){
+    var extra = 0;
+    ING.forEach(function(i){
+      if (!i.core){
+        extra++;
+        slotEls[i.id].hidden = !state.showAll;
+      }
+    });
+    var btn = $("moreIngBtn");
+    btn.hidden = extra === 0;
+    btn.textContent = state.showAll ? "− 재료 접기" : "+ 재료 더보기 (" + extra + ")";
+    btn.setAttribute("aria-expanded", state.showAll ? "true" : "false");
   }
   function syncSlots(){
     ING.forEach(function(i){
@@ -699,14 +772,19 @@
   }
 
   /* ── result spotlight (START 후 결과 카드) ── */
-  function comboLabel(r){
+  function buildCombo(r){
+    var box = $("spotCombo");
+    box.textContent = "";
     var gotIngs = r.need.filter(function(id){ return state.picked.has(id); }).map(function(id){ return ING_MAP[id]; });
-    if (!gotIngs.length) return "";
+    if (!gotIngs.length) return;
     var show = gotIngs.slice(0, 3);
-    var emojis = show.map(function(i){ return i.em; }).join("+");
+    show.forEach(function(i, idx){
+      if (idx) box.appendChild(document.createTextNode("+"));
+      box.appendChild(iconNode(i, "ico"));
+    });
     var names = show.map(function(i){ return i.nm; }).join("·");
     var extra = gotIngs.length > 3 ? " 외 " + (gotIngs.length - 3) : "";
-    return emojis + " " + names + extra + " 마스터";
+    box.appendChild(document.createTextNode(" " + names + extra + " 마스터"));
   }
   function renderSpot(){
     var spot = $("resultSpot");
@@ -727,7 +805,7 @@
       var left = m.total - m.got;
       line.appendChild(document.createTextNode(" · " + left + "개만 더 있으면 완성!"));
     }
-    $("spotCombo").textContent = comboLabel(r);
+    buildCombo(r);
     var lock = $("spotLock");
     var names = m.missing.map(function(id){ return ING_MAP[id].nm; }).join(", ");
     if (m.missing.length){
@@ -761,11 +839,50 @@
     $("spotCopy").dataset.id = r.id;
   }
 
+  /* ── filter hint: 지금 필터엔 0개 부족 레시피가 없고 '전체'엔 있을 때 ── */
+  function updateHint(){
+    var hint = $("filterHint");
+    hint.textContent = "";
+    if (state.picked.size === 0 || state.filter === "all"){ hint.hidden = true; return; }
+    var cur = visibleBase().some(function(r){ return matchInfo(r).full; });
+    if (cur){ hint.hidden = true; return; }
+    var fulls = RECIPES.filter(function(r){ return matchInfo(r).full; });
+    if (!fulls.length){ hint.hidden = true; return; }
+    fulls.sort(function(a, b){
+      var ga = matchInfo(a).got, gb = matchInfo(b).got;
+      if (gb !== ga) return gb - ga;
+      if (a.time !== b.time) return a.time - b.time;
+      return RECIPES.indexOf(a) - RECIPES.indexOf(b);
+    });
+    var top = fulls[0];
+    var label = METHOD_LABEL[state.filter] || state.filter;
+    hint.appendChild(document.createTextNode(label + " 말고 '전체'에는 바로 가능한 "));
+    hint.appendChild(el("b", null, top.name));
+    hint.appendChild(document.createTextNode(" 있어요"));
+    hint.setAttribute("aria-label", label + " 필터 대신 전체에서 바로 가능한 " + top.name + " 보기");
+    hint.style.fontSize = "";
+    hint.hidden = false;
+    if (hint.scrollWidth > hint.clientWidth) hint.style.fontSize = "10px";
+  }
+
+  function setFilter(m){
+    state.filter = m;
+    state.expanded = false;
+    var tabs = $("tabs").querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-selected", tabs[i].dataset.m === m ? "true" : "false");
+    }
+    renderSpot();
+    renderList();
+    updateHint();
+  }
+
   function update(){
     syncSlots();
     updateStats();
     renderSpot();
     renderList();
+    updateHint();
   }
 
   /* ── modal ── */
@@ -939,6 +1056,9 @@
     $("mTip").appendChild(el("b", null, "TIP"));
     $("mTip").appendChild(document.createTextNode(r.tip));
 
+    $("ytBtn").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.name + " 레시피") + "&sp=CAMSAhAB";
+    $("ytBtn").setAttribute("aria-label", r.name + " 유튜브 인기 영상 보기, 조회수순 정렬");
+
     buildTools(r);
     pickBuy(r, m);
 
@@ -993,14 +1113,16 @@
   $("tabs").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".tab") : null;
     if (!b) return;
-    state.filter = b.dataset.m;
-    state.expanded = false;
-    var tabs = $("tabs").querySelectorAll(".tab");
-    for (var i = 0; i < tabs.length; i++){
-      tabs[i].setAttribute("aria-selected", tabs[i] === b ? "true" : "false");
-    }
-    renderSpot();
-    renderList();
+    setFilter(b.dataset.m);
+  });
+
+  $("moreIngBtn").addEventListener("click", function(){
+    state.showAll = !state.showAll;
+    syncIngToggle();
+  });
+
+  $("filterHint").addEventListener("click", function(){
+    setFilter("all");
   });
 
   $("startBtn").addEventListener("click", function(){
@@ -1084,6 +1206,7 @@
 
   /* ── boot ── */
   buildSlots();
+  syncIngToggle();
   update();
   // ?r=레시피id 딥링크
   try{
