@@ -4,12 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<title>🍳 냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
-<meta name="description" content="냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 쿠팡 구매까지 한 번에.">
-<meta property="og:title" content="🍳 FRIDGE QUEST · 오늘의 냉장고 털이">
-<meta property="og:description" content="재료 고르고, 10초 만에 레시피 뽑기. 배달비 2만원 방어.">
+<title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
+<meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="🍳 냉장고 파먹기 10초 레시피 | FRIDGE QUEST">
+<meta property="og:description" content="재료 톡톡 고르고, 10초 만에 냉장고 파먹기 레시피 뽑기. 배달비 2만원 방어.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="다이쏘 픽">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://theothegrey.github.io/daisso-pick/recipe.html">
+<meta property="og:image" content="https://theothegrey.github.io/daisso-pick/og-recipe-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="냉장고 파먹기 10초 레시피 — 미니어처 포켓 오락기 FRIDGE QUEST">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🍳 냉장고 파먹기 10초 레시피 | FRIDGE QUEST">
+<meta name="twitter:description" content="재료 톡톡 고르고, 10초 만에 냉장고 파먹기 레시피 뽑기.">
+<meta name="twitter:image" content="https://theothegrey.github.io/daisso-pick/og-recipe-1200x630.png">
 <link rel="canonical" href="https://theothegrey.github.io/daisso-pick/recipe.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
 <style>
@@ -177,6 +188,8 @@
     box-shadow:0 3px 0 var(--line); cursor:pointer;
   }
   .boot-retry:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .boot-retry[disabled]{opacity:.55; cursor:default}
+  .boot-sub{font-size:11.5px; font-weight:700; color:var(--soft); letter-spacing:-.2px}
 
   /* ── filter tabs ── */
   .tabs{display:flex; gap:4px; flex-wrap:nowrap; margin:11px 0 8px}
@@ -313,9 +326,11 @@
     padding:9px; font-size:12px; font-weight:800; color:var(--soft); cursor:pointer;
   }
   .empty{
-    text-align:center; padding:26px 12px; color:var(--soft); font-size:13px; font-weight:700;
+    text-align:center; padding:22px 12px; color:var(--soft); font-size:13px; font-weight:700;
     border:2px dashed rgba(42,40,48,.35); border-radius:13px;
   }
+  .empty-title{margin:0 0 3px; font-size:13.5px; font-weight:900; color:var(--ink)}
+  .empty-sub{margin:0; font-size:11.5px; line-height:1.45; color:var(--soft); word-break:keep-all}
 
   /* ── footer ── */
   .foot{margin-top:18px; padding-top:11px; border-top:2px dashed rgba(42,40,48,.22); text-align:center}
@@ -323,6 +338,44 @@
   .hub{margin:0; font-size:11.5px; font-weight:700}
   .hub a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--coral)}
   .hub a:hover{color:var(--coral)}
+  .foot-links{margin:7px 0 0; font-size:11px; font-weight:700; color:var(--soft)}
+  .foot-links a{color:var(--soft); text-decoration:none; border-bottom:1px solid rgba(42,40,48,.3); margin:0 2px}
+  .foot-links a:hover{color:var(--coral); border-color:var(--coral)}
+
+  /* ── pantry (기본양념) · safety · reset ── */
+  .pantry-note{margin:7px 0 0; font-size:11px; line-height:1.45; font-weight:700; color:var(--soft); letter-spacing:-.25px}
+  .pantry-chips{display:flex; flex-wrap:wrap; gap:5px}
+  .pantry-chip{
+    display:inline-flex; align-items:center; gap:4px; padding:3px 8px 3px 5px;
+    background:var(--paper); border:1.5px dashed rgba(42,40,48,.45); border-radius:8px;
+    font-size:11.5px; font-weight:800; color:var(--soft); letter-spacing:-.3px;
+  }
+  .pantry-chip .ico{
+    width:16px; height:16px; border-radius:5px; display:grid; place-items:center;
+    background:#E7E1D1; font-size:11px; flex:0 0 auto;
+  }
+  .pantry-chip .ico svg{width:15px; height:15px; display:block}
+  .safety{
+    margin-top:10px; padding:8px 10px; border-radius:9px;
+    background:#FFF7DC; border:2px solid var(--line);
+    font-size:11.5px; line-height:1.45; font-weight:800; letter-spacing:-.25px; color:var(--ink);
+    word-break:keep-all;
+  }
+  .safety b{font-family:var(--mono); font-size:9.5px; letter-spacing:.5px; color:#B23A1C; display:block; margin-bottom:1px}
+  .reset-all{
+    display:inline-block; margin-top:9px; background:var(--coral); border:2px solid var(--line); border-radius:10px;
+    padding:8px 13px; font-size:12.5px; font-weight:900; color:var(--ink); cursor:pointer;
+    box-shadow:0 3px 0 var(--line);
+  }
+  .reset-all:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .noscript-box{
+    margin:0 0 12px; padding:12px 12px 10px; background:var(--card);
+    border:2px solid var(--line); border-radius:14px; box-shadow:0 4px 0 var(--line);
+  }
+  .noscript-box h2{margin:0 0 6px; font-size:17px; letter-spacing:-.6px}
+  .noscript-box p{margin:0 0 6px; font-size:12px; line-height:1.55; color:var(--soft); font-weight:700; word-break:keep-all}
+  .noscript-box ul{margin:4px 0 8px; padding-left:17px; font-size:12px; line-height:1.7; font-weight:800; color:var(--ink)}
+  .noscript-box a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--coral)}
 
   /* ── modal ── */
   .modal{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center}
@@ -496,20 +549,38 @@
 <body>
 <div class="console">
   <div class="bezel-top"><span>FRIDGE QUEST · MK-10</span><span class="dots"><i></i><i></i><i></i></span></div>
-  <main class="screen" id="screen">
+  <main class="screen" id="screen" data-state="loading" aria-busy="true">
     <header class="hud">
-      <p class="kicker">🍳 FRIDGE QUEST</p>
-      <h1>오늘의 냉장고 털이</h1>
-      <p class="sub">10초 만에 정하는 냉장고 털이 · <b id="statDb">불러오는 중…</b></p>
-      <div class="stats" aria-label="현재 점수">
+      <p class="kicker">🍳 FRIDGE QUEST · MK-10</p>
+      <h1>냉장고 파먹기 10초 레시피</h1>
+      <p class="sub">오늘의 냉장고 털이 · <b id="statDb">불러오는 중…</b></p>
+      <div class="stats" id="hudStats" aria-label="현재 점수" hidden>
         <span class="stat"><i>PICK</i><b id="statPick">0</b></span>
         <span class="stat mint"><i>MATCH</i><b id="statMatch">0</b></span>
         <span class="stat"><i>DEFENSE</i><b id="statDef">₩0</b></span>
       </div>
     </header>
 
+    <noscript>
+      <style>.boot{display:none !important}</style>
+      <section class="noscript-box">
+        <h2>냉장고 파먹기 10초 레시피</h2>
+        <p>냉장고에 있는 재료를 톡톡 고르면 3~4단계 초간단 레시피와 부족한 재료, 타이머를 바로 보여주는 무료 웹앱이에요. 자바스크립트를 켜면 재료 선택·레시피 매칭·타이머가 모두 작동해요.</p>
+        <p><b>대표 레시피</b></p>
+        <ul>
+          <li>치즈계란토스트 (5분) — 식빵 · 계란 · 치즈</li>
+          <li>김치계란볶음밥 (7분) — 밥 · 김치 · 계란 · 대파</li>
+          <li>전자레인지 계란찜 (5분) — 계란 · 대파</li>
+          <li>두부김치 (10분) — 두부 · 김치</li>
+          <li>에어프라이어 군만두 (10분) — 만두</li>
+        </ul>
+        <p>전체 레시피 데이터는 <a href="./data/recipes.json">data/recipes.json</a>에서 볼 수 있어요.</p>
+      </section>
+    </noscript>
+
     <div class="boot" id="boot" aria-live="polite">
       <div class="boot-lcd" id="bootMsg">LOADING...</div>
+      <div class="boot-sub" id="bootSub">재료 불러오는 중…</div>
       <button type="button" class="boot-retry" id="bootRetry" hidden>↻ 다시 불러오기</button>
     </div>
 
@@ -523,6 +594,7 @@
         <div class="filter-empty" id="ingEmpty" hidden>검색 결과가 없어요</div>
       </div>
       <button type="button" class="more-ing" id="moreIngBtn" aria-expanded="false" aria-controls="extraSlots"></button>
+      <p class="pantry-note">🧂 소금·설탕·후추·식용유·참기름 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요.</p>
     </section>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="조리 도구 필터">
@@ -552,7 +624,7 @@
       <div class="combo" id="spotCombo"></div>
       <div class="spot-lock" id="spotLock" hidden></div>
       <div class="spot-actions">
-        <a class="spot-buy" id="spotBuy" target="_blank" rel="noopener nofollow sponsored" hidden></a>
+        <a class="spot-buy" id="spotBuy" target="_blank" rel="sponsored nofollow noopener" hidden></a>
         <button type="button" class="spot-start" id="spotOpen">▶ 조리 시작</button>
         <button type="button" class="spot-copy" id="spotCopy"></button>
       </div>
@@ -567,7 +639,8 @@
 
     <footer class="foot">
       <p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p class="hub"><a href="./index.html">추천템 필터</a> · <a href="./gift.html">선물 처방기</a> · <a href="./skin.html">피부 처방기</a> · <a href="./fortune.html">포춘쿠키</a></p>
+      <p class="hub"><a href="./index.html">추천템 필터</a> · <a href="./gift.html">선물 처방기</a> · <a href="./skin.html">피부 처방기</a></p>
+      <p class="foot-links"><a href="./about.html">소개</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./privacy.html#contact">문의</a></p>
     </footer>
   </main>
 </div>
@@ -592,8 +665,12 @@
     <div class="m-sec">재료 <small>빨간 칸은 없는 재료</small></div>
     <ul class="ing-list" id="mIng"></ul>
 
+    <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>매칭에서 빼고 계산해요</small></div>
+    <div class="pantry-chips" id="mPantry" hidden></div>
+
     <div class="m-sec">조리법</div>
     <ol class="steps" id="mSteps"></ol>
+    <div class="safety" id="mSafety" hidden></div>
 
     <div class="timer-box" id="timerBox">
       <div class="lcd" id="lcd" aria-live="off">00:00</div>
@@ -612,7 +689,7 @@
 
     <a class="yt" id="ytBtn" target="_blank" rel="noopener noreferrer">▶ 유튜브 인기 영상 보기 <small>조회수순</small></a>
 
-    <a class="buy" id="buyBtn" target="_blank" rel="noopener nofollow sponsored">
+    <a class="buy" id="buyBtn" target="_blank" rel="sponsored nofollow noopener">
       <span class="buy-main">🛒 쿠팡에서 획득</span>
       <span class="buy-sub" id="buySub"></span>
     </a>
@@ -629,7 +706,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=cb1b0f944e";
+  var DATA_URL = "./data/recipes.json?v=20da302db7";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -651,15 +728,24 @@
     var m = Math.floor(sec / 60), s = sec % 60;
     return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
   }
+  function isPantry(id){ return !!(ING_MAP[id] && ING_MAP[id].pantry); }
+  function coreNeed(r){ return r.need.filter(function(id){ return !isPantry(id); }); }
+  function pantryNeed(r){ return r.need.filter(function(id){ return isPantry(id); }); }
+  function pickedCoreCount(){
+    var n = 0;
+    state.picked.forEach(function(id){ if (!isPantry(id)) n++; });
+    return n;
+  }
   function matchInfo(r){
-    var got = 0, missing = [];
-    r.need.forEach(function(id){
+    var got = 0, missing = [], core = coreNeed(r);
+    core.forEach(function(id){
       if (state.picked.has(id)) got++; else missing.push(id);
     });
-    return { got: got, total: r.need.length, missing: missing, full: missing.length === 0 };
+    return { got: got, total: core.length, missing: missing, full: missing.length === 0 };
   }
   function isMainMatched(r){
-    return r.need.length > 0 && state.picked.has(r.need[0]);
+    var core = coreNeed(r);
+    return core.length > 0 && state.picked.has(core[0]);
   }
   function iconNode(i, cls){
     var s = el("span", cls || "ico");
@@ -683,7 +769,7 @@
       var m = matchInfo(r);
       return { r: r, m: m, idx: i };
     });
-    if (state.picked.size > 0){
+    if (pickedCoreCount() > 0){
       arr = arr.filter(function(x){ return x.m.got > 0; });
       function tier(m){
         if (m.full) return 0;
@@ -713,6 +799,7 @@
     var coreBox = $("slots"), extraBox = $("extraSlots");
     coreBox.textContent = ""; extraBox.textContent = "";
     ING.forEach(function(i){
+      if (i.pantry) return;
       var b = el("button", "slot");
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
@@ -734,7 +821,7 @@
     q = (q || "").trim().toLowerCase().replace(/\s+/g, "");
     var shown = 0;
     ING.forEach(function(i){
-      if (i.core) return;
+      if (i.core || i.pantry) return;
       var b = slotEls[i.id];
       var hit = !q || i.nm.toLowerCase().replace(/\s+/g, "").indexOf(q) !== -1 || i.id.indexOf(q) !== -1;
       b.hidden = !hit;
@@ -744,7 +831,7 @@
   }
   function syncIngToggle(){
     var extra = 0;
-    ING.forEach(function(i){ if (!i.core) extra++; });
+    ING.forEach(function(i){ if (!i.core && !i.pantry) extra++; });
     var btn = $("moreIngBtn");
     btn.hidden = extra === 0;
     btn.textContent = state.showAll ? "− 재료 접기" : "+ 재료 더보기 (" + extra + ")";
@@ -759,7 +846,9 @@
   }
   function syncSlots(){
     ING.forEach(function(i){
-      slotEls[i.id].setAttribute("aria-pressed", state.picked.has(i.id) ? "true" : "false");
+      var b = slotEls[i.id];
+      if (!b) return;
+      b.setAttribute("aria-pressed", state.picked.has(i.id) ? "true" : "false");
     });
     $("clearPick").hidden = state.picked.size === 0;
   }
@@ -781,7 +870,7 @@
     var line = el("div", "card-match");
     line.appendChild(document.createTextNode("가진 재료 "));
     line.appendChild(el("b", null, m.got + "/" + m.total + "개"));
-    if (state.picked.size > 0){
+    if (pickedCoreCount() > 0){
       if (m.full) line.appendChild(document.createTextNode(" · 지금 바로 가능!"));
       else {
         var left = m.total - m.got;
@@ -794,15 +883,35 @@
     return b;
   }
 
+  function resetAllFilters(){
+    state.picked.clear();
+    state.filter = "all";
+    state.started = false;
+    state.expanded = false;
+    var tabs = $("tabs").querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-selected", tabs[i].dataset.m === "all" ? "true" : "false");
+    }
+    update();
+    toast("전체 필터를 초기화했어요");
+  }
   function renderList(){
     var list = $("list");
     list.textContent = "";
     var arr = orderedList();
-    var limit = state.expanded ? arr.length : (state.picked.size > 0 ? 12 : 8);
+    var pc = pickedCoreCount();
+    var limit = state.expanded ? arr.length : (pc > 0 ? 12 : 8);
     var shown = arr.slice(0, limit);
 
     if (!shown.length){
-      var empty = el("div", "empty", "이 필터에 맞는 레시피가 없어요. 다른 탭을 눌러보세요.");
+      var empty = el("div", "empty");
+      empty.appendChild(el("p", "empty-title", "조건에 맞는 레시피가 없어요."));
+      empty.appendChild(el("p", "empty-sub", pc > 0 ? "고른 재료로는 이 필터에 맞는 레시피가 없어요. 다른 탭이나 전체 필터로 확인해 보세요." : "다른 탭을 눌러보세요."));
+      var rb = el("button", "reset-all", "전체 필터 초기화");
+      rb.type = "button";
+      rb.id = "resetAllBtn";
+      rb.addEventListener("click", resetAllFilters);
+      empty.appendChild(rb);
       list.appendChild(empty);
     } else {
       shown.forEach(function(x){ list.appendChild(cardNode(x.r, x.m)); });
@@ -812,7 +921,7 @@
     if (arr.length > limit){
       more.hidden = false;
       more.textContent = "나머지 " + (arr.length - limit) + "개 더 보기 ▾";
-    } else if (state.expanded && arr.length > 0 && state.picked.size === 0 && arr.length > 8){
+    } else if (state.expanded && arr.length > 0 && pc === 0 && arr.length > 8){
       more.hidden = false;
       more.textContent = "접기 ▴";
     } else {
@@ -820,7 +929,7 @@
     }
 
     var cnt = $("listCount");
-    if (state.picked.size > 0) cnt.textContent = "매칭 레시피 " + arr.length + "개";
+    if (pc > 0) cnt.textContent = "매칭 레시피 " + arr.length + "개";
     else cnt.textContent = "레시피 " + arr.length + "개";
   }
 
@@ -830,7 +939,7 @@
     RECIPES.forEach(function(r){
       if (matchInfo(r).full) full++;
     });
-    $("statPick").textContent = state.picked.size;
+    $("statPick").textContent = pickedCoreCount();
     $("statMatch").textContent = full;
     $("statDef").textContent = full > 0 ? "₩20,000" : "₩0";
     $("statDb").textContent = RECIPES.length + "종 DB";
@@ -853,7 +962,7 @@
   }
   function renderSpot(){
     var spot = $("resultSpot");
-    if (!state.started || state.picked.size === 0){ spot.hidden = true; return; }
+    if (!state.started || pickedCoreCount() === 0){ spot.hidden = true; return; }
     var arr = orderedList();
     if (!arr.length){ spot.hidden = true; return; }
     var top = arr[0], r = top.r, m = top.m;
@@ -908,7 +1017,7 @@
   function updateHint(){
     var hint = $("filterHint");
     hint.textContent = "";
-    if (state.picked.size === 0 || state.filter === "all"){ hint.hidden = true; return; }
+    if (pickedCoreCount() === 0 || state.filter === "all"){ hint.hidden = true; return; }
     var cur = visibleBase().some(function(r){ return matchInfo(r).full; });
     if (cur){ hint.hidden = true; return; }
     var fulls = RECIPES.filter(function(r){ return matchInfo(r).full; });
@@ -960,8 +1069,7 @@
     return "🔥 지금 불 끄세요!";
   }
   function timerLabelFor(r){
-    var m = r.mode === "원팬" ? "팬 조리" : r.mode;
-    return m + " 타이머 · " + fmt(r.timerSec);
+    return "총 조리시간 타이머 · " + fmt(r.timerSec);
   }
   function stopTimer(keepDisplay){
     if (timer.id){ clearInterval(timer.id); timer.id = null; }
@@ -1023,7 +1131,7 @@
   function buildIngList(r, m){
     var ul = $("mIng");
     ul.textContent = "";
-    r.need.forEach(function(id){
+    coreNeed(r).forEach(function(id){
       var ing = ING_MAP[id];
       var owned = state.picked.has(id);
       var li = el("li", "ing " + (owned ? "owned" : "missing"));
@@ -1036,7 +1144,7 @@
         var a = el("a", "fill", "🛒 쿠팡에서 획득");
         a.href = ing.u || STORE;
         a.target = "_blank";
-        a.rel = "noopener nofollow sponsored";
+        a.rel = "sponsored nofollow noopener";
         a.dataset.kind = ing.u ? "direct" : "store";
         a.dataset.target = ing.u ? ing.id : "store";
         a.setAttribute("aria-label", ing.nm + (ing.u ? " 쿠팡에서 획득" : " 쿠팡 스토어에서 획득"));
@@ -1044,6 +1152,22 @@
         li.appendChild(a);
       }
       ul.appendChild(li);
+    });
+  }
+
+  function buildPantry(r){
+    var box = $("mPantry"), sec = $("mPantrySec");
+    box.textContent = "";
+    var p = pantryNeed(r);
+    if (!p.length){ box.hidden = true; sec.hidden = true; return; }
+    box.hidden = false; sec.hidden = false;
+    p.forEach(function(id){
+      var ing = ING_MAP[id];
+      var chip = el("span", "pantry-chip");
+      chip.dataset.pantry = id;
+      chip.appendChild(iconNode(ing, "ico"));
+      chip.appendChild(document.createTextNode(ing.nm));
+      box.appendChild(chip);
     });
   }
 
@@ -1096,7 +1220,7 @@
       var a = el("a", null, t.nm);
       a.href = t.u;
       a.target = "_blank";
-      a.rel = "noopener nofollow sponsored";
+      a.rel = "sponsored nofollow noopener";
       a.dataset.kind = "direct";
       box.appendChild(a);
     });
@@ -1119,12 +1243,23 @@
     $("mMethod").textContent = r.mode;
 
     buildIngList(r, m);
+    buildPantry(r);
 
     var ol = $("mSteps");
     ol.textContent = "";
     r.steps.forEach(function(s){ ol.appendChild(el("li", null, s)); });
 
+    var sf = $("mSafety");
+    var microwaveRisk = (r.mode === "전자레인지") || /전자레인지|전자렌지|랩/.test(r.steps.join(" "));
+    sf.hidden = !microwaveRisk;
+    sf.textContent = "";
+    if (microwaveRisk){
+      sf.appendChild(el("b", null, "⚠️ 전자레인지 안전"));
+      sf.appendChild(document.createTextNode("내열용기 사용 · 랩은 구멍을 뚫거나 살짝 열고 돌리기 · 껍질째 계란은 터질 수 있어요"));
+    }
+
     $("timerLabel").textContent = timerLabelFor(r);
+    $("timerLabel").title = "이 레시피의 총 조리시간(" + r.timeMin + "분)을 재는 타이머예요";
     resetTimerState();
 
     $("mTip").textContent = "";
@@ -1205,7 +1340,7 @@
   });
 
   $("startBtn").addEventListener("click", function(){
-    if (state.picked.size === 0){
+    if (pickedCoreCount() === 0){
       toast("냉장고 재료를 하나 이상 장착해 주세요");
       var sb = this;
       sb.classList.remove("shake"); void sb.offsetWidth; sb.classList.add("shake");
@@ -1284,10 +1419,25 @@
   });
 
   /* ── boot: ./data/recipes.json?v=hash fetch ── */
-  function bootFail(){
+  var loading = false;
+  function setScreenState(s){
+    var screen = $("screen");
+    if (!screen) return;
+    screen.setAttribute("data-state", s);
+    screen.setAttribute("aria-busy", s === "loading" ? "true" : "false");
+  }
+  function bootFail(err){
+    setScreenState("error");
+    $("boot").hidden = false;
+    $("app").hidden = true;
     $("boot").classList.add("is-error");
     $("bootMsg").textContent = "앗, 레시피를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+    $("bootSub").textContent = "인터넷 연결을 확인하고 다시 불러와 주세요.";
     $("bootRetry").hidden = false;
+    $("bootRetry").disabled = false;
+    $("hudStats").hidden = true;
+    $("statDb").textContent = "불러오기 실패";
+    if (window.console && console.error) console.error("[recipe] 데이터 로드 실패:", err);
   }
   function startApp(data){
     ING = data.ingredients;
@@ -1297,6 +1447,8 @@
     ING.forEach(function(i){ ING_MAP[i.id] = i; });
     $("boot").hidden = true;
     $("app").hidden = false;
+    $("hudStats").hidden = false;
+    setScreenState("ready");
     buildSlots();
     syncIngToggle();
     update();
@@ -1311,22 +1463,31 @@
     }catch(e){}
   }
   function loadData(){
+    if (loading) return; // 다시 불러오기 연타 → 중복 fetch 방지
+    loading = true;
     var boot = $("boot");
     boot.hidden = false;
     boot.classList.remove("is-error");
     $("bootMsg").textContent = "LOADING...";
+    $("bootSub").textContent = "재료 불러오는 중…";
     $("bootRetry").hidden = true;
+    $("bootRetry").disabled = true;
     $("app").hidden = true;
+    $("hudStats").hidden = true;
+    $("statDb").textContent = "불러오는 중…";
+    setScreenState("loading");
     fetch(DATA_URL, { cache: "no-store" }).then(function(res){
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw new Error("HTTP " + res.status + " · " + DATA_URL);
       return res.json();
     }).then(function(data){
       if (!data || !Array.isArray(data.ingredients) || !Array.isArray(data.recipes) || !data.recipes.length){
-        throw new Error("bad data");
+        throw new Error("잘못된 데이터 형식 · " + DATA_URL);
       }
+      loading = false;
       startApp(data);
-    }).catch(function(){
-      bootFail();
+    }).catch(function(err){
+      loading = false;
+      bootFail(err);
     });
   }
   $("bootRetry").addEventListener("click", loadData);
