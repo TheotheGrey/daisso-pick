@@ -652,7 +652,7 @@
       }
     }
     b.appendChild(line);
-    b.appendChild(el("div", "card-tag", r.tag + " · " + "⭐".repeat(r.lv)));
+    b.appendChild(el("div", "card-tag", r.tag + " · " + "★".repeat(r.lv)));
     b.addEventListener("click", function(){ openModal(r.id); });
     return b;
   }
@@ -716,7 +716,7 @@
     var top = arr[0], r = top.r, m = top.m;
     spot.hidden = false;
     spot.classList.toggle("is-full", m.full);
-    $("spotLv").textContent = "난이도 " + "⭐".repeat(r.lv);
+    $("spotLv").textContent = "난이도 " + "★".repeat(r.lv);
     $("spotName").textContent = r.name;
     var line = $("spotLine");
     line.textContent = "";
@@ -873,7 +873,7 @@
       buy.dataset.kind = "store";
       buy.dataset.target = "store";
       var names = m.missing.map(function(id){ return ING_MAP[id].nm; }).join(", ");
-      sub.textContent = lead + "잠금 아이템 " + names + " · 쿠팡 스토어";
+      sub.textContent = lead + names + " · 쿠팡 스토어";
       return;
     }
     var tool = r.tools.length ? TOOLS[r.tools[0]] : null;
@@ -921,7 +921,7 @@
     var cnt = $("mCount");
     cnt.textContent = "가진 재료 " + m.got + "/" + m.total + "개";
     cnt.className = "pill " + (m.full ? "mint" : "");
-    $("mLevel").textContent = "난이도 " + "⭐".repeat(r.lv);
+    $("mLevel").textContent = "난이도 " + "★".repeat(r.lv);
     var mv = r.methods.filter(function(x){ return x !== "5"; }).map(function(x){ return METHOD_LABEL[x]; });
     if (r.methods.indexOf("5") !== -1) mv.unshift("5분 컷");
     $("mMethod").textContent = mv.join(" · ");
