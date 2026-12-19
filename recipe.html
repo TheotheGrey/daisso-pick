@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A2932">
+<title>🍳 냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
+<meta name="description" content="냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 쿠팡 구매까지 한 번에.">
+<meta property="og:title" content="🍳 FRIDGE QUEST · 오늘의 냉장고 털이">
+<meta property="og:description" content="재료 고르고, 10초 만에 레시피 뽑기. 배달비 2만원 방어.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theothegrey.github.io/daisso-pick/recipe.html">
+<link rel="canonical" href="https://theothegrey.github.io/daisso-pick/recipe.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+<style>
+  :root{
+    --desk:#EADFC8;
+    --paper:#FBF3E2;
+    --card:#FFFDF7;
+    --ink:#2A2830;
+    --ink2:#1B1A21;
+    --soft:#736E60;
+    --line:#2A2830;
+    --bezel:#2A2932;
+    --butter:#FFD35A;
+    --mint:#8FE3C0;
+    --coral:#FF7B5A;
+    --lcd:#20232B;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100svh;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(42,40,48,.10) 1.2px, transparent 1.3px) 0 0/16px 16px,
+      var(--desk);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px; line-height:1.45; letter-spacing:-.2px;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;color:inherit}
+
+  /* ── pocket console body ── */
+  .console{
+    width:100%; max-width:430px; margin:10px auto 28px;
+    background:var(--bezel);
+    border:2px solid var(--ink2);
+    border-radius:26px;
+    padding:8px 9px 12px;
+    box-shadow:0 7px 0 var(--ink2), 0 18px 34px rgba(42,40,48,.28);
+  }
+  .bezel-top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:2px 10px 7px;
+    font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:1.4px;
+    color:rgba(251,243,226,.55);
+  }
+  .bezel-top .dots{display:flex;gap:4px}
+  .bezel-top .dots i{width:5px;height:5px;border-radius:50%;background:rgba(251,243,226,.35);display:block}
+  .screen{
+    background:var(--paper);
+    border:2px solid var(--ink2);
+    border-radius:16px;
+    padding:14px 12px 16px;
+    min-height:74svh;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(42,40,48,.07);
+  }
+
+  /* ── HUD ── */
+  .hud{margin-bottom:12px}
+  .kicker{
+    margin:0 0 2px; font-family:var(--mono); font-size:10.5px; font-weight:800;
+    letter-spacing:1.6px; color:var(--coral);
+  }
+  h1{
+    margin:0 0 9px; font-size:22px; line-height:1.2; font-weight:900; letter-spacing:-1px;
+    word-break:keep-all;
+  }
+  .stats{display:flex; gap:6px; flex-wrap:wrap}
+  .stat{
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--lcd); color:var(--butter);
+    border:2px solid var(--ink2); border-radius:8px;
+    padding:4px 8px; font-family:var(--mono); font-size:11px; font-weight:800;
+    box-shadow:0 2px 0 rgba(27,26,33,.35);
+  }
+  .stat i{font-style:normal; color:rgba(251,243,226,.55); font-size:9px; letter-spacing:.8px}
+  .stat b{font-weight:800; letter-spacing:.2px}
+  .stat.mint b{color:var(--mint)}
+
+  /* ── sections ── */
+  .sec-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:2px 0 7px;
+    font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.8px; color:var(--soft);
+  }
+  .mini{
+    background:none; border:none; padding:2px 2px; cursor:pointer;
+    font-family:var(--sans); font-size:11.5px; font-weight:800; color:var(--coral);
+    text-decoration:underline; text-underline-offset:2px;
+  }
+
+  /* ── ingredient slots ── */
+  .slots{display:grid; grid-template-columns:repeat(5, 1fr); gap:5px}
+  .slot{
+    position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    min-height:60px; padding:6px 2px 5px;
+    background:var(--card); border:2px solid var(--line); border-radius:11px;
+    box-shadow:0 3px 0 var(--line);
+    cursor:pointer; user-select:none;
+    transition:transform .06s ease, box-shadow .06s ease, background .1s ease;
+  }
+  .slot .em{font-size:21px; line-height:1.05; pointer-events:none}
+  .slot .nm{font-size:11.5px; font-weight:800; letter-spacing:-.5px; white-space:nowrap; pointer-events:none}
+  .slot:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .slot[aria-pressed="true"]{
+    background:var(--butter);
+    transform:translateY(2px); box-shadow:0 1px 0 var(--line);
+  }
+  .slot[aria-pressed="true"]::after{
+    content:"✓"; position:absolute; top:1px; right:4px;
+    font-family:var(--mono); font-size:10px; font-weight:900; color:var(--ink);
+  }
+
+  /* ── filter tabs ── */
+  .tabs{display:flex; gap:4px; flex-wrap:nowrap; margin:11px 0 8px}
+  .tab{
+    flex:0 0 auto;
+    background:var(--card); border:2px solid var(--line); border-radius:9px;
+    padding:5px 6px; font-size:11px; font-weight:800; letter-spacing:-.5px; white-space:nowrap;
+    box-shadow:0 2px 0 var(--line); cursor:pointer;
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .tab:active{transform:translateY(2px); box-shadow:0 0 0 var(--line)}
+  .tab[aria-selected="true"]{
+    background:var(--coral); transform:translateY(2px); box-shadow:0 0 0 var(--line);
+  }
+  .tab:first-child{padding-left:9px; padding-right:9px}
+  .tab:last-child{padding-left:9px; padding-right:9px}
+
+  /* ── START / result ── */
+  .start{
+    display:block; width:100%; margin:2px 0 10px;
+    background:var(--coral); border:2px solid var(--line); border-radius:14px;
+    padding:12px 10px; font-family:var(--mono); font-size:17px; font-weight:900;
+    letter-spacing:2px; color:var(--ink); cursor:pointer;
+    box-shadow:0 4px 0 var(--line);
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .start:active{transform:translateY(2px); box-shadow:0 2px 0 var(--line)}
+  .start.shake{animation:shake .28s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  .spot{
+    margin:0 0 11px; padding:11px 11px 10px;
+    background:var(--card); border:2px solid var(--line); border-radius:15px;
+    box-shadow:0 4px 0 var(--line);
+    animation:popIn .16s ease-out;
+  }
+  @keyframes popIn{from{transform:translateY(5px); opacity:.4}to{transform:none; opacity:1}}
+  .spot-top{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px}
+  .combo-pixel{
+    display:inline-block; padding:2px 7px;
+    background:var(--mint); border:2px solid var(--line); border-radius:3px;
+    box-shadow:2px 2px 0 var(--line);
+    font-family:var(--mono); font-size:9.5px; font-weight:900; letter-spacing:.6px;
+  }
+  .spot-lv{font-family:var(--mono); font-size:10.5px; font-weight:800; color:var(--soft)}
+  .spot-name{margin:0 0 2px; font-size:19px; font-weight:900; letter-spacing:-.7px; word-break:keep-all}
+  .spot-line{font-size:12.5px; font-weight:800; color:var(--soft); letter-spacing:-.3px}
+  .spot-line b{font-family:var(--mono); color:var(--ink)}
+  .spot.is-full .spot-line{color:#1C7A58}
+  .combo{
+    display:inline-block; margin-top:7px; padding:3px 8px;
+    background:var(--butter); border:2px solid var(--line); border-radius:4px;
+    box-shadow:2px 2px 0 var(--line);
+    font-size:11.5px; font-weight:900; letter-spacing:-.3px;
+  }
+  .spot-lock{
+    margin-top:8px; padding:6px 8px; border-radius:8px;
+    background:#FFF2EC; border:2px solid var(--coral);
+    font-size:12px; font-weight:800; letter-spacing:-.3px;
+  }
+  .spot-lock.big{font-size:13.5px; font-weight:900; color:#B23A1C}
+  .spot-actions{display:flex; flex-direction:column; gap:6px; margin-top:9px}
+  .spot-buy{
+    display:block; text-align:center; text-decoration:none;
+    background:var(--coral); border:2px solid var(--line); border-radius:12px;
+    padding:13px 10px; font-size:17px; font-weight:900; letter-spacing:-.4px; color:var(--ink);
+    box-shadow:0 4px 0 var(--line);
+  }
+  .spot-buy:active{transform:translateY(2px); box-shadow:0 2px 0 var(--line)}
+  .spot-buy small{display:block; margin-top:2px; font-size:10.5px; font-weight:700; opacity:.8}
+  .spot-start{
+    width:100%; background:var(--mint); border:2px solid var(--line); border-radius:11px;
+    padding:9px 10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 0 var(--line);
+  }
+  .spot-start:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .spot-copy{
+    width:100%; background:var(--card); border:2px solid var(--line); border-radius:11px;
+    padding:8px 10px; font-size:11.5px; font-weight:800; cursor:pointer; color:var(--ink);
+    box-shadow:0 3px 0 var(--line); letter-spacing:-.3px; word-break:keep-all;
+  }
+  .spot-copy:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+
+  /* ── toolbar ── */
+  .bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 0 8px}
+  .count{font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.5px; color:var(--soft)}
+  .random{
+    background:var(--mint); border:2px solid var(--line); border-radius:10px;
+    padding:6px 10px; font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.4px;
+    box-shadow:0 3px 0 var(--line); cursor:pointer;
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .random:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+
+  /* ── recipe cards ── */
+  .list{display:flex; flex-direction:column; gap:7px}
+  .card{
+    display:block; width:100%; text-align:left;
+    background:var(--card); border:2px solid var(--line); border-radius:13px;
+    padding:9px 11px 8px; box-shadow:0 3px 0 var(--line); cursor:pointer;
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .card:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .card-top{display:flex; align-items:center; gap:7px}
+  .card-name{flex:1; min-width:0; font-size:15px; font-weight:900; letter-spacing:-.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .card-time{
+    flex:0 0 auto; font-family:var(--mono); font-size:10.5px; font-weight:800;
+    background:var(--butter); border:1.5px solid var(--line); border-radius:6px; padding:1px 5px;
+  }
+  .card-go{flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:800; color:var(--soft)}
+  .card-match{margin-top:3px; font-size:12px; font-weight:700; color:var(--soft); letter-spacing:-.3px}
+  .card-match b{color:var(--ink); font-family:var(--mono); font-weight:800}
+  .card.match-1 .card-match{color:var(--ink)}
+  .card.is-full .card-match{color:#1C7A58}
+  .card.is-full .card-match b{color:#1C7A58}
+  .card-tag{margin-top:2px; font-size:11px; font-weight:700; color:var(--soft); opacity:.9}
+
+  .more{
+    display:block; width:100%; margin-top:8px;
+    background:var(--paper); border:2px dashed var(--line); border-radius:11px;
+    padding:9px; font-size:12px; font-weight:800; color:var(--soft); cursor:pointer;
+  }
+  .empty{
+    text-align:center; padding:26px 12px; color:var(--soft); font-size:13px; font-weight:700;
+    border:2px dashed rgba(42,40,48,.35); border-radius:13px;
+  }
+
+  /* ── footer ── */
+  .foot{margin-top:18px; padding-top:11px; border-top:2px dashed rgba(42,40,48,.22); text-align:center}
+  .disc{margin:0 0 7px; font-size:10.5px; line-height:1.5; color:var(--soft)}
+  .hub{margin:0; font-size:11.5px; font-weight:700}
+  .hub a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--coral)}
+  .hub a:hover{color:var(--coral)}
+
+  /* ── modal ── */
+  .modal{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center}
+  .backdrop{position:absolute; inset:0; background:rgba(27,26,33,.62)}
+  .sheet{
+    position:relative; z-index:1;
+    width:min(100%, 430px); max-height:90svh; overflow-y:auto; overscroll-behavior:contain;
+    background:var(--paper); border:2px solid var(--ink2); border-radius:20px 20px 0 0;
+    padding:15px 14px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 0 rgba(27,26,33,.25);
+  }
+  .sheet-top{display:flex; align-items:flex-start; gap:10px}
+  .sheet-top > div{flex:1; min-width:0}
+  .m-tag{font-size:11px; font-weight:800; color:var(--coral); letter-spacing:-.2px}
+  h2{margin:1px 0 0; font-size:21px; line-height:1.22; font-weight:900; letter-spacing:-.8px; word-break:keep-all}
+  .x{
+    flex:0 0 auto; width:32px; height:32px; border-radius:10px;
+    background:var(--card); border:2px solid var(--line); box-shadow:0 2px 0 var(--line);
+    font-family:var(--mono); font-size:13px; font-weight:800; cursor:pointer;
+  }
+  .x:active{transform:translateY(2px); box-shadow:0 0 0 var(--line)}
+  .m-meta{display:flex; gap:6px; flex-wrap:wrap; margin:9px 0 12px}
+  .pill{
+    display:inline-block; padding:2px 7px; border-radius:6px;
+    border:1.5px solid var(--line); font-size:11px; font-weight:800;
+    background:var(--card);
+  }
+  .pill.butter{background:var(--butter)}
+  .pill.mint{background:var(--mint)}
+
+  .m-sec{
+    margin:13px 0 6px; font-family:var(--mono); font-size:11px; font-weight:800;
+    letter-spacing:.6px; color:var(--soft); display:flex; align-items:baseline; gap:6px;
+  }
+  .m-sec small{font-family:var(--sans); font-size:10.5px; font-weight:700; letter-spacing:-.2px; opacity:.85}
+
+  /* ingredients list */
+  .ing-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
+  .ing{
+    display:flex; align-items:center; gap:7px;
+    background:var(--card); border:1.5px solid rgba(42,40,48,.25); border-radius:9px;
+    padding:5px 8px; font-size:13px; font-weight:800;
+  }
+  .ing .ico{
+    width:18px; height:18px; border-radius:6px; display:grid; place-items:center;
+    font-family:var(--mono); font-size:10px; font-weight:900;
+    background:#E7E1D1; color:var(--soft); flex:0 0 auto;
+  }
+  .ing.owned{color:var(--soft)}
+  .ing.owned .ico{background:var(--mint); color:var(--ink)}
+  .ing .nm{flex:1; min-width:0}
+  .ing.missing{
+    border:2px solid var(--coral); background:#FFF2EC; color:var(--ink);
+  }
+  .ing.missing .ico{background:var(--coral); color:var(--ink)}
+  .ing .state{font-size:10.5px; font-weight:800; color:var(--soft); flex:0 0 auto}
+  .ing.missing .nm{font-weight:900; color:#B23A1C}
+  .fill{
+    flex:0 0 auto; display:inline-block; text-decoration:none;
+    background:var(--butter); border:1.5px solid var(--line); border-radius:7px;
+    padding:3px 7px; font-size:10.5px; font-weight:900; color:var(--ink);
+    box-shadow:0 1.5px 0 var(--line); white-space:nowrap;
+  }
+  .fill:active{transform:translateY(1.5px); box-shadow:none}
+
+  /* steps */
+  .steps{margin:0; padding:0; list-style:none; counter-reset:st; display:flex; flex-direction:column; gap:5px}
+  .steps li{
+    counter-increment:st; position:relative; padding:1px 0 1px 25px;
+    font-size:13.5px; line-height:1.5; letter-spacing:-.25px; word-break:keep-all;
+  }
+  .steps li::before{
+    content:counter(st, decimal-leading-zero);
+    position:absolute; left:0; top:1px;
+    width:19px; height:19px; display:grid; place-items:center;
+    border-radius:6px; background:var(--ink); color:var(--butter);
+    font-family:var(--mono); font-size:9.5px; font-weight:800;
+  }
+
+  /* timer */
+  .timer-box{
+    display:flex; flex-direction:column; gap:6px; margin-top:12px;
+    background:var(--lcd); border:2px solid var(--ink2); border-radius:13px;
+    padding:9px 10px 8px; box-shadow:0 3px 0 rgba(27,26,33,.35);
+  }
+  .lcd{
+    width:100%; text-align:center;
+    font-family:var(--mono); font-size:40px; font-weight:800; letter-spacing:3px;
+    color:var(--butter); line-height:1.05;
+    text-shadow:0 0 12px rgba(255,211,90,.35);
+  }
+  .timer-box.done .lcd{color:var(--mint); text-shadow:0 0 12px rgba(143,227,192,.4)}
+  .timer-side{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
+  .timer-label{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.4px; color:rgba(251,243,226,.7)}
+  .timer-btns{display:flex; gap:5px}
+  .timer-btns button{
+    background:var(--mint); border:2px solid var(--ink2); border-radius:8px;
+    padding:5px 10px; font-family:var(--mono); font-size:10.5px; font-weight:800; color:var(--ink);
+    box-shadow:0 2px 0 var(--ink2); cursor:pointer;
+  }
+  .timer-btns button:active{transform:translateY(2px); box-shadow:none}
+  .timer-btns button.ghost{background:transparent; color:rgba(251,243,226,.8); border-color:rgba(251,243,226,.35); box-shadow:none; padding:5px 8px}
+  .clear-msg{
+    margin-top:7px; padding:7px 9px; border-radius:9px;
+    background:var(--butter); border:2px solid var(--line);
+    font-size:12.5px; font-weight:900; letter-spacing:-.3px; text-align:center;
+  }
+
+  .tip{
+    margin-top:10px; padding:7px 9px; border-left:4px solid var(--coral);
+    background:rgba(255,123,90,.09); border-radius:0 8px 8px 0;
+    font-size:12px; line-height:1.45; color:var(--ink); letter-spacing:-.2px;
+  }
+  .tip b{font-family:var(--mono); font-size:10px; letter-spacing:.5px; color:var(--coral); margin-right:4px}
+
+  .tools-line{margin-top:8px; font-size:11px; color:var(--soft); line-height:1.7}
+  .tools-line b{font-family:var(--mono); font-size:9.5px; letter-spacing:.5px; margin-right:4px}
+  .tools-line a{
+    display:inline-block; color:var(--ink); font-weight:800; text-decoration:none;
+    border-bottom:1.5px solid var(--mint);
+  }
+
+  .buy{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-top:12px; text-decoration:none;
+    background:var(--coral); border:2px solid var(--line); border-radius:12px;
+    padding:10px 12px; box-shadow:0 4px 0 var(--line);
+    color:var(--ink);
+  }
+  .buy:active{transform:translateY(2px); box-shadow:0 2px 0 var(--line)}
+  .buy.urgent{padding:15px 13px; box-shadow:0 5px 0 var(--line)}
+  .buy.urgent .buy-main{font-size:18px}
+  .buy-main{font-size:15px; font-weight:900; letter-spacing:-.4px; flex:0 0 auto}
+  .buy-sub{font-size:10.5px; font-weight:700; color:#4A2C22; text-align:right; line-height:1.3}
+  .aff{margin:7px 0 0; font-size:10px; line-height:1.45; color:var(--soft); text-align:center}
+  .m-foot{display:flex; gap:6px; margin-top:10px}
+  .share{
+    flex:1; background:var(--card); border:2px solid var(--line); border-radius:10px;
+    padding:8px 10px; font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 0 var(--line);
+  }
+  .share:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 14px);
+    z-index:80; background:var(--ink); color:var(--paper);
+    border:2px solid var(--ink2); border-radius:10px;
+    padding:8px 13px; font-size:12px; font-weight:800;
+    opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  @media (max-width:350px){
+    .slots{gap:4px}
+    .slot .nm{font-size:10px}
+    .tab{font-size:10px; padding:5px 4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="console">
+  <div class="bezel-top"><span>FRIDGE QUEST · MK-10</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <main class="screen" id="screen">
+    <header class="hud">
+      <p class="kicker">🍳 FRIDGE QUEST</p>
+      <h1>오늘의 냉장고 털이</h1>
+      <div class="stats" aria-label="현재 점수">
+        <span class="stat"><i>PICK</i><b id="statPick">0</b></span>
+        <span class="stat mint"><i>MATCH</i><b id="statMatch">0</b></span>
+        <span class="stat"><i>DEFENSE</i><b id="statDef">₩0</b></span>
+      </div>
+    </header>
+
+    <section aria-label="냉장고 재료">
+      <div class="sec-head"><span>냉장고 재료 · 탭해서 장착</span><button type="button" class="mini" id="clearPick" hidden>비우기</button></div>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="조리 도구 필터">
+      <button type="button" class="tab" role="tab" data-m="all" aria-selected="true">전체</button>
+      <button type="button" class="tab" role="tab" data-m="5" aria-selected="false">5분 컷</button>
+      <button type="button" class="tab" role="tab" data-m="micro" aria-selected="false">전자레인지</button>
+      <button type="button" class="tab" role="tab" data-m="air" aria-selected="false">에어프라이어</button>
+      <button type="button" class="tab" role="tab" data-m="pan" aria-selected="false">원팬</button>
+    </nav>
+
+    <button type="button" class="start" id="startBtn" aria-label="START, 고른 재료로 레시피 찾기">▶ START</button>
+
+    <div class="bar">
+      <span class="count" id="listCount">레시피 0</span>
+      <button type="button" class="random" id="randomBtn">🎲 RANDOM STAGE</button>
+    </div>
+
+    <section class="spot" id="resultSpot" hidden aria-live="polite">
+      <div class="spot-top">
+        <span class="combo-pixel">오늘의 냉파 콤보</span>
+        <span class="spot-lv" id="spotLv"></span>
+      </div>
+      <h2 class="spot-name" id="spotName"></h2>
+      <div class="spot-line" id="spotLine"></div>
+      <div class="combo" id="spotCombo"></div>
+      <div class="spot-lock" id="spotLock" hidden></div>
+      <div class="spot-actions">
+        <a class="spot-buy" id="spotBuy" target="_blank" rel="noopener nofollow sponsored" hidden></a>
+        <button type="button" class="spot-start" id="spotOpen">▶ 조리 시작</button>
+        <button type="button" class="spot-copy" id="spotCopy"></button>
+      </div>
+    </section>
+    <!-- 광고 슬롯: 결과 카드 아래 딱 1곳 (추후 애드핏·애드센스 코드 삽입용, 지금은 표시 없음)
+    <div id="ad-slot-result"></div>
+    -->
+
+    <div class="list" id="list" aria-live="polite"></div>
+    <button type="button" class="more" id="moreBtn" hidden></button>
+
+    <footer class="foot">
+      <p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="hub"><a href="./index.html">추천템 필터</a> · <a href="./gift.html">선물 처방기</a> · <a href="./skin.html">피부 처방기</a> · <a href="./fortune.html">포춘쿠키</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-top">
+      <div>
+        <div class="m-tag" id="mTag"></div>
+        <h2 id="mTitle"></h2>
+      </div>
+      <button type="button" class="x" id="mClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="m-meta">
+      <span class="pill butter" id="mTime"></span>
+      <span class="pill" id="mCount"></span>
+      <span class="pill" id="mLevel"></span>
+      <span class="pill mint" id="mMethod"></span>
+    </div>
+
+    <div class="m-sec">재료 <small>빨간 칸은 없는 재료</small></div>
+    <ul class="ing-list" id="mIng"></ul>
+
+    <div class="m-sec">조리법</div>
+    <ol class="steps" id="mSteps"></ol>
+
+    <div class="timer-box" id="timerBox">
+      <div class="lcd" id="lcd" aria-live="off">00:00</div>
+      <div class="timer-side">
+        <div class="timer-label" id="timerLabel"></div>
+        <div class="timer-btns">
+          <button type="button" id="timerBtn">▶ START</button>
+          <button type="button" class="ghost" id="timerReset" aria-label="타이머 초기화">↺</button>
+        </div>
+      </div>
+    </div>
+    <div class="clear-msg" id="clearMsg" hidden></div>
+
+    <div class="tip" id="mTip"></div>
+    <div class="tools-line" id="mTools" hidden></div>
+
+    <a class="buy" id="buyBtn" target="_blank" rel="noopener nofollow sponsored">
+      <span class="buy-main">🛒 쿠팡에서 획득</span>
+      <span class="buy-sub" id="buySub"></span>
+    </a>
+    <p class="aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <div class="m-foot">
+      <button type="button" class="share" id="shareBtn">📋 공유하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = {"meta": {"title": "FRIDGE QUEST · 냉장고 파먹기 10초 레시피", "built": "2026-12-19", "version": 1}, "store_url": "https://influencers.coupang.com/s/daisso", "ingredients": [{"id": "egg", "em": "🥚", "nm": "계란"}, {"id": "kimchi", "em": "🥬", "nm": "김치"}, {"id": "tuna", "em": "🐟", "nm": "참치캔"}, {"id": "spam", "em": "🥫", "nm": "스팸"}, {"id": "ramen", "em": "🍜", "nm": "라면", "u": "https://link.coupang.com/a/jot4N9pxBI", "un": "신라면 120g 40개 (개당 746원)"}, {"id": "tofu", "em": "⬜", "nm": "두부"}, {"id": "bread", "em": "🍞", "nm": "식빵"}, {"id": "rice", "em": "🍚", "nm": "밥"}, {"id": "onion", "em": "🧅", "nm": "양파"}, {"id": "greenon", "em": "🌿", "nm": "대파"}, {"id": "garlic", "em": "🧄", "nm": "마늘"}, {"id": "milk", "em": "🥛", "nm": "우유"}, {"id": "cheese", "em": "🧀", "nm": "치즈"}, {"id": "potato", "em": "🥔", "nm": "감자"}, {"id": "butter", "em": "🧈", "nm": "버터"}, {"id": "pork", "em": "🥓", "nm": "삼겹살"}, {"id": "chicken", "em": "🍗", "nm": "닭가슴살", "u": "https://link.coupang.com/a/jbdXuNG3wG", "un": "한끼통살 통살 소스 닭가슴살 14종 세트"}, {"id": "fishcake", "em": "🍢", "nm": "어묵"}, {"id": "tteok", "em": "🍡", "nm": "떡"}, {"id": "dumpling", "em": "🥟", "nm": "만두"}, {"id": "beansprout", "em": "🌱", "nm": "콩나물"}, {"id": "ham", "em": "🌭", "nm": "햄"}, {"id": "sauce", "em": "🫙", "nm": "고추장"}], "tools": {"pan": {"nm": "테팔 인덕션 프라이팬 20cm", "u": "https://link.coupang.com/a/joKVDuDxL2", "price": "26,900원"}, "airfryer": {"nm": "라쿠진 에어프라이어 3L", "u": "https://link.coupang.com/a/jyDDMrVlrE", "price": "51,900원"}, "microwave": {"nm": "LG전자 23L 전자레인지", "u": "https://link.coupang.com/a/jyDEZt1uJo", "price": "209,900원"}, "steamer": {"nm": "Bear 7구 계란찜기", "u": "https://link.coupang.com/a/jyDzgnyaTk", "price": "28,200원"}, "kimchitong": {"nm": "락앤락 숨쉬는 김치통 6L", "u": "https://link.coupang.com/a/jyDwQfIxNY", "price": "29,500원"}, "container": {"nm": "락앤락 비스프리 밀폐용기 4개", "u": "https://link.coupang.com/a/jqEVcfhYgS", "price": "21,100원"}, "grill": {"nm": "도무스 낭만 전기그릴", "u": "https://link.coupang.com/a/jyD4HY53sq", "price": "18,920원"}, "toaster": {"nm": "테팔 토스터 비보 TT3408KR", "u": "https://link.coupang.com/a/jyDFF3m00O", "price": "27,530원"}, "pot": {"nm": "필립스 무선 전기포트", "u": "https://link.coupang.com/a/jyDFjD4G28", "price": "38,710원"}}, "recipes": [{"id": "kimchi-fried-rice", "name": "김치계란볶음밥", "tag": "냉장고 정리 끝판왕", "time": 7, "lv": 2, "methods": ["pan"], "need": ["rice", "kimchi", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "중불 볶기 3분", "sec": 180}, "steps": ["김치와 대파를 잘게 썰고, 팬에 기름을 둘러 1분 볶아요.", "김치 국물 2숟가락과 밥을 넣어 고루 섞어요.", "가운데를 비우고 계란을 풀어 스크램블처럼 볶아요.", "간장 반 숟가락으로 간을 맞추고 불을 꺼요."], "tip": "김치 국물 2숟가락이 간의 8할, 소금은 마지막에.", "clear": "🔥 지금 불 끄세요!"}, {"id": "micro-egg-ggim", "name": "전자레인지 계란찜", "tag": "설거지 1개", "time": 5, "lv": 1, "methods": ["5", "micro"], "need": ["egg", "greenon"], "tools": ["microwave", "steamer"], "timer": {"label": "전자레인지 3분", "sec": 180}, "steps": ["볼에 계란 2개, 물 4숟가락, 소금 한 꼬집을 넣고 잘 풀어요.", "전자레인지용 용기에 옮기고 랩을 씌워 구멍을 뚫어요.", "3분 돌리고 대파를 뿌려요.", "참기름 한 방울 떨어뜨리면 끝."], "tip": "물은 계란 1개당 2숟가락. 넘치면 전자레인지 청소하게 돼요.", "clear": "🍳 전자레인지 문 열고 꺼내세요!"}, {"id": "tuna-mayo-rice", "name": "참치마요덮밥", "tag": "월급 전날 필수", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["tuna", "rice", "egg"], "tools": ["pan"], "timer": {"label": "계란 프라이 2분", "sec": 120}, "steps": ["참치캔 기름을 꽉 짜고 마요네즈 2숟가락, 간장 1숟가락에 비벼요.", "밥 위에 참치마요를 올려요.", "계란 프라이를 얹고 대파를 뿌려요."], "tip": "참치 기름을 짜야 밥이 처지지 않아요.", "clear": "🍳 계란 노른자 터뜨리고 비비세요!"}, {"id": "spam-egg-fry", "name": "스팸계란프라이", "tag": "야식 국룰", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["spam", "egg"], "tools": ["pan"], "timer": {"label": "약불 굽기 3분", "sec": 180}, "steps": ["스팸을 한입 크기로 썰어 팬에 약불로 올려요.", "가장자리가 노릇해지면 계란을 옆에 깨 넣어요.", "계란 흰자가 익으면 밥 위에 올리거나 그대로 먹어요."], "tip": "스팸은 마른 팬에 구워야 겉이 바삭해요.", "clear": "🔥 지금 불 끄세요!"}, {"id": "budae-jjigae-1in", "name": "1인 부대찌개", "tag": "배달비 2만원 방어", "time": 15, "lv": 2, "methods": ["pan"], "need": ["spam", "kimchi", "ramen", "tofu", "greenon"], "tools": ["pan", "kimchitong"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["냄비에 김치, 스팸, 두부, 대파를 먹기 좋게 썰어 넣어요.", "고춧가루 1숟가락, 간장 1숟가락, 물 500ml를 부어요.", "센 불에서 끓어오르면 라면 사리를 넣고 4분 끓여요.", "라면이 풀리면 계란을 넣고 1분 더."], "tip": "라면 사리는 반으로 쪼개야 국물이 안 불어요.", "clear": "🔥 라면 불어요, 지금 드세요!"}, {"id": "kimchi-tuna-jjigae", "name": "참치김치찌개", "tag": "밥도둑 국룰", "time": 12, "lv": 2, "methods": ["pan"], "need": ["kimchi", "tuna", "tofu", "greenon"], "tools": ["pan", "kimchitong"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["냄비에 김치와 참치 기름을 넣고 2분 볶아요.", "물 400ml를 붓고 두부와 대파를 넣어요.", "센 불로 끓여오르면 중불로 줄여 5분 끓여요.", "간장 한 숟가락으로 간을 맞춰요."], "tip": "김치가 시면 설탕 반 숟가락이 산미를 잡아줘요.", "clear": "🍚 밥 한 공기 가져오세요!"}, {"id": "tofu-egg-rice-bowl", "name": "두부계란덮밥", "tag": "부드러운 한 그릇", "time": 8, "lv": 2, "methods": ["pan"], "need": ["tofu", "egg", "onion", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 3분", "sec": 180}, "steps": ["두부와 양파를 한입 크기로 썰어요.", "팬에 간장 1숟가락, 설탕 반 숟가락, 물 100ml를 끓여요.", "두부와 양파를 넣고 2분 끓인 뒤 계란을 풀어 넣어요.", "계란이 반쯤 익으면 밥 위에 올려요."], "tip": "계란은 마지막에 넣고 젓지 않아야 부드러워요.", "clear": "🍚 뜨거울 때 비비세요!"}, {"id": "egg-ramen", "name": "대파계란라면", "tag": "자취생 생존기", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 500ml를 끓여 라면과 스프를 넣어요.", "2분 뒤 계란을 터뜨리고 대파를 넣어요.", "면이 살짝 남았을 때 불을 꺼요."], "tip": "계란은 완전히 풀지 말고 반숙으로 두면 국물이 진해요.", "clear": "🔥 면 불어요, 바로 드세요!"}, {"id": "cheese-ramen", "name": "치즈라면", "tag": "국물이 부드러워져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "cheese", "egg"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["물 450ml에 라면을 끓여요.", "불을 끄고 체다 슬라이스 치즈를 올려 녹여요.", "계란을 반숙으로 풀어 넣고 먹어요."], "tip": "치즈가 짜니까 스프는 3분의 2만 넣어요.", "clear": "🔥 치즈는 꼭 불 끄고 녹이세요!"}, {"id": "tteokbokki", "name": "고추장 떡볶이", "tag": "배달비 2만원 방어", "time": 10, "lv": 2, "methods": ["pan"], "need": ["tteok", "fishcake", "greenon", "sauce"], "tools": ["pan", "pot"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 400ml에 고추장 2숟가락, 설탕 1숟가락, 간장 1숟가락을 풀어요.", "떡과 어묵을 넣고 센 불로 끓여요.", "끓어오르면 중불로 줄여 5분 끓여요.", "대파를 넣고 국물이 걸쭉해지면 꺼요."], "tip": "떡이 냉동이면 물에 10분 담가 두고 넣어야 속까지 부드러워요.", "clear": "🔥 국물이 졸았어요, 불 끄세요!"}, {"id": "fishcake-soup", "name": "어묵 대파탕", "tag": "출출할 때 5분", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["fishcake", "greenon", "garlic"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 500ml에 마늘을 얇게 썰어 넣고 끓여요.", "어묵을 먹기 좋게 썰어 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집, 대파를 넣어요."], "tip": "어묵을 먼저 데치면 비린내가 빠져요.", "clear": "🍢 후후 불며 드세요!"}, {"id": "dumpling-egg-soup", "name": "만두계란탕", "tag": "해장 한 그릇", "time": 8, "lv": 1, "methods": ["pan"], "need": ["dumpling", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["물 500ml에 만두를 넣고 4분 끓여요.", "계란을 풀어 넣고 대파를 넣어요.", "간장 반 숟가락으로 간을 맞춰요."], "tip": "만두가 떠오르면 다 익은 거예요.", "clear": "🥟 뜨거워요, 천천히!"}, {"id": "airfried-dumplings", "name": "에어프라이어 군만두", "tag": "설거지 1개", "time": 10, "lv": 1, "methods": ["air"], "need": ["dumpling"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 8분", "sec": 480}, "steps": ["만두에 식용유를 살짝 발라요.", "에어프라이어 180도로 8분 돌려요.", "중간에 한 번 뒤집어요."], "tip": "만두를 겹치지 않게 펴 놓아야 윗면까지 바삭해요.", "clear": "🥟 바삭한 소리부터 확인!"}, {"id": "airfried-pork", "name": "에어프라이어 삼겹살", "tag": "기름 튀김 없는 고기", "time": 20, "lv": 1, "methods": ["air"], "need": ["pork", "garlic"], "tools": ["airfryer", "grill"], "timer": {"label": "에어프라이어 15분", "sec": 900}, "steps": ["삼겹살에 소금과 마늘을 올려요.", "에어프라이어 180도로 10분 돌려요.", "뒤집고 마늘을 넣어 5분 더 돌려요."], "tip": "고기가 기름 빠지는 구멍을 막지 않게 놓아야 기름이 안 고여요.", "clear": "🥓 앞뒤로 한 번만 뒤집었죠!"}, {"id": "butter-potato", "name": "버터감자구이", "tag": "버터+감자는 반칙", "time": 15, "lv": 1, "methods": ["air", "pan"], "need": ["potato", "butter"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 12분", "sec": 720}, "steps": ["감자를 깨끗이 씻어 한입 크기로 썰어요.", "버터를 녹여 감자에 고루 발라요.", "소금 한 꼬집 뿌리고 에어프라이어 180도로 12분 돌려요."], "tip": "감자를 물에 5분 담갔다가 물기를 빼면 더 바삭해요.", "clear": "🥔 버터 향 나면 꺼내세요!"}, {"id": "micro-potato-salad", "name": "전자레인지 감자샐러드", "tag": "포테이토의 정석", "time": 10, "lv": 2, "methods": ["micro"], "need": ["potato", "egg", "onion"], "tools": ["microwave"], "timer": {"label": "전자레인지 6분", "sec": 360}, "steps": ["감자를 썰어 전자레인지용 그릇에 담고 랩을 씌워 6분 돌려요.", "계란은 그릇에 깨서 1분 돌려요.", "감자가 익으면 으깨고 계란과 양파를 잘게 썰어 섞어요.", "마요네즈 1숟가락, 소금 한 꼬집으로 간해요."], "tip": "감자를 뜨거울 때 으깨면 매끈해져요.", "clear": "🥔 한 김 식혀서 드세요!"}, {"id": "beansprout-soup-rice", "name": "콩나물국밥", "tag": "해장 한 그릇", "time": 10, "lv": 2, "methods": ["pan"], "need": ["beansprout", "rice", "greenon", "garlic"], "tools": ["pan"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["물 600ml에 마늘과 콩나물을 넣고 5분 끓여요.", "간장 1숟가락, 소금으로 간을 맞춰요.", "밥을 넣고 1분 더 끓여요.", "대파를 넣고 불을 꺼요."], "tip": "콩나물 비린내가 나면 뚜껑을 덮지 말고 끓여요.", "clear": "🍚 아침 속이 편해져요!"}, {"id": "beansprout-muchim", "name": "콩나물무침", "tag": "반찬 뚝딱", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["beansprout", "garlic", "greenon"], "tools": ["pan"], "timer": {"label": "데치기 3분", "sec": 180}, "steps": ["끓는 물에 콩나물을 3분 데쳐요.", "찬물에 헹궈 물기를 빼요.", "마늘, 간장 1숟가락, 참기름, 대파를 넣고 무쳐요."], "tip": "데친 뒤 바로 찬물에 헹궈야 아삭함이 남아요.", "clear": "🌱 무쳐서 냉장고에 넣어두세요!"}, {"id": "tofu-buchim", "name": "두부부침", "tag": "반찬 기본템", "time": 7, "lv": 1, "methods": ["pan"], "need": ["tofu"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 4분", "sec": 240}, "steps": ["두부를 1cm 두께로 썰어 키친타월로 물기를 빼요.", "소금을 살짝 뿌려요.", "달군 팬에 기름을 두르고 앞뒤로 노릇하게 구워요."], "tip": "물기를 빼야 팬에서 튀지 않고 겉이 바삭해요.", "clear": "🔥 노릇해졌으면 꺼내세요!"}, {"id": "onion-egg-soup", "name": "양파계란국", "tag": "맑은 국물 한 숟갈", "time": 7, "lv": 1, "methods": ["pan"], "need": ["onion", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "끓이기 5분", "sec": 300}, "steps": ["양파를 채 썰어 물 500ml에 넣고 3분 끓여요.", "간장 1숟가락, 소금 한 꼬집으로 간해요.", "계란을 풀어 넣고 대파를 뿌려요."], "tip": "계란을 넣고 젓지 말고 10초 기다리면 국물이 맑아요.", "clear": "🥚 계란 익으면 불 끄세요!"}, {"id": "potato-jeon", "name": "감자채전", "tag": "감자 하나로 부침개", "time": 10, "lv": 2, "methods": ["pan"], "need": ["potato", "onion"], "tools": ["pan"], "timer": {"label": "앞뒤 굽기 5분", "sec": 300}, "steps": ["감자와 양파를 채 썰어요.", "부침가루 3숟가락, 물 4숟가락으로 반죽해요.", "팬에 기름을 넉넉히 두르고 앞뒤로 노릇하게 부쳐요."], "tip": "감자를 썬 뒤 물에 헹구지 않고 바로 반죽해야 바삭해요.", "clear": "🥔 뒤집기 성공!"}, {"id": "french-toast", "name": "우유 프렌치토스트", "tag": "냉장고 털이 아침", "time": 7, "lv": 2, "methods": ["pan"], "need": ["bread", "milk", "egg", "butter"], "tools": ["pan", "toaster"], "timer": {"label": "앞뒤 굽기 4분", "sec": 240}, "steps": ["달걀 1개, 우유 100ml, 설탕 1숟가락을 섞어요.", "식빵을 적셔요.", "버터 두른 팬에 앞뒤로 노릇하게 구워요."], "tip": "식빵을 10초만 적셔야 가운데가 안 질어요.", "clear": "🍞 시럽은 선택!"}, {"id": "airfryer-cheese-toast", "name": "에어프라이어 치즈토스트", "tag": "10분 브런치", "time": 8, "lv": 1, "methods": ["air"], "need": ["bread", "cheese", "butter"], "tools": ["airfryer", "toaster"], "timer": {"label": "에어프라이어 5분", "sec": 300}, "steps": ["식빵 두 장 사이에 치즈를 넣어요.", "겉면에 녹인 버터를 발라요.", "에어프라이어 180도로 5분 돌려요."], "tip": "치즈가 흘러내리지 않게 식빵 가장자리를 눌러 주세요.", "clear": "🧀 치즈 늘어나는 소리 확인!"}, {"id": "bread-pizza", "name": "식빵 피자", "tag": "남은 재료 다 올려", "time": 8, "lv": 1, "methods": ["air", "micro"], "need": ["bread", "cheese", "spam", "onion"], "tools": ["airfryer", "microwave"], "timer": {"label": "에어프라이어 5분", "sec": 300}, "steps": ["식빵에 케첩을 얇게 펴요.", "스팸과 양파를 잘게 썰어 올리고 치즈를 덮어요.", "에어프라이어 180도로 5분 돌려요."], "tip": "토핑을 너무 많이 올리면 빵 가운데가 처져요.", "clear": "🍕 치즈가 노릇해지면 꺼내세요!"}, {"id": "chicken-fried-rice", "name": "닭가슴살 볶음밥", "tag": "단백질 챙긴 한 끼", "time": 10, "lv": 2, "methods": ["pan"], "need": ["chicken", "rice", "egg", "greenon"], "tools": ["pan"], "timer": {"label": "볶기 4분", "sec": 240}, "steps": ["닭가슴살과 대파를 작게 썰어요.", "팬에 닭가슴살을 넣고 2분 볶아요.", "밥과 계란을 넣고 고루 볶아요.", "굴소스나 간장 1숟가락으로 간해요."], "tip": "닭가슴살은 먹기 좋게 썰어야 속까지 빨리 익어요.", "clear": "🍗 단백질 충전 완료!"}, {"id": "chicken-butter-garlic", "name": "닭가슴살 버터구이", "tag": "밥 없이도 든든", "time": 10, "lv": 2, "methods": ["pan"], "need": ["chicken", "butter", "garlic"], "tools": ["pan"], "timer": {"label": "약불 굽기 6분", "sec": 360}, "steps": ["닭가슴살에 소금, 후추를 앞뒤로 뿌려요.", "버터와 편 마늘을 팬에 녹여요.", "닭가슴살을 넣고 약불에서 앞뒤 3분씩 구워요."], "tip": "센 불에 구우면 겉만 타고 속이 안 익어요. 약불로 천천히.", "clear": "🍗 속까지 익었는지 확인!"}, {"id": "tteok-guk-quick", "name": "간단 떡국", "tag": "설날 아닌 날에도", "time": 10, "lv": 1, "methods": ["pan"], "need": ["tteok", "egg", "greenon"], "tools": ["pan", "pot"], "timer": {"label": "끓이기 6분", "sec": 360}, "steps": ["물 500ml에 떡을 넣고 5분 끓여요.", "간장 1숟가락, 소금으로 간해요.", "계란 지단과 대파를 올려요."], "tip": "떡은 찬물에 헹궈 넣으면 덜 붙어요.", "clear": "🍡 떡이 떠오르면 완성!"}, {"id": "airfryer-tteok-butter", "name": "버터떡구이", "tag": "설거지 1개", "time": 8, "lv": 1, "methods": ["air"], "need": ["tteok", "butter"], "tools": ["airfryer"], "timer": {"label": "에어프라이어 6분", "sec": 360}, "steps": ["떡을 한입 크기로 썰어요.", "녹인 버터를 떡에 고루 발라요.", "에어프라이어 180도로 6분 돌려요."], "tip": "떡이 부풀어 오르면 다 구운 거예요.", "clear": "🍡 떡이 부풀면 꺼내세요!"}, {"id": "tuna-ramen", "name": "참치라면", "tag": "국물이 진해져요", "time": 5, "lv": 1, "methods": ["5", "pan"], "need": ["ramen", "tuna", "egg"], "tools": ["pan"], "timer": {"label": "끓이기 4분", "sec": 240}, "steps": ["참치캔 기름을 빼고 냄비에 물 500ml와 함께 끓여요.", "끓어오르면 라면과 스프를 넣어요.", "2분 뒤 계란을 풀어 넣고 면이 살짝 남았을 때 꺼요."], "tip": "참치 기름을 넣으면 비린내가 나요. 기름은 빼고 살만 넣으세요.", "clear": "🔥 면 불어요, 바로 드세요!"}, {"id": "tuna-onion-salad", "name": "참치양파 샐러드", "tag": "삶기만 하면 끝", "time": 10, "lv": 1, "methods": ["pan"], "need": ["tuna", "onion", "egg"], "tools": ["pan", "container"], "timer": {"label": "계란 삶기 6분", "sec": 360}, "steps": ["냄비에 계란을 넣고 물을 잠길 만큼 부어 6분 삶아요.", "그동안 양파를 얇게 썰어 찬물에 5분 담가요.", "참치 기름을 짜고 삶은 계란과 양파를 섞어요.", "마요네즈 1숟가락, 후추 한 꼬집으로 간해요."], "tip": "양파를 찬물에 담그면 매운맛이 빠져요.", "clear": "🥗 삶은 계란 껍질 까고 섞으세요!"}]};
+  var ING = DATA.ingredients, RECIPES = DATA.recipes, TOOLS = DATA.tools, STORE = DATA.store_url;
+  var ING_MAP = {}; ING.forEach(function(i){ ING_MAP[i.id] = i; });
+  var METHOD_LABEL = { "5":"5분 컷", micro:"전자레인지", air:"에어프라이어", pan:"원팬" };
+  var METHODS = ["5","micro","air","pan"];
+  var $ = function(id){ return document.getElementById(id); };
+
+  var state = { picked: new Set(), filter: "all", expanded: false, started: false };
+  var current = null;
+  var timer = { sec:0, left:0, endAt:0, id:null, running:false, done:false };
+  var toastId = null;
+
+  /* ── helpers ── */
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+  }
+  function matchInfo(r){
+    var got = 0, missing = [];
+    r.need.forEach(function(id){
+      if (state.picked.has(id)) got++; else missing.push(id);
+    });
+    return { got: got, total: r.need.length, missing: missing, full: missing.length === 0 };
+  }
+  function visibleBase(){
+    return RECIPES.filter(function(r){
+      return state.filter === "all" || r.methods.indexOf(state.filter) !== -1;
+    });
+  }
+  function orderedList(){
+    var arr = visibleBase().map(function(r, i){
+      var m = matchInfo(r);
+      return { r: r, m: m, idx: i };
+    });
+    if (state.picked.size > 0){
+      arr = arr.filter(function(x){ return x.m.got > 0; });
+      function tier(m){
+        if (m.full) return 0;
+        if (m.missing.length === 1) return 1;
+        return 2;
+      }
+      arr.sort(function(a, b){
+        var ta = tier(a.m), tb = tier(b.m);
+        if (ta !== tb) return ta - tb;
+        if (b.m.got !== a.m.got) return b.m.got - a.m.got;
+        var ra = a.m.got / a.m.total, rb = b.m.got / b.m.total;
+        if (rb !== ra) return rb - ra;
+        if (a.r.time !== b.r.time) return a.r.time - b.r.time;
+        return a.idx - b.idx;
+      });
+    }
+    return arr;
+  }
+
+  /* ── render slots ── */
+  var slotEls = {};
+  function buildSlots(){
+    var box = $("slots");
+    ING.forEach(function(i){
+      var b = el("button", "slot");
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.id = i.id;
+      b.appendChild(el("span", "em", i.em));
+      b.appendChild(el("span", "nm", i.nm));
+      b.addEventListener("click", function(){
+        if (state.picked.has(i.id)) state.picked.delete(i.id);
+        else state.picked.add(i.id);
+        state.expanded = false;
+        if (state.picked.size === 0) state.started = false;
+        update();
+      });
+      slotEls[i.id] = b;
+      box.appendChild(b);
+    });
+  }
+  function syncSlots(){
+    ING.forEach(function(i){
+      slotEls[i.id].setAttribute("aria-pressed", state.picked.has(i.id) ? "true" : "false");
+    });
+    $("clearPick").hidden = state.picked.size === 0;
+  }
+
+  /* ── render list ── */
+  function cardNode(r, m){
+    var b = el("button", "card");
+    b.type = "button";
+    b.dataset.id = r.id;
+    if (m.full) b.classList.add("is-full");
+    if (m.got > 0) b.classList.add("match-1");
+
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "card-name", r.name));
+    top.appendChild(el("span", "card-time", r.time + "분"));
+    top.appendChild(el("span", "card-go", "GO"));
+    b.appendChild(top);
+
+    var line = el("div", "card-match");
+    line.appendChild(document.createTextNode("가진 재료 "));
+    line.appendChild(el("b", null, m.got + "/" + m.total + "개"));
+    if (state.picked.size > 0){
+      if (m.full) line.appendChild(document.createTextNode(" · 지금 바로 가능!"));
+      else {
+        var left = m.total - m.got;
+        line.appendChild(document.createTextNode(" · " + left + "개만 더 있으면 완성!"));
+      }
+    }
+    b.appendChild(line);
+    b.appendChild(el("div", "card-tag", r.tag + " · " + "⭐".repeat(r.lv)));
+    b.addEventListener("click", function(){ openModal(r.id); });
+    return b;
+  }
+
+  function renderList(){
+    var list = $("list");
+    list.textContent = "";
+    var arr = orderedList();
+    var limit = state.expanded ? arr.length : (state.picked.size > 0 ? 12 : 8);
+    var shown = arr.slice(0, limit);
+
+    if (!shown.length){
+      var empty = el("div", "empty", "이 필터에 맞는 레시피가 없어요. 다른 탭을 눌러보세요.");
+      list.appendChild(empty);
+    } else {
+      shown.forEach(function(x){ list.appendChild(cardNode(x.r, x.m)); });
+    }
+
+    var more = $("moreBtn");
+    if (arr.length > limit){
+      more.hidden = false;
+      more.textContent = "나머지 " + (arr.length - limit) + "개 더 보기 ▾";
+    } else if (state.expanded && arr.length > 0 && state.picked.size === 0 && arr.length > 8){
+      more.hidden = false;
+      more.textContent = "접기 ▴";
+    } else {
+      more.hidden = true;
+    }
+
+    var cnt = $("listCount");
+    if (state.picked.size > 0) cnt.textContent = "매칭 레시피 " + arr.length + "개";
+    else cnt.textContent = "레시피 " + arr.length + "개";
+  }
+
+  /* ── stats ── */
+  function updateStats(){
+    var full = 0;
+    RECIPES.forEach(function(r){
+      if (matchInfo(r).full) full++;
+    });
+    $("statPick").textContent = state.picked.size;
+    $("statMatch").textContent = full;
+    $("statDef").textContent = full > 0 ? "₩20,000" : "₩0";
+  }
+
+  /* ── result spotlight (START 후 결과 카드) ── */
+  function comboLabel(r){
+    var gotIngs = r.need.filter(function(id){ return state.picked.has(id); }).map(function(id){ return ING_MAP[id]; });
+    if (!gotIngs.length) return "";
+    var show = gotIngs.slice(0, 3);
+    var emojis = show.map(function(i){ return i.em; }).join("+");
+    var names = show.map(function(i){ return i.nm; }).join("·");
+    var extra = gotIngs.length > 3 ? " 외 " + (gotIngs.length - 3) : "";
+    return emojis + " " + names + extra + " 마스터";
+  }
+  function renderSpot(){
+    var spot = $("resultSpot");
+    if (!state.started || state.picked.size === 0){ spot.hidden = true; return; }
+    var arr = orderedList();
+    if (!arr.length){ spot.hidden = true; return; }
+    var top = arr[0], r = top.r, m = top.m;
+    spot.hidden = false;
+    spot.classList.toggle("is-full", m.full);
+    $("spotLv").textContent = "난이도 " + "⭐".repeat(r.lv);
+    $("spotName").textContent = r.name;
+    var line = $("spotLine");
+    line.textContent = "";
+    line.appendChild(document.createTextNode("가진 재료 "));
+    line.appendChild(el("b", null, m.got + "/" + m.total + "개"));
+    if (m.full) line.appendChild(document.createTextNode(" · 지금 바로 가능!"));
+    else {
+      var left = m.total - m.got;
+      line.appendChild(document.createTextNode(" · " + left + "개만 더 있으면 완성!"));
+    }
+    $("spotCombo").textContent = comboLabel(r);
+    var lock = $("spotLock");
+    var names = m.missing.map(function(id){ return ING_MAP[id].nm; }).join(", ");
+    if (m.missing.length){
+      lock.hidden = false;
+      lock.textContent = "🔒 잠금 아이템: " + names;
+      lock.classList.toggle("big", m.missing.length === 1);
+    } else {
+      lock.hidden = true;
+    }
+    var sBuy = $("spotBuy");
+    sBuy.textContent = "";
+    if (m.missing.length === 1){
+      var ing = ING_MAP[m.missing[0]];
+      sBuy.hidden = false;
+      sBuy.href = ing.u || STORE;
+      sBuy.dataset.kind = ing.u ? "direct" : "store";
+      sBuy.dataset.target = ing.u ? ing.id : "store";
+      sBuy.appendChild(document.createTextNode("🛒 쿠팡에서 획득"));
+      var sm = document.createElement("small");
+      sm.textContent = ing.u ? ing.un : "쿠팡 스토어에서 " + ing.nm + " 찾기";
+      sBuy.appendChild(sm);
+    } else {
+      sBuy.hidden = true;
+      sBuy.removeAttribute("href");
+      delete sBuy.dataset.kind;
+      delete sBuy.dataset.target;
+    }
+    $("spotOpen").textContent = m.missing.length === 1 ? "조리법 먼저 보기" : "▶ 조리 시작";
+    $("spotOpen").dataset.id = r.id;
+    $("spotCopy").textContent = "📋 오늘 냉장고 클리어! 내 조합은 " + r.name;
+    $("spotCopy").dataset.id = r.id;
+  }
+
+  function update(){
+    syncSlots();
+    updateStats();
+    renderSpot();
+    renderList();
+  }
+
+  /* ── modal ── */
+  function stopTimer(keepDisplay){
+    if (timer.id){ clearInterval(timer.id); timer.id = null; }
+    timer.running = false;
+    if (!keepDisplay) timer.done = false;
+  }
+  function setLcdText(){ $("lcd").textContent = timer.done ? "CLEAR!" : fmt(timer.left); }
+  function resetTimerState(){
+    stopTimer(false);
+    timer.sec = current ? current.timer.sec : 0;
+    timer.left = timer.sec;
+    timer.done = false;
+    $("timerBox").classList.remove("done");
+    $("clearMsg").hidden = true;
+    $("timerBtn").textContent = "▶ START";
+    setLcdText();
+  }
+  function tick(){
+    var left = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
+    if (left !== timer.left){
+      timer.left = left;
+      setLcdText();
+    }
+    if (left <= 0){
+      clearInterval(timer.id); timer.id = null;
+      timer.running = false; timer.done = true;
+      $("timerBox").classList.add("done");
+      $("timerBtn").textContent = "↺ AGAIN";
+      setLcdText();
+      var cm = $("clearMsg");
+      cm.textContent = "STAGE CLEAR! " + current.clear;
+      cm.hidden = false;
+      cm.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (navigator.vibrate) { try { navigator.vibrate(180); } catch(e){} }
+    }
+  }
+  function timerToggle(){
+    if (!current) return;
+    if (timer.running){
+      // pause
+      timer.left = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
+      clearInterval(timer.id); timer.id = null; timer.running = false;
+      $("timerBtn").textContent = "▶ RESUME";
+      setLcdText();
+      return;
+    }
+    if (timer.done || timer.left <= 0){
+      timer.done = false; timer.left = timer.sec;
+      $("timerBox").classList.remove("done");
+      $("clearMsg").hidden = true;
+      setLcdText();
+    }
+    timer.endAt = Date.now() + timer.left * 1000;
+    timer.running = true;
+    $("timerBtn").textContent = "❚❚ PAUSE";
+    timer.id = setInterval(tick, 200);
+  }
+
+  function buildIngList(r, m){
+    var ul = $("mIng");
+    ul.textContent = "";
+    r.need.forEach(function(id){
+      var ing = ING_MAP[id];
+      var owned = state.picked.has(id);
+      var li = el("li", "ing " + (owned ? "owned" : "missing"));
+      li.dataset.ing = id;
+      li.appendChild(el("span", "ico", owned ? "✓" : "🔒"));
+      li.appendChild(el("span", "nm", owned ? ing.nm : "잠금 아이템: " + ing.nm));
+      if (owned){
+        li.appendChild(el("span", "state", "보유"));
+      } else {
+        var a = el("a", "fill", "🛒 쿠팡에서 획득");
+        a.href = ing.u || STORE;
+        a.target = "_blank";
+        a.rel = "noopener nofollow sponsored";
+        a.dataset.kind = ing.u ? "direct" : "store";
+        a.dataset.target = ing.u ? ing.id : "store";
+        a.setAttribute("aria-label", ing.nm + (ing.u ? " 쿠팡에서 획득" : " 쿠팡 스토어에서 획득"));
+        if (ing.u) a.title = ing.un;
+        li.appendChild(a);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  function pickBuy(r, m){
+    var buy = $("buyBtn"), sub = $("buySub");
+    buy.classList.toggle("urgent", m.missing.length === 1);
+    var lead = m.missing.length === 1 ? "1개만 더 있으면 완성! · " : "";
+    var directMissing = null;
+    for (var i = 0; i < m.missing.length; i++){
+      if (ING_MAP[m.missing[i]].u){ directMissing = ING_MAP[m.missing[i]]; break; }
+    }
+    if (directMissing){
+      buy.href = directMissing.u;
+      buy.dataset.kind = "direct";
+      buy.dataset.target = directMissing.id;
+      sub.textContent = lead + directMissing.nm + " · " + directMissing.un;
+      return;
+    }
+    if (m.missing.length > 0){
+      buy.href = STORE;
+      buy.dataset.kind = "store";
+      buy.dataset.target = "store";
+      var names = m.missing.map(function(id){ return ING_MAP[id].nm; }).join(", ");
+      sub.textContent = lead + "잠금 아이템 " + names + " · 쿠팡 스토어";
+      return;
+    }
+    var tool = r.tools.length ? TOOLS[r.tools[0]] : null;
+    if (tool){
+      buy.href = tool.u;
+      buy.dataset.kind = "direct";
+      buy.dataset.target = "tool:" + r.tools[0];
+      sub.textContent = "재료 완성! · 도구 " + tool.nm;
+      return;
+    }
+    buy.href = STORE;
+    buy.dataset.kind = "store";
+    buy.dataset.target = "store";
+    sub.textContent = "쿠팡 스토어에서 찾기";
+  }
+
+  function buildTools(r){
+    var box = $("mTools");
+    box.textContent = "";
+    if (!r.tools.length){ box.hidden = true; return; }
+    box.hidden = false;
+    box.appendChild(el("b", null, "TOOLS"));
+    r.tools.forEach(function(tid, i){
+      var t = TOOLS[tid];
+      if (i > 0) box.appendChild(document.createTextNode(" · "));
+      var a = el("a", null, t.nm);
+      a.href = t.u;
+      a.target = "_blank";
+      a.rel = "noopener nofollow sponsored";
+      a.dataset.kind = "direct";
+      box.appendChild(a);
+    });
+  }
+
+  function openModal(id){
+    var r = null;
+    for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) r = RECIPES[i];
+    if (!r) return;
+    current = r;
+    var m = matchInfo(r);
+
+    $("mTag").textContent = r.tag;
+    $("mTitle").textContent = r.name;
+    $("mTime").textContent = "⏱ " + r.time + "분";
+    var cnt = $("mCount");
+    cnt.textContent = "가진 재료 " + m.got + "/" + m.total + "개";
+    cnt.className = "pill " + (m.full ? "mint" : "");
+    $("mLevel").textContent = "난이도 " + "⭐".repeat(r.lv);
+    var mv = r.methods.filter(function(x){ return x !== "5"; }).map(function(x){ return METHOD_LABEL[x]; });
+    if (r.methods.indexOf("5") !== -1) mv.unshift("5분 컷");
+    $("mMethod").textContent = mv.join(" · ");
+
+    buildIngList(r, m);
+
+    var ol = $("mSteps");
+    ol.textContent = "";
+    r.steps.forEach(function(s){ ol.appendChild(el("li", null, s)); });
+
+    $("timerLabel").textContent = r.timer.label;
+    resetTimerState();
+
+    $("mTip").textContent = "";
+    $("mTip").appendChild(el("b", null, "TIP"));
+    $("mTip").appendChild(document.createTextNode(r.tip));
+
+    buildTools(r);
+    pickBuy(r, m);
+
+    $("modal").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("sheetTopFocus") && $("sheetTopFocus").focus();
+    var sheet = document.querySelector(".sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closeModal(){
+    $("modal").hidden = true;
+    document.body.style.overflow = "";
+    stopTimer(false);
+    current = null;
+  }
+
+  /* ── share ── */
+  function shareUrl(id){
+    return location.origin + location.pathname + "?r=" + encodeURIComponent(id);
+  }
+  function shareText(r){
+    return "오늘 냉장고 클리어! 내 조합은 " + r.name + " (" + r.tag + ") · 배달비 방어 성공";
+  }
+  function copyText(str){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(str).then(function(){ return true; }, function(){ return legacyCopy(str); });
+    }
+    return Promise.resolve(legacyCopy(str));
+  }
+  function legacyCopy(str){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, str.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastId);
+    toastId = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  /* ── events ── */
+  $("tabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".tab") : null;
+    if (!b) return;
+    state.filter = b.dataset.m;
+    state.expanded = false;
+    var tabs = $("tabs").querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-selected", tabs[i] === b ? "true" : "false");
+    }
+    renderSpot();
+    renderList();
+  });
+
+  $("startBtn").addEventListener("click", function(){
+    if (state.picked.size === 0){
+      toast("냉장고 재료를 하나 이상 장착해 주세요");
+      var sb = this;
+      sb.classList.remove("shake"); void sb.offsetWidth; sb.classList.add("shake");
+      return;
+    }
+    state.started = true;
+    state.expanded = false;
+    update();
+    var spot = $("resultSpot");
+    if (!spot.hidden) spot.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
+  $("spotOpen").addEventListener("click", function(){
+    if (this.dataset.id) openModal(this.dataset.id);
+  });
+
+  $("spotCopy").addEventListener("click", function(){
+    var id = this.dataset.id;
+    var r = null;
+    for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) r = RECIPES[i];
+    if (!r) return;
+    copyText(shareText(r) + "\n" + shareUrl(r.id)).then(function(ok){
+      toast(ok ? "클리어 문구 복사됨!" : "복사 실패 · 주소창 링크를 복사해 주세요");
+    });
+  });
+
+  $("clearPick").addEventListener("click", function(){
+    state.picked.clear();
+    state.expanded = false;
+    state.started = false;
+    update();
+  });
+
+  $("moreBtn").addEventListener("click", function(){
+    state.expanded = !state.expanded;
+    renderList();
+  });
+
+  $("randomBtn").addEventListener("click", function(){
+    var arr = orderedList();
+    if (!arr.length) arr = RECIPES.map(function(r){ return { r:r }; });
+    var pick = arr[Math.floor(Math.random() * arr.length)].r;
+    openModal(pick.id);
+  });
+
+  $("mClose").addEventListener("click", closeModal);
+  $("backdrop").addEventListener("click", closeModal);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !$("modal").hidden) closeModal();
+  });
+
+  $("timerBtn").addEventListener("click", timerToggle);
+  $("timerReset").addEventListener("click", function(){
+    resetTimerState();
+  });
+
+  $("shareBtn").addEventListener("click", function(){
+    if (!current) return;
+    var r = current;
+    var text = shareText(r);
+    var url = shareUrl(r.id);
+    if (navigator.share){
+      try{
+        navigator.share({ title: "🍳 FRIDGE QUEST", text: text, url: url }).catch(function(err){
+          if (err && err.name === "AbortError") return;
+          copyText(text + "\n" + url).then(function(ok){
+            toast(ok ? "공유 문구 복사됨!" : "복사 실패 · 주소창 링크를 복사해 주세요");
+          });
+        });
+        return;
+      }catch(e){ /* fall through */ }
+    }
+    copyText(text + "\n" + url).then(function(ok){
+      toast(ok ? "공유 문구 복사됨!" : "복사 실패 · 주소창 링크를 복사해 주세요");
+    });
+  });
+
+  /* ── boot ── */
+  buildSlots();
+  update();
+  // ?r=레시피id 딥링크
+  try{
+    var q = new URLSearchParams(location.search).get("r");
+    if (q){
+      for (var i = 0; i < RECIPES.length; i++){
+        if (RECIPES[i].id === q){ openModal(q); break; }
+      }
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
