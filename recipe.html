@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<!-- FRIDGE QUEST · recipe.html v9 -->
+<html lang="ko" data-recipe-version="9">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
+<meta name="recipe-version" content="9">
 <title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -36,6 +38,7 @@
     --butter:#FFD35A;
     --mint:#8FE3C0;
     --coral:#FF7B5A;
+    --coral-ink:#B83818;
     --lcd:#20232B;
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
@@ -85,7 +88,7 @@
   .hud{margin-bottom:12px}
   .kicker{
     margin:0 0 2px; font-family:var(--mono); font-size:10.5px; font-weight:800;
-    letter-spacing:1.6px; color:var(--coral);
+    letter-spacing:1.6px; color:var(--coral-ink);
   }
   h1{
     margin:0 0 2px; font-size:22px; line-height:1.2; font-weight:900; letter-spacing:-1px;
@@ -115,8 +118,10 @@
     font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.8px; color:var(--soft);
   }
   .mini{
-    background:none; border:none; padding:2px 2px; cursor:pointer;
-    font-family:var(--sans); font-size:11.5px; font-weight:800; color:var(--coral);
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:36px; margin:-7px -4px -7px 0; padding:6px 8px;
+    background:none; border:none; cursor:pointer;
+    font-family:var(--sans); font-size:11.5px; font-weight:800; color:var(--coral-ink);
     text-decoration:underline; text-underline-offset:2px;
   }
 
@@ -194,9 +199,10 @@
   /* ── filter tabs ── */
   .tabs{display:flex; gap:4px; flex-wrap:nowrap; margin:11px 0 8px}
   .tab{
-    flex:0 0 auto;
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    min-height:36px;
     background:var(--card); border:2px solid var(--line); border-radius:9px;
-    padding:5px 6px; font-size:11px; font-weight:800; letter-spacing:-.5px; white-space:nowrap;
+    padding:7px 8px; font-size:11px; font-weight:800; letter-spacing:-.5px; white-space:nowrap;
     box-shadow:0 2px 0 var(--line); cursor:pointer;
     transition:transform .06s ease, box-shadow .06s ease;
   }
@@ -275,12 +281,12 @@
   .spot-buy:active{transform:translateY(2px); box-shadow:0 2px 0 var(--line)}
   .spot-buy small{display:block; margin-top:2px; font-size:10.5px; font-weight:700; opacity:.8}
   .spot-start{
-    width:100%; background:var(--mint); border:2px solid var(--line); border-radius:11px;
+    width:100%; min-height:40px; background:var(--mint); border:2px solid var(--line); border-radius:11px;
     padding:9px 10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 0 var(--line);
   }
   .spot-start:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
   .spot-copy{
-    width:100%; background:var(--card); border:2px solid var(--line); border-radius:11px;
+    width:100%; min-height:36px; background:var(--card); border:2px solid var(--line); border-radius:11px;
     padding:8px 10px; font-size:11.5px; font-weight:800; cursor:pointer; color:var(--ink);
     box-shadow:0 3px 0 var(--line); letter-spacing:-.3px; word-break:keep-all;
   }
@@ -290,6 +296,7 @@
   .bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 0 8px}
   .count{font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.5px; color:var(--soft)}
   .random{
+    display:inline-flex; align-items:center; min-height:36px;
     background:var(--mint); border:2px solid var(--line); border-radius:10px;
     padding:6px 10px; font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:.4px;
     box-shadow:0 3px 0 var(--line); cursor:pointer;
@@ -337,10 +344,10 @@
   .disc{margin:0 0 7px; font-size:10.5px; line-height:1.5; color:var(--soft)}
   .hub{margin:0; font-size:11.5px; font-weight:700}
   .hub a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--coral)}
-  .hub a:hover{color:var(--coral)}
+  .hub a:hover{color:var(--coral-ink)}
   .foot-links{margin:7px 0 0; font-size:11px; font-weight:700; color:var(--soft)}
   .foot-links a{color:var(--soft); text-decoration:none; border-bottom:1px solid rgba(42,40,48,.3); margin:0 2px}
-  .foot-links a:hover{color:var(--coral); border-color:var(--coral)}
+  .foot-links a:hover{color:var(--coral-ink); border-color:var(--coral-ink)}
 
   /* ── pantry (기본양념) · safety · reset ── */
   .pantry-note{margin:7px 0 0; font-size:11px; line-height:1.45; font-weight:700; color:var(--soft); letter-spacing:-.25px}
@@ -363,7 +370,8 @@
   }
   .safety b{font-family:var(--mono); font-size:9.5px; letter-spacing:.5px; color:#B23A1C; display:block; margin-bottom:1px}
   .reset-all{
-    display:inline-block; margin-top:9px; background:var(--coral); border:2px solid var(--line); border-radius:10px;
+    display:inline-flex; align-items:center; justify-content:center; min-height:36px;
+    margin-top:9px; background:var(--coral); border:2px solid var(--line); border-radius:10px;
     padding:8px 13px; font-size:12.5px; font-weight:900; color:var(--ink); cursor:pointer;
     box-shadow:0 3px 0 var(--line);
   }
@@ -389,12 +397,12 @@
   }
   .sheet-top{display:flex; align-items:flex-start; gap:10px}
   .sheet-top > div:first-child{flex:1; min-width:0}
-  .m-tag{font-size:11px; font-weight:800; color:var(--coral); letter-spacing:-.2px}
+  .m-tag{font-size:11px; font-weight:800; color:var(--coral-ink); letter-spacing:-.2px}
   h2{margin:1px 0 0; font-size:21px; line-height:1.22; font-weight:900; letter-spacing:-.8px; word-break:keep-all}
   .x{
-    flex:0 0 auto; width:32px; height:32px; border-radius:10px;
+    flex:0 0 auto; width:36px; height:36px; border-radius:10px;
     background:var(--card); border:2px solid var(--line); box-shadow:0 2px 0 var(--line);
-    font-family:var(--mono); font-size:13px; font-weight:800; cursor:pointer;
+    font-family:var(--mono); font-size:14px; font-weight:800; cursor:pointer;
   }
   .x:active{transform:translateY(2px); box-shadow:0 0 0 var(--line)}
   .m-meta{display:flex; gap:6px; flex-wrap:wrap; margin:9px 0 12px}
@@ -434,9 +442,9 @@
   .ing .state{font-size:10.5px; font-weight:800; color:var(--soft); flex:0 0 auto}
   .ing.missing .nm{font-weight:900; color:#B23A1C}
   .fill{
-    flex:0 0 auto; display:inline-block; text-decoration:none;
+    flex:0 0 auto; display:inline-flex; align-items:center; min-height:28px; text-decoration:none;
     background:var(--butter); border:1.5px solid var(--line); border-radius:7px;
-    padding:3px 7px; font-size:10.5px; font-weight:900; color:var(--ink);
+    padding:4px 8px; font-size:10.5px; font-weight:900; color:var(--ink);
     box-shadow:0 1.5px 0 var(--line); white-space:nowrap;
   }
   .fill:active{transform:translateY(1.5px); box-shadow:none}
@@ -460,8 +468,15 @@
   .amt-sec .sec-l{display:flex; align-items:baseline; gap:6px; min-width:0}
   .srv-toggle{display:inline-flex; flex:0 0 auto; background:var(--card); border:1.5px solid var(--line); border-radius:9px; padding:2px; gap:2px; box-shadow:0 1.5px 0 var(--line)}
   .srv-toggle button{
-    border:0; background:transparent; font-family:var(--sans); font-size:11px; font-weight:900;
-    padding:3px 10px; border-radius:6px; color:var(--soft); cursor:pointer; letter-spacing:-.2px;
+    display:inline-flex; align-items:center; justify-content:center; min-height:36px;
+    border:0; background:transparent; font-family:var(--sans); font-size:12px; font-weight:900;
+    padding:6px 12px; border-radius:6px; color:var(--soft); cursor:pointer; letter-spacing:-.2px;
+  }
+  .srv-note{
+    margin:0 0 9px; padding:7px 9px; border-radius:9px;
+    background:#FFF7DC; border:1.5px dashed rgba(42,40,48,.45);
+    font-size:11px; line-height:1.4; font-weight:800; letter-spacing:-.25px; color:#5A4A22;
+    word-break:keep-all;
   }
   .srv-toggle button:active{transform:translateY(1px)}
   .srv-toggle button[aria-pressed="true"]{background:var(--ink); color:var(--butter)}
@@ -503,12 +518,13 @@
   .timer-label{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.4px; color:rgba(251,243,226,.7)}
   .timer-btns{display:flex; gap:5px}
   .timer-btns button{
+    display:inline-flex; align-items:center; justify-content:center; min-height:36px;
     background:var(--mint); border:2px solid var(--ink2); border-radius:8px;
-    padding:5px 10px; font-family:var(--mono); font-size:10.5px; font-weight:800; color:var(--ink);
+    padding:8px 12px; font-family:var(--mono); font-size:10.5px; font-weight:800; color:var(--ink);
     box-shadow:0 2px 0 var(--ink2); cursor:pointer;
   }
   .timer-btns button:active{transform:translateY(2px); box-shadow:none}
-  .timer-btns button.ghost{background:transparent; color:rgba(251,243,226,.8); border-color:rgba(251,243,226,.35); box-shadow:none; padding:5px 8px}
+  .timer-btns button.ghost{background:transparent; color:rgba(251,243,226,.8); border-color:rgba(251,243,226,.35); box-shadow:none; padding:8px 10px; min-width:36px}
   .clear-msg{
     margin-top:7px; padding:7px 9px; border-radius:9px;
     background:var(--butter); border:2px solid var(--line);
@@ -520,7 +536,7 @@
     background:rgba(255,123,90,.09); border-radius:0 8px 8px 0;
     font-size:12px; line-height:1.45; color:var(--ink); letter-spacing:-.2px;
   }
-  .tip b{font-family:var(--mono); font-size:10px; letter-spacing:.5px; color:var(--coral); margin-right:4px}
+  .tip b{font-family:var(--mono); font-size:10px; letter-spacing:.5px; color:var(--coral-ink); margin-right:4px}
 
   .tools-line{margin-top:8px; font-size:11px; color:var(--soft); line-height:1.7}
   .tools-line b{font-family:var(--mono); font-size:9.5px; letter-spacing:.5px; margin-right:4px}
@@ -544,7 +560,7 @@
   .aff{margin:7px 0 0; font-size:10px; line-height:1.45; color:var(--soft); text-align:center}
   .m-foot{display:flex; gap:6px; margin-top:10px}
   .yt{
-    display:flex; align-items:center; justify-content:center; gap:6px;
+    display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px;
     margin-top:10px; padding:9px 10px; text-decoration:none; text-align:center;
     background:var(--paper); border:2px solid var(--line); border-radius:11px;
     font-size:12.5px; font-weight:900; letter-spacing:-.3px; color:var(--ink);
@@ -553,7 +569,8 @@
   .yt:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
   .yt small{font-family:var(--mono); font-size:9.5px; font-weight:800; color:var(--soft); letter-spacing:.2px}
   .share{
-    flex:1; background:var(--card); border:2px solid var(--line); border-radius:10px;
+    flex:1; display:inline-flex; align-items:center; justify-content:center; min-height:38px;
+    background:var(--card); border:2px solid var(--line); border-radius:10px;
     padding:8px 10px; font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 0 var(--line);
   }
   .share:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
@@ -567,7 +584,7 @@
   }
   .toast.show{opacity:1; transform:translate(-50%, 0)}
 
-  /* ── v8: 포켓 게임기 LCD 도트 요리 애니메이션 ── */
+  /* ── v9: 포켓 게임기 LCD 도트 요리 애니메이션 ── */
   .cook-lcd{
     margin:0 0 7px; padding:6px; background:#2B3A2E; border:2px solid var(--ink2); border-radius:13px;
     box-shadow:0 3px 0 rgba(27,26,33,.35);
@@ -584,11 +601,12 @@
   .lcd-mid{flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; background:#DDE8B9}
   .lcd-svg{display:none; width:100%; height:96px; image-rendering:pixelated; shape-rendering:crispEdges}
   .lcd-svg.on{display:block}
-  .lcd-sfx{font-family:var(--mono); font-size:12.5px; font-weight:900; color:#E4572E; line-height:1.15; letter-spacing:-.3px; white-space:nowrap; animation:lcdSfxPop .5s steps(1) infinite}
+  .lcd-sfx{font-family:var(--mono); font-size:12.5px; font-weight:900; color:#B83818; line-height:1.15; letter-spacing:-.3px; white-space:nowrap; animation:lcdSfxPop .5s steps(1) infinite}
   .lcd-copy{font-size:10px; font-weight:900; color:#2B3A2E; line-height:1.25; letter-spacing:-.3px; word-break:keep-all}
   .lcd-ctrl{display:flex; gap:5px; margin:0 0 9px}
   .lcd-ctrl button{
-    flex:1; background:var(--card); border:2px solid var(--line); border-radius:9px; padding:7px 3px;
+    flex:1; display:inline-flex; align-items:center; justify-content:center; min-height:36px;
+    background:var(--card); border:2px solid var(--line); border-radius:9px; padding:8px 3px;
     font-family:var(--mono); font-size:10.5px; font-weight:800; color:var(--ink);
     box-shadow:0 2px 0 var(--line); cursor:pointer; letter-spacing:-.2px; white-space:nowrap;
   }
@@ -606,7 +624,7 @@
 
   /* 하트 */
   .hearts{flex:0 0 auto; display:flex; align-items:center; gap:1px; padding-top:3px; font-size:19px; line-height:1; font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif}
-  .hearts .hrt{color:#E4572E; text-shadow:1.5px 1.5px 0 #2B3A2E; letter-spacing:-1px}
+  .hearts .hrt{color:#C63F1D; text-shadow:1.5px 1.5px 0 #2B3A2E; letter-spacing:-1px}
   .hearts .hrt.off{color:#FFFDF7; text-shadow:1.5px 1.5px 0 #8C8676; opacity:.9}
   .hearts.beat{animation:heartPop .35s steps(2)}
 
@@ -617,7 +635,8 @@
     background:linear-gradient(to top, var(--paper) 72%, rgba(251,243,226,0)); pointer-events:none;
   }
   .escape-btn{
-    pointer-events:auto; background:#E4572E; color:#FFF6E5; border:2px solid var(--line); border-radius:10px;
+    pointer-events:auto; display:inline-flex; align-items:center; min-height:38px;
+    background:#B83818; color:#FFF6E5; border:2px solid var(--line); border-radius:10px;
     padding:8px 14px; font-family:var(--sans); font-size:12.5px; font-weight:900; letter-spacing:-.3px;
     box-shadow:0 3px 0 var(--line); cursor:pointer;
   }
@@ -632,13 +651,13 @@
     box-shadow:0 6px 0 var(--ink2);
   }
   .pop-x{
-    position:absolute; right:10px; top:10px; width:28px; height:28px; border-radius:8px;
+    position:absolute; right:10px; top:10px; width:36px; height:36px; border-radius:8px;
     border:2px solid var(--line); background:var(--card); box-shadow:0 2px 0 var(--line);
-    font-family:var(--mono); font-size:11px; font-weight:800; cursor:pointer;
+    font-family:var(--mono); font-size:12px; font-weight:800; cursor:pointer;
   }
   .pop-x:active{transform:translateY(2px); box-shadow:none}
-  .pop-kicker{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:1px; color:#E4572E; margin:0 0 4px}
-  .pop-title{margin:0 0 10px; font-size:17.5px; line-height:1.28; font-weight:900; letter-spacing:-.6px; word-break:keep-all; padding-right:26px}
+  .pop-kicker{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:1px; color:#B83818; margin:0 0 4px}
+  .pop-title{margin:0 0 10px; font-size:17.5px; line-height:1.28; font-weight:900; letter-spacing:-.6px; word-break:keep-all; padding-right:44px}
   .ins-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
   .ins-btn{
     display:flex; align-items:center; gap:6px; text-decoration:none; color:var(--ink);
@@ -650,12 +669,12 @@
   .ins-btn .tx{display:flex; flex-direction:column; min-width:0; flex:1}
   .ins-btn b{font-size:12px; font-weight:900; letter-spacing:-.3px; white-space:nowrap}
   .ins-btn small{font-size:9px; font-weight:700; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .ins-btn .go{font-family:var(--mono); font-size:9px; font-weight:900; color:#E4572E; flex:0 0 auto}
-  .pop-aff{margin:8px 0; font-size:8.5px; letter-spacing:-.3px; line-height:1.4; color:var(--soft); text-align:center; white-space:nowrap}
+  .ins-btn .go{font-family:var(--mono); font-size:9px; font-weight:900; color:#B83818; flex:0 0 auto}
+  .pop-aff{margin:8px 0; font-size:9.5px; letter-spacing:-.2px; line-height:1.45; color:var(--soft); text-align:center; white-space:normal; word-break:keep-all}
   .pop-doom{display:block; width:100%; background:transparent; border:2px dashed var(--line); border-radius:10px; padding:8px 10px; font-family:var(--sans); font-size:12px; font-weight:800; color:var(--soft); cursor:pointer}
   .pop-doom:active{transform:translateY(1px)}
   .go-card{text-align:center}
-  .go-card .pop-title{padding:0; font-size:17.5px; margin:0 0 4px; color:var(--ink)}
+  .go-card .pop-title{padding:0 42px; font-size:17px; margin:0 0 4px; color:var(--ink)}
   .go-sub{margin:0 0 6px; font-size:11.5px; font-weight:800; color:var(--soft)}
   .go-hearts{font-size:20px; letter-spacing:2px; color:#8C8676; margin:0 0 10px}
   .go-links{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0 0 8px}
@@ -675,9 +694,10 @@
   .go-copy:active{transform:translateY(2px); box-shadow:none}
   .go-retry{
     display:block; width:100%; margin-top:7px; background:var(--butter); border:2px solid var(--line); border-radius:11px;
-    padding:10px; font-family:var(--sans); font-size:13.5px; font-weight:900; color:var(--ink);
-    box-shadow:0 3px 0 var(--line); cursor:pointer;
+    padding:12px 10px; font-family:var(--sans); font-size:14px; font-weight:900; color:var(--ink);
+    box-shadow:0 4px 0 var(--line); cursor:pointer;
   }
+  .go-retry:focus-visible,.pop-x:focus-visible,.x:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
   .go-retry:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
   .go-note{margin:8px 0 0; font-size:9.5px; color:var(--soft); line-height:1.4}
 
@@ -755,10 +775,15 @@
   .done-conf.c3{animation-delay:-.5s}
   .done-conf.c4{animation-delay:-.75s}
 
+  @media (max-width:380px){
+    .tabs{gap:3px}
+    .tab{font-size:10.5px; padding:7px 6px}
+    .tab:first-child,.tab:last-child{padding-left:7px; padding-right:7px}
+  }
   @media (max-width:350px){
     .slots{gap:4px}
     .slot .nm{font-size:10px}
-    .tab{font-size:10px; padding:5px 4px}
+    .tab{font-size:10px; padding:6px 5px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
@@ -772,7 +797,7 @@
     <header class="hud">
       <p class="kicker">🍳 FRIDGE QUEST · MK-10</p>
       <h1>냉장고 파먹기 10초 레시피</h1>
-      <p class="sub">오늘의 냉장고 털이 · <b id="statDb">불러오는 중…</b></p>
+      <p class="sub">오늘의 냉장고 털이<b id="statDb" hidden></b></p>
       <div class="stats" id="hudStats" aria-label="현재 점수" hidden>
         <span class="stat"><i>PICK</i><b id="statPick">0</b></span>
         <span class="stat mint"><i>MATCH</i><b id="statMatch">0</b></span>
@@ -799,7 +824,7 @@
 
     <div class="boot" id="boot" aria-live="polite">
       <div class="boot-lcd" id="bootMsg">LOADING...</div>
-      <div class="boot-sub" id="bootSub">재료 불러오는 중…</div>
+      <div class="boot-sub" id="bootSub" hidden></div>
       <button type="button" class="boot-retry" id="bootRetry" hidden>↻ 다시 불러오기</button>
     </div>
 
@@ -821,7 +846,7 @@
       <button type="button" class="tab" role="tab" data-m="5분컷" aria-selected="false">5분 컷</button>
       <button type="button" class="tab" role="tab" data-m="전자레인지" aria-selected="false">전자레인지</button>
       <button type="button" class="tab" role="tab" data-m="에어프라이어" aria-selected="false">에어프라이어</button>
-      <button type="button" class="tab" role="tab" data-m="원팬" aria-selected="false">원팬</button>
+      <button type="button" class="tab" role="tab" data-m="원팬" aria-selected="false">원팬·냄비</button>
     </nav>
 
     <button type="button" class="hint" id="filterHint" hidden></button>
@@ -829,7 +854,7 @@
     <button type="button" class="start" id="startBtn" aria-label="START, 고른 재료로 레시피 찾기">▶ START</button>
 
     <div class="bar">
-      <span class="count" id="listCount">레시피 0</span>
+      <span class="count" id="listCount" role="status" aria-live="polite">레시피 0</span>
       <button type="button" class="random" id="randomBtn">🎲 RANDOM STAGE</button>
     </div>
 
@@ -852,7 +877,7 @@
     <div id="ad-slot-result"></div>
     -->
 
-    <div class="list" id="list" aria-live="polite"></div>
+    <div class="list" id="list"></div>
     <button type="button" class="more" id="moreBtn" hidden></button>
     </div>
 
@@ -867,7 +892,7 @@
 <div class="modal" id="modal" hidden>
   <div class="backdrop" id="backdrop"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="sheet-top">
+    <div class="sheet-top" id="sheetTop">
       <div>
         <div class="m-tag" id="mTag"></div>
         <h2 id="mTitle"></h2>
@@ -896,6 +921,7 @@
       </div>
     </div>
     <div class="amt-grid" id="mAmounts"></div>
+    <p class="srv-note" id="mSrvNote2" hidden>※ 2인분: 재료 계량표는 2배, 조리 시간·양념은 입맛에 맞게 조절해요</p>
 
     <div class="m-sec">조리법 <small>어디에 · 어떻게 · 얼마나 · 몇 분</small></div>
     <div class="cook-lcd" id="cookLcd" data-scene="fry" aria-label="포켓 게임기 요리 애니메이션">
@@ -1089,7 +1115,7 @@
     <a class="yt" id="ytBtn" target="_blank" rel="noopener noreferrer">▶ 유튜브 인기 영상 보기 <small>조회수순</small></a>
 
     <a class="buy" id="buyBtn" target="_blank" rel="sponsored nofollow noopener">
-      <span class="buy-main">🛒 쿠팡에서 획득</span>
+      <span class="buy-main" id="buyMain">🛒 쿠팡에서 획득</span>
       <span class="buy-sub" id="buySub"></span>
     </a>
     <p class="aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -1116,8 +1142,9 @@
   </div>
 
   <div class="pop pop-over" id="popGameover" hidden role="dialog" aria-modal="true" aria-labelledby="popGoTitle">
-    <div class="pop-back"></div>
+    <div class="pop-back" id="popGoBack"></div>
     <div class="pop-card go-card">
+      <button type="button" class="pop-x" id="popGoClose" aria-label="닫기">✕</button>
       <h3 class="pop-title" id="popGoTitle">GAME OVER · 오늘도 배달의 승리</h3>
       <p class="go-sub">내 방어력: ₩0 (이번 판은 졌다…)</p>
       <div class="go-hearts" id="goHearts" aria-hidden="true">♡♡♡</div>
@@ -1137,12 +1164,12 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=f0768516ad";
+  var DATA_URL = "./data/recipes.json?v=ee909edb8d";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
   function buyLinkSub(ing){
-    if (!ing.u) return "쿠팡 스토어에서 " + ing.nm + " 찾기";
+    if (!ing.u) return "다이쏘 스토어에서 " + ing.nm + " 검색";
     if (ing.k === "search") return "쿠팡 검색 결과 보기";
     return ing.un || "쿠팡에서 바로 보기";
   }
@@ -1153,7 +1180,7 @@
   var timer = { sec:0, left:0, endAt:0, id:null, running:false, done:false };
   var toastId = null;
 
-  /* ── v8: 포켓 게임기 LCD 도트 요리 장면 · 3하트 포기 동선 ── */
+  /* ── v9: 포켓 게임기 LCD 도트 요리 장면 · 3하트 포기 동선 ── */
   var SCENES = {
     chop:{ name:"썰기", sfx:"착착!", copy:"재료 준비 완료" },
     microwave:{ name:"전자레인지", sfx:"위이잉…띵!", copy:"간편 조리 시작" },
@@ -1198,7 +1225,7 @@
   }
   var INSTANT_IDS = [["ramen","라면"],["rice","햇반"],["dumpling","냉동만두"],["udon","우동"],["chicken","닭가슴살"],["tteok","떡볶이"]];
   var DEFEAT_TEXT = "오늘 냉파 퀘스트 하트 0개로 패배함 ㅋㅋ (recipe.html)";
-  var hearts = 3, selectedStep = 0, clearMode = false, stepEls = [];
+  var hearts = 3, selectedStep = 0, clearMode = false, stepEls = [], lastFocused = null;
   function heartStr(n){
     var s = "";
     for (var i = 0; i < 3; i++) s += i < n ? "❤️" : "♡";
@@ -1218,7 +1245,7 @@
     }
   }
   function updateEscape(){
-    var show = !!current && !$("modal").hidden && hearts <= 2 && hearts >= 1;
+    var show = !!current && !$("modal").hidden && hearts <= 2;
     $("escapeBar").hidden = !show;
   }
   function buildInstant(){
@@ -1275,6 +1302,8 @@
     $("popInstant").hidden = true;
     $("goHearts").textContent = "♡♡♡";
     $("popGameover").hidden = false;
+    var rb = $("goRetry");
+    if (rb && rb.focus){ try{ rb.focus({ preventScroll: true }); }catch(e){} }
   }
   function showSceneKey(key, stepLabel){
     var sc = SCENES[key] || SCENES.mix;
@@ -1543,7 +1572,8 @@
     $("statPick").textContent = pickedCoreCount();
     $("statMatch").textContent = full;
     $("statDef").textContent = full > 0 ? "₩20,000" : "₩0";
-    $("statDb").textContent = RECIPES.length + "종 DB";
+    $("statDb").textContent = " · " + RECIPES.length + "종 DB";
+    $("statDb").hidden = false;
   }
 
   /* ── result spotlight (START 후 결과 카드) ── */
@@ -1598,7 +1628,7 @@
       sBuy.href = ing.u || STORE;
       sBuy.dataset.kind = ing.u ? "direct" : "store";
       sBuy.dataset.target = ing.u ? ing.id : "store";
-      sBuy.appendChild(document.createTextNode("🛒 쿠팡에서 획득"));
+      sBuy.appendChild(document.createTextNode(ing.u ? "🛒 쿠팡에서 획득" : "🛒 쿠팡 스토어 보기"));
       var sm = document.createElement("small");
       sm.textContent = buyLinkSub(ing);
       sBuy.appendChild(sm);
@@ -1610,6 +1640,7 @@
     }
     $("spotOpen").textContent = m.missing.length === 1 ? "조리법 먼저 보기" : "▶ 조리 시작";
     $("spotOpen").dataset.id = r.id;
+    $("spotOpen").dataset.cookStart = m.missing.length === 1 ? "false" : "true";
     $("spotCopy").textContent = "📋 오늘 냉장고 클리어! 내 조합은 " + r.title;
     $("spotCopy").dataset.id = r.id;
   }
@@ -1661,6 +1692,11 @@
   }
 
   /* ── modal ── */
+  function methodLabel(r){
+    // [v9] 도구가 냄비(pot)뿐인데 모드가 "원팬"으로 뜨는 충돌 정정
+    if (r.mode === "원팬" && r.tools.indexOf("pot") !== -1 && r.tools.indexOf("pan") === -1) return "냄비";
+    return r.mode;
+  }
   function clearFor(r){
     if (r.mode === "전자레인지") return "🍳 전자레인지 문 열고 꺼내세요!";
     if (r.mode === "에어프라이어") return "🔥 바삭해졌어요, 꺼내세요!";
@@ -1735,6 +1771,31 @@
     if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
     return String(Math.round(v * 100) / 100).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
   }
+  /* [v9] 2인분 토글: 조리법 문장 안의 안전한 재료 숫자+단위만 자동 배수.
+     분·초·도/℃·W·cm·%/할/배·번/등분·번외 단위는 화이트리스트에 없어서 절대 곱하지 않는다.
+     "1큰술로 간해요"·"1큰술씩" 처럼 간/나눔 문맥(로·씩)도 원문 유지. */
+  var STEP_UNIT_RE = /(\d+(?:\.\d+)?)(\s*)(작은술|큰술|공기|봉지|마리|포기|개|장|대|컵|모|팩|톨|줌|캔|g|ml)([가-힣]*)/g;
+  function scaleStepText(text, srv){
+    if (srv === 1) return String(text);
+    return String(text).replace(STEP_UNIT_RE, function(m, num, sp, unit, suf, off, full){
+      var prev = off > 0 ? full.charAt(off - 1) : "";
+      if (/[\d.\/~-]/.test(prev)) return m;
+      if (suf && (suf.charAt(0) === "로" || suf.charAt(0) === "씩")) return m;
+      var v = Number(num) * srv;
+      if (!isFinite(v)) return m;
+      return cleanNum(v) + sp + unit + suf;
+    });
+  }
+  function refreshStepTexts(){
+    if (!current) return;
+    for (var i = 0; i < stepEls.length; i++){
+      var txt = scaleStepText(current.steps[i], serving);
+      stepEls[i].textContent = txt;
+      stepEls[i].setAttribute("aria-label", "0" + (i + 1) + "단계: " + txt);
+    }
+    var badge = $("mSrvNote2");
+    if (badge) badge.hidden = serving !== 2;
+  }
   function fmtQty(a, srv){
     if (a.qty === null || a.qty === undefined) return a.unit;
     var unit = String(a.unit).replace(/\((\d+(?:\.\d+)?)\s*(g|ml)\)/g, function(_, n, u){
@@ -1781,6 +1842,7 @@
     serving = n;
     syncServingBtns();
     if (current) buildAmounts(current);
+    refreshStepTexts();
   }
 
   function buildIngList(r, m){
@@ -1796,14 +1858,14 @@
       if (owned){
         li.appendChild(el("span", "state", "보유"));
       } else {
-        var a = el("a", "fill", "🛒 쿠팡에서 획득");
+        var a = el("a", "fill", ing.u ? "🛒 쿠팡에서 획득" : "🛒 쿠팡 스토어 보기");
         a.href = ing.u || STORE;
         a.target = "_blank";
         a.rel = "sponsored nofollow noopener";
         a.dataset.kind = ing.u ? "direct" : "store";
         a.dataset.target = ing.u ? ing.id : "store";
-        a.setAttribute("aria-label", ing.nm + (ing.u ? (ing.k === "search" ? " 쿠팡 검색 결과 보기" : " 쿠팡에서 획득") : " 쿠팡 스토어에서 획득"));
-        if (ing.u) a.title = buyLinkSub(ing);
+        a.setAttribute("aria-label", ing.nm + (ing.u ? (ing.k === "search" ? " 쿠팡 검색 결과 보기" : " 쿠팡에서 획득") : " 쿠팡 스토어 보기"));
+        a.title = ing.u ? buyLinkSub(ing) : "다이쏘 스토어에서 검색";
         li.appendChild(a);
       }
       ul.appendChild(li);
@@ -1827,7 +1889,7 @@
   }
 
   function pickBuy(r, m){
-    var buy = $("buyBtn"), sub = $("buySub");
+    var buy = $("buyBtn"), sub = $("buySub"), main = $("buyMain");
     buy.classList.toggle("urgent", m.missing.length === 1);
     var lead = m.missing.length === 1 ? "1개만 더 있으면 완성! · " : "";
     var directMissing = null;
@@ -1835,6 +1897,7 @@
       if (ING_MAP[m.missing[i]].u){ directMissing = ING_MAP[m.missing[i]]; break; }
     }
     if (directMissing){
+      main.textContent = "🛒 쿠팡에서 획득";
       buy.href = directMissing.u;
       buy.dataset.kind = "direct";
       buy.dataset.target = directMissing.id;
@@ -1842,25 +1905,28 @@
       return;
     }
     if (m.missing.length > 0){
+      main.textContent = "🛒 쿠팡 스토어 보기";
       buy.href = STORE;
       buy.dataset.kind = "store";
       buy.dataset.target = "store";
       var names = m.missing.map(function(id){ return ING_MAP[id].nm; }).join(", ");
-      sub.textContent = lead + names + " · 쿠팡 스토어";
+      sub.textContent = lead + names + " · 다이쏘 스토어에서 검색";
       return;
     }
     var tool = r.tools.length ? TOOLS[r.tools[0]] : null;
     if (tool){
+      main.textContent = "🛒 쿠팡에서 획득";
       buy.href = tool.u;
       buy.dataset.kind = "direct";
       buy.dataset.target = "tool:" + r.tools[0];
       sub.textContent = "재료 완성! · 도구 " + tool.nm;
       return;
     }
+    main.textContent = "🛒 쿠팡 스토어 보기";
     buy.href = STORE;
     buy.dataset.kind = "store";
     buy.dataset.target = "store";
-    sub.textContent = "쿠팡 스토어에서 찾기";
+    sub.textContent = "다이쏘 스토어에서 찾기";
   }
 
   function buildTools(r){
@@ -1895,7 +1961,7 @@
     cnt.textContent = "가진 재료 " + m.got + "/" + m.total + "개";
     cnt.className = "pill " + (m.full ? "mint" : "");
     $("mLevel").textContent = "난이도 " + "★".repeat(r.difficulty);
-    $("mMethod").textContent = r.mode;
+    $("mMethod").textContent = methodLabel(r);
 
     buildIngList(r, m);
     buildPantry(r);
@@ -1919,6 +1985,7 @@
       ol.appendChild(li);
       stepEls.push(li);
     });
+    refreshStepTexts();
 
     var sf = $("mSafety");
     var microwaveRisk = (r.mode === "전자레인지") || /전자레인지|전자렌지|랩/.test(r.steps.join(" "));
@@ -1947,9 +2014,11 @@
     buildTools(r);
     pickBuy(r, m);
 
+    lastFocused = document.activeElement;
     $("modal").hidden = false;
     document.body.style.overflow = "hidden";
-    $("sheetTopFocus") && $("sheetTopFocus").focus();
+    var mc = $("mClose");
+    if (mc && mc.focus){ try{ mc.focus({ preventScroll: true }); }catch(e){} }
     var sheet = document.querySelector(".sheet");
     if (sheet) sheet.scrollTop = 0;
     if (opts && opts.cookStart) startCooking();
@@ -1965,6 +2034,9 @@
     renderHearts(false);
     updateEscape();
     current = null;
+    var lf = lastFocused;
+    lastFocused = null;
+    if (lf && lf.focus && document.contains(lf)){ try{ lf.focus({ preventScroll: true }); }catch(e){} }
   }
 
   /* ── share ── */
@@ -2035,7 +2107,7 @@
   });
 
   $("spotOpen").addEventListener("click", function(){
-    if (this.dataset.id) openModal(this.dataset.id, { cookStart: true });
+    if (this.dataset.id) openModal(this.dataset.id, { cookStart: this.dataset.cookStart === "true" });
   });
 
   $("spotCopy").addEventListener("click", function(){
@@ -2079,7 +2151,7 @@
   document.addEventListener("keydown", function(e){
     if (e.key !== "Escape" || $("modal").hidden) return;
     if (!$("popInstant").hidden){ $("popInstant").hidden = true; return; }
-    if (!$("popGameover").hidden) return;
+    if (!$("popGameover").hidden){ $("popGameover").hidden = true; return; }
     closeModal();
   });
 
@@ -2088,7 +2160,7 @@
     resetTimerState();
   });
 
-  /* v8: LCD 단계 이동 · 완성 · 3하트 포기 동선 */
+  /* v9: LCD 단계 이동 · 완성 · 3하트 포기 동선 */
   $("lcdPrev").addEventListener("click", function(){
     if (!current) return;
     selectStep(clearMode ? selectedStep : selectedStep - 1);
@@ -2115,6 +2187,8 @@
     updateEscape();
     openGameover();
   });
+  $("popGoClose").addEventListener("click", function(){ $("popGameover").hidden = true; });
+  $("popGoBack").addEventListener("click", function(){ $("popGameover").hidden = true; });
   $("goRetry").addEventListener("click", function(){
     resetHearts();
     toast("하트 3개 복구! 다시 도전!");
@@ -2160,11 +2234,13 @@
     $("app").hidden = true;
     $("boot").classList.add("is-error");
     $("bootMsg").textContent = "앗, 레시피를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+    $("bootSub").hidden = false;
     $("bootSub").textContent = "인터넷 연결을 확인하고 다시 불러와 주세요.";
     $("bootRetry").hidden = false;
     $("bootRetry").disabled = false;
     $("hudStats").hidden = true;
-    $("statDb").textContent = "불러오기 실패";
+    $("statDb").hidden = false;
+    $("statDb").textContent = " · 불러오기 실패";
     if (window.console && console.error) console.error("[recipe] 데이터 로드 실패:", err);
   }
   function startApp(data){
@@ -2197,14 +2273,16 @@
     boot.hidden = false;
     boot.classList.remove("is-error");
     $("bootMsg").textContent = "LOADING...";
-    $("bootSub").textContent = "재료 불러오는 중…";
+    $("bootSub").hidden = true;
+    $("bootSub").textContent = "";
     $("bootRetry").hidden = true;
     $("bootRetry").disabled = true;
     $("app").hidden = true;
     $("hudStats").hidden = true;
-    $("statDb").textContent = "불러오는 중…";
+    $("statDb").hidden = true;
+    $("statDb").textContent = "";
     setScreenState("loading");
-    fetch(DATA_URL, { cache: "no-store" }).then(function(res){
+    fetch(DATA_URL).then(function(res){
       if (!res.ok) throw new Error("HTTP " + res.status + " · " + DATA_URL);
       return res.json();
     }).then(function(data){
