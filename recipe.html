@@ -706,10 +706,15 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=20da302db7";
+  var DATA_URL = "./data/recipes.json?v=ee36065a01";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
+  function buyLinkSub(ing){
+    if (!ing.u) return "쿠팡 스토어에서 " + ing.nm + " 찾기";
+    if (ing.k === "search") return "쿠팡 검색 결과 보기";
+    return ing.un || "쿠팡에서 바로 보기";
+  }
 
   var state = { picked: new Set(), filter: "all", expanded: false, started: false, showAll: false };
   var current = null;
@@ -999,7 +1004,7 @@
       sBuy.dataset.target = ing.u ? ing.id : "store";
       sBuy.appendChild(document.createTextNode("🛒 쿠팡에서 획득"));
       var sm = document.createElement("small");
-      sm.textContent = ing.u ? ing.un : "쿠팡 스토어에서 " + ing.nm + " 찾기";
+      sm.textContent = buyLinkSub(ing);
       sBuy.appendChild(sm);
     } else {
       sBuy.hidden = true;
@@ -1147,8 +1152,8 @@
         a.rel = "sponsored nofollow noopener";
         a.dataset.kind = ing.u ? "direct" : "store";
         a.dataset.target = ing.u ? ing.id : "store";
-        a.setAttribute("aria-label", ing.nm + (ing.u ? " 쿠팡에서 획득" : " 쿠팡 스토어에서 획득"));
-        if (ing.u) a.title = ing.un;
+        a.setAttribute("aria-label", ing.nm + (ing.u ? (ing.k === "search" ? " 쿠팡 검색 결과 보기" : " 쿠팡에서 획득") : " 쿠팡 스토어에서 획득"));
+        if (ing.u) a.title = buyLinkSub(ing);
         li.appendChild(a);
       }
       ul.appendChild(li);
@@ -1183,7 +1188,7 @@
       buy.href = directMissing.u;
       buy.dataset.kind = "direct";
       buy.dataset.target = directMissing.id;
-      sub.textContent = lead + directMissing.nm + " · " + directMissing.un;
+      sub.textContent = lead + directMissing.nm + " · " + buyLinkSub(directMissing);
       return;
     }
     if (m.missing.length > 0){
