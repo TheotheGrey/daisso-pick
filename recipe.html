@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.5 -->
-<html lang="ko" data-recipe-version="9.5">
+<!-- FRIDGE QUEST · recipe.html v9.5.1 -->
+<html lang="ko" data-recipe-version="9.5.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.5">
-<title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
-<meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
+<meta name="recipe-version" content="9.5.1">
+<title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
+<meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="🍳 냉장고 파먹기 10초 레시피 | FRIDGE QUEST">
-<meta property="og:description" content="재료 톡톡 고르고, 10초 만에 냉장고 파먹기 레시피 뽑기. 배달비 2만원 방어.">
+<meta property="og:title" content="🍳 냉장고 퀘스트 · 오늘의 한 끼">
+<meta property="og:description" content="있는 재료로 찾고, 없는 건 바로 장보기. 배달비 2만원 방어.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="다이쏘 픽">
 <meta property="og:locale" content="ko_KR">
@@ -18,10 +18,10 @@
 <meta property="og:image" content="https://theothegrey.github.io/daisso-pick/og-recipe-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="냉장고 파먹기 10초 레시피 — 미니어처 포켓 오락기 FRIDGE QUEST">
+<meta property="og:image:alt" content="냉장고 퀘스트 · 오늘의 한 끼 — 미니어처 포켓 오락기 FRIDGE QUEST">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🍳 냉장고 파먹기 10초 레시피 | FRIDGE QUEST">
-<meta name="twitter:description" content="재료 톡톡 고르고, 10초 만에 냉장고 파먹기 레시피 뽑기.">
+<meta name="twitter:title" content="🍳 냉장고 퀘스트 · 오늘의 한 끼">
+<meta name="twitter:description" content="있는 재료로 찾고, 없는 건 바로 장보기.">
 <meta name="twitter:image" content="https://theothegrey.github.io/daisso-pick/og-recipe-1200x630.png">
 <link rel="canonical" href="https://theothegrey.github.io/daisso-pick/recipe.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
@@ -117,9 +117,10 @@
   .kicker-row{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 0 2px}
   .kicker-row .kicker{margin:0}
   .sfx-toggle{
-    flex:0 0 auto; min-height:26px; padding:2px 7px; background:var(--card);
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; min-height:30px; margin:0 -2px 0 0; padding:0; background:var(--card);
     border:1.5px solid var(--line); border-radius:8px;
-    font-family:var(--mono); font-size:9px; font-weight:800; letter-spacing:.3px; color:var(--soft); cursor:pointer;
+    font-size:14px; line-height:1; color:var(--soft); cursor:pointer;
   }
   .sfx-toggle[aria-pressed="true"]{background:var(--butter); color:var(--ink)}
 
@@ -998,23 +999,16 @@
     <header class="hud">
       <div class="kicker-row">
         <p class="kicker">🍳 FRIDGE QUEST · MK-10</p>
-        <button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="false" aria-label="효과음 켜기">🔇 SFX</button>
+        <button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="false" aria-label="효과음 켜기">🔇</button>
       </div>
-      <h1>냉장고 파먹기 10초 레시피</h1>
-      <p class="sub">오늘의 냉장고 털이<b id="statDb" hidden></b></p>
-      <div class="stats" id="hudStats" aria-label="이번 주 완성 횟수와 배달 방어 누적" hidden>
-        <span class="stat clear" id="weekClearStat"><i>이번 주 CLEAR</i><b id="statWeekClear">0회</b></span>
-        <span class="stat"><i>PICK</i><b id="statPick">0</b></span>
-        <span class="stat"><i>MATCH</i><b id="statMatch">0</b></span>
-        <span class="stat" id="defStat"><i>배달 방어 누적</i><b id="statDef">₩0</b></span>
-      </div>
-      <p class="hud-note" id="hudNote" hidden>배달 방어 누적은 평균 배달비 기준 연출이에요</p>
+      <h1>냉장고 퀘스트 · 오늘의 한 끼</h1>
+      <p class="sub">있는 재료로 찾고, 없는 건 바로 장보기<b id="statDb" hidden></b></p>
     </header>
 
     <noscript>
       <style>.boot{display:none !important}</style>
       <section class="noscript-box">
-        <h2>냉장고 파먹기 10초 레시피</h2>
+        <h2>냉장고 퀘스트 · 오늘의 한 끼</h2>
         <p>냉장고에 있는 재료를 톡톡 고르면 3~4단계 초간단 레시피와 부족한 재료, 타이머를 바로 보여주는 무료 웹앱이에요. 자바스크립트를 켜면 재료 선택·레시피 매칭·타이머가 모두 작동해요.</p>
         <p><b>대표 레시피</b></p>
         <ul>
@@ -1621,7 +1615,7 @@
     var b = $("sfxToggle");
     if (!b) return;
     b.setAttribute("aria-pressed", sfxOn ? "true" : "false");
-    b.textContent = sfxOn ? "🔊 SFX" : "🔇 SFX";
+    b.textContent = sfxOn ? "🔊" : "🔇";
     b.setAttribute("aria-label", sfxOn ? "효과음 끄기" : "효과음 켜기");
   }
   function beep(freq, dur){
@@ -1690,9 +1684,6 @@
   }
   function renderRewards(){
     syncWeek();
-    $("statWeekClear").textContent = v93.weekCount + "회";
-    $("statDef").textContent = wonStr(v93.totalWon);
-    $("hudNote").hidden = false;
   }
   function refreshModalState(){
     if (!current || $("modal").hidden) return;
@@ -2386,14 +2377,8 @@
 
   /* ── stats ── */
   function updateStats(){
-    var full = 0;
-    RECIPES.forEach(function(r){
-      if (matchInfo(r).full) full++;
-    });
-    $("statPick").textContent = pickedCoreCount();
-    $("statMatch").textContent = full;
-    $("statDb").textContent = " · " + RECIPES.length + "종 DB";
-    $("statDb").hidden = false;
+    $("statDb").textContent = "";
+    $("statDb").hidden = true;
     renderRewards();
   }
 
@@ -3201,7 +3186,6 @@
     $("bootSub").textContent = "인터넷 연결을 확인하고 다시 불러와 주세요.";
     $("bootRetry").hidden = false;
     $("bootRetry").disabled = false;
-    $("hudStats").hidden = true;
     $("statDb").hidden = false;
     $("statDb").textContent = " · 불러오기 실패";
     if (window.console && console.error) console.error("[recipe] 데이터 로드 실패:", err);
@@ -3214,7 +3198,6 @@
     ING.forEach(function(i){ ING_MAP[i.id] = i; });
     $("boot").hidden = true;
     $("app").hidden = false;
-    $("hudStats").hidden = false;
     setScreenState("ready");
     // v9.3: 코인 없음 — 저장된 장보기 목록 · 기본양념 ‘없어요’ · 주간 CLEAR/배달 방어 누적을 불러온다
     loadV93();
@@ -3248,7 +3231,6 @@
     $("bootRetry").hidden = true;
     $("bootRetry").disabled = true;
     $("app").hidden = true;
-    $("hudStats").hidden = true;
     $("statDb").hidden = true;
     $("statDb").textContent = "";
     setScreenState("loading");
