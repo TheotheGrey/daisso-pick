@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.3.1 -->
-<html lang="ko" data-recipe-version="9.3.1">
+<!-- FRIDGE QUEST · recipe.html v9.4 -->
+<html lang="ko" data-recipe-version="9.4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.3.1">
+<meta name="recipe-version" content="9.4">
 <title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -900,15 +900,59 @@
   .done-steam.s2{animation-delay:-.4s}
   .done-steam.s3{animation-delay:-.8s}
 
+  /* v9.4: 보기 모드 전환(🧊 냉장고 파먹기 / 📖 레시피만 보기) */
+  .view-tabs{display:flex; gap:6px; margin:0 0 12px}
+  .view-tab{
+    flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    min-height:42px; padding:7px 6px;
+    background:var(--card); border:2px solid var(--line); border-radius:11px;
+    box-shadow:0 3px 0 var(--line);
+    font-family:var(--sans); font-size:12.5px; font-weight:900; letter-spacing:-.4px;
+    color:var(--ink); white-space:nowrap; cursor:pointer;
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .view-tab b{
+    font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:0;
+    padding:1px 5px; border-radius:5px; background:var(--paper); border:1.5px solid var(--line); color:var(--ink);
+  }
+  .view-tab:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .view-tab[aria-selected="true"]{background:var(--lcd); color:var(--butter); transform:translateY(2px); box-shadow:0 0 0 var(--line)}
+  .view-tab[aria-selected="true"] b{background:var(--butter); color:var(--ink); border-color:var(--ink2)}
+  .view-tab:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
+
+  /* v9.4: 레시피만 보기 — 검색·카드 메타·장보기 이동 바 */
+  .browse-q{margin:0 0 9px; padding:10px 11px; font-size:12.5px}
+  #browsePane .tabs{margin-top:0}
+  #browseList:not(:empty) + .more{margin-top:8px}
+  .browse-shop{
+    display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%;
+    margin:0 0 8px; padding:8px 10px; min-height:38px;
+    background:#E7F6EE; border:2px solid #2F7D5D; border-radius:10px; box-shadow:0 2px 0 #2F7D5D;
+    font-family:var(--sans); font-size:12px; font-weight:900; letter-spacing:-.3px; color:#1C7A58;
+    cursor:pointer; word-break:keep-all; text-align:left;
+  }
+  .browse-shop small{flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:800}
+  .browse-shop:active{transform:translateY(2px); box-shadow:none}
+  .card-sub{display:flex; align-items:center; gap:5px; margin-top:4px; min-width:0}
+  .card-mode{
+    flex:0 0 auto; font-family:var(--sans); font-size:10px; font-weight:900; letter-spacing:-.2px;
+    background:var(--mint); border:1.5px solid var(--line); border-radius:6px; padding:0 5px; line-height:1.55;
+  }
+  .card-diff{flex:0 0 auto; font-family:var(--mono); font-size:10px; font-weight:800; color:var(--coral-ink); letter-spacing:.5px}
+  .card-sub .card-tag{margin-top:0; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
   @media (max-width:380px){
     .tabs{gap:3px}
     .tab{font-size:10.5px; padding:7px 6px}
     .tab:first-child,.tab:last-child{padding-left:7px; padding-right:7px}
+    .view-tab{font-size:11.5px; padding:7px 4px; gap:3px}
+    .view-tab b{font-size:9.5px; padding:1px 4px}
   }
   @media (max-width:350px){
     .slots{gap:4px}
     .slot .nm{font-size:10px}
     .tab{font-size:10px; padding:6px 5px}
+    .view-tab{font-size:10.5px; padding:7px 3px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
@@ -959,6 +1003,11 @@
     </div>
 
     <div id="app" hidden>
+    <nav class="view-tabs" id="viewTabs" role="tablist" aria-label="보기 모드">
+      <button type="button" class="view-tab" role="tab" data-view="fridge" aria-selected="true">🧊 냉장고 파먹기</button>
+      <button type="button" class="view-tab" role="tab" data-view="browse" aria-selected="false">📖 레시피만 보기 <b id="viewCount">339</b></button>
+    </nav>
+    <div class="pane" id="fridgePane">
     <section aria-label="냉장고 재료">
       <div class="sec-head"><span>냉장고 재료 · 탭해서 장착</span><button type="button" class="mini" id="clearPick" hidden>비우기</button></div>
       <div class="slots" id="slots"></div>
@@ -1023,6 +1072,24 @@
 
     <div class="list" id="listBottom"></div>
     <button type="button" class="more" id="moreBtn" hidden></button>
+    </div>
+
+    <div class="pane" id="browsePane" hidden>
+      <input type="search" class="ing-filter browse-q" id="browseQ" placeholder="메뉴나 재료 검색 (예: 김치찌개, 파스타, 계란)" aria-label="메뉴나 재료 검색" autocomplete="off" enterkeyhint="search">
+      <nav class="tabs" id="browseTabs" role="tablist" aria-label="조리 도구 필터">
+        <button type="button" class="tab" role="tab" data-m="all" aria-selected="true">전체</button>
+        <button type="button" class="tab" role="tab" data-m="5분컷" aria-selected="false">5분 컷</button>
+        <button type="button" class="tab" role="tab" data-m="전자레인지" aria-selected="false">전자레인지</button>
+        <button type="button" class="tab" role="tab" data-m="에어프라이어" aria-selected="false">에어프라이어</button>
+        <button type="button" class="tab" role="tab" data-m="원팬" aria-selected="false">원팬·냄비</button>
+      </nav>
+      <div class="bar">
+        <span class="count" id="browseCount" role="status" aria-live="polite">레시피 339개</span>
+      </div>
+      <button type="button" class="browse-shop" id="browseShopBar" hidden></button>
+      <div class="list" id="browseList"></div>
+      <button type="button" class="more" id="browseMore" hidden></button>
+    </div>
     </div>
 
     <footer class="foot">
@@ -1343,7 +1410,8 @@
     return ing.un || "쿠팡에서 바로 보기";
   }
 
-  var state = { picked: new Set(), filter: "all", expanded: false, started: false, showAll: false };
+  var state = { picked: new Set(), filter: "all", expanded: false, started: false, showAll: false, view: "fridge", browseAll: false };
+  var browseQ = "";
   var current = null;
   var serving = 1;
   var timer = { sec:0, left:0, endAt:0, id:null, running:false, done:false };
@@ -1538,6 +1606,15 @@
     if (!sec || !ul) return;
     ul.textContent = "";
     $("shopCount").textContent = String(v93.shopping.length);
+    var bbar = $("browseShopBar");
+    if (bbar){
+      bbar.textContent = "";
+      bbar.hidden = !v93.shopping.length;
+      if (v93.shopping.length){
+        bbar.appendChild(document.createTextNode("🛒 장보기 목록에 " + v93.shopping.length + "개 담겨 있어요"));
+        bbar.appendChild(el("small", null, "보기 →"));
+      }
+    }
     if (!v93.shopping.length){ sec.hidden = true; return; }
     sec.hidden = false;
     v93.shopping.forEach(function(it){
@@ -1587,10 +1664,12 @@
     buildBulk(current, m);
     pickBuy(current, m);
   }
-  /* v9.3.1: 토스트 ‘목록 보기 →’ 동작 — 모달 닫고 #shopBox로 부드럽게 스크롤 */
+  /* v9.3.1: 토스트 ‘목록 보기 →’ 동작 — 모달 닫고 #shopBox로 부드럽게 스크롤
+     v9.4: 📖 레시피만 보기에서 눌러도 🧊 냉장고 파먹기 탭으로 돌아간 뒤 #shopBox로 스크롤 */
   function goShop(){
     if (!$("modal").hidden) closeModal();
     if (!$("popInstant").hidden) closePops();
+    if (state.view !== "fridge") setView("fridge");
     var box = $("shopBox");
     if (!box || box.hidden) return;
     setTimeout(function(){ box.scrollIntoView({ behavior:"smooth", block:"start" }); }, 40);
@@ -1757,6 +1836,7 @@
       if (lcd) lcd.classList.remove("no-fx");
       renderRewards();
       renderList();
+      renderBrowse();
       toast("완성! CLEAR · 이번 주 " + v93.weekCount + "회 · 배달 방어 누적 " + wonStr(v93.totalWon));
       beep(1320, 0.1);
     } else if (lcd){
@@ -1948,6 +2028,124 @@
     $("clearPick").hidden = state.picked.size === 0;
   }
 
+  /* ── v9.4: 📖 레시피만 보기 — 냉장고 재료 없이 전체 레시피 검색·탐색 ── */
+  var BROWSE_LIMIT = 30;
+  function normSearch(s){ return String(s || "").toLowerCase().replace(/\s+/g, ""); }
+  function browseTokens(){
+    return String(browseQ || "").trim().split(/\s+/).map(normSearch).filter(Boolean);
+  }
+  function browseHay(r){
+    var parts = [r.title, r.tag];
+    r.need.forEach(function(id){ if (ING_MAP[id]) parts.push(ING_MAP[id].nm); });
+    return normSearch(parts.join(" "));
+  }
+  function browseMatches(){
+    var toks = browseTokens();
+    var arr = [];
+    RECIPES.forEach(function(r, idx){
+      if (state.filter !== "all" && r.mode !== state.filter) return;
+      if (toks.length){
+        var h = browseHay(r);
+        for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) === -1) return;
+      }
+      arr.push({ r: r, idx: idx });
+    });
+    arr.sort(function(a, b){
+      if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
+      if (a.r.difficulty !== b.r.difficulty) return a.r.difficulty - b.r.difficulty;
+      return a.idx - b.idx;
+    });
+    return arr.map(function(x){ return x.r; });
+  }
+  function browseCardNode(r){
+    var b = el("div", "card browse-card");
+    b.setAttribute("role", "button");
+    b.setAttribute("tabindex", "0");
+    b.dataset.id = r.id;
+    if (v93.cleared[r.id]) b.classList.add("clear-bg");
+    b.setAttribute("aria-label", r.title + " 조리법 보기");
+
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "card-name", r.title));
+    top.appendChild(el("span", "card-time", r.timeMin + "분"));
+    if (v93.cleared[r.id]) top.appendChild(el("span", "clear-badge", "CLEAR ✓"));
+    top.appendChild(el("span", "card-go", "GO"));
+    b.appendChild(top);
+
+    var sub = el("div", "card-sub");
+    sub.appendChild(el("span", "card-mode", methodLabel(r)));
+    sub.appendChild(el("span", "card-diff", "★".repeat(r.difficulty)));
+    sub.appendChild(el("span", "card-tag", r.tag));
+    b.appendChild(sub);
+
+    b.addEventListener("click", function(){ openModal(r.id); });
+    b.addEventListener("keydown", function(e){
+      if (e.target !== b) return;
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(r.id); }
+    });
+    return b;
+  }
+  function resetBrowse(){
+    browseQ = "";
+    $("browseQ").value = "";
+    state.browseAll = false;
+    setFilter("all");
+    renderBrowse();
+  }
+  function renderBrowse(){
+    var list = $("browseList"), more = $("browseMore"), cnt = $("browseCount");
+    if (!list) return;
+    list.textContent = "";
+    var toks = browseTokens();
+    var arr = browseMatches();
+    var filtering = toks.length > 0 || state.filter !== "all";
+    var limit = (filtering || state.browseAll) ? arr.length : Math.min(BROWSE_LIMIT, arr.length);
+    var shown = arr.slice(0, limit);
+    if (!arr.length){
+      var empty = el("div", "empty");
+      empty.appendChild(el("p", "empty-title", "조건에 맞는 레시피가 없어요."));
+      empty.appendChild(el("p", "empty-sub", "다른 검색어나 조리 도구로 다시 찾아보세요."));
+      var rb = el("button", "reset-all", "검색·필터 초기화");
+      rb.type = "button";
+      rb.addEventListener("click", resetBrowse);
+      empty.appendChild(rb);
+      list.appendChild(empty);
+    } else {
+      shown.forEach(function(r){ list.appendChild(browseCardNode(r)); });
+    }
+    var remain = arr.length - shown.length;
+    if (remain > 0){
+      more.hidden = false;
+      more.textContent = "더 보기 (+" + remain + ")";
+    } else {
+      more.hidden = true;
+      more.textContent = "";
+    }
+    cnt.textContent = (toks.length ? "검색 결과 " : "레시피 ") + arr.length + "개";
+  }
+  function syncFilterTabs(){
+    ["tabs", "browseTabs"].forEach(function(id){
+      var box = $(id);
+      if (!box) return;
+      var tabs = box.querySelectorAll(".tab");
+      for (var i = 0; i < tabs.length; i++){
+        tabs[i].setAttribute("aria-selected", tabs[i].dataset.m === state.filter ? "true" : "false");
+      }
+    });
+  }
+  function setView(v){
+    if (v !== "browse") v = "fridge";
+    state.view = v;
+    $("fridgePane").hidden = v !== "fridge";
+    $("browsePane").hidden = v !== "browse";
+    var tabs = $("viewTabs").querySelectorAll(".view-tab");
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-selected", tabs[i].dataset.view === v ? "true" : "false");
+    }
+    if (v === "browse") renderBrowse();
+    else { renderList(); updateHint(); }
+  }
+
   /* ── render list ── */
   function groupHead(cls, label, n){
     var h = el("div", "group-head " + cls);
@@ -2015,10 +2213,8 @@
     state.filter = "all";
     state.started = false;
     state.expanded = false;
-    var tabs = $("tabs").querySelectorAll(".tab");
-    for (var i = 0; i < tabs.length; i++){
-      tabs[i].setAttribute("aria-selected", tabs[i].dataset.m === "all" ? "true" : "false");
-    }
+    state.browseAll = false;
+    syncFilterTabs();
     update();
     toast("전체 필터를 초기화했어요");
   }
@@ -2216,13 +2412,12 @@
   function setFilter(m){
     state.filter = m;
     state.expanded = false;
-    var tabs = $("tabs").querySelectorAll(".tab");
-    for (var i = 0; i < tabs.length; i++){
-      tabs[i].setAttribute("aria-selected", tabs[i].dataset.m === m ? "true" : "false");
-    }
+    state.browseAll = false;
+    syncFilterTabs();
     renderSpot();
     renderList();
     updateHint();
+    renderBrowse();
   }
 
   function update(){
@@ -2231,6 +2426,7 @@
     renderSpot();
     renderList();
     updateHint();
+    if (state.view === "browse") renderBrowse();
   }
 
   /* ── modal ── */
@@ -2687,6 +2883,26 @@
   }
 
   /* ── events ── */
+  $("viewTabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".view-tab") : null;
+    if (!b) return;
+    setView(b.dataset.view);
+  });
+  $("browseTabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".tab") : null;
+    if (!b) return;
+    setFilter(b.dataset.m);
+  });
+  $("browseQ").addEventListener("input", function(){
+    browseQ = this.value;
+    state.browseAll = false;
+    renderBrowse();
+  });
+  $("browseMore").addEventListener("click", function(){
+    state.browseAll = true;
+    renderBrowse();
+  });
+  $("browseShopBar").addEventListener("click", goShop);
   $("tabs").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".tab") : null;
     if (!b) return;
@@ -2898,6 +3114,7 @@
     loadV93();
     syncWeek();
     syncSfxBtn();
+    $("viewCount").textContent = String(RECIPES.length);
     buildSlots();
     syncIngToggle();
     renderShop();
