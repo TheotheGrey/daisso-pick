@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.5.1 -->
-<html lang="ko" data-recipe-version="9.5.1">
+<!-- FRIDGE QUEST · recipe.html v9.5.2 -->
+<html lang="ko" data-recipe-version="9.5.2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.5.1">
+<meta name="recipe-version" content="9.5.2">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -141,7 +141,7 @@
   /* ── ingredient slots ── */
   .slots{display:grid; grid-template-columns:repeat(5, 1fr); gap:5px}
   .slot{
-    position:relative;
+    position:relative; min-width:0;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
     min-height:60px; padding:6px 2px 5px;
     background:var(--card); border:2px solid var(--line); border-radius:11px;
@@ -155,7 +155,11 @@
     font-size:21px; line-height:1.05; pointer-events:none;
   }
   .slot .em svg{width:22px; height:22px; display:block}
-  .slot .nm{font-size:11.5px; font-weight:800; letter-spacing:-.5px; white-space:nowrap; pointer-events:none}
+  /* v9.5.2: 긴 재료명(파마산치즈가루 등)이 5열 그리드를 밀어내 가로 오버플로를 만들지 않도록 줄바꿈 허용 */
+  .slot .nm{
+    font-size:11.5px; font-weight:800; letter-spacing:-.5px; pointer-events:none;
+    max-width:100%; text-align:center; line-height:1.15; white-space:normal; overflow-wrap:anywhere; text-wrap:balance;
+  }
   .slot:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
   .slot[aria-pressed="true"]{
     background:var(--butter);
@@ -342,6 +346,12 @@
   .card.is-full .card-match{color:#1C7A58}
   .card.is-full .card-match b{color:#1C7A58}
   .card-tag{margin-top:2px; font-size:11px; font-weight:700; color:var(--soft); opacity:.9}
+  /* v9.5.2: 폴백 카드의 부족 개수 배지 */
+  .miss-badge{
+    display:inline-block; padding:1px 6px; vertical-align:1px;
+    background:#FFF2EC; color:#B83818; border:1.5px solid #B83818; border-radius:6px;
+    font-family:var(--mono); font-size:10px; font-weight:900; letter-spacing:-.1px; white-space:nowrap;
+  }
 
   .more{
     display:block; width:100%; margin-top:8px;
@@ -676,6 +686,13 @@
   }
   .group-head.now{background:var(--mint)}
   .group-head.one{background:var(--butter)}
+  /* v9.5.2: 지금 가능·1개 부족이 모두 0일 때 대신 보여주는 ‘선택한 재료가 들어간 레시피’ */
+  .group-head.picked{background:#BFD9FF}
+  .group-sub{margin:-2px 0 7px; font-size:11px; font-weight:700; line-height:1.4; color:var(--soft); letter-spacing:-.25px; word-break:keep-all}
+  .group-note{
+    margin:0 0 7px; padding:6px 8px; border:2px dashed rgba(42,40,48,.3); border-radius:9px;
+    font-size:11px; font-weight:800; line-height:1.4; color:var(--soft); text-align:center; word-break:keep-all;
+  }
   .group-head small{flex:0 0 auto; font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.2px; color:var(--ink)}
   .group-list{display:flex; flex-direction:column; gap:7px}
   .group-empty{margin:0; padding:9px 8px; border:2px dashed rgba(42,40,48,.3); border-radius:10px; font-size:11.5px; font-weight:800; color:var(--soft); text-align:center; word-break:keep-all}
@@ -1436,7 +1453,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=666acbdc9b";
+  var DATA_URL = "./data/recipes.json?v=91e758f2b2";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -2007,10 +2024,40 @@
     if (state.purpose !== "all"){ now = partitionByPurpose(now); one = partitionByPurpose(one); }
     return { now: now, one: one };
   }
+  /* v9.5.2: 폴백 — 고른 재료(메인)가 하나라도 들어간 레시피 전부.
+     지금 가능(0 부족)·1개만 더 있으면(1 부족)이 둘 다 0일 때만 쓴다.
+     정렬: 부족한 재료 개수 오름차순 → (목적칩 선택 시) 고른 목적 우선 → 가진 재료 많은 순 → 시간 짧은 순 */
+  function pickedFallback(){
+    function collect(src){
+      return src.map(function(r, i){
+        var m = matchInfo(r);
+        return { r: r, m: m, idx: i };
+      }).filter(function(x){ return x.m.got > 0; });
+    }
+    var arr = collect(visibleBase());
+    var loose = false;
+    if (!arr.length && state.filter !== "all"){
+      arr = collect(RECIPES);
+      loose = arr.length > 0;
+    }
+    arr.sort(function(a, b){
+      if (a.m.missing.length !== b.m.missing.length) return a.m.missing.length - b.m.missing.length;
+      if (state.purpose !== "all"){
+        var ha = hasPurpose(a.r, state.purpose) ? 0 : 1, hb = hasPurpose(b.r, state.purpose) ? 0 : 1;
+        if (ha !== hb) return ha - hb;
+      }
+      if (b.m.got !== a.m.got) return b.m.got - a.m.got;
+      if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
+      return a.idx - b.idx;
+    });
+    return { list: arr, loose: loose };
+  }
   function orderedList(){
     if (pickedCoreCount() > 0){
       var g = groupedList();
-      return g.now.concat(g.one);
+      var arrP = g.now.concat(g.one);
+      if (arrP.length) return arrP;
+      return pickedFallback().list;   // v9.5.2: 두 그룹이 모두 비면 선택 재료 포함 레시피로
     }
     var arr = visibleBase().map(function(r, i){
       var m = matchInfo(r);
@@ -2210,7 +2257,8 @@
     h.appendChild(el("small", null, (pn === null || pn === undefined) ? (n + "개") : (PURPOSE_KO[state.purpose] + " " + pn + " / " + n + "개")));
     return h;
   }
-  function cardNode(r, m){
+  function cardNode(r, m, opts){
+    var deficit = !!(opts && opts.deficit);
     var b = el("div", "card");
     b.setAttribute("role", "button");
     b.setAttribute("tabindex", "0");
@@ -2233,7 +2281,11 @@
     if (pickedCoreCount() > 0){
       if (m.full) line.appendChild(document.createTextNode(" · 지금 바로 가능!"));
       else if (m.missing.length === 1) line.appendChild(document.createTextNode(" · 1개만 더 있으면 완성!"));
-      else line.appendChild(document.createTextNode(" · " + m.missing.length + "개만 더 있으면 완성!"));
+      else if (!deficit) line.appendChild(document.createTextNode(" · " + m.missing.length + "개만 더 있으면 완성!"));
+    }
+    if (deficit && m.missing.length > 1){
+      line.appendChild(document.createTextNode(" "));
+      line.appendChild(el("span", "miss-badge", "부족 " + m.missing.length + "개"));
     }
     b.appendChild(line);
     var ctag = el("div", "card-tag");
@@ -2307,8 +2359,39 @@
       var limOne = state.expanded ? g.one.length : 8;
       var shownNow = g.now.slice(0, limNow), shownOne = g.one.slice(0, limOne);
       if (!total){
-        list.appendChild(emptyNode(pc));
-        more.hidden = true;
+        /* v9.5.2: 지금 가능·1개 부족이 둘 다 0 → 빈 화면 대신 ‘선택한 재료가 들어간 레시피 (N개)’ 폴백 */
+        var fb = pickedFallback();
+        if (!fb.list.length){
+          list.appendChild(emptyNode(pc));
+          more.hidden = true;
+          cnt.textContent = "지금 가능 0 · 1개 부족 0";
+          return;
+        }
+        var gPick = el("section", "group");
+        gPick.dataset.group = "picked";
+        gPick.appendChild(el("div", "group-head picked", "선택한 재료가 들어간 레시피 (" + fb.list.length + "개)"));
+        gPick.appendChild(el("p", "group-sub", "고른 재료가 하나라도 들어간 레시피를 부족한 재료가 적은 순으로 모았어요."));
+        if (fb.loose){
+          gPick.appendChild(el("p", "group-note", "‘" + state.filter + "’ 필터에는 없어서 전체 조리 도구에서 모았어요."));
+        }
+        var glPick = el("div", "group-list");
+        glPick.id = "listPicked";
+        var limPick = state.expanded ? fb.list.length : 12;
+        fb.list.slice(0, limPick).forEach(function(x){ glPick.appendChild(cardNode(x.r, x.m, { deficit: true })); });
+        gPick.appendChild(glPick);
+        list.appendChild(gPick);
+        var remainPick = fb.list.length - limPick;
+        if (remainPick > 0){
+          more.hidden = false;
+          more.textContent = "나머지 " + remainPick + "개 더 보기 ▾";
+        } else if (state.expanded && fb.list.length > 12){
+          more.hidden = false;
+          more.textContent = "접기 ▴";
+        } else {
+          more.hidden = true;
+        }
+        cnt.textContent = "지금 가능 0 · 1개 부족 0 · 포함 " + fb.list.length + "개";
+        return;
       } else {
         var pNow = state.purpose === "all" ? null : g.now.filter(function(x){ return hasPurpose(x.r, state.purpose); }).length;
         var gNow = el("section", "group");
