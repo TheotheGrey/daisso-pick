@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.3 -->
-<html lang="ko" data-recipe-version="9.3">
+<!-- FRIDGE QUEST · recipe.html v9.3.1 -->
+<html lang="ko" data-recipe-version="9.3.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.3">
+<meta name="recipe-version" content="9.3.1">
 <title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -604,6 +604,13 @@
     opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease;
   }
   .toast.show{opacity:1; transform:translate(-50%, 0)}
+  .toast.has-act{pointer-events:auto; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; padding:8px 11px}
+  .toast-act{
+    flex:0 0 auto; min-height:28px; padding:4px 9px; background:var(--butter); color:var(--ink);
+    border:1.5px solid var(--ink2); border-radius:7px; font-family:var(--sans); font-size:11.5px;
+    font-weight:900; letter-spacing:-.2px; cursor:pointer; white-space:nowrap;
+  }
+  .toast-act:active{transform:translateY(1.5px)}
 
   /* ── v9: 포켓 게임기 LCD 도트 요리 애니메이션 ── */
   .cook-lcd{
@@ -728,6 +735,23 @@
   }
   .shop-del:active{transform:translateY(1.5px)}
   .shop-aff{margin:7px 0 0; font-size:10px; line-height:1.45; letter-spacing:-.2px; color:var(--soft); text-align:center; word-break:keep-all}
+  .shop-acts{display:flex; align-items:center; gap:5px; flex:0 0 auto}
+  .shop-copy{
+    min-height:32px; padding:4px 8px; background:var(--butter); border:1.5px solid var(--line); border-radius:8px;
+    font-family:var(--sans); font-size:10.5px; font-weight:900; color:var(--ink); cursor:pointer; white-space:nowrap;
+  }
+  .shop-copy:active{transform:translateY(1.5px)}
+  /* v9.3.1: 모달 ‘없는 재료 한 번에 담기’ 버튼 + 안내 */
+  .bulk-add{margin:9px 0 0}
+  .bulk-btn{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:42px;
+    background:var(--coral); color:var(--ink); border:2px solid var(--line); border-radius:10px;
+    padding:8px 12px; font-family:var(--sans); font-size:13px; font-weight:900; letter-spacing:-.35px;
+    box-shadow:0 3px 0 var(--line); cursor:pointer; word-break:keep-all;
+  }
+  .bulk-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
+  .bulk-btn.done{background:#E7F6EE; border-color:#2F7D5D; color:#1C7A58}
+  .bulk-hint{margin:6px 0 0; font-size:11px; line-height:1.45; font-weight:700; color:var(--soft); text-align:center; letter-spacing:-.25px; word-break:keep-all}
 
   /* v9.3: 기본양념 토글 칩 · 양념 있으면 더 좋아요 칩 */
   button.pantry-chip{cursor:pointer; min-height:32px; font-family:var(--sans)}
@@ -985,10 +1009,13 @@
 
     <div class="list" id="listTop"></div>
 
-    <section class="shop" id="shopSec" hidden aria-label="장보기 목록">
+    <section class="shop" id="shopBox" hidden aria-label="장보기 목록">
       <div class="shop-head">
         <span class="shop-title">🛒 장보기 목록 <b id="shopCount">0</b></span>
-        <button type="button" class="shop-clear" id="shopClear">전체 비우기</button>
+        <span class="shop-acts">
+          <button type="button" class="shop-copy" id="shopCopy" aria-label="장보기 목록 텍스트 복사">📋 복사</button>
+          <button type="button" class="shop-clear" id="shopClear">전체 비우기</button>
+        </span>
       </div>
       <ul class="shop-list" id="shopList"></ul>
       <p class="shop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -1028,6 +1055,11 @@
 
     <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>탭하면 ‘없어요’로 바꿔요</small></div>
     <div class="pantry-chips" id="mPantry" hidden></div>
+
+    <div class="bulk-add" id="mBulkWrap" hidden>
+      <button type="button" class="bulk-btn" id="mBulkAdd">없는 재료 한 번에 담기</button>
+      <p class="bulk-hint">담은 재료는 홈 화면 위 🛒 장보기 목록에서 한 번에 확인할 수 있어요</p>
+    </div>
 
     <div class="m-sec" id="mOptSec" hidden>양념 있으면 더 좋아요 <small>탭해서 장보기 목록에 추가</small></div>
     <div class="pantry-chips" id="mOpt" hidden></div>
@@ -1502,7 +1534,7 @@
   /* v9.3: 장보기 목록 렌더 — 항목 체크·삭제·쿠팡 링크 버튼(검증된 직링크 또는 스토어 폴백)
      ※ 쿠팡 링크는 장보기/리워드 상태와 무관한 순수 앵커(a href)로만 동작 */
   function renderShop(){
-    var sec = $("shopSec"), ul = $("shopList");
+    var sec = $("shopBox"), ul = $("shopList");
     if (!sec || !ul) return;
     ul.textContent = "";
     $("shopCount").textContent = String(v93.shopping.length);
@@ -1552,16 +1584,38 @@
     buildIngList(current, m);
     buildPantry(current);
     buildOptional(current);
+    buildBulk(current, m);
     pickBuy(current, m);
+  }
+  /* v9.3.1: 토스트 ‘목록 보기 →’ 동작 — 모달 닫고 #shopBox로 부드럽게 스크롤 */
+  function goShop(){
+    if (!$("modal").hidden) closeModal();
+    if (!$("popInstant").hidden) closePops();
+    var box = $("shopBox");
+    if (!box || box.hidden) return;
+    setTimeout(function(){ box.scrollIntoView({ behavior:"smooth", block:"start" }); }, 40);
   }
   function addShopFromUI(id){
     var ing = ING_MAP[id];
     if (!ing) return;
     var ok = addShopping(id);
     renderShop();
-    toast(ok ? ("장보기 목록에 추가했어요: " + ing.nm) : ("이미 장보기 목록에 있어요: " + ing.nm));
+    toast(ok ? "홈 화면 위 🛒 장보기 목록에 담았어요" : ("이미 장보기 목록에 있어요: " + ing.nm), "목록 보기 →", goShop);
     update();
     refreshModalState();
+  }
+  /* v9.3.1: 모달 없는 재료 한 번에 담기(중복 병합) → 위치 안내 토스트 + 목록 보기 */
+  function bulkAddMissing(){
+    if (!current) return;
+    var m = matchInfo(current);
+    var ids = m.missing.slice();
+    if (!ids.length) return;
+    var added = 0;
+    ids.forEach(function(id){ if (addShopping(id)) added++; });
+    renderShop();
+    update();
+    refreshModalState();
+    toast(added > 0 ? "홈 화면 위 🛒 장보기 목록에 담았어요" : "이미 장보기 목록에 담겨 있어요", "목록 보기 →", goShop);
   }
 
   /* v9.3: 조리 시작은 항상 무료 · '귀찮아, 그냥 시키기'는 코인/벌점 없이 팝업만 바로 엽니다 */
@@ -2369,7 +2423,7 @@
     });
   }
 
-  /* v9.3: 기본양념 칩 — 탭하면 ‘없어요’ 토글(localStorage) · 없어요 상태면 장보기 추가 버튼 노출 */
+  /* v9.3.1: 기본양념 칩 — 탭하면 ‘없어요’ 토글(localStorage). 양념당 칩은 항상 1개(중복 ＋ 장보기 칩 없음) */
   function buildPantry(r){
     var box = $("mPantry"), sec = $("mPantrySec");
     box.textContent = "";
@@ -2395,17 +2449,21 @@
         refreshModalState();
       });
       box.appendChild(chip);
-      if (off){
-        var add = el("button", "opt-chip" + (inShopping(id) ? " added" : ""));
-        add.type = "button";
-        add.dataset.add = id;
-        add.appendChild(iconNode(ing, "ico"));
-        add.appendChild(document.createTextNode(inShopping(id) ? "✓ 장보기" : "＋ 장보기"));
-        add.setAttribute("aria-label", ing.nm + " 장보기 목록에 추가");
-        add.addEventListener("click", function(){ addShopFromUI(id); });
-        box.appendChild(add);
-      }
     });
+  }
+
+  /* v9.3.1: 모달 ‘없는 재료 N개 한 번에 담기’ — 빠진 main 재료 + ‘없어요’ 기본양념 합산(optional 제외) */
+  function buildBulk(r, m){
+    var wrap = $("mBulkWrap"), btn = $("mBulkAdd");
+    if (!wrap || !btn) return;
+    var missing = m.missing || [];
+    if (!missing.length){ wrap.hidden = true; return; }
+    wrap.hidden = false;
+    btn.textContent = "없는 재료 " + missing.length + "개 한 번에 담기";
+    var allIn = true;
+    for (var i = 0; i < missing.length; i++) if (!inShopping(missing[i])){ allIn = false; break; }
+    btn.classList.toggle("done", allIn);
+    btn.setAttribute("aria-label", "없는 재료 " + missing.length + "개를 장보기 목록에 한 번에 담기" + (allIn ? " · 이미 모두 담김" : ""));
   }
 
   /* v9.3: ‘양념 있으면 더 좋아요’ — optional tier는 부족/잠금에 안 들어가고, 탭하면 장보기 목록에 추가 */
@@ -2508,6 +2566,7 @@
     buildIngList(r, m);
     buildPantry(r);
     buildOptional(r);
+    buildBulk(r, m);
     serving = 1;
     syncServingBtns();
     buildAmounts(r);
@@ -2605,12 +2664,26 @@
       return ok;
     } catch(e){ return false; }
   }
-  function toast(msg){
+  function toast(msg, actLabel, actFn){
     var t = $("toast");
-    t.textContent = msg;
+    t.textContent = "";
+    t.appendChild(document.createTextNode(msg));
+    if (actLabel && actFn){
+      var act = el("button", "toast-act", actLabel);
+      act.type = "button";
+      act.addEventListener("click", function(){
+        clearTimeout(toastId);
+        t.classList.remove("show");
+        actFn();
+      });
+      t.appendChild(act);
+      t.classList.add("has-act");
+    } else {
+      t.classList.remove("has-act");
+    }
     t.classList.add("show");
     clearTimeout(toastId);
-    toastId = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+    toastId = setTimeout(function(){ t.classList.remove("show"); }, actLabel ? 4200 : 2200);
   }
 
   /* ── events ── */
@@ -2747,6 +2820,19 @@
     refreshModalState();
     toast("장보기 목록을 비췄어요");
   });
+  /* v9.3.1: 장보기 목록 텍스트 한 번에 복사(클립보드 API + textarea 폴백) */
+  $("shopCopy").addEventListener("click", function(){
+    if (!v93.shopping.length) return;
+    var lines = ["🛒 장보기 목록 (" + v93.shopping.length + ")"];
+    v93.shopping.forEach(function(it){
+      var ing = ING_MAP[it.id];
+      if (ing) lines.push((it.checked ? "✓ " : "• ") + ing.nm);
+    });
+    copyText(lines.join("\n")).then(function(ok){
+      toast(ok ? "목록을 복사했어요" : "복사 실패 · 목록을 길게 눌러 직접 복사해 주세요");
+    });
+  });
+  $("mBulkAdd").addEventListener("click", bulkAddMissing);
   $("sfxToggle").addEventListener("click", function(){
     sfxOn = !sfxOn;
     try{ window.localStorage.setItem("fridgequest_sfx_v92", sfxOn ? "1" : "0"); }catch(e){}
