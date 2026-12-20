@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.4 -->
-<html lang="ko" data-recipe-version="9.4">
+<!-- FRIDGE QUEST · recipe.html v9.5 -->
+<html lang="ko" data-recipe-version="9.5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.4">
+<meta name="recipe-version" content="9.5">
 <title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -941,7 +941,39 @@
   .card-diff{flex:0 0 auto; font-family:var(--mono); font-size:10px; font-weight:800; color:var(--coral-ink); letter-spacing:.5px}
   .card-sub .card-tag{margin-top:0; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
+  /* v9.5: 목적별 7칩 우선순위 바 (가로 스크롤은 바 안에서만, 페이지 넘침 금지) */
+  .purpose-bar{
+    display:flex; align-items:center; gap:5px;
+    margin:0 0 11px; padding:2px 1px 5px;
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    width:100%; max-width:100%; min-width:0;
+    overscroll-behavior-x:contain;
+  }
+  .purpose-bar::-webkit-scrollbar{display:none}
+  .purpose-chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+    min-height:34px; padding:5px 9px;
+    background:var(--card); border:2px solid var(--line); border-radius:999px;
+    box-shadow:0 2px 0 var(--line);
+    font-family:var(--sans); font-size:11.5px; font-weight:900; letter-spacing:-.4px;
+    color:var(--ink); white-space:nowrap; cursor:pointer;
+    transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .purpose-chip:active{transform:translateY(2px); box-shadow:0 0 0 var(--line)}
+  .purpose-chip[aria-selected="true"]{background:var(--butter); transform:translateY(2px); box-shadow:0 0 0 var(--line)}
+  .purpose-chip:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
+  .p-badge{
+    flex:0 0 auto; display:inline-flex; align-items:center;
+    font-family:var(--sans); font-size:9.5px; font-weight:900; letter-spacing:-.2px;
+    padding:0 5px; line-height:1.55; border-radius:999px;
+    background:var(--paper); border:1.5px solid var(--line); color:var(--soft);
+    vertical-align:1px; margin-right:4px;
+  }
+  .card-sub .p-badge{margin-right:0}
+
   @media (max-width:380px){
+    .purpose-chip{font-size:11px; padding:5px 8px; min-height:33px}
     .tabs{gap:3px}
     .tab{font-size:10.5px; padding:7px 6px}
     .tab:first-child,.tab:last-child{padding-left:7px; padding-right:7px}
@@ -1005,7 +1037,17 @@
     <div id="app" hidden>
     <nav class="view-tabs" id="viewTabs" role="tablist" aria-label="보기 모드">
       <button type="button" class="view-tab" role="tab" data-view="fridge" aria-selected="true">🧊 냉장고 파먹기</button>
-      <button type="button" class="view-tab" role="tab" data-view="browse" aria-selected="false">📖 레시피만 보기 <b id="viewCount">339</b></button>
+      <button type="button" class="view-tab" role="tab" data-view="browse" aria-selected="false">📖 레시피만 보기 <b id="viewCount">435</b></button>
+    </nav>
+    <nav class="purpose-bar" id="purposeBar" role="tablist" aria-label="목적별 우선순위">
+      <button type="button" class="purpose-chip" role="tab" data-p="all" aria-selected="true">전체</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="meal" aria-selected="false">🍚 식사</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="banchan" aria-selected="false">🥢 반찬</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="banju" aria-selected="false">🍺 반주</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="anju" aria-selected="false">🍢 안주</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="snack" aria-selected="false">🍪 간식</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="dessert" aria-selected="false">🍰 디저트</button>
+      <button type="button" class="purpose-chip" role="tab" data-p="late" aria-selected="false">🌙 야식</button>
     </nav>
     <div class="pane" id="fridgePane">
     <section aria-label="냉장고 재료">
@@ -1084,7 +1126,7 @@
         <button type="button" class="tab" role="tab" data-m="원팬" aria-selected="false">원팬·냄비</button>
       </nav>
       <div class="bar">
-        <span class="count" id="browseCount" role="status" aria-live="polite">레시피 339개</span>
+        <span class="count" id="browseCount" role="status" aria-live="polite">레시피 435개</span>
       </div>
       <button type="button" class="browse-shop" id="browseShopBar" hidden></button>
       <div class="list" id="browseList"></div>
@@ -1400,7 +1442,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=39222236e7";
+  var DATA_URL = "./data/recipes.json?v=666acbdc9b";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -1410,7 +1452,7 @@
     return ing.un || "쿠팡에서 바로 보기";
   }
 
-  var state = { picked: new Set(), filter: "all", expanded: false, started: false, showAll: false, view: "fridge", browseAll: false };
+  var state = { picked: new Set(), filter: "all", purpose: "all", expanded: false, started: false, showAll: false, view: "fridge", browseAll: false };
   var browseQ = "";
   var current = null;
   var serving = 1;
@@ -1865,6 +1907,21 @@
   }
   function isPantry(id){ return tierOf(id) === "base"; }
   function isOptional(id){ return tierOf(id) === "optional"; }
+  /* v9.5 목적별 우선순위: meal 식사 · banchan 반찬 · banju 반주 · anju 안주 · snack 간식 · dessert 디저트 · late 야식 */
+  var PURPOSE_KO = { meal:"식사", banchan:"반찬", banju:"반주", anju:"안주", snack:"간식", dessert:"디저트", late:"야식" };
+  var PURPOSE_EMOJI = { meal:"🍚", banchan:"🥢", banju:"🍺", anju:"🍢", snack:"🍪", dessert:"🍰", late:"🌙" };
+  function purposeList(r){ return (r && r.purpose && r.purpose.length) ? r.purpose : ["meal"]; }
+  function hasPurpose(r, p){ if (p === "all") return true; return purposeList(r).indexOf(p) !== -1; }
+  function purposeBadge(r, forceP){
+    var p = forceP || purposeList(r)[0];
+    return el("span", "p-badge", PURPOSE_KO[p] || p);
+  }
+  function partitionByPurpose(arr){
+    if (state.purpose === "all") return arr;
+    var hit = [], rest = [];
+    arr.forEach(function(x){ if (hasPurpose(x.r, state.purpose)) hit.push(x); else rest.push(x); });
+    return hit.concat(rest);
+  }
   function coreNeed(r){ return r.need.filter(function(id){ return tierOf(id) === "main"; }); }
   function pantryNeed(r){ return r.need.filter(function(id){ return tierOf(id) === "base"; }); }
   function optionalNeed(r){ return r.need.filter(function(id){ return tierOf(id) === "optional"; }); }
@@ -1955,6 +2012,8 @@
       if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
       return a.idx - b.idx;
     });
+    // v9.5: 고른 목적 레시피를 각 그룹(지금 가능 / 1개 부족)의 맨 위로 — 나머지는 그대로 아래에 유지
+    if (state.purpose !== "all"){ now = partitionByPurpose(now); one = partitionByPurpose(one); }
     return { now: now, one: one };
   }
   function orderedList(){
@@ -1962,10 +2021,12 @@
       var g = groupedList();
       return g.now.concat(g.one);
     }
-    return visibleBase().map(function(r, i){
+    var arr = visibleBase().map(function(r, i){
       var m = matchInfo(r);
       return { r: r, m: m, idx: i };
     });
+    if (state.purpose !== "all") arr = partitionByPurpose(arr);
+    return arr;
   }
 
   /* ── render slots ── */
@@ -2044,6 +2105,7 @@
     var arr = [];
     RECIPES.forEach(function(r, idx){
       if (state.filter !== "all" && r.mode !== state.filter) return;
+      if (!hasPurpose(r, state.purpose)) return;   // v9.5: 목적 칩 = 레시피만 보기에서 정확히 필터
       if (toks.length){
         var h = browseHay(r);
         for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) === -1) return;
@@ -2075,6 +2137,7 @@
     var sub = el("div", "card-sub");
     sub.appendChild(el("span", "card-mode", methodLabel(r)));
     sub.appendChild(el("span", "card-diff", "★".repeat(r.difficulty)));
+    sub.appendChild(purposeBadge(r, state.purpose !== "all" && hasPurpose(r, state.purpose) ? state.purpose : null));
     sub.appendChild(el("span", "card-tag", r.tag));
     b.appendChild(sub);
 
@@ -2089,6 +2152,7 @@
     browseQ = "";
     $("browseQ").value = "";
     state.browseAll = false;
+    if (state.purpose !== "all"){ state.purpose = "all"; syncPurposeBar(); }
     setFilter("all");
     renderBrowse();
   }
@@ -2098,7 +2162,7 @@
     list.textContent = "";
     var toks = browseTokens();
     var arr = browseMatches();
-    var filtering = toks.length > 0 || state.filter !== "all";
+    var filtering = toks.length > 0 || state.filter !== "all" || state.purpose !== "all";
     var limit = (filtering || state.browseAll) ? arr.length : Math.min(BROWSE_LIMIT, arr.length);
     var shown = arr.slice(0, limit);
     if (!arr.length){
@@ -2121,7 +2185,9 @@
       more.hidden = true;
       more.textContent = "";
     }
-    cnt.textContent = (toks.length ? "검색 결과 " : "레시피 ") + arr.length + "개";
+    if (toks.length) cnt.textContent = "검색 결과 " + arr.length + "개";
+    else if (state.purpose !== "all") cnt.textContent = PURPOSE_EMOJI[state.purpose] + " " + PURPOSE_KO[state.purpose] + " " + arr.length + "개";
+    else cnt.textContent = "레시피 " + arr.length + "개";
   }
   function syncFilterTabs(){
     ["tabs", "browseTabs"].forEach(function(id){
@@ -2147,10 +2213,10 @@
   }
 
   /* ── render list ── */
-  function groupHead(cls, label, n){
+  function groupHead(cls, label, n, pn){
     var h = el("div", "group-head " + cls);
     h.appendChild(el("span", null, label));
-    h.appendChild(el("small", null, n + "개"));
+    h.appendChild(el("small", null, (pn === null || pn === undefined) ? (n + "개") : (PURPOSE_KO[state.purpose] + " " + pn + " / " + n + "개")));
     return h;
   }
   function cardNode(r, m){
@@ -2179,7 +2245,10 @@
       else line.appendChild(document.createTextNode(" · " + m.missing.length + "개만 더 있으면 완성!"));
     }
     b.appendChild(line);
-    b.appendChild(el("div", "card-tag", r.tag + " · " + "★".repeat(r.difficulty)));
+    var ctag = el("div", "card-tag");
+    if (state.purpose !== "all") ctag.appendChild(purposeBadge(r, hasPurpose(r, state.purpose) ? state.purpose : null));
+    ctag.appendChild(document.createTextNode(r.tag + " · " + "★".repeat(r.difficulty)));
+    b.appendChild(ctag);
 
     /* ‘1개만 더 있으면’ 카드: 부족 재료 칩 — 탭하면 장보기 목록에 추가(중복 병합) */
     if (pickedCoreCount() > 0 && m.missing.length === 1){
@@ -2211,11 +2280,14 @@
   function resetAllFilters(){
     state.picked.clear();
     state.filter = "all";
+    state.purpose = "all";
     state.started = false;
     state.expanded = false;
     state.browseAll = false;
     syncFilterTabs();
+    syncPurposeBar();
     update();
+    renderBrowse();
     toast("전체 필터를 초기화했어요");
   }
   function emptyNode(pc){
@@ -2247,9 +2319,10 @@
         list.appendChild(emptyNode(pc));
         more.hidden = true;
       } else {
+        var pNow = state.purpose === "all" ? null : g.now.filter(function(x){ return hasPurpose(x.r, state.purpose); }).length;
         var gNow = el("section", "group");
         gNow.dataset.group = "now";
-        gNow.appendChild(groupHead("now", "지금 만들 수 있음", g.now.length));
+        gNow.appendChild(groupHead("now", "지금 만들 수 있음", g.now.length, pNow));
         var glNow = el("div", "group-list");
         glNow.id = "listNow";
         if (!shownNow.length){
@@ -2260,9 +2333,10 @@
         list.appendChild(gNow);
 
         if (g.one.length){
+          var pOne = state.purpose === "all" ? null : g.one.filter(function(x){ return hasPurpose(x.r, state.purpose); }).length;
           var gOne = el("section", "group");
           gOne.dataset.group = "one";
-          gOne.appendChild(groupHead("one", "1개만 더 있으면", g.one.length));
+          gOne.appendChild(groupHead("one", "1개만 더 있으면", g.one.length, pOne));
           var glOne = el("div", "group-list");
           glOne.id = "listOne";
           shownOne.forEach(function(x){ glOne.appendChild(cardNode(x.r, x.m)); });
@@ -2280,7 +2354,7 @@
           more.hidden = true;
         }
       }
-      cnt.textContent = "지금 가능 " + g.now.length + " · 1개 부족 " + g.one.length;
+      cnt.textContent = "지금 가능 " + g.now.length + " · 1개 부족 " + g.one.length + (state.purpose !== "all" ? " · " + PURPOSE_KO[state.purpose] + " 우선" : "");
       return;
     }
 
@@ -2301,7 +2375,13 @@
     } else {
       more.hidden = true;
     }
-    cnt.textContent = "레시피 " + arr.length + "개";
+    if (state.purpose !== "all"){
+      var pm = 0;
+      arr.forEach(function(x){ if (hasPurpose(x.r, state.purpose)) pm++; });
+      cnt.textContent = PURPOSE_EMOJI[state.purpose] + " " + PURPOSE_KO[state.purpose] + " " + pm + "개 우선 · 전체 " + arr.length + "개";
+    } else {
+      cnt.textContent = "레시피 " + arr.length + "개";
+    }
   }
 
   /* ── stats ── */
@@ -2414,6 +2494,27 @@
     state.expanded = false;
     state.browseAll = false;
     syncFilterTabs();
+    renderSpot();
+    renderList();
+    updateHint();
+    renderBrowse();
+  }
+
+  /* v9.5: 목적 칩 (전체 / 식사 / 반찬 / 반주 / 안주 / 간식 / 디저트 / 야식) */
+  function syncPurposeBar(){
+    var box = $("purposeBar");
+    if (!box) return;
+    var chips = box.querySelectorAll(".purpose-chip");
+    for (var i = 0; i < chips.length; i++){
+      chips[i].setAttribute("aria-selected", chips[i].dataset.p === state.purpose ? "true" : "false");
+    }
+  }
+  function setPurpose(p){
+    if (p !== "all" && !PURPOSE_KO[p]) p = "all";
+    state.purpose = p;
+    state.expanded = false;
+    state.browseAll = false;
+    syncPurposeBar();
     renderSpot();
     renderList();
     updateHint();
@@ -2888,6 +2989,11 @@
     if (!b) return;
     setView(b.dataset.view);
   });
+  $("purposeBar").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".purpose-chip") : null;
+    if (!b) return;
+    setPurpose(b.dataset.p);
+  });
   $("browseTabs").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".tab") : null;
     if (!b) return;
@@ -3115,6 +3221,7 @@
     syncWeek();
     syncSfxBtn();
     $("viewCount").textContent = String(RECIPES.length);
+    syncPurposeBar();
     buildSlots();
     syncIngToggle();
     renderShop();
