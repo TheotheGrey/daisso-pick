@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.2 -->
-<html lang="ko" data-recipe-version="9.2">
+<!-- FRIDGE QUEST · recipe.html v9.3 -->
+<html lang="ko" data-recipe-version="9.3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.2">
+<meta name="recipe-version" content="9.3">
 <title>냉장고 파먹기 10초 레시피 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 파먹기 10초 레시피 — 냉장고에 있는 재료만 톡톡 고르면 초간단 레시피가 바로. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -110,20 +110,9 @@
   .stat i{font-style:normal; color:rgba(251,243,226,.55); font-size:9px; letter-spacing:.8px}
   .stat b{font-weight:800; letter-spacing:.2px}
   .stat.mint b{color:var(--mint)}
-  /* v9.2: 단일 COIN HUD · CONTINUE 칩 */
-  .stat.coin{background:#4A3410; border-color:var(--ink2)}
-  .stat.coin i{color:#FFD35A}
-  .stat.coin b{color:#FFE27A; display:inline-block}
-  .stat.coin.coin-pop b{animation:coinPop .4s steps(2)}
-  @keyframes coinPop{0%{transform:scale(1)}50%{transform:scale(1.45)}100%{transform:scale(1)}}
-  .coin-continue-chip{
-    display:inline-flex; align-items:center; justify-content:center; min-height:26px; padding:2px 9px;
-    background:var(--coral); border:2px solid var(--line); border-radius:8px;
-    font-family:var(--mono); font-size:10px; font-weight:900; letter-spacing:.7px; color:var(--ink);
-    box-shadow:0 2px 0 var(--line); cursor:pointer;
-    animation:lcdBlink 1s steps(1) infinite;
-  }
-  .coin-continue-chip:active{transform:translateY(2px); box-shadow:none}
+  /* v9.3: 리워드 전용 HUD (CLEAR 횟수 · 배달 방어 누적) */
+  .stat.clear b{color:var(--mint)}
+  .hud-note{margin:5px 0 0; font-size:10px; line-height:1.4; font-weight:700; letter-spacing:-.2px; color:var(--soft)}
   .sr-only{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
   .kicker-row{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 0 2px}
   .kicker-row .kicker{margin:0}
@@ -329,6 +318,9 @@
 
   /* ── recipe cards ── */
   .list{display:flex; flex-direction:column; gap:7px}
+  .list:empty{display:none}
+  #listBottom:not(:empty){margin-top:13px}
+  #listTop:not(:empty) + .shop{margin-top:10px}
   .card{
     display:block; width:100%; text-align:left;
     background:var(--card); border:2px solid var(--line); border-radius:13px;
@@ -409,11 +401,11 @@
   .noscript-box a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--coral)}
 
   /* ── modal ── */
-  .modal{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center}
+  .modal{position:fixed; inset:0; height:100dvh; z-index:50; display:flex; align-items:flex-end; justify-content:center}
   .backdrop{position:absolute; inset:0; background:rgba(27,26,33,.62)}
   .sheet{
     position:relative; z-index:1;
-    width:min(100%, 430px); max-height:90svh; overflow-y:auto; overscroll-behavior:contain;
+    width:min(100%, 430px); max-height:90svh; max-height:90dvh; overflow-y:auto; overscroll-behavior:contain;
     background:var(--paper); border:2px solid var(--ink2); border-radius:20px 20px 0 0;
     padding:15px 14px calc(18px + env(safe-area-inset-bottom));
     box-shadow:0 -6px 0 rgba(27,26,33,.25);
@@ -471,6 +463,11 @@
     box-shadow:0 1.5px 0 var(--line); white-space:nowrap;
   }
   .fill:active{transform:translateY(1.5px); box-shadow:none}
+  .ing-acts{display:flex; gap:4px; flex:0 0 auto; align-items:center}
+  .ing .fill{font-family:var(--sans); cursor:pointer}
+  .fill.add{background:var(--mint); border:1.5px solid var(--line)}
+  .fill.add.done{background:#E7E1D1; color:var(--soft); box-shadow:none}
+  .ing .nm{overflow-wrap:anywhere}
 
   /* steps */
   .steps{margin:0; padding:0; list-style:none; counter-reset:st; display:flex; flex-direction:column; gap:5px}
@@ -603,6 +600,7 @@
     z-index:80; background:var(--ink); color:var(--paper);
     border:2px solid var(--ink2); border-radius:10px;
     padding:8px 13px; font-size:12px; font-weight:800;
+    max-width:min(340px, calc(100vw - 32px)); text-align:center; word-break:keep-all;
     opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease;
   }
   .toast.show{opacity:1; transform:translate(-50%, 0)}
@@ -649,39 +647,110 @@
   .steps li.active{background:#FFE9A8; box-shadow:0 1.5px 0 var(--line)}
   .steps li.active::before{background:var(--coral); color:var(--ink)}
 
-  /* v9.2: 모달 헤더 코인 칩 (하트 대체) */
-  .coin-chip{
-    flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; margin-top:2px; padding:4px 8px;
-    background:#4A3410; color:#FFE27A; border:2px solid var(--ink2); border-radius:9px;
-    box-shadow:0 2px 0 rgba(27,26,33,.35);
-    font-family:var(--mono); font-size:13px; font-weight:900; letter-spacing:.2px; line-height:1;
-    white-space:nowrap;
-  }
-  .coin-chip .coin-ico{font-size:13px; line-height:1}
-  .coin-chip small{font-size:8px; letter-spacing:.6px; color:rgba(255,226,122,.75); font-weight:800}
-  .coin-chip.coin-pop{animation:coinPop .4s steps(2)}
-  .coin-chip.zero{background:#3A2416; color:var(--coral)}
-  .coin-chip.zero small{color:rgba(255,123,90,.8)}
-
-  /* 비상탈출 버튼 (sticky) */
-  .escape-bar{
-    position:sticky; bottom:0; z-index:6; display:flex; justify-content:center;
-    margin:10px -14px -18px; padding:10px 14px calc(12px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top, var(--paper) 72%, rgba(251,243,226,0)); pointer-events:none;
-  }
+  /* v9.3: 비상탈출 버튼 — sticky/fixed 제거, 타이머 카드 바로 아래 일반 흐름에 배치 */
+  .escape-bar{display:flex; justify-content:center; margin:10px 0 0; padding:0}
   .escape-btn{
-    pointer-events:auto; display:inline-flex; align-items:center; min-height:38px;
+    display:inline-flex; align-items:center; justify-content:center; min-height:40px;
     background:#B83818; color:#FFF6E5; border:2px solid var(--line); border-radius:10px;
     padding:8px 14px; font-family:var(--sans); font-size:12.5px; font-weight:900; letter-spacing:-.3px;
     box-shadow:0 3px 0 var(--line); cursor:pointer;
   }
   .escape-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
 
-  /* 간편식 12종 탭 팝업 · GAME OVER 오버레이 (v9.2) */
-  .pop{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:16px}
+  /* v9.3: 결과 그룹 (지금 만들 수 있음 / 1개만 더 있으면) · 장보기 목록 */
+  .group{margin:0 0 4px}
+  .group + .group{margin-top:13px}
+  .group-head{
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    margin:0 0 6px; padding:5px 9px; border:2px solid var(--line); border-radius:9px;
+    font-family:var(--sans); font-size:12.5px; font-weight:900; letter-spacing:-.3px; color:var(--ink);
+    box-shadow:0 2px 0 var(--line); word-break:keep-all;
+  }
+  .group-head.now{background:var(--mint)}
+  .group-head.one{background:var(--butter)}
+  .group-head small{flex:0 0 auto; font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.2px; color:var(--ink)}
+  .group-list{display:flex; flex-direction:column; gap:7px}
+  .group-empty{margin:0; padding:9px 8px; border:2px dashed rgba(42,40,48,.3); border-radius:10px; font-size:11.5px; font-weight:800; color:var(--soft); text-align:center; word-break:keep-all}
+  .card{align-self:stretch}
+  .card:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
+  .card.clear-bg{background:#F4FBF7}
+  .clear-badge{
+    flex:0 0 auto; display:inline-block; padding:1px 5px; background:#FFF2EC; color:#B83818;
+    border:1.5px solid #B83818; border-radius:4px; font-family:var(--mono); font-size:9px; font-weight:900;
+    letter-spacing:.2px; transform:rotate(-4deg); white-space:nowrap; line-height:1.25;
+  }
+  .miss-chip{
+    display:inline-flex; align-items:center; gap:5px; margin-top:6px; min-height:36px; padding:5px 9px;
+    background:var(--butter); border:2px solid var(--line); border-radius:9px; box-shadow:0 2px 0 var(--line);
+    font-family:var(--sans); font-size:12px; font-weight:900; letter-spacing:-.3px; color:var(--ink);
+    cursor:pointer; word-break:keep-all; text-align:left;
+  }
+  .miss-chip small{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:-.1px; color:#B23A1C}
+  .miss-chip:active{transform:translateY(2px); box-shadow:none}
+  .miss-chip.added{background:#E7F6EE; border-color:#2F7D5D}
+  .miss-chip.added small{color:#2F7D5D}
+  .shop{
+    margin:0 0 11px; padding:10px 10px 9px; background:var(--card);
+    border:2px solid var(--line); border-radius:14px; box-shadow:0 4px 0 var(--line);
+  }
+  .shop-head{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 0 7px}
+  .shop-title{font-family:var(--sans); font-size:13px; font-weight:900; letter-spacing:-.3px; color:var(--ink)}
+  .shop-title b{font-family:var(--mono); font-size:11px; font-weight:800; color:var(--coral-ink)}
+  .shop-clear{
+    min-height:32px; padding:4px 8px; background:var(--paper); border:1.5px solid var(--line); border-radius:8px;
+    font-family:var(--sans); font-size:10.5px; font-weight:800; color:var(--soft); cursor:pointer;
+  }
+  .shop-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px}
+  .shop-item{
+    display:flex; align-items:center; gap:5px; padding:4px 5px;
+    background:var(--paper); border:1.5px solid rgba(42,40,48,.3); border-radius:9px;
+  }
+  .shop-item.checked .shop-nm{text-decoration:line-through; color:var(--soft); font-weight:700}
+  .shop-chk{
+    flex:0 0 auto; width:34px; height:34px; border-radius:8px; background:var(--mint);
+    border:2px solid var(--line); box-shadow:0 2px 0 var(--line); cursor:pointer;
+    font-family:var(--mono); font-size:13px; font-weight:900; color:var(--ink); line-height:1;
+  }
+  .shop-chk:active{transform:translateY(2px); box-shadow:none}
+  .shop-item.checked .shop-chk{background:var(--card); color:var(--soft)}
+  .shop-nm{flex:1; min-width:0; font-size:12.5px; font-weight:900; letter-spacing:-.3px; word-break:keep-all}
+  .shop-buy{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:32px;
+    text-decoration:none; background:var(--butter); border:1.5px solid var(--line); border-radius:7px;
+    padding:4px 7px; font-size:10.5px; font-weight:900; color:var(--ink); letter-spacing:-.2px;
+    box-shadow:0 1.5px 0 var(--line); white-space:nowrap;
+  }
+  .shop-buy.store{background:var(--card); color:var(--soft)}
+  .shop-buy:active{transform:translateY(1.5px); box-shadow:none}
+  .shop-del{
+    flex:0 0 auto; width:32px; height:32px; border-radius:7px; background:var(--card);
+    border:1.5px solid var(--line); font-family:var(--mono); font-size:12px; font-weight:800; color:var(--soft); cursor:pointer;
+  }
+  .shop-del:active{transform:translateY(1.5px)}
+  .shop-aff{margin:7px 0 0; font-size:10px; line-height:1.45; letter-spacing:-.2px; color:var(--soft); text-align:center; word-break:keep-all}
+
+  /* v9.3: 기본양념 토글 칩 · 양념 있으면 더 좋아요 칩 */
+  button.pantry-chip{cursor:pointer; min-height:32px; font-family:var(--sans)}
+  .pantry-chip .p-state{font-family:var(--mono); font-size:9px; font-weight:900; letter-spacing:.1px; color:#B83818; margin-left:1px}
+  .pantry-chip.is-off{background:#FFF2EC; border:1.5px solid var(--coral); color:#B23A1C}
+  .pantry-chip.is-off .ico{background:var(--coral)}
+  .opt-chip{
+    display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:4px 9px 4px 5px;
+    background:var(--card); border:1.5px solid var(--line); border-radius:8px; box-shadow:0 1.5px 0 var(--line);
+    font-family:var(--sans); font-size:11.5px; font-weight:800; color:var(--ink); letter-spacing:-.3px; cursor:pointer;
+  }
+  .opt-chip .ico{width:16px; height:16px; border-radius:5px; display:grid; place-items:center; background:#FFF1C7; font-size:11px; flex:0 0 auto}
+  .opt-chip .ico svg{width:15px; height:15px; display:block}
+  .opt-chip small{font-family:var(--mono); font-size:9px; font-weight:900; color:#B23A1C}
+  .opt-chip.added{background:#E7F6EE; border-color:#2F7D5D; color:#1C7A58}
+  .opt-chip.added small{color:#2F7D5D}
+  .opt-chip:active{transform:translateY(1.5px); box-shadow:none}
+
+  /* 간편식 12종 탭 팝업 (v9.3 — 코인/벌점 없음) */
+  .pop{position:fixed; inset:0; height:100dvh; z-index:60; display:flex; align-items:center; justify-content:center; padding:16px}
   .pop-back{position:absolute; inset:0; background:rgba(27,26,33,.68)}
   .pop-card{
-    position:relative; z-index:1; width:min(100%, 380px); max-height:86svh; overflow-y:auto;
+    position:relative; z-index:1; width:min(100%, 380px); max-height:86svh; max-height:86dvh; overflow-y:auto;
     background:var(--paper); border:2px solid var(--ink2); border-radius:18px; padding:16px 14px 14px;
     box-shadow:0 6px 0 var(--ink2);
   }
@@ -717,75 +786,8 @@
   .ins-btn .tx{display:flex; flex-direction:column; gap:1px; min-width:0; flex:1}
   .ins-btn b{font-size:12px; font-weight:900; letter-spacing:-.4px; white-space:nowrap; line-height:1.25}
   .ins-btn small{font-size:9.5px; font-weight:700; letter-spacing:-.3px; color:var(--soft); white-space:nowrap; line-height:1.25}
-  .pop-use-note{margin:8px 0 0; padding:6px 8px; border-radius:8px; background:#FFF7DC; border:1.5px dashed rgba(42,40,48,.45); font-size:11px; font-weight:800; letter-spacing:-.2px; color:#5A4A22; text-align:center; word-break:keep-all}
-  .pop-aff{margin:8px 0; font-size:10px; letter-spacing:-.2px; line-height:1.45; color:var(--soft); text-align:center; white-space:normal; word-break:keep-all}
-  .pop-doom{
-    display:block; width:100%; background:#FFF2EC; border:2px solid var(--coral); border-radius:10px;
-    padding:10px 10px; font-family:var(--sans); font-size:12.5px; font-weight:900; color:#B83818;
-    box-shadow:0 2px 0 var(--line); cursor:pointer; letter-spacing:-.2px; word-break:keep-all;
-  }
-  .pop-doom:active{transform:translateY(2px); box-shadow:none}
-  .coin-drop{position:absolute; right:20px; bottom:46px; z-index:3; font-size:16px; line-height:1; pointer-events:none; animation:coinFall .45s steps(4) forwards}
-  @keyframes coinFall{0%{transform:translateY(0); opacity:1}100%{transform:translateY(46px); opacity:0}}
-  .go-card{text-align:center}
-  .go-card.lcd-bright{background:#FFF3B0}
-  .go-card .pop-title{padding:0 46px; font-size:19px; margin:0 0 2px; color:var(--ink); letter-spacing:.6px; font-family:var(--mono)}
-  .go-sub{margin:0 0 7px; font-size:11.5px; font-weight:800; color:var(--soft)}
-  .go-continue-lcd{
-    display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 8px; padding:8px 10px;
-    background:var(--lcd); border:2px solid var(--ink2); border-radius:11px; box-shadow:0 3px 0 rgba(27,26,33,.35);
-    font-family:var(--mono); color:var(--butter);
-  }
-  .go-continue-lcd.bright{background:#DDE8B9; color:#2B3A2E}
-  .go-continue-lcd .go-q{font-size:12px; font-weight:800; letter-spacing:1.2px; color:rgba(251,243,226,.7)}
-  .go-continue-lcd.bright .go-q{color:#2B3A2E}
-  .go-continue-lcd b{font-size:32px; line-height:1; font-weight:900; letter-spacing:1px; color:var(--butter); text-shadow:0 0 12px rgba(255,211,90,.35)}
-  .go-continue-lcd b.cnt{animation:lcdBlink .5s steps(1) infinite}
-  .go-continue-lcd.ready b{animation:none; font-size:22px; color:var(--mint); text-shadow:0 0 10px rgba(143,227,192,.4)}
-  .go-coin{font-family:var(--mono); font-size:12px; font-weight:900; color:var(--soft); margin:0 0 8px}
-  .go-continue{
-    display:block; width:100%; margin:0 0 8px; background:var(--butter); border:2px solid var(--line); border-radius:11px;
-    padding:12px 10px; font-family:var(--sans); font-size:14px; font-weight:900; color:var(--ink);
-    box-shadow:0 4px 0 var(--line); cursor:pointer; letter-spacing:-.3px;
-  }
-  .go-continue:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
-  .go-continue[disabled]{background:#E7E1D1; color:var(--soft); box-shadow:none; cursor:default; transform:none}
-  .go-links{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0 0 8px}
-  .go-link{
-    display:block; text-decoration:none; text-align:center; padding:10px 6px;
-    border:2px solid var(--line); border-radius:11px; font-size:13px; font-weight:900; color:var(--ink);
-    box-shadow:0 3px 0 var(--line); background:var(--card);
-  }
-  .go-link.baemin{background:#7FC8BC}
-  .go-link.eats{background:#F2A03D}
-  .go-link:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
-  .go-copy{
-    display:block; width:100%; background:var(--card); border:2px solid var(--line); border-radius:10px;
-    padding:8px 9px; font-family:var(--sans); font-size:11px; font-weight:800; color:var(--ink);
-    box-shadow:0 2px 0 var(--line); cursor:pointer; word-break:keep-all; line-height:1.4;
-  }
-  .go-copy:active{transform:translateY(2px); box-shadow:none}
-  .go-link.locked, .go-copy.locked{opacity:.42; filter:grayscale(.7); cursor:not-allowed; box-shadow:none; transform:translateY(2px)}
-  .go-continue:focus-visible,.pop-x:focus-visible,.x:focus-visible,.pop-tab:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
-  .go-note{margin:8px 0 0; font-size:10px; color:var(--soft); line-height:1.5; word-break:keep-all}
-  .up-fx{position:absolute; inset:0; z-index:3; display:none; overflow:hidden; border-radius:16px; pointer-events:none}
-  .up-fx.on{display:block}
-  .up-fx .up-1up{
-    position:absolute; left:50%; top:44%; transform:translate(-50%,-50%);
-    font-family:var(--mono); font-size:32px; font-weight:900; letter-spacing:2px; color:#B83818;
-    text-shadow:2px 2px 0 #FFD35A; animation:lcdBlink .5s steps(1) infinite;
-  }
-  .up-fx .uc{
-    position:absolute; top:-12px; width:3px; height:3px; background:#FFD35A;
-    box-shadow:3px 0 0 #FFD35A, -3px 0 0 #F2C14E, 0 3px 0 #B8860B, 0 -3px 0 #F2C14E, 3px 3px 0 #FFD35A, -3px -3px 0 #B8860B;
-    animation:upFall .5s steps(4) forwards;
-  }
-  .up-fx .uc.u1{left:16%}
-  .up-fx .uc.u2{left:34%; animation-delay:-.12s}
-  .up-fx .uc.u3{left:52%; animation-delay:-.06s}
-  .up-fx .uc.u4{left:70%}
-  .up-fx .uc.u5{left:86%; animation-delay:-.18s}
-  @keyframes upFall{0%{transform:translateY(0)}25%{transform:translateY(52px)}50%{transform:translateY(110px)}75%{transform:translateY(170px)}100%{transform:translateY(250px)}}
+  .pop-aff{margin:8px 0 0; font-size:10px; letter-spacing:-.2px; line-height:1.45; color:var(--soft); text-align:center; white-space:normal; word-break:keep-all}
+  .pop-x:focus-visible,.x:focus-visible,.pop-tab:focus-visible,.escape-btn:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
 
   /* LCD 8장면 4프레임(8fps) 애니메이션 */
   @keyframes lcdSfxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
@@ -813,7 +815,7 @@
   @keyframes doneConf{0%{transform:translateY(-2px); opacity:0}25%{transform:translateY(2px); opacity:1}50%{transform:translateY(7px); opacity:.9}75%{transform:translateY(11px); opacity:.4}100%{transform:translateY(-2px); opacity:0}}
   @keyframes stampIn{0%{transform:rotate(-6deg) scale(1.4); opacity:.25}100%{transform:rotate(-6deg) scale(1); opacity:1}}
 
-  /* v9.2: CLEAR 스탬프(배달 ₩20,000 방어!) · 이미 보상 받은 날 폭죽 숨김 */
+  /* v9.3: CLEAR 스탬프(배달 ₩20,000 방어!) · 이미 받은 날 폭죽 숨김 */
   .clear-stamp{
     position:absolute; right:8px; bottom:8px; z-index:2; display:inline-block;
     padding:3px 7px; background:#FFF2EC; color:#B83818; border:2px solid #B83818; border-radius:6px;
@@ -886,11 +888,6 @@
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
-    /* v9.2: 애니메이션 대신 숫자 색 반전 1초 */
-    .coin-invert, .coin-invert b, .coin-invert small{background:var(--butter) !important; color:var(--ink) !important; border-color:var(--ink) !important}
-    .coin-invert i{color:var(--ink) !important}
-    .coin-invert b{background:transparent !important}
-    .coin-invert small{background:transparent !important}
   }
 </style>
 </head>
@@ -905,13 +902,13 @@
       </div>
       <h1>냉장고 파먹기 10초 레시피</h1>
       <p class="sub">오늘의 냉장고 털이<b id="statDb" hidden></b></p>
-      <div class="stats" id="hudStats" aria-label="현재 코인·점수" hidden>
-        <span class="stat coin" id="coinStat"><i>COIN</i><b id="coinHud" aria-label="코인 3개">🪙 3</b></span>
+      <div class="stats" id="hudStats" aria-label="이번 주 완성 횟수와 배달 방어 누적" hidden>
+        <span class="stat clear" id="weekClearStat"><i>이번 주 CLEAR</i><b id="statWeekClear">0회</b></span>
         <span class="stat"><i>PICK</i><b id="statPick">0</b></span>
-        <span class="stat mint"><i>MATCH</i><b id="statMatch">0</b></span>
-        <span class="stat"><i>DEFENSE</i><b id="statDef">₩0</b></span>
-        <button type="button" class="coin-continue-chip" id="coinContinueChip" hidden aria-label="코인 0 · CONTINUE 열기">CONTINUE</button>
+        <span class="stat"><i>MATCH</i><b id="statMatch">0</b></span>
+        <span class="stat" id="defStat"><i>배달 방어 누적</i><b id="statDef">₩0</b></span>
       </div>
+      <p class="hud-note" id="hudNote" hidden>배달 방어 누적은 평균 배달비 기준 연출이에요</p>
     </header>
 
     <noscript>
@@ -947,7 +944,7 @@
         <div class="filter-empty" id="ingEmpty" hidden>검색 결과가 없어요</div>
       </div>
       <button type="button" class="more-ing" id="moreIngBtn" aria-expanded="false" aria-controls="extraSlots"></button>
-      <p class="pantry-note">🧂 소금·설탕·후추·식용유·참기름 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요.</p>
+      <p class="pantry-note">🧂 소금·간장·고춧가루 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요. 기본양념 칩을 누르면 ‘없어요’로 바꿀 수 있어요.</p>
     </section>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="조리 도구 필터">
@@ -986,7 +983,18 @@
     <div id="ad-slot-result"></div>
     -->
 
-    <div class="list" id="list"></div>
+    <div class="list" id="listTop"></div>
+
+    <section class="shop" id="shopSec" hidden aria-label="장보기 목록">
+      <div class="shop-head">
+        <span class="shop-title">🛒 장보기 목록 <b id="shopCount">0</b></span>
+        <button type="button" class="shop-clear" id="shopClear">전체 비우기</button>
+      </div>
+      <ul class="shop-list" id="shopList"></ul>
+      <p class="shop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <div class="list" id="listBottom"></div>
     <button type="button" class="more" id="moreBtn" hidden></button>
     </div>
 
@@ -1006,7 +1014,6 @@
         <div class="m-tag" id="mTag"></div>
         <h2 id="mTitle"></h2>
       </div>
-      <div class="coin-chip" id="modalCoin" role="status" aria-label="코인 3개"><span class="coin-ico">🪙</span><b id="modalCoinN">3</b><small>COIN</small></div>
       <button type="button" class="x" id="mClose" aria-label="닫기">✕</button>
     </div>
     <div class="m-meta">
@@ -1019,8 +1026,11 @@
     <div class="m-sec">재료 <small>빨간 칸은 없는 재료</small></div>
     <ul class="ing-list" id="mIng"></ul>
 
-    <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>매칭에서 빼고 계산해요</small></div>
+    <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>탭하면 ‘없어요’로 바꿔요</small></div>
     <div class="pantry-chips" id="mPantry" hidden></div>
+
+    <div class="m-sec" id="mOptSec" hidden>양념 있으면 더 좋아요 <small>탭해서 장보기 목록에 추가</small></div>
+    <div class="pantry-chips" id="mOpt" hidden></div>
 
     <div class="m-sec amt-sec">
       <span class="sec-l">재료 계량 <small id="mSrvNote">1인분 기준</small></span>
@@ -1247,6 +1257,9 @@
         </div>
       </div>
     </div>
+    <div class="escape-bar" id="escapeBar" hidden>
+      <button type="button" class="escape-btn" id="escapeBtn" aria-label="간편식 12종 쿠팡 보기 (지금 바로 열림)">🏳️ 귀찮아, 그냥 시키기</button>
+    </div>
     <div class="clear-msg" id="clearMsg" hidden></div>
 
     <div class="tip" id="mTip"></div>
@@ -1263,10 +1276,6 @@
     <div class="m-foot">
       <button type="button" class="share" id="shareBtn">📋 공유하기</button>
     </div>
-
-    <div class="escape-bar" id="escapeBar" hidden>
-      <button type="button" class="escape-btn" id="escapeBtn" aria-label="간편식 보기 (밀프랩·즉석) — 팝업 열기는 코인 차감 없음">🏳️ 귀찮아, 그냥 시키기</button>
-    </div>
   </div>
 </div>
 
@@ -1274,7 +1283,7 @@
     <div class="pop-back" id="popInsBack"></div>
     <div class="pop-card">
       <button type="button" class="pop-x" id="popInsClose" aria-label="닫고 계속 요리하기">✕</button>
-      <div class="pop-kicker" id="popInsKicker">🪙 COIN <b id="popInsCoin">3</b> <span class="kt">· 팝업 열기 코인 차감 0</span></div>
+      <div class="pop-kicker" id="popInsKicker">🍱 간편식 12종 <span class="kt">· 쿠팡 직링크 · 탭하면 바로 구매</span></div>
       <h3 class="pop-title" id="popInsTitle">잠깐! 배달 대신 쟁여둘 간편식?</h3>
       <p class="pop-sub" id="popInsSub">밀프랩·밀키트·3분 간편 — 쿠팡 직링크 12종</p>
       <div class="pop-tabs" id="popTabs" role="tablist" aria-label="간편식 카테고리">
@@ -1283,38 +1292,16 @@
         <button type="button" class="pop-tab" role="tab" data-cat="quick" aria-selected="false">3분 간편</button>
       </div>
       <div class="ins-grid" id="insGrid"></div>
-      <p class="pop-use-note" id="popUseNote" hidden></p>
       <p class="pop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <button type="button" class="pop-doom" id="popGiveUp">이것마저 귀찮아… 배달 볼래 (-1 COIN)</button>
-    </div>
-  </div>
-
-  <div class="pop pop-over" id="popGameover" hidden role="dialog" aria-modal="true" aria-labelledby="popGoTitle">
-    <div class="pop-back" id="popGoBack"></div>
-    <div class="pop-card go-card" id="goCard">
-      <button type="button" class="pop-x" id="popGoClose" aria-label="닫기 (언제든 바로 가능)">✕</button>
-      <h3 class="pop-title" id="popGoTitle">GAME OVER</h3>
-      <p class="go-sub">🪙 COIN 0 · 오늘도 배달의 승리…</p>
-      <div class="go-continue-lcd" id="goLcd" aria-live="polite"><span class="go-q">CONTINUE?</span> <b class="cnt" id="goCount">3</b></div>
-      <div class="go-coin" id="goCoin" aria-hidden="true">🪙 0 COIN</div>
-      <button type="button" class="go-continue" id="goContinue">🪙 CONTINUE (1UP 부활)</button>
-      <div class="go-links">
-        <a class="go-link baemin locked" id="goBaemin" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true">🛵 배달의민족</a>
-        <a class="go-link eats locked" id="goEats" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true">🍗 쿠팡이츠</a>
-      </div>
-      <button type="button" class="go-copy locked" id="goCopy" aria-disabled="true">📋 "오늘 냉파 퀘스트 코인 0개로 패배함 ㅋㅋ (recipe.html)" 복사</button>
-      <div class="up-fx" id="upFx" aria-hidden="true"><span class="up-1up">1UP!</span><i class="uc u1"></i><i class="uc u2"></i><i class="uc u3"></i><i class="uc u4"></i><i class="uc u5"></i></div>
-      <p class="go-note">배달의민족·쿠팡이츠는 제휴 링크가 아니에요.<br>내일 0시(KST) 출석 +1 · 요리는 언제든 무료!</p>
     </div>
   </div>
 
 <div class="toast" id="toast" role="status"></div>
-<div class="sr-only" id="coinLive" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=ee909edb8d";
+  var DATA_URL = "./data/recipes.json?v=39222236e7";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -1373,8 +1360,8 @@
     if (mode === "에어프라이어" && /구워|굽/.test(s)) return "airfry";
     return best;
   }
-  /* ── v9.2: 간편식 12종(밀프랩·밀키트·3분 간편) · 단일 🪙 COIN 오락실 ──
-     ※ 쿠팡 링크 클릭 핸들러(buildInstant)와 코인 로직은 절대 서로를 호출하지 않는다. */
+  /* ── v9.3: 간편식 12종(밀프랩·밀키트·3분 간편) — 리워드 전용 ──
+     ※ 쿠팡 링크 클릭 핸들러(buildInstant)는 장보기·리워드 상태와 절대 서로를 호출하지 않는다. */
   var INSTANT_FOOD = [{"id":"mealprep_dosirak","category":"mealprep","label":"편한한끼 도시락","sub":"냉동 식단도시락 8팩","url":"https://link.coupang.com/a/jCzfb22JYi","kind":"product"},{"id":"mealprep_bokkeumbap","category":"mealprep","label":"곰곰 새우볶음밥","sub":"250g×12개 냉동","url":"https://link.coupang.com/a/jCzhAGHzcO","kind":"product"},{"id":"mealprep_protein","category":"mealprep","label":"프로틴 쉐이크","sub":"밸런스밀 귀리 50g","url":"https://link.coupang.com/a/jCzjhvvKdU","kind":"product"},{"id":"mealprep_burrito","category":"mealprep","label":"피자 브리또","sub":"콤비네이션 125g","url":"https://link.coupang.com/a/jCzlgfPi7o","kind":"product"},{"id":"mealkit_shabu","category":"mealkit","label":"소고기 샤브샤브","sub":"프레시지 2인분 밀키트","url":"https://link.coupang.com/a/jCznbMepXg","kind":"product"},{"id":"mealkit_miyeokguk","category":"mealkit","label":"비비고 미역국","sub":"500g×6개 즉석국","url":"https://link.coupang.com/a/jCzo2aX2f6","kind":"product"},{"id":"mealkit_cupbap","category":"mealkit","label":"CJ 황태국밥","sub":"컵밥 170g 5,090원","url":"https://link.coupang.com/a/jCzqFqPGUe","kind":"product"},{"id":"mealkit_curry","category":"mealkit","label":"3분 카레","sub":"약간매운맛 200g","url":"https://link.coupang.com/a/jCzsjFx6yW","kind":"product"},{"id":"quick_chicken","category":"quick","label":"하림 순살치킨","sub":"에어프라이어용 1kg","url":"https://link.coupang.com/a/jCzt7qxdCe","kind":"product"},{"id":"quick_pizza","category":"quick","label":"페퍼로니 피자","sub":"곰곰 400g 냉동","url":"https://link.coupang.com/a/jCzvNuQYM0","kind":"product"},{"id":"quick_mandu","category":"quick","label":"해태 고향만두","sub":"1.2kg 냉동","url":"https://link.coupang.com/a/jCzxCPZOxw","kind":"product"},{"id":"quick_cupramen","category":"quick","label":"왕뚜껑 컵라면","sub":"110g×12개","url":"https://link.coupang.com/a/jCzzsRUVgq","kind":"product"}];
   var INSTANT_ICON = {
     mealprep_dosirak:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12" rx="2.5" fill="#FFF6E5"/><path d="M3.5 11.5h17M12 7v12"/><circle cx="7.4" cy="14.6" r="1.2" fill="#F2A03D" stroke="none"/><circle cx="9.6" cy="15.6" r=".9" fill="#7FB069" stroke="none"/><path d="M9.5 4h5"/></svg>',
@@ -1390,15 +1377,19 @@
     quick_mandu:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.5C3.5 8.8 7.3 5.5 12 5.5s8.5 3.3 8.5 8v2.2c0 1.3-1 2.3-2.3 2.3H5.8c-1.3 0-2.3-1-2.3-2.3z" fill="#FFF0D2"/><path d="M7 9.4c-.6 1.5-.8 3-.6 4.6M10.2 7.6c-.4 1.6-.4 3.3 0 5M13.8 7.6c.4 1.6.4 3.3 0 5M17 9.4c.6 1.5.8 3 .6 4.6"/></svg>',
     quick_cupramen:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 10h10.4l-1.2 9.4a1.4 1.4 0 0 1-1.4 1.2H9.4A1.4 1.4 0 0 1 8 19.4z" fill="#FFF6E5"/><path d="M6.8 10c0-1.2 2.3-2 5.2-2s5.2.8 5.2 2"/><path d="M7.8 13.4c1.2.8 2.4.8 3.6 0s2.4-.8 3.6 0 2.1.6 2.8.2" stroke="#F2A03D"/><path d="M9.2 7.2c-.6-.7-.6-1.5 0-2.2M13.4 7.2c-.6-.7-.6-1.5 0-2.2"/><path d="M13 10.6l2.6 6.2" stroke="#E4572E"/></svg>'
   };
-  var DEFEAT_TEXT = "오늘 냉파 퀘스트 코인 0개로 패배함 ㅋㅋ (recipe.html)";
   var selectedStep = 0, clearMode = false, stepEls = [], lastFocused = null;
   var popCat = "mealprep";
+  var unlockMap = null;
 
-  /* ── v9.2 COIN 저장소: localStorage try/catch · 0~9 정수 클램프 · KST 날짜(Asia/Seoul) ── */
-  var COIN_KEY = "fridgequest_coin_v92";
-  var MAX_COIN = 5, MAX_COIN_HARD = 9, COIN_DEFAULT = 3;
-  var coinStore = { coin: COIN_DEFAULT, lastDate: "", clearRewardDate: "", reviveUsedDate: "" };
-  var attendancePending = false;
+  /* ── v9.3 저장소(localStorage try/catch) · KST 날짜/주차
+     - baseOff: 기본양념 칩을 ‘없어요’로 바꾼 id
+     - shopping: 장보기 목록 [{id, checked}] (자동 중복 제거)
+     - weekKey/weekCount: 이번 주 CLEAR N회 (매주 월요일 KST 리셋, 벌점 없음)
+     - totalWon: 배달 방어 누적 ₩ (평균 배달비 기준 연출 · CLEAR 1회당 ₩20,000)
+     - cleared: CLEAR 도장 찍힌 레시피 id · clearLog: ‘날짜|레시피’ 하루 중복 방지 */
+  var STORE_KEY = "fridgequest_v93";
+  var DEFENSE_PER_CLEAR = 20000;
+  var v93 = { baseOff: {}, shopping: [], weekKey: "", weekCount: 0, totalWon: 0, cleared: {}, clearLog: {} };
   function kstDate(){
     try{
       return new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
@@ -1407,64 +1398,83 @@
       return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
     }
   }
-  function clampCoin(n){
-    n = Math.floor(Number(n));
-    if (!isFinite(n)) n = 0;
-    return Math.max(0, Math.min(MAX_COIN_HARD, n));
+  function kstWeekKey(){
+    var p = kstDate().split("-");
+    var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    var off = (d.getUTCDay() + 6) % 7;   // 월요일 = 0
+    d.setUTCDate(d.getUTCDate() - off);
+    return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
   }
-  function loadCoinStore(){
+  function loadV93(){
     try{
-      var raw = window.localStorage.getItem(COIN_KEY);
+      var raw = window.localStorage.getItem(STORE_KEY);
       if (!raw) return;
       var o = JSON.parse(raw);
       if (!o || typeof o !== "object") return;
-      coinStore.coin = o.coin === undefined ? COIN_DEFAULT : clampCoin(o.coin);
-      coinStore.lastDate = typeof o.lastDate === "string" ? o.lastDate : "";
-      coinStore.clearRewardDate = typeof o.clearRewardDate === "string" ? o.clearRewardDate : "";
-      coinStore.reviveUsedDate = typeof o.reviveUsedDate === "string" ? o.reviveUsedDate : "";
+      if (o.baseOff && typeof o.baseOff === "object"){
+        Object.keys(o.baseOff).forEach(function(k){ if (o.baseOff[k] && ING_MAP[k]) v93.baseOff[k] = true; });
+      }
+      if (Array.isArray(o.shopping)){
+        var seen = {};
+        o.shopping.forEach(function(it){
+          if (!it || typeof it.id !== "string" || seen[it.id] || !ING_MAP[it.id]) return;
+          seen[it.id] = true;
+          v93.shopping.push({ id: it.id, checked: !!it.checked });
+        });
+      }
+      v93.weekKey = typeof o.weekKey === "string" ? o.weekKey : "";
+      v93.weekCount = Math.max(0, Math.floor(Number(o.weekCount) || 0));
+      v93.totalWon = Math.max(0, Math.floor(Number(o.totalWon) || 0));
+      if (o.cleared && typeof o.cleared === "object"){
+        Object.keys(o.cleared).forEach(function(k){ if (o.cleared[k]) v93.cleared[k] = true; });
+      }
+      if (o.clearLog && typeof o.clearLog === "object"){
+        Object.keys(o.clearLog).forEach(function(k){ if (o.clearLog[k]) v93.clearLog[k] = true; });
+      }
     }catch(e){}
   }
-  function saveCoinStore(){
-    try{
-      coinStore.coin = clampCoin(coinStore.coin);
-      window.localStorage.setItem(COIN_KEY, JSON.stringify({
-        coin: coinStore.coin,
-        lastDate: coinStore.lastDate,
-        clearRewardDate: coinStore.clearRewardDate,
-        reviveUsedDate: coinStore.reviveUsedDate
-      }));
-    }catch(e){}
+  function saveV93(){
+    try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(v93)); }catch(e){}
   }
-  function initCoins(){
-    var today = kstDate();
-    var raw = null;
-    try{ raw = window.localStorage.getItem(COIN_KEY); }catch(e){ raw = null; }
-    if (raw === null || raw === undefined){
-      // 최초 방문: 🪙 3 COIN
-      coinStore.coin = COIN_DEFAULT;
-      coinStore.lastDate = today;
-      coinStore.clearRewardDate = "";
-      coinStore.reviveUsedDate = "";
-      saveCoinStore();
-      return { fresh: true, attendance: false };
+  function syncWeek(){
+    var wk = kstWeekKey();
+    if (v93.weekKey !== wk){
+      v93.weekKey = wk;
+      v93.weekCount = 0;   // 매주 월요일(KST) 리셋 — 끊긴 연속 기록 벌점 없음
+      saveV93();
     }
-    loadCoinStore();
-    if (coinStore.lastDate !== today){
-      // 날짜가 바뀐 재방문(출석): +1 COIN, 최대 보유 5 초과분 소멸
-      coinStore.coin = Math.min(MAX_COIN, clampCoin(coinStore.coin) + 1);
-      coinStore.lastDate = today;
-      saveCoinStore();
-      return { fresh: false, attendance: true };
-    }
-    return { fresh: false, attendance: false };
   }
+  function baseIsOff(id){ return !!v93.baseOff[id]; }
+  function setBaseOff(id, off){
+    if (off) v93.baseOff[id] = true; else delete v93.baseOff[id];
+    saveV93();
+  }
+  function inShopping(id){
+    for (var i = 0; i < v93.shopping.length; i++) if (v93.shopping[i].id === id) return true;
+    return false;
+  }
+  function addShopping(id){
+    if (!ING_MAP[id] || inShopping(id)) return false;
+    v93.shopping.push({ id: id, checked: false });
+    saveV93();
+    return true;
+  }
+  function removeShopping(id){
+    v93.shopping = v93.shopping.filter(function(it){ return it.id !== id; });
+    saveV93();
+  }
+  function toggleShopping(id){
+    v93.shopping.forEach(function(it){ if (it.id === id) it.checked = !it.checked; });
+    saveV93();
+  }
+  function wonStr(n){ return "₩" + Number(n || 0).toLocaleString("ko-KR"); }
 
-  /* ── v9.2 코인 UI · 접근성 · 효과음(기본 OFF) ── */
+  /* ── v9.3 접근성 · 효과음(기본 OFF) · 저장소 UI ── */
   var reduceMotion = false;
   try{ reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
   var sfxOn = false;
   try{ sfxOn = window.localStorage.getItem("fridgequest_sfx_v92") === "1"; }catch(e){}
-  var audioCtx = null, coinInvertTimer = null;
+  var audioCtx = null;
   function syncSfxBtn(){
     var b = $("sfxToggle");
     if (!b) return;
@@ -1488,61 +1498,73 @@
       o.stop(audioCtx.currentTime + (dur || 0.06));
     }catch(e){}
   }
-  function announceCoin(msg){
-    var live = $("coinLive");
-    if (live) live.textContent = msg;
-  }
-  function flashCoinInvert(){
-    if (!reduceMotion) return;
-    var els = [$("coinStat"), $("modalCoin")];
-    els.forEach(function(n){ if (n) n.classList.add("coin-invert"); });
-    if (coinInvertTimer) clearTimeout(coinInvertTimer);
-    coinInvertTimer = setTimeout(function(){
-      els.forEach(function(n){ if (n) n.classList.remove("coin-invert"); });
-    }, 1000);
-  }
-  function popCoinUI(){
-    var els = [$("coinStat"), $("modalCoin")];
-    els.forEach(function(t){
-      if (!t) return;
-      t.classList.remove("coin-pop"); void t.offsetWidth; t.classList.add("coin-pop");
+
+  /* v9.3: 장보기 목록 렌더 — 항목 체크·삭제·쿠팡 링크 버튼(검증된 직링크 또는 스토어 폴백)
+     ※ 쿠팡 링크는 장보기/리워드 상태와 무관한 순수 앵커(a href)로만 동작 */
+  function renderShop(){
+    var sec = $("shopSec"), ul = $("shopList");
+    if (!sec || !ul) return;
+    ul.textContent = "";
+    $("shopCount").textContent = String(v93.shopping.length);
+    if (!v93.shopping.length){ sec.hidden = true; return; }
+    sec.hidden = false;
+    v93.shopping.forEach(function(it){
+      var ing = ING_MAP[it.id];
+      if (!ing) return;
+      var li = el("li", "shop-item" + (it.checked ? " checked" : ""));
+      li.dataset.id = it.id;
+      var chk = el("button", "shop-chk", it.checked ? "✓" : "");
+      chk.type = "button";
+      chk.dataset.shopChk = it.id;
+      chk.setAttribute("aria-pressed", it.checked ? "true" : "false");
+      chk.setAttribute("aria-label", ing.nm + (it.checked ? " 구매 완료 해제" : " 구매 완료 체크"));
+      li.appendChild(chk);
+      li.appendChild(el("span", "shop-nm", ing.nm));
+      var a = el("a", "shop-buy" + (ing.u ? "" : " store"), ing.u ? "구매하기" : "쿠팡에서 보기");
+      a.href = ing.u || STORE;
+      a.target = "_blank";
+      a.rel = "sponsored nofollow noopener";
+      a.dataset.kind = ing.u ? "direct" : "store";
+      a.dataset.target = ing.u ? ing.id : "store";
+      a.setAttribute("aria-label", ing.nm + (ing.u ? " 쿠팡에서 구매하기" : " 다이쏘 쿠팡 스토어에서 보기"));
+      if (!ing.u) a.title = "직링크 없음 · 다이쏘 쿠팡 스토어에서 검색";
+      li.appendChild(a);
+      var del = el("button", "shop-del", "✕");
+      del.type = "button";
+      del.dataset.shopDel = it.id;
+      del.setAttribute("aria-label", ing.nm + " 장보기 목록에서 삭제");
+      li.appendChild(del);
+      ul.appendChild(li);
     });
   }
-  function renderCoinUI(opt){
-    opt = opt || {};
-    var c = clampCoin(coinStore.coin);
-    var hud = $("coinHud");
-    if (hud){
-      hud.textContent = "🪙 " + c;
-      hud.setAttribute("aria-label", "코인 " + c + "개");
-    }
-    var mc = $("modalCoin"), mn = $("modalCoinN");
-    if (mn) mn.textContent = String(c);
-    if (mc){
-      mc.setAttribute("aria-label", "코인 " + c + "개");
-      mc.classList.toggle("zero", c === 0);
-    }
-    var pn = $("popInsCoin");
-    if (pn) pn.textContent = String(c);
-    var chip = $("coinContinueChip");
-    if (chip) chip.hidden = c > 0;
-    var gc = $("goCoin");
-    if (gc) gc.textContent = "🪙 " + c + " COIN";
-    if (opt.pop) popCoinUI();
+  function renderRewards(){
+    syncWeek();
+    $("statWeekClear").textContent = v93.weekCount + "회";
+    $("statDef").textContent = wonStr(v93.totalWon);
+    $("hudNote").hidden = false;
   }
-  function addCoin(n){
-    var before = clampCoin(coinStore.coin);
-    var next = before + n;
-    if (n > 0) next = Math.min(MAX_COIN, next);   // 적립 상한 MAX_COIN = 5
-    coinStore.coin = clampCoin(next);
-    saveCoinStore();
-    renderCoinUI({ pop: n > 0 });
-    announceCoin((n > 0 ? "코인 +" + n : "코인 " + n) + ", 현재 " + coinStore.coin);
-    if (n > 0){ flashCoinInvert(); beep(880, 0.05); }
-    return coinStore.coin;
+  function refreshModalState(){
+    if (!current || $("modal").hidden) return;
+    var m = matchInfo(current);
+    var cnt = $("mCount");
+    cnt.textContent = "가진 재료 " + m.got + "/" + m.total + "개";
+    cnt.className = "pill " + (m.full ? "mint" : "");
+    buildIngList(current, m);
+    buildPantry(current);
+    buildOptional(current);
+    pickBuy(current, m);
+  }
+  function addShopFromUI(id){
+    var ing = ING_MAP[id];
+    if (!ing) return;
+    var ok = addShopping(id);
+    renderShop();
+    toast(ok ? ("장보기 목록에 추가했어요: " + ing.nm) : ("이미 장보기 목록에 있어요: " + ing.nm));
+    update();
+    refreshModalState();
   }
 
-  /* v9.2: 조리 시작은 항상 무료 · '귀찮아, 그냥 시키기'는 팝업만 열고 코인 차감 0 */
+  /* v9.3: 조리 시작은 항상 무료 · '귀찮아, 그냥 시키기'는 코인/벌점 없이 팝업만 바로 엽니다 */
   function updateEscape(){
     var show = !!current && !$("modal").hidden;
     $("escapeBar").hidden = !show;
@@ -1579,7 +1601,7 @@
     if (card) card.scrollTop = 0;
   }
 
-  /* ── v9.2 팝업 history: 뒤로가기(popstate) 시 팝업만 닫힘 ── */
+  /* ── v9.3 팝업 history: 뒤로가기(popstate) 시 팝업만 닫힘 ── */
   var popHistoryPushed = null;
   function ensurePopHistory(kind){
     try{
@@ -1592,9 +1614,6 @@
   }
   function closePopsSilent(){
     $("popInstant").hidden = true;
-    $("popGameover").hidden = true;
-    stopGoWatch();
-    goReviving = false;
   }
   function closePops(){
     closePopsSilent();
@@ -1609,112 +1628,14 @@
   });
 
   function openInstant(){
-    $("popUseNote").hidden = true;
-    $("popUseNote").textContent = "";
     $("popInstant").hidden = false;
     setPopTab(popCat || "mealprep");
-    renderCoinUI();
     ensurePopHistory("instant");
     var card = $("popInstant").querySelector(".pop-card");
     if (card) card.scrollTop = 0;
     try{ $("popInsClose").focus({ preventScroll: true }); }catch(e){}
   }
 
-  /* ── v9.2 GAME OVER · CONTINUE? 3..2..1 · 1UP 부활 ──
-     잠금은 unlockAt(Date.now()+1200) 기준 · setTimeout 금지 · ✕/Esc는 항상 즉시 가능 */
-  var GO_LOCK_MS = 1200;
-  var goUnlockAt = 0, goWatchId = null, goReviving = false, goReviveEndAt = 0, goBrightUntil = 0;
-  function isGoLocked(){ return Date.now() < goUnlockAt; }
-  function updateGoLockUI(){
-    var locked = isGoLocked();
-    var guarded = [$("goBaemin"), $("goEats"), $("goCopy")];
-    guarded.forEach(function(n){
-      if (!n) return;
-      n.classList.toggle("locked", locked);
-      n.setAttribute("aria-disabled", locked ? "true" : "false");
-      if (n.tagName === "A"){
-        if (locked) n.setAttribute("tabindex", "-1"); else n.removeAttribute("tabindex");
-      }
-    });
-    var lcd = $("goLcd"), cnt = $("goCount");
-    if (locked){
-      var left = Math.max(0, goUnlockAt - Date.now());
-      var n = left > 800 ? 3 : (left > 400 ? 2 : 1);   // 0.4초 틱로 3 → 2 → 1
-      if (cnt) cnt.textContent = String(n);
-      if (lcd) lcd.classList.remove("ready");
-    } else if (lcd && !lcd.classList.contains("ready")){
-      lcd.classList.add("ready");
-      if (cnt) cnt.textContent = "READY";
-    }
-  }
-  function startGoWatch(){
-    stopGoWatch();
-    goWatchId = setInterval(goWatchTick, 100);
-  }
-  function stopGoWatch(){
-    if (goWatchId){ clearInterval(goWatchId); goWatchId = null; }
-  }
-  function goWatchTick(){
-    if ($("popGameover").hidden){ stopGoWatch(); return; }
-    var now = Date.now();
-    if (goBrightUntil && now >= goBrightUntil){
-      goBrightUntil = 0;
-      $("goCard").classList.remove("lcd-bright");
-      $("goLcd").classList.remove("bright");
-    }
-    updateGoLockUI();
-    if (now >= goUnlockAt && goReviving && now >= goReviveEndAt) finishRevive();
-  }
-  function openGameover(){
-    if (coinStore.coin > 0) return;          // 코인 0일 때만
-    closePopsSilent();
-    goUnlockAt = Date.now() + GO_LOCK_MS;
-    goReviving = false;
-    goReviveEndAt = 0;
-    goBrightUntil = 0;
-    $("upFx").classList.remove("on");
-    $("goCard").classList.remove("lcd-bright");
-    $("goLcd").classList.remove("ready", "bright");
-    var gc = $("goContinue");
-    var today = kstDate();
-    if (coinStore.reviveUsedDate === today){
-      gc.disabled = true;
-      gc.textContent = "🪙 1UP 사용 완료 · 내일 다시";
-    } else {
-      gc.disabled = false;
-      gc.textContent = "🪙 CONTINUE (1UP 부활)";
-    }
-    renderCoinUI();
-    $("popGameover").hidden = false;
-    ensurePopHistory("gameover");
-    updateEscape();
-    updateGoLockUI();
-    startGoWatch();
-    try{ $("popGoClose").focus({ preventScroll: true }); }catch(e){}
-  }
-  function finishRevive(){
-    if (!goReviving) return;
-    goReviving = false;
-    goReviveEndAt = 0;
-    coinStore.reviveUsedDate = kstDate();
-    saveCoinStore();
-    $("upFx").classList.remove("on");
-    $("goCard").classList.remove("lcd-bright");
-    $("goLcd").classList.remove("bright");
-    // 팝업만 닫고 코인 +1만 — current / timer / selectedStep / serving은 건드리지 않는다(스냅샷 보존)
-    closePops();
-    addCoin(1);
-    toast("1UP! 🪙 코인 +1 · 계속 요리하세요");
-    updateEscape();
-  }
-  function coinDropFx(){
-    if (reduceMotion) return;
-    var card = $("popInstant").querySelector(".pop-card");
-    if (!card) return;
-    var c = el("span", "coin-drop", "🪙");
-    card.appendChild(c);
-    setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); }, 480);
-  }
   function showSceneKey(key, stepLabel){
     var sc = SCENES[key] || SCENES.mix;
     var svgs = document.querySelectorAll(".lcd-svg");
@@ -1761,25 +1682,32 @@
     syncStepNav();
     onClearEntered();
   }
-  /* v9.2: 완성! CLEAR — KST 하루 1회 +1 COIN(상한 5) + '배달 ₩20,000 방어!' 스탬프
-     이미 보상 받은 날은 폭죽 반복 없이 스탬프만 */
+  /* v9.3: 완성! CLEAR — 리워드 전용 오락실(차감·벌점·벌칙 모달 없음)
+     같은 날 같은 레시피 중복은 1회만 카운트 · 이번 주 CLEAR N회(월요일 KST 리셋) · 배달 방어 누적 ₩ · CLEAR 도장 */
   function onClearEntered(){
     var st = $("clearStamp");
     if (st){
       st.hidden = false;
       st.classList.remove("show"); void st.offsetWidth; st.classList.add("show");
     }
+    if (!current) return;
+    syncWeek();
     var lcd = $("cookLcd");
-    var today = kstDate();
-    if (coinStore.clearRewardDate !== today){
-      coinStore.clearRewardDate = today;
-      saveCoinStore();
+    var key = kstDate() + "|" + current.id;
+    if (!v93.clearLog[key]){
+      v93.clearLog[key] = true;
+      v93.cleared[current.id] = true;
+      v93.weekCount += 1;
+      v93.totalWon += DEFENSE_PER_CLEAR;
+      saveV93();
       if (lcd) lcd.classList.remove("no-fx");
-      addCoin(1);
-      toast("완성! 🪙 코인 +1 · 배달 ₩20,000 방어!");
+      renderRewards();
+      renderList();
+      toast("완성! CLEAR · 이번 주 " + v93.weekCount + "회 · 배달 방어 누적 " + wonStr(v93.totalWon));
       beep(1320, 0.1);
     } else if (lcd){
       lcd.classList.add("no-fx");
+      toast("완성! CLEAR 도장 · 이번 주 " + v93.weekCount + "회");
     }
   }
 
@@ -1795,19 +1723,30 @@
     var m = Math.floor(sec / 60), s = sec % 60;
     return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
   }
-  function isPantry(id){ return !!(ING_MAP[id] && ING_MAP[id].pantry); }
-  function coreNeed(r){ return r.need.filter(function(id){ return !isPantry(id); }); }
-  function pantryNeed(r){ return r.need.filter(function(id){ return isPantry(id); }); }
+  /* v9.3 재료 tier: base(기본양념·pantry) / optional(있으면 좋은 양념) / main(실제 재료) */
+  function tierOf(id){
+    var i = ING_MAP[id];
+    if (!i) return "main";
+    return i.tier || (i.pantry ? "base" : "main");
+  }
+  function isPantry(id){ return tierOf(id) === "base"; }
+  function isOptional(id){ return tierOf(id) === "optional"; }
+  function coreNeed(r){ return r.need.filter(function(id){ return tierOf(id) === "main"; }); }
+  function pantryNeed(r){ return r.need.filter(function(id){ return tierOf(id) === "base"; }); }
+  function optionalNeed(r){ return r.need.filter(function(id){ return tierOf(id) === "optional"; }); }
   function pickedCoreCount(){
     var n = 0;
-    state.picked.forEach(function(id){ if (!isPantry(id)) n++; });
+    state.picked.forEach(function(id){ if (tierOf(id) === "main") n++; });
     return n;
   }
+  /* missing = 빠진 main 재료 + 사용자가 ‘없어요’로 끈 base 양념 (optional은 누락으로 세지 않음)
+     물은 재료 DB에 없으므로 누락/잠금 계산에 절대 들어오지 않는다 */
   function matchInfo(r){
-    var got = 0, missing = [], core = coreNeed(r);
+    var core = coreNeed(r), got = 0, missing = [];
     core.forEach(function(id){
       if (state.picked.has(id)) got++; else missing.push(id);
     });
+    pantryNeed(r).forEach(function(id){ if (baseIsOff(id)) missing.push(id); });
     return { got: got, total: core.length, missing: missing, full: missing.length === 0 };
   }
   function isMainMatched(r){
@@ -1831,33 +1770,68 @@
       return state.filter === "all" || r.mode === state.filter;
     });
   }
-  function orderedList(){
+  /* ‘1개만 더 있으면’ 칩의 unlock 카운트: 그 재료 하나를 더하면 바로 완성되는 전체 레시피 수 */
+  function unlockMapFor(){
+    if (unlockMap) return unlockMap;
+    unlockMap = {};
+    RECIPES.forEach(function(r){
+      var m = matchInfo(r);
+      if (m.got > 0 && m.missing.length === 1){
+        var id = m.missing[0];
+        unlockMap[id] = (unlockMap[id] || 0) + 1;
+      }
+    });
+    return unlockMap;
+  }
+  function getUnlockCount(id){
+    var um = unlockMapFor();
+    return um[id] || 0;
+  }
+  function sortFull(arr){
+    arr.sort(function(a, b){
+      // 1순위: 보유 재료를 최대한 많이 쓰는 요리 (got 개수)
+      if (b.m.got !== a.m.got) return b.m.got - a.m.got;
+      // 부족한 개수 적은 순
+      if (a.m.missing.length !== b.m.missing.length) return a.m.missing.length - b.m.missing.length;
+      // 핵심 주재료(need 첫 번째)까지 고른 요리 우선 — 라면 없이 치즈라면이 앞서지 않게
+      var ma = isMainMatched(a.r) ? 0 : 1, mb = isMainMatched(b.r) ? 0 : 1;
+      if (ma !== mb) return ma - mb;
+      var ra = a.m.got / a.m.total, rb = b.m.got / b.m.total;
+      if (rb !== ra) return rb - ra;
+      if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
+      return a.idx - b.idx;
+    });
+    return arr;
+  }
+  /* 재료를 고른 뒤: 지금 만들 수 있음(0 부족) / 1개만 더 있으면(1 부족) 두 그룹으로 나누고 2개 이상 부족은 숨긴다 */
+  function groupedList(){
+    unlockMap = null;
+    var um = unlockMapFor();
     var arr = visibleBase().map(function(r, i){
       var m = matchInfo(r);
       return { r: r, m: m, idx: i };
+    }).filter(function(x){ return x.m.got > 0; });
+    var now = arr.filter(function(x){ return x.m.missing.length === 0; });
+    var one = arr.filter(function(x){ return x.m.missing.length === 1; });
+    sortFull(now);
+    one.sort(function(a, b){
+      var ua = um[a.m.missing[0]] || 0, ub = um[b.m.missing[0]] || 0;
+      if (ub !== ua) return ub - ua;            // 그 1개가 여는 총 레시피 수 많은 순
+      if (b.m.got !== a.m.got) return b.m.got - a.m.got;
+      if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
+      return a.idx - b.idx;
     });
+    return { now: now, one: one };
+  }
+  function orderedList(){
     if (pickedCoreCount() > 0){
-      arr = arr.filter(function(x){ return x.m.got > 0; });
-      function tier(m){
-        if (m.full) return 0;
-        if (m.missing.length === 1) return 1;
-        return 2;
-      }
-      arr.sort(function(a, b){
-        // 1순위: 보유 재료를 최대한 많이 쓰는 요리 (got 개수)
-        if (b.m.got !== a.m.got) return b.m.got - a.m.got;
-        // 0개 부족 → 부족한 개수 적은 순 (full 이 자연스럽게 앞으로)
-        if (a.m.missing.length !== b.m.missing.length) return a.m.missing.length - b.m.missing.length;
-        // 핵심 주재료(need 첫 번째)까지 고른 요리 우선 — 라면 없이 치즈라면이 앞서지 않게
-        var ma = isMainMatched(a.r) ? 0 : 1, mb = isMainMatched(b.r) ? 0 : 1;
-        if (ma !== mb) return ma - mb;
-        var ra = a.m.got / a.m.total, rb = b.m.got / b.m.total;
-        if (rb !== ra) return rb - ra;
-        if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
-        return a.idx - b.idx;
-      });
+      var g = groupedList();
+      return g.now.concat(g.one);
     }
-    return arr;
+    return visibleBase().map(function(r, i){
+      var m = matchInfo(r);
+      return { r: r, m: m, idx: i };
+    });
   }
 
   /* ── render slots ── */
@@ -1866,7 +1840,7 @@
     var coreBox = $("slots"), extraBox = $("extraSlots");
     coreBox.textContent = ""; extraBox.textContent = "";
     ING.forEach(function(i){
-      if (i.pantry) return;
+      if (tierOf(i.id) !== "main") return;   // v9.3: 기본양념·있으면 좋은 양념은 냉장고 슬롯에서 제외
       var b = el("button", "slot");
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
@@ -1888,7 +1862,7 @@
     q = (q || "").trim().toLowerCase().replace(/\s+/g, "");
     var shown = 0;
     ING.forEach(function(i){
-      if (i.core || i.pantry) return;
+      if (i.core || tierOf(i.id) !== "main") return;
       var b = slotEls[i.id];
       var hit = !q || i.nm.toLowerCase().replace(/\s+/g, "").indexOf(q) !== -1 || i.id.indexOf(q) !== -1;
       b.hidden = !hit;
@@ -1898,7 +1872,7 @@
   }
   function syncIngToggle(){
     var extra = 0;
-    ING.forEach(function(i){ if (!i.core && !i.pantry) extra++; });
+    ING.forEach(function(i){ if (!i.core && tierOf(i.id) === "main") extra++; });
     var btn = $("moreIngBtn");
     btn.hidden = extra === 0;
     btn.textContent = state.showAll ? "− 재료 접기" : "+ 재료 더보기 (" + extra + ")";
@@ -1921,16 +1895,26 @@
   }
 
   /* ── render list ── */
+  function groupHead(cls, label, n){
+    var h = el("div", "group-head " + cls);
+    h.appendChild(el("span", null, label));
+    h.appendChild(el("small", null, n + "개"));
+    return h;
+  }
   function cardNode(r, m){
-    var b = el("button", "card");
-    b.type = "button";
+    var b = el("div", "card");
+    b.setAttribute("role", "button");
+    b.setAttribute("tabindex", "0");
     b.dataset.id = r.id;
     if (m.full) b.classList.add("is-full");
     if (m.got > 0) b.classList.add("match-1");
+    if (v93.cleared[r.id]) b.classList.add("clear-bg");
+    b.setAttribute("aria-label", r.title + " 조리법 보기");
 
     var top = el("div", "card-top");
     top.appendChild(el("span", "card-name", r.title));
     top.appendChild(el("span", "card-time", r.timeMin + "분"));
+    if (v93.cleared[r.id]) top.appendChild(el("span", "clear-badge", "CLEAR ✓"));
     top.appendChild(el("span", "card-go", "GO"));
     b.appendChild(top);
 
@@ -1939,14 +1923,36 @@
     line.appendChild(el("b", null, m.got + "/" + m.total + "개"));
     if (pickedCoreCount() > 0){
       if (m.full) line.appendChild(document.createTextNode(" · 지금 바로 가능!"));
-      else {
-        var left = m.total - m.got;
-        line.appendChild(document.createTextNode(" · " + left + "개만 더 있으면 완성!"));
-      }
+      else if (m.missing.length === 1) line.appendChild(document.createTextNode(" · 1개만 더 있으면 완성!"));
+      else line.appendChild(document.createTextNode(" · " + m.missing.length + "개만 더 있으면 완성!"));
     }
     b.appendChild(line);
     b.appendChild(el("div", "card-tag", r.tag + " · " + "★".repeat(r.difficulty)));
+
+    /* ‘1개만 더 있으면’ 카드: 부족 재료 칩 — 탭하면 장보기 목록에 추가(중복 병합) */
+    if (pickedCoreCount() > 0 && m.missing.length === 1){
+      var mid = m.missing[0], ming = ING_MAP[mid];
+      if (ming){
+        var uc = getUnlockCount(mid);
+        var added = inShopping(mid);
+        var chip = el("button", "miss-chip" + (added ? " added" : ""));
+        chip.type = "button";
+        chip.dataset.add = mid;
+        chip.appendChild(document.createTextNode((added ? "✓ " : "+ ") + ming.nm + " "));
+        chip.appendChild(el("small", null, uc > 1 ? ("하나면 +" + uc + "개") : "하나면 완성"));
+        chip.setAttribute("aria-label", ming.nm + " 장보기 목록에 추가" + (uc > 1 ? ", 이 재료로 " + uc + "개 레시피 가능" : ""));
+        chip.addEventListener("click", function(e){
+          e.stopPropagation();
+          addShopFromUI(mid);
+        });
+        b.appendChild(chip);
+      }
+    }
     b.addEventListener("click", function(){ openModal(r.id); });
+    b.addEventListener("keydown", function(e){
+      if (e.target !== b) return;
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(r.id); }
+    });
     return b;
   }
 
@@ -1962,42 +1968,90 @@
     update();
     toast("전체 필터를 초기화했어요");
   }
+  function emptyNode(pc){
+    var empty = el("div", "empty");
+    empty.appendChild(el("p", "empty-title", "조건에 맞는 레시피가 없어요."));
+    empty.appendChild(el("p", "empty-sub", pc > 0 ? "고른 재료로는 이 필터에 맞는 레시피가 없어요. 다른 탭이나 전체 필터로 확인해 보세요." : "다른 탭을 눌러보세요."));
+    var rb = el("button", "reset-all", "전체 필터 초기화");
+    rb.type = "button";
+    rb.id = "resetAllBtn";
+    rb.addEventListener("click", resetAllFilters);
+    empty.appendChild(rb);
+    return empty;
+  }
   function renderList(){
-    var list = $("list");
-    list.textContent = "";
-    var arr = orderedList();
+    var top = $("listTop"), bottom = $("listBottom");
+    top.textContent = ""; bottom.textContent = "";
+    var list = top;
     var pc = pickedCoreCount();
-    var limit = state.expanded ? arr.length : (pc > 0 ? 12 : 8);
-    var shown = arr.slice(0, limit);
+    var more = $("moreBtn");
+    var cnt = $("listCount");
 
+    if (pc > 0){
+      var g = groupedList();
+      var total = g.now.length + g.one.length;
+      var limNow = state.expanded ? g.now.length : 12;
+      var limOne = state.expanded ? g.one.length : 8;
+      var shownNow = g.now.slice(0, limNow), shownOne = g.one.slice(0, limOne);
+      if (!total){
+        list.appendChild(emptyNode(pc));
+        more.hidden = true;
+      } else {
+        var gNow = el("section", "group");
+        gNow.dataset.group = "now";
+        gNow.appendChild(groupHead("now", "지금 만들 수 있음", g.now.length));
+        var glNow = el("div", "group-list");
+        glNow.id = "listNow";
+        if (!shownNow.length){
+          glNow.appendChild(el("p", "group-empty", "아직 없어요. 아래 ‘1개만 더 있으면’에서 골라보세요."));
+        }
+        shownNow.forEach(function(x){ glNow.appendChild(cardNode(x.r, x.m)); });
+        gNow.appendChild(glNow);
+        list.appendChild(gNow);
+
+        if (g.one.length){
+          var gOne = el("section", "group");
+          gOne.dataset.group = "one";
+          gOne.appendChild(groupHead("one", "1개만 더 있으면", g.one.length));
+          var glOne = el("div", "group-list");
+          glOne.id = "listOne";
+          shownOne.forEach(function(x){ glOne.appendChild(cardNode(x.r, x.m)); });
+          gOne.appendChild(glOne);
+          bottom.appendChild(gOne);
+        }
+        var remain = Math.max(0, g.now.length - limNow) + Math.max(0, g.one.length - limOne);
+        if (remain > 0){
+          more.hidden = false;
+          more.textContent = "나머지 " + remain + "개 더 보기 ▾";
+        } else if (state.expanded && total > 0){
+          more.hidden = false;
+          more.textContent = "접기 ▴";
+        } else {
+          more.hidden = true;
+        }
+      }
+      cnt.textContent = "지금 가능 " + g.now.length + " · 1개 부족 " + g.one.length;
+      return;
+    }
+
+    var arr = orderedList();
+    var limit = state.expanded ? arr.length : 8;
+    var shown = arr.slice(0, limit);
     if (!shown.length){
-      var empty = el("div", "empty");
-      empty.appendChild(el("p", "empty-title", "조건에 맞는 레시피가 없어요."));
-      empty.appendChild(el("p", "empty-sub", pc > 0 ? "고른 재료로는 이 필터에 맞는 레시피가 없어요. 다른 탭이나 전체 필터로 확인해 보세요." : "다른 탭을 눌러보세요."));
-      var rb = el("button", "reset-all", "전체 필터 초기화");
-      rb.type = "button";
-      rb.id = "resetAllBtn";
-      rb.addEventListener("click", resetAllFilters);
-      empty.appendChild(rb);
-      list.appendChild(empty);
+      list.appendChild(emptyNode(pc));
     } else {
       shown.forEach(function(x){ list.appendChild(cardNode(x.r, x.m)); });
     }
-
-    var more = $("moreBtn");
     if (arr.length > limit){
       more.hidden = false;
       more.textContent = "나머지 " + (arr.length - limit) + "개 더 보기 ▾";
-    } else if (state.expanded && arr.length > 0 && pc === 0 && arr.length > 8){
+    } else if (state.expanded && arr.length > 8){
       more.hidden = false;
       more.textContent = "접기 ▴";
     } else {
       more.hidden = true;
     }
-
-    var cnt = $("listCount");
-    if (pc > 0) cnt.textContent = "매칭 레시피 " + arr.length + "개";
-    else cnt.textContent = "레시피 " + arr.length + "개";
+    cnt.textContent = "레시피 " + arr.length + "개";
   }
 
   /* ── stats ── */
@@ -2008,9 +2062,9 @@
     });
     $("statPick").textContent = pickedCoreCount();
     $("statMatch").textContent = full;
-    $("statDef").textContent = full > 0 ? "₩20,000" : "₩0";
     $("statDb").textContent = " · " + RECIPES.length + "종 DB";
     $("statDb").hidden = false;
+    renderRewards();
   }
 
   /* ── result spotlight (START 후 결과 카드) ── */
@@ -2043,16 +2097,13 @@
     line.appendChild(document.createTextNode("가진 재료 "));
     line.appendChild(el("b", null, m.got + "/" + m.total + "개"));
     if (m.full) line.appendChild(document.createTextNode(" · 지금 바로 가능!"));
-    else {
-      var left = m.total - m.got;
-      line.appendChild(document.createTextNode(" · " + left + "개만 더 있으면 완성!"));
-    }
+    else line.appendChild(document.createTextNode(" · " + m.missing.length + "개만 더 있으면 완성!"));
     buildCombo(r);
     var lock = $("spotLock");
     var names = m.missing.map(function(id){ return ING_MAP[id].nm; }).join(", ");
     if (m.missing.length){
       lock.hidden = false;
-      lock.textContent = "🔒 잠금 아이템: " + names;
+      lock.textContent = "필요한 재료: " + names;
       lock.classList.toggle("big", m.missing.length === 1);
     } else {
       lock.hidden = true;
@@ -2143,7 +2194,7 @@
     return "🔥 지금 불 끄세요!";
   }
   function timerLabelFor(r){
-    return "총 조리시간 타이머 · " + fmt(r.timerSec);
+    return "총 조리시간 타이머 (손질·예열 포함) · " + fmt(r.timerSec);
   }
   function stopTimer(keepDisplay){
     if (timer.id){ clearInterval(timer.id); timer.id = null; }
@@ -2290,12 +2341,20 @@
       var owned = state.picked.has(id);
       var li = el("li", "ing " + (owned ? "owned" : "missing"));
       li.dataset.ing = id;
-      li.appendChild(el("span", "ico", owned ? "✓" : "🔒"));
-      li.appendChild(el("span", "nm", owned ? ing.nm : "잠금 아이템: " + ing.nm));
+      li.appendChild(el("span", "ico", owned ? "✓" : "!"));
+      li.appendChild(el("span", "nm", ing.nm));
       if (owned){
         li.appendChild(el("span", "state", "보유"));
       } else {
-        var a = el("a", "fill", ing.u ? "🛒 쿠팡에서 획득" : "🛒 쿠팡 스토어 보기");
+        var acts = el("span", "ing-acts");
+        var sb = el("button", "fill add" + (inShopping(id) ? " done" : ""), inShopping(id) ? "✓ 장보기" : "＋ 장보기");
+        sb.type = "button";
+        sb.dataset.add = id;
+        var suc = getUnlockCount(id);
+        sb.setAttribute("aria-label", ing.nm + " 장보기 목록에 추가" + (suc > 1 ? " · 이 재료 하나면 +" + suc + "개" : ""));
+        sb.addEventListener("click", function(){ addShopFromUI(id); });
+        acts.appendChild(sb);
+        var a = el("a", "fill", ing.u ? "🛒 쿠팡" : "🛒 스토어");
         a.href = ing.u || STORE;
         a.target = "_blank";
         a.rel = "sponsored nofollow noopener";
@@ -2303,12 +2362,14 @@
         a.dataset.target = ing.u ? ing.id : "store";
         a.setAttribute("aria-label", ing.nm + (ing.u ? (ing.k === "search" ? " 쿠팡 검색 결과 보기" : " 쿠팡에서 획득") : " 쿠팡 스토어 보기"));
         a.title = ing.u ? buyLinkSub(ing) : "다이쏘 스토어에서 검색";
-        li.appendChild(a);
+        acts.appendChild(a);
+        li.appendChild(acts);
       }
       ul.appendChild(li);
     });
   }
 
+  /* v9.3: 기본양념 칩 — 탭하면 ‘없어요’ 토글(localStorage) · 없어요 상태면 장보기 추가 버튼 노출 */
   function buildPantry(r){
     var box = $("mPantry"), sec = $("mPantrySec");
     box.textContent = "";
@@ -2317,10 +2378,54 @@
     box.hidden = false; sec.hidden = false;
     p.forEach(function(id){
       var ing = ING_MAP[id];
-      var chip = el("span", "pantry-chip");
+      var off = baseIsOff(id);
+      var chip = el("button", "pantry-chip" + (off ? " is-off" : ""));
+      chip.type = "button";
       chip.dataset.pantry = id;
+      chip.setAttribute("aria-pressed", off ? "true" : "false");
+      chip.setAttribute("aria-label", ing.nm + (off ? " 없어요 — 누르면 있음으로 되돌리기" : " 있음 — 누르면 없어요로 바꾸기"));
       chip.appendChild(iconNode(ing, "ico"));
       chip.appendChild(document.createTextNode(ing.nm));
+      if (off) chip.appendChild(el("span", "p-state", "없어요"));
+      chip.addEventListener("click", function(){
+        var next = !baseIsOff(id);
+        setBaseOff(id, next);
+        toast(next ? (ing.nm + " 없어요로 바꿨어요") : (ing.nm + " 있음으로 되돌렸어요"));
+        update();
+        refreshModalState();
+      });
+      box.appendChild(chip);
+      if (off){
+        var add = el("button", "opt-chip" + (inShopping(id) ? " added" : ""));
+        add.type = "button";
+        add.dataset.add = id;
+        add.appendChild(iconNode(ing, "ico"));
+        add.appendChild(document.createTextNode(inShopping(id) ? "✓ 장보기" : "＋ 장보기"));
+        add.setAttribute("aria-label", ing.nm + " 장보기 목록에 추가");
+        add.addEventListener("click", function(){ addShopFromUI(id); });
+        box.appendChild(add);
+      }
+    });
+  }
+
+  /* v9.3: ‘양념 있으면 더 좋아요’ — optional tier는 부족/잠금에 안 들어가고, 탭하면 장보기 목록에 추가 */
+  function buildOptional(r){
+    var box = $("mOpt"), sec = $("mOptSec");
+    box.textContent = "";
+    var o = optionalNeed(r);
+    if (!o.length){ box.hidden = true; sec.hidden = true; return; }
+    box.hidden = false; sec.hidden = false;
+    o.forEach(function(id){
+      var ing = ING_MAP[id];
+      var added = inShopping(id);
+      var chip = el("button", "opt-chip" + (added ? " added" : ""));
+      chip.type = "button";
+      chip.dataset.opt = id;
+      chip.appendChild(iconNode(ing, "ico"));
+      chip.appendChild(document.createTextNode(ing.nm));
+      chip.appendChild(el("small", null, added ? "목록에 있음" : "＋ 장보기"));
+      chip.setAttribute("aria-label", ing.nm + " 장보기 목록에 추가");
+      chip.addEventListener("click", function(){ addShopFromUI(id); });
       box.appendChild(chip);
     });
   }
@@ -2402,6 +2507,7 @@
 
     buildIngList(r, m);
     buildPantry(r);
+    buildOptional(r);
     serving = 1;
     syncServingBtns();
     buildAmounts(r);
@@ -2440,7 +2546,6 @@
     closePops();
     var cst = $("clearStamp"); if (cst) cst.hidden = true;
     $("cookLcd").classList.remove("no-fx");
-    renderCoinUI();
     selectStep(0);
 
     $("mTip").textContent = "";
@@ -2586,8 +2691,7 @@
   $("backdrop").addEventListener("click", closeModal);
   document.addEventListener("keydown", function(e){
     if (e.key !== "Escape") return;
-    // Esc는 항상 즉시 — GAME OVER 잠금(1.2초)과 무관하게 팝업만 닫는다
-    if (!$("popInstant").hidden || !$("popGameover").hidden){ closePops(); return; }
+    if (!$("popInstant").hidden){ closePops(); return; }
     if ($("modal").hidden) return;
     closeModal();
   });
@@ -2597,7 +2701,7 @@
     resetTimerState();
   });
 
-  /* v9.2: LCD 단계 이동 · 완성 · 단일 코인 오락실 동선 */
+  /* v9.3: LCD 단계 이동 · 완성 · 리워드 전용 동선 */
   $("lcdPrev").addEventListener("click", function(){
     if (!current) return;
     selectStep(clearMode ? selectedStep : selectedStep - 1);
@@ -2610,7 +2714,7 @@
     if (!current) return;
     if (clearMode) selectStep(selectedStep); else showClearScene();
   });
-  /* v9.2: '귀찮아, 그냥 시키기' = 간편식 12종 팝업 열기 — 코인 차감 0! (쿠팡 퍼널 입구 무차감) */
+  /* v9.3: '귀찮아, 그냥 시키기' = 간편식 12종 팝업을 코인/벌점 없이 바로 열기 */
   $("escapeBtn").addEventListener("click", function(){
     if (!current) return;
     beep(660, 0.04);
@@ -2623,65 +2727,25 @@
     if (!b) return;
     setPopTab(b.dataset.cat);
   });
-  /* v9.2: 진짜 포기(배달 볼래) 누를 때만 -1 COIN · 0이면 즉시 GAME OVER */
-  $("popGiveUp").addEventListener("click", function(){
-    if (!current) return;
-    if ($("popInstant").hidden) return;
-    if (coinStore.coin <= 0){ openGameover(); return; }
-    coinStore.coin = clampCoin(coinStore.coin - 1);
-    saveCoinStore();
-    coinDropFx();
-    renderCoinUI();
-    announceCoin("코인 -1, 현재 " + coinStore.coin);
-    beep(220, 0.08);
-    if (coinStore.coin <= 0){
-      openGameover();
-      return;
+  /* v9.3: 장보기 목록 — 체크·삭제·전체 비우기 (쿠팡 링크는 순수 앵커라 상태와 무관) */
+  $("shopList").addEventListener("click", function(e){
+    var chk = e.target.closest ? e.target.closest("[data-shop-chk]") : null;
+    if (chk){ toggleShopping(chk.dataset.shopChk); renderShop(); return; }
+    var del = e.target.closest ? e.target.closest("[data-shop-del]") : null;
+    if (del){
+      removeShopping(del.dataset.shopDel);
+      renderShop();
+      toast("장보기 목록에서 뺐어요");
+      refreshModalState();
     }
-    var note = $("popUseNote");
-    note.textContent = "배달 유혹 1회 사용 · 남은 🪙 " + coinStore.coin;
-    note.hidden = false;
-    var gb = $("popGiveUp");
-    if (gb && gb.focus){ try{ gb.focus({ preventScroll: true }); }catch(e){} }
   });
-  /* v9.2: GAME OVER — ✕/Esc는 잠금과 무관하게 항상 즉시 닫힘 */
-  $("popGoClose").addEventListener("click", function(){
-    closePops();
-    toast("내일 0시(KST) 출석 +1 · 요리는 언제든 무료!");
-  });
-  $("popGoBack").addEventListener("click", closePops);
-  /* 잠금(1.2초) 대상: 배달 링크 2종과 패배 문구 복사 버튼만 */
-  ["goBaemin", "goEats"].forEach(function(id){
-    var a = $(id);
-    if (!a) return;
-    a.addEventListener("click", function(e){
-      if (Date.now() < goUnlockAt || a.getAttribute("aria-disabled") === "true") e.preventDefault();
-    });
-  });
-  $("goContinue").addEventListener("click", function(){
-    if ($("popGameover").hidden) return;
-    if (Date.now() < goUnlockAt) return;              // 잠금 중 무시
-    if (this.disabled) return;                         // KST 하루 1회
-    if (goReviving) return;                            // 중복 클릭 방지
-    if (kstDate() === coinStore.reviveUsedDate) return;
-    goReviving = true;
-    goReviveEndAt = Date.now() + 520;
-    goBrightUntil = Date.now() + 130;                  // LCD 배경 1프레임 밝게
-    $("goCard").classList.add("lcd-bright");
-    $("goLcd").classList.add("bright");
-    var fx = $("upFx");
-    fx.classList.remove("on"); void fx.offsetWidth; fx.classList.add("on");
-    beep(1046, 0.12);
-  });
-  $("goCopy").addEventListener("click", function(){
-    if (Date.now() < goUnlockAt || this.getAttribute("aria-disabled") === "true") return;
-    copyText(DEFEAT_TEXT).then(function(ok){
-      toast(ok ? "패배 문구 복사됨! ㅋㅋ" : "복사 실패 · 길게 눌러 복사해 주세요");
-    });
-  });
-  /* 코인 0일 때 HUD의 작은 CONTINUE 칩으로만 GAME OVER 다시 열기 (새로고침 자동 재오픈 X) */
-  $("coinContinueChip").addEventListener("click", function(){
-    if (coinStore.coin <= 0) openGameover();
+  $("shopClear").addEventListener("click", function(){
+    v93.shopping = [];
+    saveV93();
+    renderShop();
+    update();
+    refreshModalState();
+    toast("장보기 목록을 비췄어요");
   });
   $("sfxToggle").addEventListener("click", function(){
     sfxOn = !sfxOn;
@@ -2744,19 +2808,13 @@
     $("app").hidden = false;
     $("hudStats").hidden = false;
     setScreenState("ready");
-    // v9.2: 최초 방문 🪙 3 · 날짜 바뀜 재방문(출석) +1 · 코인 0이어도 요리·레시피는 그대로 무료
-    var ci = initCoins();
+    // v9.3: 코인 없음 — 저장된 장보기 목록 · 기본양념 ‘없어요’ · 주간 CLEAR/배달 방어 누적을 불러온다
+    loadV93();
+    syncWeek();
     syncSfxBtn();
-    renderCoinUI();
-    if (ci.attendance){
-      popCoinUI();
-      toast("오늘의 출석 코인 +1!");
-      announceCoin("코인 +1, 현재 " + coinStore.coin);
-      flashCoinInvert();
-      beep(880, 0.05);
-    }
     buildSlots();
     syncIngToggle();
+    renderShop();
     update();
     // ?r=레시피id 딥링크
     try{
