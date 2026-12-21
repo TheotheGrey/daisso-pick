@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.7 -->
-<html lang="ko" data-recipe-version="9.7">
+<!-- FRIDGE QUEST · recipe.html v9.7.1 -->
+<html lang="ko" data-recipe-version="9.7.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.7">
+<meta name="recipe-version" content="9.7.1">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -743,6 +743,7 @@
   }
   .group-head.now{background:var(--mint)}
   .group-head.one{background:var(--butter)}
+  .group-head.two{background:#FFD7BF}   /* v9.7.1: 2개만 더 있으면 */
   /* v9.5.2: 지금 가능·1개 부족이 모두 0일 때 대신 보여주는 ‘선택한 재료가 들어간 레시피’ */
   .group-head.picked{background:#BFD9FF}
   .group-sub{margin:-2px 0 7px; font-size:11px; font-weight:700; line-height:1.4; color:var(--soft); letter-spacing:-.25px; word-break:keep-all}
@@ -1619,7 +1620,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=52dc622b3a";
+  var DATA_URL = "./data/recipes.json?v=f666a4b0ba";
   var DELIV_URL = "./data/deliveries.json?v=bd96d6adee";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
@@ -2147,6 +2148,7 @@
     }).filter(function(x){ return x.m.got > 0; });
     var now = arr.filter(function(x){ return x.m.missing.length === 0; });
     var one = arr.filter(function(x){ return x.m.missing.length === 1; });
+    var two = arr.filter(function(x){ return x.m.missing.length === 2; });   // v9.7.1: 약한 조합에서 ‘2개만 더 있으면’ 섹션으로 자동 노출
     sortFull(now);
     one.sort(function(a, b){
       var ua = um[a.m.missing[0]] || 0, ub = um[b.m.missing[0]] || 0;
@@ -2155,9 +2157,10 @@
       if (a.r.timeMin !== b.r.timeMin) return a.r.timeMin - b.r.timeMin;
       return a.idx - b.idx;
     });
-    // v9.5: 고른 목적 레시피를 각 그룹(지금 가능 / 1개 부족)의 맨 위로 — 나머지는 그대로 아래에 유지
-    if (state.purpose !== "all"){ now = partitionByPurpose(now); one = partitionByPurpose(one); }
-    return { now: now, one: one };
+    sortFull(two);   // v9.7.1: 부족 2개 그룹 — 가진 재료 많은 순 · 핵심 주재료 일치 · 시간 짧은 순
+    // v9.5: 고른 목적 레시피를 각 그룹(지금 가능 / 1개 부족 / 2개 부족)의 맨 위로 — 나머지는 그대로 아래에 유지
+    if (state.purpose !== "all"){ now = partitionByPurpose(now); one = partitionByPurpose(one); two = partitionByPurpose(two); }
+    return { now: now, one: one, two: two };
   }
   /* v9.5.2: 폴백 — 고른 재료(메인)가 하나라도 들어간 레시피 전부.
      지금 가능(0 부족)·1개만 더 있으면(1 부족)이 둘 다 0일 때만 쓴다.
@@ -2567,10 +2570,13 @@
     if (pc > 0){
       var g = groupedList();
       var total = g.now.length + g.one.length;
+      /* v9.7.1: 지금 가능 + 1개 부족이 3건 미만이면 ‘2개만 더 있으면’(부족 2개) 섹션을 자동으로 펼쳐 빈 화면 없이 핵심 조합을 보여준다 */
+      var showTwo = total < 3 && g.two.length > 0;
       var limNow = state.expanded ? g.now.length : 12;
       var limOne = state.expanded ? g.one.length : 8;
-      var shownNow = g.now.slice(0, limNow), shownOne = g.one.slice(0, limOne);
-      if (!total){
+      var limTwo = state.expanded ? g.two.length : 6;
+      var shownNow = g.now.slice(0, limNow), shownOne = g.one.slice(0, limOne), shownTwo = g.two.slice(0, limTwo);
+      if (!total && !showTwo){
         /* v9.5.2: 지금 가능·1개 부족이 둘 다 0 → 빈 화면 대신 ‘선택한 재료가 들어간 레시피 (N개)’ 폴백 */
         var fb = pickedFallback();
         if (!fb.list.length){
@@ -2612,7 +2618,9 @@
         var glNow = el("div", "group-list");
         glNow.id = "listNow";
         if (!shownNow.length){
-          glNow.appendChild(el("p", "group-empty", "아직 없어요. 아래 ‘1개만 더 있으면’에서 골라보세요."));
+          var emptyMsg = g.one.length ? "아직 없어요. 아래 ‘1개만 더 있으면’에서 골라보세요."
+            : (showTwo ? "아직 없어요. 아래 ‘2개만 더 있으면’에서 골라보세요." : "아직 없어요. 조리 도구 필터를 바꿔보세요.");
+          glNow.appendChild(el("p", "group-empty", emptyMsg));
         }
         shownNow.forEach(function(x){ glNow.appendChild(cardNode(x.r, x.m)); });
         gNow.appendChild(glNow);
@@ -2629,18 +2637,32 @@
           gOne.appendChild(glOne);
           bottom.appendChild(gOne);
         }
-        var remain = Math.max(0, g.now.length - limNow) + Math.max(0, g.one.length - limOne);
+        /* v9.7.1: 2개만 더 있으면 — 지금 가능+1개 부족이 3건 미만일 때만 자동 노출, 목적 칩 선택 시 해당 목적 레시피가 먼저 */
+        if (showTwo){
+          var pTwo = state.purpose === "all" ? null : g.two.filter(function(x){ return hasPurpose(x.r, state.purpose); }).length;
+          var gTwo = el("section", "group");
+          gTwo.dataset.group = "two";
+          gTwo.id = "groupTwo";
+          gTwo.appendChild(groupHead("two", "2개만 더 있으면", g.two.length, pTwo));
+          gTwo.appendChild(el("p", "group-sub", "고른 재료에 2개만 더하면 바로 완성돼요."));
+          var glTwo = el("div", "group-list");
+          glTwo.id = "listTwo";
+          shownTwo.forEach(function(x){ glTwo.appendChild(cardNode(x.r, x.m)); });
+          gTwo.appendChild(glTwo);
+          bottom.appendChild(gTwo);
+        }
+        var remain = Math.max(0, g.now.length - limNow) + Math.max(0, g.one.length - limOne) + (showTwo ? Math.max(0, g.two.length - limTwo) : 0);
         if (remain > 0){
           more.hidden = false;
           more.textContent = "나머지 " + remain + "개 더 보기 ▾";
-        } else if (state.expanded && total > 0){
+        } else if (state.expanded && (total > 0 || showTwo)){
           more.hidden = false;
           more.textContent = "접기 ▴";
         } else {
           more.hidden = true;
         }
       }
-      cnt.textContent = "지금 가능 " + g.now.length + " · 1개 부족 " + g.one.length + (state.purpose !== "all" ? " · " + PURPOSE_KO[state.purpose] + " 우선" : "");
+      cnt.textContent = "지금 가능 " + g.now.length + " · 1개 부족 " + g.one.length + (showTwo ? " · 2개 부족 " + g.two.length : "") + (state.purpose !== "all" ? " · " + PURPOSE_KO[state.purpose] + " 우선" : "");
       return;
     }
 
