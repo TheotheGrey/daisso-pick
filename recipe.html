@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.5.2 -->
-<html lang="ko" data-recipe-version="9.5.2">
+<!-- FRIDGE QUEST · recipe.html v9.5.3 -->
+<html lang="ko" data-recipe-version="9.5.3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.5.2">
+<meta name="recipe-version" content="9.5.3">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -1453,7 +1453,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=91e758f2b2";
+  var DATA_URL = "./data/recipes.json?v=eea094e58b";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -2590,6 +2590,7 @@
   }
 
   function update(){
+    unlockMap = null;   // v9.5.3: 선택·기본양념 변경 시 ‘하나면 +N개’ 잠금 카운트 캐시 무효화
     syncSlots();
     updateStats();
     renderSpot();
