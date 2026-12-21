@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.7.1 -->
-<html lang="ko" data-recipe-version="9.7.1">
+<!-- FRIDGE QUEST · recipe.html v9.7.2 -->
+<html lang="ko" data-recipe-version="9.7.2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.7.1">
+<meta name="recipe-version" content="9.7.2">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -675,62 +675,31 @@
   }
   .escape-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
 
-  /* v9.6: 🛵 오늘은 주방 휴업 — 배달 대체 카드 (모달 일반 흐름) */
-  .deliv-wrap{margin:12px 0 0}
-  .deliv-btn{
-    width:100%; display:flex; align-items:center; gap:9px;
-    background:var(--lcd); color:#FFF6E5; border:2px solid var(--line); border-radius:12px;
-    padding:10px 12px; box-shadow:0 3px 0 var(--line); cursor:pointer; text-align:left;
-    font-family:var(--sans);
-  }
-  .deliv-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line)}
-  .deliv-btn:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
-  .deliv-btn .d-ico{font-size:18px; line-height:1; flex:0 0 auto}
-  .deliv-btn .d-tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
-  .deliv-btn .d-tx b{font-size:13.5px; font-weight:900; letter-spacing:-.3px; color:var(--butter)}
-  .deliv-btn .d-tx small{font-size:10.5px; font-weight:700; letter-spacing:-.2px; color:#C9E7DA}
-  .deliv-btn .d-go{flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:900; color:var(--mint); transition:transform .4s ease}
-  .deliv-btn[aria-expanded="true"] .d-go{transform:rotate(90deg)}
-  .deliv-card{margin-top:8px; perspective:700px}
-  .deliv-card[hidden]{display:none}
-  .deliv-face{
+  /* v9.7.2: 🍱 귀찮을 땐? 밀프랩·간편식 — 클릭 시 열리는 작은 카드 (모달 일반 흐름) */
+  .instant-wrap{margin:10px 0 0}
+  .instant-card{
     background:var(--card); border:2px solid var(--line); border-radius:12px; padding:10px 10px 11px;
-    box-shadow:0 3px 0 var(--line); transform:rotateY(-100deg); opacity:0; transform-origin:left center;
-    backface-visibility:hidden; -webkit-backface-visibility:hidden;
-    transition:transform .4s cubic-bezier(.2,.8,.25,1), opacity .4s ease;
+    box-shadow:0 3px 0 var(--line); opacity:0; transform:translateY(-6px);
+    transition:opacity .22s ease, transform .22s ease;
   }
-  .deliv-card.on .deliv-face{transform:rotateY(0deg); opacity:1}
-  .deliv-lcd{
-    position:relative; display:flex; align-items:center; min-height:30px; margin:0 0 8px;
-    background:var(--lcd); border:1.5px solid var(--line); border-radius:8px; padding:5px 9px; overflow:hidden;
-  }
-  .deliv-badge{font-family:var(--mono); font-size:11.5px; font-weight:900; letter-spacing:1.3px; color:var(--mint); text-shadow:0 0 8px rgba(143,227,192,.45); white-space:nowrap}
-  .deliv-card.run .deliv-badge{animation:delivStamp .45s cubic-bezier(.2,1.4,.4,1) .2s both}
-  .deliv-scoot{position:absolute; left:-40px; top:5px; opacity:0; display:block}
-  .deliv-card.run .deliv-scoot{animation:delivScoot .9s ease-out .12s both}
-  @keyframes delivStamp{0%{transform:scale(1.9); opacity:0}60%{opacity:1}100%{transform:scale(1); opacity:1}}
-  @keyframes delivScoot{0%{left:-40px; opacity:0}12%{opacity:1}85%{opacity:1}100%{left:100%; opacity:0}}
-  .deliv-top{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 0 2px}
-  .deliv-k{font-family:var(--mono); font-size:9.5px; font-weight:800; letter-spacing:.8px; color:#B83818}
-  .deliv-p{font-size:9.5px; font-weight:900; letter-spacing:-.2px; padding:1px 6px; border-radius:999px; background:var(--paper); border:1.5px solid var(--line); color:var(--soft); flex:0 0 auto}
-  .deliv-name{font-size:15px; font-weight:900; letter-spacing:-.4px; line-height:1.3; color:var(--ink); word-break:keep-all}
-  .deliv-reason{margin:3px 0 5px; font-size:12px; font-weight:700; line-height:1.45; letter-spacing:-.25px; color:var(--ink); word-break:keep-all}
-  .deliv-noad{margin:0; font-size:9.5px; font-weight:700; line-height:1.4; letter-spacing:-.2px; color:var(--soft); word-break:keep-all}
-  .deliv-win{margin:7px 0 0; padding:4px 7px; border-radius:7px; background:#FFF1C7; border:1.5px dashed rgba(42,40,48,.35); font-size:10.5px; font-weight:900; letter-spacing:-.2px; color:var(--ink); text-align:center; word-break:keep-all}
-  .deliv-coup{margin:8px 0 0; padding:8px 8px 6px; background:var(--paper); border:1.5px solid var(--line); border-radius:9px}
-  .deliv-coup-h{margin:0 0 6px; font-size:11.5px; font-weight:900; letter-spacing:-.3px; color:var(--ink); word-break:keep-all}
-  .deliv-coup-h span{display:inline; font-weight:800; color:#B83818}
-  .deliv-links{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:6px}
-  .deliv-links .ins-btn{min-height:46px; padding:6px 7px; gap:5px; box-shadow:0 1.5px 0 var(--line)}
-  .deliv-aff{margin:6px 0 0; font-size:9.5px; font-weight:700; letter-spacing:-.2px; line-height:1.4; color:var(--soft); text-align:center; word-break:keep-all}
-  .deliv-back{
+  .instant-card.on{opacity:1; transform:translateY(0)}
+  .instant-head{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 0 7px}
+  .instant-k{font-family:var(--sans); font-size:12.5px; font-weight:900; letter-spacing:-.3px; color:var(--ink); word-break:keep-all}
+  .instant-p{font-size:9.5px; font-weight:900; letter-spacing:-.2px; padding:1px 6px; border-radius:999px; background:var(--paper); border:1.5px solid var(--line); color:var(--soft); flex:0 0 auto}
+  .instant-links{display:flex; flex-direction:column; gap:6px}
+  .instant-links .ins-btn{width:100%; min-height:46px; padding:6px 8px; gap:6px; box-shadow:0 1.5px 0 var(--line)}
+  .instant-links .ins-btn.primary{background:#FFF1C7}
+  .instant-links .ins-btn b{white-space:normal; word-break:keep-all; line-height:1.25}
+  .instant-links .ins-btn small{white-space:normal}
+  .instant-aff{margin:7px 0 0; font-size:9.5px; font-weight:700; letter-spacing:-.2px; line-height:1.4; color:var(--soft); text-align:center; word-break:keep-all}
+  .instant-back{
     display:block; width:100%; margin:8px 0 0; min-height:36px; padding:6px 8px;
     background:var(--card); border:1.5px solid var(--line); border-radius:8px;
     font-family:var(--sans); font-size:11.5px; font-weight:900; letter-spacing:-.2px; color:var(--ink);
     box-shadow:0 1.5px 0 var(--line); cursor:pointer;
   }
-  .deliv-back:active{transform:translateY(1.5px); box-shadow:none}
-  .deliv-back:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
+  .instant-back:active{transform:translateY(1.5px); box-shadow:none}
+  .instant-back:focus-visible{outline:2px solid var(--coral-ink); outline-offset:2px}
 
   /* v9.3: 결과 그룹 (지금 만들 수 있음 / 1개만 더 있으면) · 장보기 목록 */
   .group{margin:0 0 4px}
@@ -1318,45 +1287,6 @@
     <div class="staple-line" id="mStaples" aria-label="온 김에 단골 한 줄"></div>
     <p class="staple-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
-    <!-- v9.6: 🛵 오늘은 주방 휴업 — 배달 대체 카드 (모달 안 일반 흐름 · 플로팅 금지) -->
-    <section class="deliv-wrap" id="delivWrap" aria-label="오늘은 주방 휴업 배달 대체">
-      <button type="button" class="deliv-btn" id="delivBtn" aria-expanded="false" aria-controls="delivCard">
-        <span class="d-ico" aria-hidden="true">🛵</span>
-        <span class="d-tx"><b>오늘은 주방 휴업</b><small>배달로 한 끼 넘기기 · 벌칙 없음</small></span>
-        <span class="d-go" aria-hidden="true">▶</span>
-      </button>
-      <div class="deliv-card" id="delivCard" hidden>
-        <div class="deliv-face">
-          <div class="deliv-lcd">
-            <span class="deliv-badge">DELIVERY START</span>
-            <svg class="deliv-scoot" viewBox="0 0 34 20" width="34" height="20" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-              <rect x="3" y="14" width="5" height="5" fill="#2A2932"/><rect x="4" y="15" width="3" height="3" fill="#8FE3C0"/>
-              <rect x="21" y="14" width="5" height="5" fill="#2A2932"/><rect x="22" y="15" width="3" height="3" fill="#8FE3C0"/>
-              <rect x="6" y="10" width="18" height="5" fill="#FFD35A"/>
-              <rect x="20" y="5" width="8" height="7" fill="#FF7B5A"/><rect x="21" y="6" width="6" height="2" fill="#FFF6E5"/>
-              <rect x="10" y="5" width="5" height="5" fill="#7FC8BC"/><rect x="11" y="2" width="4" height="3" fill="#FFF6E5"/>
-              <rect x="15" y="6" width="5" height="2" fill="#2A2932"/><rect x="25" y="11" width="2" height="5" fill="#2A2932"/>
-              <rect x="27" y="8" width="5" height="2" fill="#2A2932"/>
-            </svg>
-          </div>
-          <div class="deliv-top">
-            <span class="deliv-k">오늘의 배달</span>
-            <span class="deliv-p" id="delivPurpose"></span>
-          </div>
-          <div class="deliv-name" id="delivName"></div>
-          <p class="deliv-reason" id="delivReason"></p>
-          <p class="deliv-noad">※ 광고·제휴 아님 · 지역별 매장/가격은 배달 앱에서 확인</p>
-          <p class="deliv-win">오늘의 승자는 배달 · 내일은 CLEAR 도전</p>
-          <div class="deliv-coup">
-            <div class="deliv-coup-h">다음번엔 집에서 쟁여둘래? <span>→ 간편식·밀키트 쿠팡 보기</span></div>
-            <div class="deliv-links" id="delivLinks"></div>
-            <p class="deliv-aff">※ 쿠팡 파트너스 활동으로 수수료를 제공받습니다.</p>
-          </div>
-          <button type="button" class="deliv-back" id="delivBack">그냥 요리할래</button>
-        </div>
-      </div>
-    </section>
-
     <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>탭하면 ‘없어요’로 바꿔요</small></div>
     <div class="pantry-chips" id="mPantry" hidden></div>
 
@@ -1594,8 +1524,20 @@
       </div>
     </div>
     <div class="escape-bar" id="escapeBar" hidden>
-      <button type="button" class="escape-btn" id="escapeBtn" aria-label="오늘은 주방 휴업 — 배달 대체 카드 열기">🏳️ 귀찮아, 그냥 시키기</button>
+      <button type="button" class="escape-btn" id="escapeBtn" aria-expanded="false" aria-controls="instantWrap" aria-label="귀찮을 땐? 밀프랩·간편식 — 쿠팡 모아보기 열기">🏳️ 귀찮을 땐? 밀프랩·간편식</button>
     </div>
+    <!-- v9.7.2: 🍱 귀찮을 땐? 밀프랩·간편식 — 클릭 시 열리는 작은 카드 (짝꿍 1개 + 모아보기 2개 = 3개) -->
+    <section class="instant-wrap" id="instantWrap" aria-label="밀프랩·간편식 추천" hidden>
+      <div class="instant-card" id="instantCard">
+        <div class="instant-head">
+          <span class="instant-k">🍱 귀찮을 땐? 밀프랩·간편식</span>
+          <span class="instant-p" id="instantPurpose"></span>
+        </div>
+        <div class="instant-links" id="instantLinks"></div>
+        <p class="instant-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <button type="button" class="instant-back" id="instantBack">그냥 요리할래</button>
+      </div>
+    </section>
     <div class="clear-msg" id="clearMsg" hidden></div>
 
     <div class="tip" id="mTip"></div>
@@ -1621,10 +1563,8 @@
 (function(){
   "use strict";
   var DATA_URL = "./data/recipes.json?v=f666a4b0ba";
-  var DELIV_URL = "./data/deliveries.json?v=bd96d6adee";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
-  var DELIV = {};
   var $ = function(id){ return document.getElementById(id); };
   function buyLinkSub(ing){
     if (!ing.u) return "다이쏘 스토어에서 " + ing.nm + " 검색";
@@ -1682,7 +1622,7 @@
     if (mode === "에어프라이어" && /구워|굽/.test(s)) return "airfry";
     return best;
   }
-  /* ── v9.3: 간편식 12종 풀(밀프랩·밀키트·3분 간편) — v9.7부터는 ‘오늘은 주방 휴업’ 배달 카드에서 해당 메뉴 1개만 노출 ──
+  /* ── v9.3: 간편식 12종 풀(밀프랩·밀키트·3분 간편) — v9.7.2부터는 ‘귀찮을 땐? 밀프랩·간편식’ 카드에서 카테고리 짝꿍 1개만 노출 ──
      ※ 쿠팡 링크는 순수 앵커(a href)로만 동작하고 장보기·리워드 상태와 절대 서로를 호출하지 않는다. */
   var INSTANT_FOOD = [{"id":"mealprep_dosirak","category":"mealprep","label":"편한한끼 도시락","sub":"냉동 식단도시락 8팩","url":"https://link.coupang.com/a/jFkXqnyMmW","kind":"product"},{"id":"mealprep_bokkeumbap","category":"mealprep","label":"곰곰 새우볶음밥","sub":"250g×12개 냉동","url":"https://link.coupang.com/a/jFkYZJcKL6","kind":"product"},{"id":"mealprep_protein","category":"mealprep","label":"프로틴 쉐이크","sub":"밸런스밀 귀리 50g","url":"https://link.coupang.com/a/jFk0sPSjdY","kind":"product"},{"id":"mealprep_burrito","category":"mealprep","label":"피자 브리또","sub":"콤비네이션 125g","url":"https://link.coupang.com/a/jFk1IFm8sK","kind":"product"},{"id":"mealkit_shabu","category":"mealkit","label":"소고기 샤브샤브","sub":"프레시지 2인분 밀키트","url":"https://link.coupang.com/a/jFk3pgtpzo","kind":"product"},{"id":"mealkit_miyeokguk","category":"mealkit","label":"비비고 미역국","sub":"500g×6개 즉석국","url":"https://link.coupang.com/a/jFk4Oe6MG4","kind":"product"},{"id":"mealkit_cupbap","category":"mealkit","label":"CJ 황태국밥","sub":"컵밥 170g 5,090원","url":"https://link.coupang.com/a/jFk55YYlaK","kind":"product"},{"id":"mealkit_curry","category":"mealkit","label":"3분 카레","sub":"약간매운맛 200g","url":"https://link.coupang.com/a/jFk7nWa2Ls","kind":"product"},{"id":"quick_chicken","category":"quick","label":"하림 순살치킨","sub":"에어프라이어용 1kg","url":"https://link.coupang.com/a/jFk8LFNhlI","kind":"product"},{"id":"quick_pizza","category":"quick","label":"페퍼로니 피자","sub":"곰곰 400g 냉동","url":"https://link.coupang.com/a/jFk93WtHJ6","kind":"product"},{"id":"quick_mandu","category":"quick","label":"해태 고향만두","sub":"1.2kg 냉동","url":"https://link.coupang.com/a/jFlbo7k0WW","kind":"product"},{"id":"quick_cupramen","category":"quick","label":"왕뚜껑 컵라면","sub":"110g×12개","url":"https://link.coupang.com/a/jFlcL0lxU4","kind":"product"}];
   var INSTANT_ICON = {
@@ -1932,7 +1872,7 @@
     toast(added > 0 ? "홈 화면 위 🛒 장보기 목록에 담았어요" : "이미 장보기 목록에 담겨 있어요", "목록 보기 →", goShop);
   }
 
-  /* v9.7: '귀찮아, 그냥 시키기' → 오늘은 주방 휴업 배달 카드 1장만 열기 (간편식 12종 팝업 제거) */
+  /* v9.7.2: '귀찮을 땐? 밀프랩·간편식' 버튼은 모달이 열려 있을 때만 노출 */
   function updateEscape(){
     var show = !!current && !$("modal").hidden;
     $("escapeBar").hidden = !show;
@@ -2835,85 +2775,77 @@
     if (state.view === "browse") renderBrowse();
   }
 
-  /* ── v9.6: 🛵 오늘은 주방 휴업 — 배달 대체 카드 (목적별 공유 매핑 · 벌칙/차감 0) ── */
-  function deliveryKeyFor(r){
+  /* ── v9.7.2: 🍱 귀찮을 땐? 밀프랩·간편식 — 카테고리 짝꿍 1개 + 모아보기 2개 (딱 3개) ── */
+  var PURPOSE_INSTANT = {
+    meal:"mealprep_dosirak", banchan:"quick_mandu", banju:"mealkit_cupbap", anju:"quick_chicken",
+    snack:"mealprep_burrito", dessert:"mealprep_protein", late:"quick_cupramen", protein:"mealprep_protein"
+  };
+  var INSTANT_SEARCH = [
+    { id:"search_milprep", label:"밀프랩 · 식단 도시락 모아보기", sub:"쿠팡 검색 결과", url:"https://link.coupang.com/a/jFpWdX4OK4", icon:"mealprep_bokkeumbap" },
+    { id:"search_mealkit", label:"인기 밀키트 모아보기", sub:"쿠팡 검색 결과", url:"https://link.coupang.com/a/jFpXVnfHd6", icon:"mealkit_shabu" }
+  ];
+  function instantPurposeFor(r){
     if (state.purpose !== "all" && hasPurpose(r, state.purpose)) return state.purpose;
     var pl = purposeList(r);
     return pl[0] || "meal";
   }
-  function instantForKeyword(kw){
-    var out = [], seen = {};
-    String(kw || "").split(",").forEach(function(tok){
-      tok = tok.trim().toLowerCase();
-      if (!tok) return;
-      INSTANT_FOOD.forEach(function(it){
-        if (out.length >= 1 || seen[it.id]) return;
-        var hay = (it.label + " " + it.sub + " " + it.id + " " + it.category).toLowerCase();
-        if (hay.indexOf(tok) !== -1){ seen[it.id] = true; out.push(it); }
-      });
-    });
-    return out;
+  function instantItemFor(key){
+    var wantId = PURPOSE_INSTANT[key] || PURPOSE_INSTANT.meal;
+    for (var i = 0; i < INSTANT_FOOD.length; i++) if (INSTANT_FOOD[i].id === wantId) return INSTANT_FOOD[i];
+    return INSTANT_FOOD[0];
   }
-  function resetDelivery(){
-    var card = $("delivCard"), btn = $("delivBtn");
-    if (!card) return;
-    card.hidden = true;
-    card.classList.remove("on", "run");
+  function instantAnchor(item, iconKey, cls){
+    var a = el("a", "ins-btn" + (cls ? " " + cls : ""));
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "sponsored nofollow noopener";
+    a.dataset.id = item.id;
+    var ic = el("span", "ic");
+    ic.innerHTML = INSTANT_ICON[iconKey || item.id] || "";
+    a.appendChild(ic);
+    var tx = el("span", "tx");
+    tx.appendChild(el("b", null, item.label));
+    tx.appendChild(el("small", null, item.sub));
+    a.appendChild(tx);
+    return a;
+  }
+  function resetInstant(){
+    var wrap = $("instantWrap"), btn = $("escapeBtn"), card = $("instantCard");
+    if (!wrap) return;
+    wrap.hidden = true;
+    if (card) card.classList.remove("on");
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
-  function buildDelivery(r){
-    var wrap = $("delivWrap"), btn = $("delivBtn"), box = $("delivLinks");
+  function buildInstant(r){
+    var wrap = $("instantWrap"), box = $("instantLinks");
     if (!wrap || !box) return;
-    var key = deliveryKeyFor(r);
-    var d = (DELIV && DELIV[key]) || (DELIV && DELIV.meal) || null;
-    if (!d){ wrap.hidden = true; return; }   // deliveries.json 로드 실패 시 버튼만 숨김(기존 기능 유지)
-    wrap.hidden = false;
-    $("delivPurpose").textContent = PURPOSE_EMOJI[key] + " " + PURPOSE_KO[key];
-    $("delivName").textContent = d.brand + " · " + d.menu;
-    $("delivReason").textContent = d.reason;
+    var key = instantPurposeFor(r);
+    $("instantPurpose").textContent = PURPOSE_EMOJI[key] + " " + PURPOSE_KO[key];
     box.textContent = "";
-    instantForKeyword(d.altKeyword).forEach(function(it){
-      var a = el("a", "ins-btn");
-      a.href = it.url;
-      a.target = "_blank";
-      a.rel = "sponsored nofollow noopener";
-      a.dataset.id = it.id;
-      var ic = el("span", "ic");
-      ic.innerHTML = INSTANT_ICON[it.id] || "";
-      a.appendChild(ic);
-      var tx = el("span", "tx");
-      tx.appendChild(el("b", null, it.label));
-      tx.appendChild(el("small", null, it.sub));
-      a.appendChild(tx);
-      box.appendChild(a);
-    });
-    resetDelivery();
+    var pick = instantItemFor(key);
+    box.appendChild(instantAnchor(pick, pick.id, "primary"));
+    INSTANT_SEARCH.forEach(function(it){ box.appendChild(instantAnchor(it, it.icon)); });
+    resetInstant();
   }
-  function openDeliveryCard(){
-    if (!current) return;
-    var card = $("delivCard"), btn = $("delivBtn"), wrap = $("delivWrap");
-    if (!card || !btn || !wrap || wrap.hidden) return;
-    if (!card.hidden && card.classList.contains("on")){
-      card.scrollIntoView({ behavior:"smooth", block:"center" });
-      return;
-    }
-    beep(880, 0.05);
-    card.hidden = false;
-    card.classList.remove("on", "run");
-    void card.offsetWidth;   // 0.4초 카드 뒤집힘·스탬프 애니메이션 재시작
-    card.classList.add("on", "run");
-    btn.setAttribute("aria-expanded", "true");
+  function openInstantCard(){
+    var wrap = $("instantWrap"), btn = $("escapeBtn"), card = $("instantCard");
+    if (!current || !wrap || !card) return;
+    wrap.hidden = false;
+    card.classList.remove("on");
+    void card.offsetWidth;
+    card.classList.add("on");
+    if (btn) btn.setAttribute("aria-expanded", "true");
     setTimeout(function(){
-      if (card.hidden) return;
-      var rect = card.getBoundingClientRect();
-      if (rect.bottom > window.innerHeight - 16 || rect.top < 0) card.scrollIntoView({ behavior:"smooth", block:"center" });
+      if (wrap.hidden) return;
+      var rect = wrap.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 16) wrap.scrollIntoView({ behavior:"smooth", block:"center" });
     }, 60);
   }
-  function toggleDelivery(){
-    var card = $("delivCard");
-    if (!card) return;
-    if (!card.hidden && card.classList.contains("on")){ resetDelivery(); return; }
-    openDeliveryCard();
+  function toggleInstant(){
+    var wrap = $("instantWrap");
+    if (!wrap) return;
+    if (!wrap.hidden){ resetInstant(); return; }
+    openInstantCard();
   }
 
   /* ── modal ── */
@@ -3255,7 +3187,7 @@
     buildPantry(r);
     buildOptional(r);
     buildBulk(r, m);
-    buildDelivery(r);
+    buildInstant(r);
     serving = 1;
     syncServingBtns();
     buildAmounts(r);
@@ -3320,7 +3252,7 @@
     document.body.style.overflow = "";
     stopTimer(false);
     var lcdEl = $("cookLcd"); if (lcdEl) lcdEl.classList.remove("live");
-    resetDelivery();
+    resetInstant();
     updateEscape();
     current = null;
     var lf = lastFocused;
@@ -3539,20 +3471,17 @@
     if (!current) return;
     if (clearMode) selectStep(selectedStep); else showClearScene();
   });
-  /* v9.7: '귀찮아, 그냥 시키기' = 오늘은 주방 휴업 배달 카드 1장 + 간편식 1개만 노출 */
+  /* v9.7.2: '귀찮을 땐? 밀프랩·간편식' = 작은 카드(짝꿍 1개 + 모아보기 2개) 토글 */
   $("escapeBtn").addEventListener("click", function(){
     if (!current) return;
     beep(660, 0.04);
-    openDeliveryCard();
+    toggleInstant();
   });
-  /* v9.6: 배달 대체 카드 열기 · '그냥 요리할래' 복귀 */
-  $("delivBtn").addEventListener("click", toggleDelivery);
-  $("delivBack").addEventListener("click", function(){
-    resetDelivery();
-    var b = $("delivBtn");
+  $("instantBack").addEventListener("click", function(){
+    resetInstant();
+    var b = $("escapeBtn");
     if (b){
       try{ b.focus({ preventScroll: true }); }catch(e){}
-      b.scrollIntoView({ behavior:"smooth", block:"center" });
     }
   });
   /* v9.3: 장보기 목록 — 체크·삭제·전체 비우기 (쿠팡 링크는 순수 앵커라 상태와 무관) */
@@ -3688,20 +3617,11 @@
     $("statDb").hidden = true;
     $("statDb").textContent = "";
     setScreenState("loading");
-    var pDeliv = fetch(DELIV_URL).then(function(res){
-      if (!res.ok) throw new Error("HTTP " + res.status + " · " + DELIV_URL);
-      return res.json();
-    }).then(function(d){
-      if (d && typeof d === "object" && !Array.isArray(d)) DELIV = d;
-    }).catch(function(){
-      DELIV = {};   // 배달 카드만 숨기고 레시피 본문은 그대로 뜨게 한다
-    });
     var pData = fetch(DATA_URL).then(function(res){
       if (!res.ok) throw new Error("HTTP " + res.status + " · " + DATA_URL);
       return res.json();
     });
-    Promise.all([pData, pDeliv]).then(function(res){
-      var data = res[0];
+    pData.then(function(data){
       if (!data || !Array.isArray(data.ingredients) || !Array.isArray(data.recipes) || !data.recipes.length){
         throw new Error("잘못된 데이터 형식 · " + DATA_URL);
       }
