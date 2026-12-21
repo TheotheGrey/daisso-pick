@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.6 -->
-<html lang="ko" data-recipe-version="9.6">
+<!-- FRIDGE QUEST · recipe.html v9.6.1 -->
+<html lang="ko" data-recipe-version="9.6.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.6">
+<meta name="recipe-version" content="9.6.1">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -1550,7 +1550,7 @@
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "./data/recipes.json?v=5cf25854a5";
+  var DATA_URL = "./data/recipes.json?v=52dc622b3a";
   var DELIV_URL = "./data/deliveries.json?v=bd96d6adee";
   var STORE = "https://influencers.coupang.com/s/daisso";
   var ING = [], RECIPES = [], TOOLS = {}, ING_MAP = {};
@@ -1614,7 +1614,7 @@
   }
   /* ── v9.3: 간편식 12종(밀프랩·밀키트·3분 간편) — 리워드 전용 ──
      ※ 쿠팡 링크 클릭 핸들러(buildInstant)는 장보기·리워드 상태와 절대 서로를 호출하지 않는다. */
-  var INSTANT_FOOD = [{"id":"mealprep_dosirak","category":"mealprep","label":"편한한끼 도시락","sub":"냉동 식단도시락 8팩","url":"https://link.coupang.com/a/jCzfb22JYi","kind":"product"},{"id":"mealprep_bokkeumbap","category":"mealprep","label":"곰곰 새우볶음밥","sub":"250g×12개 냉동","url":"https://link.coupang.com/a/jCzhAGHzcO","kind":"product"},{"id":"mealprep_protein","category":"mealprep","label":"프로틴 쉐이크","sub":"밸런스밀 귀리 50g","url":"https://link.coupang.com/a/jCzjhvvKdU","kind":"product"},{"id":"mealprep_burrito","category":"mealprep","label":"피자 브리또","sub":"콤비네이션 125g","url":"https://link.coupang.com/a/jCzlgfPi7o","kind":"product"},{"id":"mealkit_shabu","category":"mealkit","label":"소고기 샤브샤브","sub":"프레시지 2인분 밀키트","url":"https://link.coupang.com/a/jCznbMepXg","kind":"product"},{"id":"mealkit_miyeokguk","category":"mealkit","label":"비비고 미역국","sub":"500g×6개 즉석국","url":"https://link.coupang.com/a/jCzo2aX2f6","kind":"product"},{"id":"mealkit_cupbap","category":"mealkit","label":"CJ 황태국밥","sub":"컵밥 170g 5,090원","url":"https://link.coupang.com/a/jCzqFqPGUe","kind":"product"},{"id":"mealkit_curry","category":"mealkit","label":"3분 카레","sub":"약간매운맛 200g","url":"https://link.coupang.com/a/jCzsjFx6yW","kind":"product"},{"id":"quick_chicken","category":"quick","label":"하림 순살치킨","sub":"에어프라이어용 1kg","url":"https://link.coupang.com/a/jCzt7qxdCe","kind":"product"},{"id":"quick_pizza","category":"quick","label":"페퍼로니 피자","sub":"곰곰 400g 냉동","url":"https://link.coupang.com/a/jCzvNuQYM0","kind":"product"},{"id":"quick_mandu","category":"quick","label":"해태 고향만두","sub":"1.2kg 냉동","url":"https://link.coupang.com/a/jCzxCPZOxw","kind":"product"},{"id":"quick_cupramen","category":"quick","label":"왕뚜껑 컵라면","sub":"110g×12개","url":"https://link.coupang.com/a/jCzzsRUVgq","kind":"product"}];
+  var INSTANT_FOOD = [{"id":"mealprep_dosirak","category":"mealprep","label":"편한한끼 도시락","sub":"냉동 식단도시락 8팩","url":"https://link.coupang.com/a/jFkXqnyMmW","kind":"product"},{"id":"mealprep_bokkeumbap","category":"mealprep","label":"곰곰 새우볶음밥","sub":"250g×12개 냉동","url":"https://link.coupang.com/a/jFkYZJcKL6","kind":"product"},{"id":"mealprep_protein","category":"mealprep","label":"프로틴 쉐이크","sub":"밸런스밀 귀리 50g","url":"https://link.coupang.com/a/jFk0sPSjdY","kind":"product"},{"id":"mealprep_burrito","category":"mealprep","label":"피자 브리또","sub":"콤비네이션 125g","url":"https://link.coupang.com/a/jFk1IFm8sK","kind":"product"},{"id":"mealkit_shabu","category":"mealkit","label":"소고기 샤브샤브","sub":"프레시지 2인분 밀키트","url":"https://link.coupang.com/a/jFk3pgtpzo","kind":"product"},{"id":"mealkit_miyeokguk","category":"mealkit","label":"비비고 미역국","sub":"500g×6개 즉석국","url":"https://link.coupang.com/a/jFk4Oe6MG4","kind":"product"},{"id":"mealkit_cupbap","category":"mealkit","label":"CJ 황태국밥","sub":"컵밥 170g 5,090원","url":"https://link.coupang.com/a/jFk55YYlaK","kind":"product"},{"id":"mealkit_curry","category":"mealkit","label":"3분 카레","sub":"약간매운맛 200g","url":"https://link.coupang.com/a/jFk7nWa2Ls","kind":"product"},{"id":"quick_chicken","category":"quick","label":"하림 순살치킨","sub":"에어프라이어용 1kg","url":"https://link.coupang.com/a/jFk8LFNhlI","kind":"product"},{"id":"quick_pizza","category":"quick","label":"페퍼로니 피자","sub":"곰곰 400g 냉동","url":"https://link.coupang.com/a/jFk93WtHJ6","kind":"product"},{"id":"quick_mandu","category":"quick","label":"해태 고향만두","sub":"1.2kg 냉동","url":"https://link.coupang.com/a/jFlbo7k0WW","kind":"product"},{"id":"quick_cupramen","category":"quick","label":"왕뚜껑 컵라면","sub":"110g×12개","url":"https://link.coupang.com/a/jFlcL0lxU4","kind":"product"}];
   var INSTANT_ICON = {
     mealprep_dosirak:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12" rx="2.5" fill="#FFF6E5"/><path d="M3.5 11.5h17M12 7v12"/><circle cx="7.4" cy="14.6" r="1.2" fill="#F2A03D" stroke="none"/><circle cx="9.6" cy="15.6" r=".9" fill="#7FB069" stroke="none"/><path d="M9.5 4h5"/></svg>',
     mealprep_bokkeumbap:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5h16a8 8 0 0 1-16 0z" fill="#FFF6E5"/><path d="M6.4 12.5c.4-3.2 2.6-5.4 5.6-5.4s5.2 2.2 5.6 5.4" fill="#FFE9A8"/><circle cx="10" cy="10.2" r=".9" fill="#F2A03D" stroke="none"/><circle cx="13.8" cy="9.6" r=".9" fill="#7FB069" stroke="none"/><circle cx="12" cy="11.4" r=".8" fill="#E4572E" stroke="none"/><path d="M8.6 20.4h6.8"/></svg>',
