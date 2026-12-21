@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.6.1 -->
-<html lang="ko" data-recipe-version="9.6.1">
+<!-- FRIDGE QUEST · recipe.html v9.7 -->
+<html lang="ko" data-recipe-version="9.7">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.6.1">
+<meta name="recipe-version" content="9.7">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -1047,19 +1047,94 @@
   }
   .card-sub .p-badge{margin-right:0}
 
+  /* ── v9.7: 첫 화면 컴팩트 · 내 냉장고 저장 · 온 김에 단골 한 줄 ── */
+  .console{margin:4px auto 24px; padding:6px 8px 10px}
+  .bezel-top{padding:1px 10px 4px}
+  .screen{padding:10px 12px 14px}
+  .hud{position:relative; margin-bottom:8px}
+  .kicker-row{min-height:22px; margin:0; padding-right:30px}
+  .kicker-row .kicker{line-height:22px}
+  .sfx-toggle{position:absolute; top:0; right:0; width:24px; height:24px; min-height:24px; margin:0; font-size:12px; border-radius:7px}
+  h1{font-size:20px; margin:0 0 1px}
+  .sub{margin:0; font-size:11.5px}
+  .view-tabs{gap:5px; margin:0 0 7px}
+  .view-tab{min-height:34px; padding:5px 6px; font-size:12px; box-shadow:0 2px 0 var(--line)}
+  .view-tab b{font-size:9.5px; padding:0 4px}
+  .purpose-bar{gap:4px; margin:0 0 7px; padding:1px 1px 3px}
+  .purpose-chip{min-height:28px; padding:3px 8px; font-size:11px; border-width:1.5px; box-shadow:0 1.5px 0 var(--line)}
+  .sec-head{margin:1px 0 5px}
+  .slot{min-height:55px; padding:5px 2px 4px; box-shadow:0 2.5px 0 var(--line)}
+  .slot .em{height:20px; font-size:20px}
+  .slot .em svg{width:20px; height:20px}
+  .slot .nm{font-size:11px}
+  .more-ing{margin-top:6px; padding:6px 8px}
+  .pantry-note{margin-top:5px; font-size:10.5px; line-height:1.4}
+  .tabs{margin:9px 0 7px}
+  .start{margin:2px 0 9px; padding:11px 10px}
+
+  /* v9.7: 재방문 저장 바 — 지난번 재료 N개 · 비우기 / 지난번 메뉴 이어보기 */
+  .resume-bar{
+    display:flex; align-items:center; justify-content:center; gap:5px; width:100%;
+    margin:0 0 6px; padding:5px 10px; min-height:32px;
+    background:#E7F6EE; border:1.5px solid #2F7D5D; border-radius:9px; box-shadow:0 2px 0 #2F7D5D;
+    font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:-.3px; color:#1C7A58;
+    cursor:pointer; word-break:keep-all;
+  }
+  .resume-bar b{font-weight:900; text-decoration:underline; text-underline-offset:2px}
+  .resume-bar .r-dot{opacity:.6}
+  .resume-bar:active{transform:translateY(1.5px); box-shadow:none}
+  .recent-bar{display:flex; align-items:center; gap:6px; margin:0 0 6px; min-width:0}
+  .recent-h{flex:0 0 auto; font-family:var(--mono); font-size:9.5px; font-weight:800; letter-spacing:.2px; color:var(--soft)}
+  .recent-chips{display:flex; gap:4px; min-width:0; overflow-x:auto; scrollbar-width:none}
+  .recent-chips::-webkit-scrollbar{display:none}
+  .recent-chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; min-height:28px; padding:2px 8px;
+    background:var(--card); border:1.5px solid var(--line); border-radius:999px; box-shadow:0 1.5px 0 var(--line);
+    font-family:var(--sans); font-size:10.5px; font-weight:800; letter-spacing:-.3px; color:var(--ink);
+    white-space:nowrap; cursor:pointer;
+  }
+  .recent-chip small{font-family:var(--mono); font-size:9px; font-weight:800; color:var(--soft)}
+  .recent-chip:active{transform:translateY(1.5px); box-shadow:none}
+
+  /* v9.7: 온 김에 단골 한 줄 — 부족 재료·장보기 목록 바로 아래 */
+  .staple-line{
+    display:flex; align-items:center; flex-wrap:nowrap; gap:4px;
+    margin:7px 0 0; padding:5px 7px; min-height:34px;
+    background:var(--paper); border:1.5px dashed var(--line); border-radius:9px;
+    font-family:var(--sans); font-size:11px; font-weight:800; letter-spacing:-.3px; color:var(--soft);
+    white-space:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .staple-line::-webkit-scrollbar{display:none}
+  .staple-k{flex:0 0 auto}
+  .staple-a{
+    flex:0 0 auto; display:inline-flex; align-items:center; min-height:26px; padding:2px 7px;
+    background:var(--card); border:1.5px solid var(--line); border-radius:999px; box-shadow:0 1.5px 0 var(--line);
+    font-weight:900; color:var(--ink); text-decoration:none; cursor:pointer;
+  }
+  .staple-a:active{transform:translateY(1.5px); box-shadow:none}
+  .staple-dot{flex:0 0 auto; opacity:.6}
+  .staple-aff{margin:4px 0 0; font-size:9.5px; line-height:1.4; letter-spacing:-.2px; color:var(--soft); text-align:center; word-break:keep-all}
+  .shop .staple-line{margin-top:8px}
+
+  /* v9.7: 상시 반복 애니메이션 최소화 — 선택·타이머 가동 순간에만 LCD 장면이 움직임 */
+  .lcd-sfx{animation:none}
+  .cook-lcd .lcd-svg.on *{animation-play-state:paused}
+  .cook-lcd.live .lcd-svg.on *{animation-play-state:running}
+  .cook-lcd.live .lcd-sfx{animation:lcdSfxPop .45s steps(1) 1}
+
   @media (max-width:380px){
-    .purpose-chip{font-size:11px; padding:5px 8px; min-height:33px}
+    .purpose-chip{font-size:10.5px; padding:3px 7px; min-height:27px}
     .tabs{gap:3px}
-    .tab{font-size:10.5px; padding:7px 6px}
+    .tab{font-size:10.5px; padding:6px 6px}
     .tab:first-child,.tab:last-child{padding-left:7px; padding-right:7px}
-    .view-tab{font-size:11.5px; padding:7px 4px; gap:3px}
-    .view-tab b{font-size:9.5px; padding:1px 4px}
+    .view-tab{font-size:11.5px; padding:5px 4px; gap:3px}
+    .view-tab b{font-size:9.5px; padding:0 4px}
   }
   @media (max-width:350px){
     .slots{gap:4px}
     .slot .nm{font-size:10px}
     .tab{font-size:10px; padding:6px 5px}
-    .view-tab{font-size:10.5px; padding:7px 3px}
+    .view-tab{font-size:10.5px; padding:5px 3px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
@@ -1119,6 +1194,12 @@
       <button type="button" class="purpose-chip" role="tab" data-p="protein" aria-selected="false">💪 고단백</button>
     </nav>
     <div class="pane" id="fridgePane">
+    <!-- v9.7: 재방문 자동 복원 바 · 최근 본 레시피 -->
+    <button type="button" class="resume-bar" id="lastPickBar" hidden aria-label="지난번 재료 비우기"><span id="lastPickTx">지난번 재료 0개</span> <span class="r-dot" aria-hidden="true">·</span> <b>비우기</b></button>
+    <div class="recent-bar" id="recentBar" hidden>
+      <span class="recent-h">지난번 메뉴 이어보기</span>
+      <div class="recent-chips" id="recentChips"></div>
+    </div>
     <section aria-label="냉장고 재료">
       <div class="sec-head"><span>냉장고 재료 · 탭해서 장착</span><button type="button" class="mini" id="clearPick" hidden>비우기</button></div>
       <div class="slots" id="slots"></div>
@@ -1178,6 +1259,7 @@
         </span>
       </div>
       <ul class="shop-list" id="shopList"></ul>
+      <div class="staple-line" id="shopStaples" aria-label="온 김에 단골 한 줄"></div>
       <p class="shop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
@@ -1230,6 +1312,10 @@
 
     <div class="m-sec">재료 <small>빨간 칸은 없는 재료</small></div>
     <ul class="ing-list" id="mIng"></ul>
+
+    <!-- v9.7: 온 김에 단골 한 줄 — 부족 재료 바로 아래 고정 -->
+    <div class="staple-line" id="mStaples" aria-label="온 김에 단골 한 줄"></div>
+    <p class="staple-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
     <!-- v9.6: 🛵 오늘은 주방 휴업 — 배달 대체 카드 (모달 안 일반 흐름 · 플로팅 금지) -->
     <section class="deliv-wrap" id="delivWrap" aria-label="오늘은 주방 휴업 배달 대체">
@@ -1507,7 +1593,7 @@
       </div>
     </div>
     <div class="escape-bar" id="escapeBar" hidden>
-      <button type="button" class="escape-btn" id="escapeBtn" aria-label="간편식 12종 쿠팡 보기 (지금 바로 열림)">🏳️ 귀찮아, 그냥 시키기</button>
+      <button type="button" class="escape-btn" id="escapeBtn" aria-label="오늘은 주방 휴업 — 배달 대체 카드 열기">🏳️ 귀찮아, 그냥 시키기</button>
     </div>
     <div class="clear-msg" id="clearMsg" hidden></div>
 
@@ -1523,27 +1609,10 @@
     <p class="aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
     <div class="m-foot">
-      <button type="button" class="share" id="shareBtn">📋 공유하기</button>
+      <button type="button" class="share" id="shareBtn">📤 공유하기</button>
     </div>
   </div>
 </div>
-
-<div class="pop" id="popInstant" hidden role="dialog" aria-modal="true" aria-labelledby="popInsTitle">
-    <div class="pop-back" id="popInsBack"></div>
-    <div class="pop-card">
-      <button type="button" class="pop-x" id="popInsClose" aria-label="닫고 계속 요리하기">✕</button>
-      <div class="pop-kicker" id="popInsKicker">🍱 간편식 12종 <span class="kt">· 쿠팡 직링크 · 탭하면 바로 구매</span></div>
-      <h3 class="pop-title" id="popInsTitle">잠깐! 배달 대신 쟁여둘 간편식?</h3>
-      <p class="pop-sub" id="popInsSub">밀프랩·밀키트·3분 간편 — 쿠팡 직링크 12종</p>
-      <div class="pop-tabs" id="popTabs" role="tablist" aria-label="간편식 카테고리">
-        <button type="button" class="pop-tab" role="tab" data-cat="mealprep" aria-selected="true">밀프랩·도시락</button>
-        <button type="button" class="pop-tab" role="tab" data-cat="mealkit" aria-selected="false">밀키트·컵밥</button>
-        <button type="button" class="pop-tab" role="tab" data-cat="quick" aria-selected="false">3분 간편</button>
-      </div>
-      <div class="ins-grid" id="insGrid"></div>
-      <p class="pop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    </div>
-  </div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1612,8 +1681,8 @@
     if (mode === "에어프라이어" && /구워|굽/.test(s)) return "airfry";
     return best;
   }
-  /* ── v9.3: 간편식 12종(밀프랩·밀키트·3분 간편) — 리워드 전용 ──
-     ※ 쿠팡 링크 클릭 핸들러(buildInstant)는 장보기·리워드 상태와 절대 서로를 호출하지 않는다. */
+  /* ── v9.3: 간편식 12종 풀(밀프랩·밀키트·3분 간편) — v9.7부터는 ‘오늘은 주방 휴업’ 배달 카드에서 해당 메뉴 1개만 노출 ──
+     ※ 쿠팡 링크는 순수 앵커(a href)로만 동작하고 장보기·리워드 상태와 절대 서로를 호출하지 않는다. */
   var INSTANT_FOOD = [{"id":"mealprep_dosirak","category":"mealprep","label":"편한한끼 도시락","sub":"냉동 식단도시락 8팩","url":"https://link.coupang.com/a/jFkXqnyMmW","kind":"product"},{"id":"mealprep_bokkeumbap","category":"mealprep","label":"곰곰 새우볶음밥","sub":"250g×12개 냉동","url":"https://link.coupang.com/a/jFkYZJcKL6","kind":"product"},{"id":"mealprep_protein","category":"mealprep","label":"프로틴 쉐이크","sub":"밸런스밀 귀리 50g","url":"https://link.coupang.com/a/jFk0sPSjdY","kind":"product"},{"id":"mealprep_burrito","category":"mealprep","label":"피자 브리또","sub":"콤비네이션 125g","url":"https://link.coupang.com/a/jFk1IFm8sK","kind":"product"},{"id":"mealkit_shabu","category":"mealkit","label":"소고기 샤브샤브","sub":"프레시지 2인분 밀키트","url":"https://link.coupang.com/a/jFk3pgtpzo","kind":"product"},{"id":"mealkit_miyeokguk","category":"mealkit","label":"비비고 미역국","sub":"500g×6개 즉석국","url":"https://link.coupang.com/a/jFk4Oe6MG4","kind":"product"},{"id":"mealkit_cupbap","category":"mealkit","label":"CJ 황태국밥","sub":"컵밥 170g 5,090원","url":"https://link.coupang.com/a/jFk55YYlaK","kind":"product"},{"id":"mealkit_curry","category":"mealkit","label":"3분 카레","sub":"약간매운맛 200g","url":"https://link.coupang.com/a/jFk7nWa2Ls","kind":"product"},{"id":"quick_chicken","category":"quick","label":"하림 순살치킨","sub":"에어프라이어용 1kg","url":"https://link.coupang.com/a/jFk8LFNhlI","kind":"product"},{"id":"quick_pizza","category":"quick","label":"페퍼로니 피자","sub":"곰곰 400g 냉동","url":"https://link.coupang.com/a/jFk93WtHJ6","kind":"product"},{"id":"quick_mandu","category":"quick","label":"해태 고향만두","sub":"1.2kg 냉동","url":"https://link.coupang.com/a/jFlbo7k0WW","kind":"product"},{"id":"quick_cupramen","category":"quick","label":"왕뚜껑 컵라면","sub":"110g×12개","url":"https://link.coupang.com/a/jFlcL0lxU4","kind":"product"}];
   var INSTANT_ICON = {
     mealprep_dosirak:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12" rx="2.5" fill="#FFF6E5"/><path d="M3.5 11.5h17M12 7v12"/><circle cx="7.4" cy="14.6" r="1.2" fill="#F2A03D" stroke="none"/><circle cx="9.6" cy="15.6" r=".9" fill="#7FB069" stroke="none"/><path d="M9.5 4h5"/></svg>',
@@ -1630,7 +1699,6 @@
     quick_cupramen:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#2A2830" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 10h10.4l-1.2 9.4a1.4 1.4 0 0 1-1.4 1.2H9.4A1.4 1.4 0 0 1 8 19.4z" fill="#FFF6E5"/><path d="M6.8 10c0-1.2 2.3-2 5.2-2s5.2.8 5.2 2"/><path d="M7.8 13.4c1.2.8 2.4.8 3.6 0s2.4-.8 3.6 0 2.1.6 2.8.2" stroke="#F2A03D"/><path d="M9.2 7.2c-.6-.7-.6-1.5 0-2.2M13.4 7.2c-.6-.7-.6-1.5 0-2.2"/><path d="M13 10.6l2.6 6.2" stroke="#E4572E"/></svg>'
   };
   var selectedStep = 0, clearMode = false, stepEls = [], lastFocused = null;
-  var popCat = "mealprep";
   var unlockMap = null;
 
   /* ── v9.3 저장소(localStorage try/catch) · KST 날짜/주차
@@ -1641,7 +1709,8 @@
      - cleared: CLEAR 도장 찍힌 레시피 id · clearLog: ‘날짜|레시피’ 하루 중복 방지 */
   var STORE_KEY = "fridgequest_v93";
   var DEFENSE_PER_CLEAR = 20000;
-  var v93 = { baseOff: {}, shopping: [], weekKey: "", weekCount: 0, totalWon: 0, cleared: {}, clearLog: {} };
+  var v93 = { baseOff: {}, shopping: [], weekKey: "", weekCount: 0, totalWon: 0, cleared: {}, clearLog: {}, lastPicked: [], lastPurpose: "all", recent: [] };
+  var restoredFromLast = 0;   // v9.7: 재방문 시 복원된 ‘지난번 재료’ 수
   function kstDate(){
     try{
       return new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
@@ -1682,6 +1751,23 @@
       }
       if (o.clearLog && typeof o.clearLog === "object"){
         Object.keys(o.clearLog).forEach(function(k){ if (o.clearLog[k]) v93.clearLog[k] = true; });
+      }
+      /* v9.7: 내 냉장고 저장 — 마지막 재료·목적 칩·최근 본 레시피 3개 (사라진 재료 ID는 걸러냄) */
+      v93.lastPicked = [];
+      v93.lastPurpose = "all";
+      v93.recent = [];
+      if (Array.isArray(o.lastPicked)){
+        var lpSeen = {};
+        o.lastPicked.forEach(function(x){
+          if (typeof x === "string" && ING_MAP[x] && !lpSeen[x]){ lpSeen[x] = true; v93.lastPicked.push(x); }
+        });
+      }
+      if (typeof o.lastPurpose === "string" && (o.lastPurpose === "all" || PURPOSE_KO[o.lastPurpose])) v93.lastPurpose = o.lastPurpose;
+      if (Array.isArray(o.recent)){
+        var rcSeen = {};
+        o.recent.forEach(function(x){
+          if (typeof x === "string" && !rcSeen[x] && v93.recent.length < 3){ rcSeen[x] = true; v93.recent.push(x); }
+        });
       }
     }catch(e){}
   }
@@ -1817,7 +1903,6 @@
      v9.4: 📖 레시피만 보기에서 눌러도 🧊 냉장고 파먹기 탭으로 돌아간 뒤 #shopBox로 스크롤 */
   function goShop(){
     if (!$("modal").hidden) closeModal();
-    if (!$("popInstant").hidden) closePops();
     if (state.view !== "fridge") setView("fridge");
     var box = $("shopBox");
     if (!box || box.hidden) return;
@@ -1846,78 +1931,24 @@
     toast(added > 0 ? "홈 화면 위 🛒 장보기 목록에 담았어요" : "이미 장보기 목록에 담겨 있어요", "목록 보기 →", goShop);
   }
 
-  /* v9.3: 조리 시작은 항상 무료 · '귀찮아, 그냥 시키기'는 코인/벌점 없이 팝업만 바로 엽니다 */
+  /* v9.7: '귀찮아, 그냥 시키기' → 오늘은 주방 휴업 배달 카드 1장만 열기 (간편식 12종 팝업 제거) */
   function updateEscape(){
     var show = !!current && !$("modal").hidden;
     $("escapeBar").hidden = !show;
   }
-  function buildInstant(cat){
-    var grid = $("insGrid");
-    grid.textContent = "";
-    INSTANT_FOOD.forEach(function(it){
-      if (it.category !== cat) return;
-      var a = el("a", "ins-btn");
-      a.href = it.url;
-      a.target = "_blank";
-      a.rel = "sponsored nofollow noopener";
-      a.dataset.id = it.id;
-      a.dataset.cat = it.category;
-      var ic = el("span", "ic");
-      ic.innerHTML = INSTANT_ICON[it.id] || "";
-      a.appendChild(ic);
-      var tx = el("span", "tx");
-      tx.appendChild(el("b", null, it.label));
-      tx.appendChild(el("small", null, it.sub));
-      a.appendChild(tx);
-      grid.appendChild(a);
-    });
-  }
-  function setPopTab(cat){
-    popCat = cat;
-    var tabs = $("popTabs").querySelectorAll(".pop-tab");
-    for (var i = 0; i < tabs.length; i++){
-      tabs[i].setAttribute("aria-selected", tabs[i].dataset.cat === cat ? "true" : "false");
-    }
-    buildInstant(cat);
-    var card = $("popInstant").querySelector(".pop-card");
-    if (card) card.scrollTop = 0;
-  }
 
-  /* ── v9.3 팝업 history: 뒤로가기(popstate) 시 팝업만 닫힘 ── */
-  var popHistoryPushed = null;
-  function ensurePopHistory(kind){
-    try{
-      if (popHistoryPushed) return;
-      if (window.history && history.pushState){
-        history.pushState({ fqPop: kind }, "");
-        popHistoryPushed = kind;
-      }
-    }catch(e){}
+  /* v9.7: 상시 반복 애니메이션 최소화 — 단계 선택·타이머 가동 순간에만 LCD 장면이 잠깐 움직이고 멈춤 */
+  var scenePulseId = null;
+  function pulseScene(ms){
+    var lcd = $("cookLcd");
+    if (!lcd || timer.running) return;
+    lcd.classList.add("live");
+    clearTimeout(scenePulseId);
+    scenePulseId = setTimeout(function(){
+      if (timer.running) return;
+      var l = $("cookLcd"); if (l) l.classList.remove("live");
+    }, ms || 1400);
   }
-  function closePopsSilent(){
-    $("popInstant").hidden = true;
-  }
-  function closePops(){
-    closePopsSilent();
-    if (popHistoryPushed){
-      popHistoryPushed = null;
-      try{ history.back(); }catch(e){}
-    }
-  }
-  window.addEventListener("popstate", function(){
-    popHistoryPushed = null;
-    closePopsSilent();
-  });
-
-  function openInstant(){
-    $("popInstant").hidden = false;
-    setPopTab(popCat || "mealprep");
-    ensurePopHistory("instant");
-    var card = $("popInstant").querySelector(".pop-card");
-    if (card) card.scrollTop = 0;
-    try{ $("popInsClose").focus({ preventScroll: true }); }catch(e){}
-  }
-
   function showSceneKey(key, stepLabel){
     var sc = SCENES[key] || SCENES.mix;
     var svgs = document.querySelectorAll(".lcd-svg");
@@ -1929,6 +1960,7 @@
     $("lcdName").textContent = sc.name;
     $("lcdSfx").textContent = sc.sfx;
     $("lcdCopy").textContent = sc.copy;
+    pulseScene(1400);
   }
   function syncStepNav(){
     var last = current ? current.steps.length - 1 : 0;
@@ -2188,6 +2220,8 @@
         else state.picked.add(i.id);
         state.expanded = false;
         if (state.picked.size === 0) state.started = false;
+        restoredFromLast = 0;   // 직접 바꾸면 ‘지난번 재료’ 바는 닫힘
+        saveLastPicks();
         update();
       });
       if (i.core) coreBox.appendChild(b); else extraBox.appendChild(b);
@@ -2228,6 +2262,79 @@
       b.setAttribute("aria-pressed", state.picked.has(i.id) ? "true" : "false");
     });
     $("clearPick").hidden = state.picked.size === 0;
+  }
+
+  /* ── v9.7: 내 냉장고 저장(localStorage) — 재방문 자동 복원 · 지난번 재료 N개 · 비우기 · 최근 본 레시피 3개 ── */
+  function saveLastPicks(){
+    v93.lastPicked = Array.from(state.picked);
+    v93.lastPurpose = state.purpose;
+    saveV93();
+  }
+  function renderLastPickBar(){
+    var bar = $("lastPickBar");
+    if (!bar) return;
+    var show = restoredFromLast > 0 && state.picked.size > 0;
+    bar.hidden = !show;
+    if (show){
+      $("lastPickTx").textContent = "지난번 재료 " + restoredFromLast + "개";
+      bar.setAttribute("aria-label", "지난번 재료 " + restoredFromLast + "개 비우기");
+    }
+  }
+  function renderRecentBar(){
+    var bar = $("recentBar"), box = $("recentChips");
+    if (!bar || !box) return;
+    box.textContent = "";
+    var list = [];
+    (v93.recent || []).forEach(function(id){
+      if (list.length >= 3) return;
+      for (var i = 0; i < RECIPES.length; i++){
+        if (RECIPES[i].id === id){ list.push(RECIPES[i]); break; }
+      }
+    });
+    if (!list.length){ bar.hidden = true; return; }
+    list.forEach(function(r){
+      var c = el("button", "recent-chip");
+      c.type = "button";
+      c.dataset.id = r.id;
+      c.appendChild(document.createTextNode(r.title));
+      c.appendChild(el("small", null, r.timeMin + "분"));
+      c.setAttribute("aria-label", "지난번 메뉴 " + r.title + " 다시 열기");
+      c.addEventListener("click", function(){ openModal(r.id); });
+      box.appendChild(c);
+    });
+    bar.hidden = false;
+  }
+  function addRecent(id){
+    v93.recent = [id].concat((v93.recent || []).filter(function(x){ return x !== id; })).slice(0, 3);
+    saveV93();
+    renderRecentBar();
+  }
+
+  /* ── v9.7: 온 김에 단골 한 줄 — 우유·계란은 기존 myrecipe 링크 재사용, 과일·김은 partners.coupang.com에서 myrecipe로 신규 발급 ── */
+  var STAPLES = [
+    { label: "우유", ing: "milk" },
+    { label: "계란", ing: "egg" },
+    { label: "과일", url: "https://link.coupang.com/a/jFmzB6x4MK" },
+    { label: "김", url: "https://link.coupang.com/a/jFmAXnmXIW" }
+  ];
+  function renderStaples(){
+    ["mStaples", "shopStaples"].forEach(function(boxId){
+      var box = $(boxId);
+      if (!box) return;
+      box.textContent = "";
+      box.appendChild(el("span", "staple-k", "자주 사는 거:"));
+      STAPLES.forEach(function(it, idx){
+        var url = it.url || (it.ing && ING_MAP[it.ing] && ING_MAP[it.ing].u) || STORE;
+        if (idx) box.appendChild(el("span", "staple-dot", "·"));
+        var a = el("a", "staple-a", it.label);
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "sponsored nofollow noopener";
+        a.dataset.staple = it.label;
+        a.setAttribute("aria-label", it.label + " 쿠팡에서 보기");
+        box.appendChild(a);
+      });
+    });
   }
 
   /* ── v9.4: 📖 레시피만 보기 — 냉장고 재료 없이 전체 레시피 검색·탐색 ── */
@@ -2293,7 +2400,7 @@
     browseQ = "";
     $("browseQ").value = "";
     state.browseAll = false;
-    if (state.purpose !== "all"){ state.purpose = "all"; syncPurposeBar(); }
+    if (state.purpose !== "all"){ state.purpose = "all"; syncPurposeBar(); saveLastPicks(); }
     setFilter("all");
     renderBrowse();
   }
@@ -2430,6 +2537,8 @@
     state.started = false;
     state.expanded = false;
     state.browseAll = false;
+    restoredFromLast = 0;
+    saveLastPicks();
     syncFilterTabs();
     syncPurposeBar();
     update();
@@ -2630,7 +2739,7 @@
     $("spotOpen").textContent = m.missing.length === 1 ? "조리법 먼저 보기" : "▶ 조리 시작";
     $("spotOpen").dataset.id = r.id;
     $("spotOpen").dataset.cookStart = m.missing.length === 1 ? "false" : "true";
-    $("spotCopy").textContent = "📋 오늘 냉장고 클리어! 내 조합은 " + r.title;
+    $("spotCopy").textContent = "📤 공유하기";
     $("spotCopy").dataset.id = r.id;
   }
 
@@ -2685,6 +2794,7 @@
     state.purpose = p;
     state.expanded = false;
     state.browseAll = false;
+    saveLastPicks();   // v9.7: 목적 칩 선택 시마다 자동 저장
     syncPurposeBar();
     renderSpot();
     renderList();
@@ -2695,6 +2805,7 @@
   function update(){
     unlockMap = null;   // v9.5.3: 선택·기본양념 변경 시 ‘하나면 +N개’ 잠금 카운트 캐시 무효화
     syncSlots();
+    renderLastPickBar();
     updateStats();
     renderSpot();
     renderList();
@@ -2714,7 +2825,7 @@
       tok = tok.trim().toLowerCase();
       if (!tok) return;
       INSTANT_FOOD.forEach(function(it){
-        if (out.length >= 2 || seen[it.id]) return;
+        if (out.length >= 1 || seen[it.id]) return;
         var hay = (it.label + " " + it.sub + " " + it.id + " " + it.category).toLowerCase();
         if (hay.indexOf(tok) !== -1){ seen[it.id] = true; out.push(it); }
       });
@@ -2756,11 +2867,14 @@
     });
     resetDelivery();
   }
-  function toggleDelivery(){
+  function openDeliveryCard(){
     if (!current) return;
-    var card = $("delivCard"), btn = $("delivBtn");
-    if (!card) return;
-    if (!card.hidden && card.classList.contains("on")){ resetDelivery(); return; }
+    var card = $("delivCard"), btn = $("delivBtn"), wrap = $("delivWrap");
+    if (!card || !btn || !wrap || wrap.hidden) return;
+    if (!card.hidden && card.classList.contains("on")){
+      card.scrollIntoView({ behavior:"smooth", block:"center" });
+      return;
+    }
     beep(880, 0.05);
     card.hidden = false;
     card.classList.remove("on", "run");
@@ -2770,8 +2884,14 @@
     setTimeout(function(){
       if (card.hidden) return;
       var rect = card.getBoundingClientRect();
-      if (rect.bottom > window.innerHeight - 16) card.scrollIntoView({ behavior:"smooth", block:"center" });
+      if (rect.bottom > window.innerHeight - 16 || rect.top < 0) card.scrollIntoView({ behavior:"smooth", block:"center" });
     }, 60);
+  }
+  function toggleDelivery(){
+    var card = $("delivCard");
+    if (!card) return;
+    if (!card.hidden && card.classList.contains("on")){ resetDelivery(); return; }
+    openDeliveryCard();
   }
 
   /* ── modal ── */
@@ -2816,6 +2936,7 @@
     if (left <= 0){
       clearInterval(timer.id); timer.id = null;
       timer.running = false; timer.done = true;
+      var lcdDone = $("cookLcd"); if (lcdDone) lcdDone.classList.remove("live");
       $("timerBox").classList.add("done");
       $("timerBtn").textContent = "↺ AGAIN";
       setLcdText();
@@ -2834,6 +2955,7 @@
       timer.left = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
       clearInterval(timer.id); timer.id = null; timer.running = false;
       $("timerBtn").textContent = "▶ RESUME";
+      var lcdP = $("cookLcd"); if (lcdP) lcdP.classList.remove("live");   // v9.7: 멈추면 LCD 애니메이션도 정지
       setLcdText();
       return;
     }
@@ -2846,6 +2968,8 @@
     }
     timer.endAt = Date.now() + timer.left * 1000;
     timer.running = true;
+    clearTimeout(scenePulseId);
+    var lcdR = $("cookLcd"); if (lcdR) lcdR.classList.add("live");   // v9.7: 타이머 가동 중에만 LCD 반복 애니메이션
     $("timerBtn").textContent = "❚❚ PAUSE";
     timer.id = setInterval(tick, 200);
   }
@@ -3093,6 +3217,7 @@
     for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) r = RECIPES[i];
     if (!r) return;
     current = r;
+    addRecent(r.id);   // v9.7: 최근 본 레시피 3개 저장·칩 갱신
     var m = matchInfo(r);
 
     $("mTag").textContent = r.tag;
@@ -3144,9 +3269,8 @@
     $("timerLabel").title = "이 레시피의 총 조리시간(" + r.timeMin + "분)을 재는 타이머예요";
     resetTimerState();
     selectedStep = 0; clearMode = false;
-    closePops();
     var cst = $("clearStamp"); if (cst) cst.hidden = true;
-    $("cookLcd").classList.remove("no-fx");
+    $("cookLcd").classList.remove("no-fx", "live");
     selectStep(0);
 
     $("mTip").textContent = "";
@@ -3173,7 +3297,7 @@
     $("modal").hidden = true;
     document.body.style.overflow = "";
     stopTimer(false);
-    closePops();
+    var lcdEl = $("cookLcd"); if (lcdEl) lcdEl.classList.remove("live");
     resetDelivery();
     updateEscape();
     current = null;
@@ -3182,12 +3306,38 @@
     if (lf && lf.focus && document.contains(lf)){ try{ lf.focus({ preventScroll: true }); }catch(e){} }
   }
 
-  /* ── share ── */
+  /* ── v9.7 share: 1탭 공유 — Web Share API 우선, 미지원 시 텍스트 복사 + “복사됐어요!” 토스트 · URL은 #레시피ID 해시 ── */
   function shareUrl(id){
-    return location.origin + location.pathname + "?r=" + encodeURIComponent(id);
+    return location.origin + location.pathname + "#" + encodeURIComponent(id);
+  }
+  function shareMainNames(r){
+    return coreNeed(r).slice(0, 3).map(function(id){ return ING_MAP[id] ? ING_MAP[id].nm : id; }).join("·");
   }
   function shareText(r){
-    return "오늘 냉장고 클리어! 내 조합은 " + r.title + " (" + r.tag + ") · 배달비 방어 성공";
+    return "냉장고에 " + shareMainNames(r) + "뿐인데 10초 만에 찾음! 오늘은 " + r.title + "(" + r.timeMin + "분) — 너라면 요리 vs 배달?";
+  }
+  function copyShare(text, url){
+    copyText(text + "\n" + url).then(function(ok){
+      toast(ok ? "복사됐어요!" : "복사 실패 · 주소창 링크를 복사해 주세요");
+    });
+  }
+  function shareRecipe(r){
+    if (!r) return;
+    var text = shareText(r);
+    var url = shareUrl(r.id);
+    if (navigator.share){
+      try{
+        var p = navigator.share({ title: "🍳 냉장고 퀘스트 · 오늘의 한 끼", text: text, url: url });
+        if (p && p.catch){
+          p.catch(function(err){
+            if (err && err.name === "AbortError") return;
+            copyShare(text, url);
+          });
+        }
+        return;
+      }catch(e){ /* 미지원·차단 → 복사 폴백 */ }
+    }
+    copyShare(text, url);
   }
   function copyText(str){
     if (navigator.clipboard && window.isSecureContext){
@@ -3299,16 +3449,27 @@
     var r = null;
     for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) r = RECIPES[i];
     if (!r) return;
-    copyText(shareText(r) + "\n" + shareUrl(r.id)).then(function(ok){
-      toast(ok ? "클리어 문구 복사됨!" : "복사 실패 · 주소창 링크를 복사해 주세요");
-    });
+    shareRecipe(r);
   });
 
   $("clearPick").addEventListener("click", function(){
     state.picked.clear();
     state.expanded = false;
     state.started = false;
+    restoredFromLast = 0;
+    saveLastPicks();
     update();
+  });
+
+  /* v9.7: ‘지난번 재료 N개 · 비우기’ 바 — 탭하면 복원된 재료를 비우고 저장도 비움 */
+  $("lastPickBar").addEventListener("click", function(){
+    state.picked.clear();
+    state.expanded = false;
+    state.started = false;
+    restoredFromLast = 0;
+    saveLastPicks();
+    update();
+    toast("지난번 재료를 비웠어요");
   });
 
   $("moreBtn").addEventListener("click", function(){
@@ -3334,7 +3495,6 @@
   $("backdrop").addEventListener("click", closeModal);
   document.addEventListener("keydown", function(e){
     if (e.key !== "Escape") return;
-    if (!$("popInstant").hidden){ closePops(); return; }
     if ($("modal").hidden) return;
     closeModal();
   });
@@ -3357,11 +3517,11 @@
     if (!current) return;
     if (clearMode) selectStep(selectedStep); else showClearScene();
   });
-  /* v9.3: '귀찮아, 그냥 시키기' = 간편식 12종 팝업을 코인/벌점 없이 바로 열기 */
+  /* v9.7: '귀찮아, 그냥 시키기' = 오늘은 주방 휴업 배달 카드 1장 + 간편식 1개만 노출 */
   $("escapeBtn").addEventListener("click", function(){
     if (!current) return;
     beep(660, 0.04);
-    openInstant();
+    openDeliveryCard();
   });
   /* v9.6: 배달 대체 카드 열기 · '그냥 요리할래' 복귀 */
   $("delivBtn").addEventListener("click", toggleDelivery);
@@ -3372,13 +3532,6 @@
       try{ b.focus({ preventScroll: true }); }catch(e){}
       b.scrollIntoView({ behavior:"smooth", block:"center" });
     }
-  });
-  $("popInsClose").addEventListener("click", closePops);
-  $("popInsBack").addEventListener("click", closePops);
-  $("popTabs").addEventListener("click", function(e){
-    var b = e.target.closest ? e.target.closest(".pop-tab") : null;
-    if (!b) return;
-    setPopTab(b.dataset.cat);
   });
   /* v9.3: 장보기 목록 — 체크·삭제·전체 비우기 (쿠팡 링크는 순수 앵커라 상태와 무관) */
   $("shopList").addEventListener("click", function(e){
@@ -3422,23 +3575,18 @@
 
   $("shareBtn").addEventListener("click", function(){
     if (!current) return;
-    var r = current;
-    var text = shareText(r);
-    var url = shareUrl(r.id);
-    if (navigator.share){
-      try{
-        navigator.share({ title: "🍳 FRIDGE QUEST", text: text, url: url }).catch(function(err){
-          if (err && err.name === "AbortError") return;
-          copyText(text + "\n" + url).then(function(ok){
-            toast(ok ? "공유 문구 복사됨!" : "복사 실패 · 주소창 링크를 복사해 주세요");
-          });
-        });
-        return;
-      }catch(e){ /* fall through */ }
-    }
-    copyText(text + "\n" + url).then(function(ok){
-      toast(ok ? "공유 문구 복사됨!" : "복사 실패 · 주소창 링크를 복사해 주세요");
-    });
+    shareRecipe(current);
+  });
+
+  /* v9.7: #레시피ID 해시로 들어오면 바로 그 레시피 결과(모달) 열기 */
+  window.addEventListener("hashchange", function(){
+    try{
+      var hid = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (!hid) return;
+      for (var i = 0; i < RECIPES.length; i++){
+        if (RECIPES[i].id === hid){ openModal(hid); break; }
+      }
+    }catch(e){}
   });
 
   /* ── boot: ./data/recipes.json?v=hash fetch ── */
@@ -3477,17 +3625,28 @@
     syncWeek();
     syncSfxBtn();
     $("viewCount").textContent = String(RECIPES.length);
+    // v9.7: 내 냉장고 저장 복원 — 사라진 재료 ID는 걸러내고 마지막 재료·목적 칩을 되살림
+    restoredFromLast = 0;
+    (v93.lastPicked || []).forEach(function(id){
+      if (ING_MAP[id] && tierOf(id) === "main"){ state.picked.add(id); restoredFromLast++; }
+    });
+    if (v93.lastPurpose && (v93.lastPurpose === "all" || PURPOSE_KO[v93.lastPurpose])) state.purpose = v93.lastPurpose;
     syncPurposeBar();
     buildSlots();
     syncIngToggle();
     renderShop();
+    renderStaples();
+    renderRecentBar();
     update();
-    // ?r=레시피id 딥링크
+    // v9.7: #레시피ID 해시 딥링크 (?r=레시피id도 유지)
     try{
       var q = new URLSearchParams(location.search).get("r");
-      if (q){
+      var hid = "";
+      try{ hid = decodeURIComponent((location.hash || "").replace(/^#/, "")); }catch(e2){ hid = (location.hash || "").replace(/^#/, ""); }
+      var want = hid || q;
+      if (want){
         for (var i = 0; i < RECIPES.length; i++){
-          if (RECIPES[i].id === q){ openModal(q); break; }
+          if (RECIPES[i].id === want){ openModal(want); break; }
         }
       }
     }catch(e){}
