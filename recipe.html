@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- FRIDGE QUEST · recipe.html v9.8 -->
-<html lang="ko" data-recipe-version="9.8">
+<!-- FRIDGE QUEST · recipe.html v9.8.1 -->
+<html lang="ko" data-recipe-version="9.8.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A2932">
-<meta name="recipe-version" content="9.8">
+<meta name="recipe-version" content="9.8.1">
 <title>냉장고 퀘스트 · 오늘의 한 끼 | FRIDGE QUEST</title>
 <meta name="description" content="냉장고 퀘스트 · 오늘의 한 끼 — 있는 재료로 찾고, 없는 건 바로 장보기. 타이머 맞추고 부족한 재료는 쿠팡에서 획득까지 한 번에.">
 <meta name="robots" content="index,follow">
@@ -216,7 +216,7 @@
   /* ── filter tabs ── */
   .tabs{display:flex; gap:4px; flex-wrap:nowrap; margin:11px 0 8px}
   .tab{
-    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center;
     min-height:36px;
     background:var(--card); border:2px solid var(--line); border-radius:9px;
     padding:7px 8px; font-size:11px; font-weight:800; letter-spacing:-.5px; white-space:nowrap;
@@ -1103,7 +1103,7 @@
   @media (max-width:350px){
     .slots{gap:4px}
     .slot .nm{font-size:10px}
-    .tab{font-size:10px; padding:6px 5px}
+    .tab{font-size:10px; padding:6px 3px; letter-spacing:-.8px}
     .view-tab{font-size:10.5px; padding:5px 3px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -1182,12 +1182,12 @@
       <p class="pantry-note">🧂 소금·간장·고춧가루 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요. 기본양념 칩을 누르면 ‘없어요’로 바꿀 수 있어요.</p>
     </section>
 
-    <nav class="tabs" id="tabs" role="tablist" aria-label="조리 도구 필터">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="조리법 필터">
       <button type="button" class="tab" role="tab" data-m="all" aria-selected="true">전체</button>
-      <button type="button" class="tab" role="tab" data-m="5분컷" aria-selected="false">5분 컷</button>
+      <button type="button" class="tab" role="tab" data-m="불 안 씀" aria-selected="false">불 안 씀</button>
       <button type="button" class="tab" role="tab" data-m="전자레인지" aria-selected="false">전자레인지</button>
       <button type="button" class="tab" role="tab" data-m="에어프라이어" aria-selected="false">에어프라이어</button>
-      <button type="button" class="tab" role="tab" data-m="원팬" aria-selected="false">원팬·냄비</button>
+      <button type="button" class="tab" role="tab" data-m="냄비·팬" aria-selected="false">냄비·팬</button>
     </nav>
 
     <button type="button" class="hint" id="filterHint" hidden></button>
@@ -1239,12 +1239,12 @@
 
     <div class="pane" id="browsePane" hidden>
       <input type="search" class="ing-filter browse-q" id="browseQ" placeholder="메뉴나 재료 검색 (예: 김치찌개, 파스타, 계란)" aria-label="메뉴나 재료 검색" autocomplete="off" enterkeyhint="search">
-      <nav class="tabs" id="browseTabs" role="tablist" aria-label="조리 도구 필터">
+      <nav class="tabs" id="browseTabs" role="tablist" aria-label="조리법 필터">
         <button type="button" class="tab" role="tab" data-m="all" aria-selected="true">전체</button>
-        <button type="button" class="tab" role="tab" data-m="5분컷" aria-selected="false">5분 컷</button>
+        <button type="button" class="tab" role="tab" data-m="불 안 씀" aria-selected="false">불 안 씀</button>
         <button type="button" class="tab" role="tab" data-m="전자레인지" aria-selected="false">전자레인지</button>
         <button type="button" class="tab" role="tab" data-m="에어프라이어" aria-selected="false">에어프라이어</button>
-        <button type="button" class="tab" role="tab" data-m="원팬" aria-selected="false">원팬·냄비</button>
+        <button type="button" class="tab" role="tab" data-m="냄비·팬" aria-selected="false">냄비·팬</button>
       </nav>
       <div class="bar">
         <span class="count" id="browseCount" role="status" aria-live="polite">레시피 435개</span>
@@ -1650,7 +1650,7 @@
      - cleared: CLEAR 도장 찍힌 레시피 id · clearLog: ‘날짜|레시피’ 하루 중복 방지 */
   var STORE_KEY = "fridgequest_v93";
   var DEFENSE_PER_CLEAR = 20000;
-  var v93 = { baseOff: {}, shopping: [], weekKey: "", weekCount: 0, totalWon: 0, cleared: {}, clearLog: {}, lastPicked: [], lastPurpose: "all", recent: [] };
+  var v93 = { baseOff: {}, shopping: [], weekKey: "", weekCount: 0, totalWon: 0, cleared: {}, clearLog: {}, lastPicked: [], lastPurpose: "all", lastFilter: "all", recent: [] };
   var restoredFromLast = 0;   // v9.7: 재방문 시 복원된 ‘지난번 재료’ 수
   function kstDate(){
     try{
@@ -1696,6 +1696,7 @@
       /* v9.7: 내 냉장고 저장 — 마지막 재료·목적 칩·최근 본 레시피 3개 (사라진 재료 ID는 걸러냄) */
       v93.lastPicked = [];
       v93.lastPurpose = "all";
+      v93.lastFilter = "all";
       v93.recent = [];
       if (Array.isArray(o.lastPicked)){
         var lpSeen = {};
@@ -1704,6 +1705,8 @@
         });
       }
       if (typeof o.lastPurpose === "string" && (o.lastPurpose === "all" || PURPOSE_KO[o.lastPurpose])) v93.lastPurpose = o.lastPurpose;
+      /* v9.8.1: 저장된 조리법 필터 — 예전 값(5분컷·원팬·냄비·무조리·노오븐 등)은 새 축으로 정규화, 모르는 값은 전체 */
+      if (typeof o.lastFilter === "string") v93.lastFilter = normalizeCookFilter(o.lastFilter);
       if (Array.isArray(o.recent)){
         var rcSeen = {};
         o.recent.forEach(function(x){
@@ -2040,9 +2043,35 @@
     }
     return s;
   }
+  /* ── v9.8.1: 조리법 한 축 필터 (불 안 씀 / 전자레인지 / 에어프라이어 / 냄비·팬) ──
+     recipes.json의 mode(원팬·5분컷·전자레인지·에어프라이어·무조리)는 그대로 두고,
+     mode + tools로 조리법 축을 계산해 513종을 정확히 4개 중 1개에 매핑한다.
+       불 안 씀    = 가열 도구 없음 (무조리 5 + 도구 없는 5분컷 36 = 41)
+       전자레인지  = mode 전자레인지 62 + 전자레인지만 쓰는 5분컷 3 = 65
+       에어프라이어 = mode 에어프라이어 56
+       냄비·팬    = 팬·냄비를 쓰는 레시피 (원팬 313 + 도구 있는 5분컷 38 = 351) */
+  var COOK_FILTERS = ["all", "불 안 씀", "전자레인지", "에어프라이어", "냄비·팬"];
+  var LEGACY_COOK_FILTER = { "5분컷": "all", "5분 컷": "all", "원팬": "냄비·팬", "원팬·냄비": "냄비·팬", "냄비": "냄비·팬", "무조리": "불 안 씀", "노오븐": "불 안 씀", "비가열": "불 안 씀" };
+  function cookFilter(r){
+    if (r.mode === "전자레인지") return "전자레인지";
+    if (r.mode === "에어프라이어") return "에어프라이어";
+    if (r.mode === "무조리") return "불 안 씀";
+    var t = r.tools || [];
+    if (t.indexOf("pan") !== -1 || t.indexOf("pot") !== -1) return "냄비·팬";
+    if (!t.length) return "불 안 씀";
+    if (t.indexOf("microwave") !== -1) return "전자레인지";
+    if (t.indexOf("airfryer") !== -1 || t.indexOf("toaster") !== -1) return "에어프라이어";
+    return "냄비·팬";
+  }
+  function normalizeCookFilter(m){
+    if (typeof m !== "string") return "all";
+    if (COOK_FILTERS.indexOf(m) !== -1) return m;
+    if (LEGACY_COOK_FILTER[m]) return LEGACY_COOK_FILTER[m];
+    return "all";
+  }
   function visibleBase(){
     return RECIPES.filter(function(r){
-      return state.filter === "all" || r.mode === state.filter;
+      return state.filter === "all" || cookFilter(r) === state.filter;
     });
   }
   /* ‘1개만 더 있으면’ 칩의 unlock 카운트: 그 재료 하나를 더하면 바로 완성되는 전체 레시피 수 */
@@ -2211,6 +2240,7 @@
   function saveLastPicks(){
     v93.lastPicked = Array.from(state.picked);
     v93.lastPurpose = state.purpose;
+    v93.lastFilter = normalizeCookFilter(state.filter);
     saveV93();
   }
   function renderLastPickBar(){
@@ -2295,7 +2325,7 @@
     var toks = browseTokens();
     var arr = [];
     RECIPES.forEach(function(r, idx){
-      if (state.filter !== "all" && r.mode !== state.filter) return;
+      if (state.filter !== "all" && cookFilter(r) !== state.filter) return;
       if (!hasPurpose(r, state.purpose)) return;   // v9.5: 목적 칩 = 레시피만 보기에서 정확히 필터
       if (toks.length){
         var h = browseHay(r);
@@ -2359,7 +2389,7 @@
     if (!arr.length){
       var empty = el("div", "empty");
       empty.appendChild(el("p", "empty-title", "조건에 맞는 레시피가 없어요."));
-      empty.appendChild(el("p", "empty-sub", "다른 검색어나 조리 도구로 다시 찾아보세요."));
+      empty.appendChild(el("p", "empty-sub", "다른 검색어나 조리법으로 다시 찾아보세요."));
       var rb = el("button", "reset-all", "검색·필터 초기화");
       rb.type = "button";
       rb.addEventListener("click", resetBrowse);
@@ -2530,7 +2560,7 @@
         gPick.appendChild(el("div", "group-head picked", "선택한 재료가 들어간 레시피 (" + fb.list.length + "개)"));
         gPick.appendChild(el("p", "group-sub", "고른 재료가 하나라도 들어간 레시피를 부족한 재료가 적은 순으로 모았어요."));
         if (fb.loose){
-          gPick.appendChild(el("p", "group-note", "‘" + state.filter + "’ 필터에는 없어서 전체 조리 도구에서 모았어요."));
+          gPick.appendChild(el("p", "group-note", "‘" + state.filter + "’ 필터에는 없어서 전체 조리법에서 모았어요."));
         }
         var glPick = el("div", "group-list");
         glPick.id = "listPicked";
@@ -2559,7 +2589,7 @@
         glNow.id = "listNow";
         if (!shownNow.length){
           var emptyMsg = g.one.length ? "아직 없어요. 아래 ‘1개만 더 있으면’에서 골라보세요."
-            : (showTwo ? "아직 없어요. 아래 ‘2개만 더 있으면’에서 골라보세요." : "아직 없어요. 조리 도구 필터를 바꿔보세요.");
+            : (showTwo ? "아직 없어요. 아래 ‘2개만 더 있으면’에서 골라보세요." : "아직 없어요. 조리법 필터를 바꿔보세요.");
           glNow.appendChild(el("p", "group-empty", emptyMsg));
         }
         shownNow.forEach(function(x){ glNow.appendChild(cardNode(x.r, x.m)); });
@@ -2732,7 +2762,9 @@
   }
 
   function setFilter(m){
-    state.filter = m;
+    state.filter = normalizeCookFilter(m);
+    v93.lastFilter = state.filter;
+    saveV93();
     state.expanded = false;
     state.browseAll = false;
     syncFilterTabs();
@@ -3582,6 +3614,8 @@
       if (ING_MAP[id] && tierOf(id) === "main"){ state.picked.add(id); restoredFromLast++; }
     });
     if (v93.lastPurpose && (v93.lastPurpose === "all" || PURPOSE_KO[v93.lastPurpose])) state.purpose = v93.lastPurpose;
+    state.filter = normalizeCookFilter(v93.lastFilter || "all");   // v9.8.1: 조리법 필터 복원(예전 값 안전 정규화)
+    syncFilterTabs();
     syncPurposeBar();
     buildSlots();
     syncIngToggle();
