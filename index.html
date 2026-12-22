@@ -63,61 +63,50 @@
   .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
   .ok-top-in,.ok-foot-in{max-width:560px}
 
-  /* ── 허브 ── */
+  /* ── 첫 화면: 초미니멀 앱 런처 (아이콘 2개) ── */
   .kicker{margin:0;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--soft)}
-  .hero{padding:24px 2px 24px}
-  .hero h1{
-    margin:10px 0 0;
-    font-size:clamp(23px, 7vw, 32px);
-    line-height:1.22;
-    font-weight:800;
-    letter-spacing:-1px;
-    word-break:keep-all;
+  .launch{
+    min-height:calc(100svh - 56px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:10px 0 24px;text-align:center;
   }
-  .hero h1 em{
+  .launch h1{
+    margin:0;
+    font-size:clamp(20px, 5.6vw, 24px);
+    line-height:1.3;
+    font-weight:800;
+    letter-spacing:-.7px;
+    word-break:keep-all;
+    color:var(--ink);
+  }
+  .launch h1 em{
     font-style:normal;
-    background:linear-gradient(transparent 64%, #E5E5E5 64%);
+    background:linear-gradient(transparent 66%, #E5E5E5 66%);
     padding:0 2px;
   }
-  .hero .sub{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:-.25px}
-  .trust-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
-  .trust-chips li{
-    display:inline-flex;align-items:center;gap:5px;
-    background:var(--card2);border:1px solid var(--line);border-radius:999px;
-    padding:6px 10px 6px 8px;
-    font-size:11.5px;font-weight:700;letter-spacing:-.15px;color:var(--ink);line-height:1.2;
-    white-space:nowrap;
+  .apps{display:flex;justify-content:center;align-items:flex-start;gap:clamp(30px, 10vw, 46px);margin-top:clamp(40px, 9vh, 60px)}
+  .app{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+  .app-ico{
+    width:clamp(92px, 27vw, 108px);aspect-ratio:1/1;border-radius:26%;
+    display:grid;place-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 12px 28px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
   }
-  .trust-chips svg{width:11px;height:11px;flex:0 0 auto;color:var(--ink)}
+  .app-ico svg{width:58%;height:58%;display:block}
+  .app.recipe .app-ico{background:linear-gradient(155deg,#FF8A5B 0%,#FF6B3D 48%,#EA580C 100%)}
+  .app.lighthouse .app-ico{background:linear-gradient(155deg,#2563EB 0%,#1D4ED8 48%,#1E3A8A 100%)}
+  .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-4px) scale(1.03);filter:brightness(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 18px 32px rgba(0,0,0,.16), 0 3px 8px rgba(0,0,0,.07)}
+  .app:focus-visible{outline:none}
+  .app:focus-visible .app-ico{box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 3px #FFFFFF, 0 0 0 5px #111111, 0 12px 28px rgba(0,0,0,.12)}
+  .app:active .app-ico{transform:translateY(-1px) scale(.97)}
+  .app-t{margin-top:11px;font-size:15px;font-weight:800;letter-spacing:-.4px;line-height:1.3;white-space:nowrap}
+  .app:focus-visible .app-t{text-decoration:underline;text-underline-offset:3px}
 
   .sec{margin-top:26px;scroll-margin-top:12px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
   .sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
   .sec-head .idx{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute)}
   .sec-sub{margin:-4px 2px 11px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
-
-  /* 대표 웹툴 카드 (메인 2종) */
-  .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .tool{
-    position:relative;display:flex;flex-direction:column;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:15px 14px 15px;min-height:168px;
-    text-decoration:none;color:var(--ink);
-    transition:border-color .15s ease,background .15s ease,transform .12s ease;
-  }
-  .tool:hover,.tool:focus-visible{border-color:var(--ink);background:#FFFFFF;outline:none}
-  .tool:focus-visible{box-shadow:0 0 0 3px var(--line)}
-  .tool:active{transform:scale(.985)}
-  .tool-top{display:flex;align-items:center;justify-content:space-between}
-  .tool-ico{
-    width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);
-    display:grid;place-items:center;font-size:22px;line-height:1;
-  }
-  .tool-go{font-size:16px;line-height:1;color:var(--mute);transition:transform .15s ease,color .15s ease}
-  .tool:hover .tool-go{transform:translateX(2px);color:var(--ink)}
-  .tool-t{margin:14px 0 0;font-size:16px;font-weight:800;letter-spacing:-.45px;line-height:1.32;word-break:keep-all}
-  .tool-d{margin:6px 0 0;font-size:12.2px;font-weight:500;color:var(--soft);line-height:1.5;letter-spacing:-.15px;word-break:keep-all}
-  .tool-d b{color:var(--ink);font-weight:800}
 
   /* 생활 가이드 리스트 */
   .guides{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -161,9 +150,8 @@
   .tnote{margin:11px 0 0;font-size:10.5px;line-height:1.55;color:var(--mute);text-align:center;word-break:keep-all}
 
   @media (max-width:359px){
-    .tools{grid-template-columns:1fr}
-    .tool{min-height:0;padding:14px 13px}
-    .tool-ico{width:40px;height:40px;font-size:20px}
+    .apps{gap:28px}
+    .app-ico{width:92px}
   }
 </style>
 </head>
@@ -180,32 +168,20 @@
 </header>
 
 <main class="wrap">
-  <section class="hero" aria-labelledby="hero-h">
-    <p class="kicker">OKPICK.ME · 생활 결정 10초 웹툴</p>
+  <section class="launch" aria-labelledby="hero-h">
     <h1 id="hero-h">생활 결정, <em>10초면 끝.</em></h1>
-    <p class="sub">무료 · 무가입 · 필요한 도구만 바로 고르세요</p>
-    <ul class="trust-chips" aria-label="okpick 주요 특징">
-      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>무료 도구 2종</li>
-      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>생활 가이드 8편</li>
-      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>광고·가입 강요 없음</li>
-    </ul>
-  </section>
-
-  <section class="sec" aria-labelledby="tools-h">
-    <div class="sec-head">
-      <h2 id="tools-h">바로 쓰는 웹툴 2종</h2>
-      <span class="idx">TOOLS · 02</span>
-    </div>
-    <div class="tools">
-      <a class="tool" href="./recipe.html">
-        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🍳</span><span class="tool-go" aria-hidden="true">→</span></span>
-        <span class="tool-t">냉장고 파먹기 10초 레시피</span>
-        <span class="tool-d">있는 재료만 누르면 바로 조리법 · <b>513종</b></span>
+    <div class="apps">
+      <a class="app recipe" href="./recipe.html">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><circle cx="20" cy="20" r="14.6" fill="#FFFFFF"/><path d="M32.6 32.6 39.6 39.6" fill="none" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round"/><path d="M20 12.4c5.4 0 9.4 3.2 9.4 7.6s-4 7.6-9.4 7.6-9.4-3.2-9.4-7.6 4-7.6 9.4-7.6z" fill="#FF6B3D"/><circle cx="18.4" cy="19.2" r="4.2" fill="#FFFFFF"/></svg>
+        </span>
+        <span class="app-t">10초 레시피</span>
       </a>
-      <a class="tool" href="./lighthouse.html">
-        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🗼</span><span class="tool-go" aria-hidden="true">→</span></span>
-        <span class="tool-t">쇼핑등대</span>
-        <span class="tool-d">조건별 4개 몰 최저가 비교 · <b>AI 프롬프트</b></span>
+      <a class="app lighthouse" href="./lighthouse.html">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M20 15 8 10v10z" fill="#FFFFFF" opacity=".5"/><path d="M28 15 40 10v10z" fill="#FFFFFF" opacity=".5"/><path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FFFFFF"/><rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FFFFFF"/><path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/><path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#1D4ED8" stroke-width="2.3"/><rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/></svg>
+        </span>
+        <span class="app-t">쇼핑등대</span>
       </a>
     </div>
   </section>
@@ -288,5 +264,43 @@
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>
+<script>
+(function(){
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null;
+  function snap(){
+    try{
+      if(!AC) return false;
+      if(!ctx) ctx = new AC();
+      if(ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      var t = ctx.currentTime;
+      var len = Math.floor(ctx.sampleRate * 0.035);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for(var i = 0; i < len; i++){ d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2); }
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2200; hp.Q.value = 0.7;
+      var ng = ctx.createGain(); ng.gain.value = 0.32;
+      src.connect(hp); hp.connect(ng); ng.connect(ctx.destination); src.start(t);
+      var o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.03);
+      og.gain.setValueAtTime(0.16, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + 0.045);
+      return true;
+    }catch(e){ return false; }
+  }
+  var busy = false;
+  document.querySelectorAll('a.app').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if(busy) return;
+      busy = true;
+      var href = a.getAttribute('href'), ico = a.querySelector('.app-ico');
+      if(ico) ico.style.transform = 'translateY(-1px) scale(.94)';
+      var ok = snap();
+      setTimeout(function(){ window.location.href = href; }, ok ? 100 : 0);
+    }, {passive: false});
+  });
+})();
+</script>
 </body>
 </html>
