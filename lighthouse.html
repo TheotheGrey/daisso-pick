@@ -291,7 +291,7 @@
   <section class="all" aria-labelledby="allTitle">
     <div class="all-head">
       <h2 id="allTitle">전체 생활필수템</h2>
-      <span class="all-count num" id="allCount">205종</span>
+      <span class="all-count num" id="allCount">210종</span>
     </div>
     <div class="cat-tabs" id="catTabs" role="group" aria-label="카테고리">
       <button type="button" class="cat-btn" data-cat="all" aria-pressed="true">전체</button>
@@ -301,7 +301,7 @@
       <button type="button" class="cat-btn" data-cat="season" aria-pressed="false">계절·가전</button>
       <button type="button" class="cat-btn" data-cat="food" aria-pressed="false">생수·식품</button>
     </div>
-    <p class="all-note">가정에서 자주 다시 사는 생활필수템 중심 · 평점 확인 상품은 4.5+ 선별 · 가격·평점·후기 수는 2026-12-22 조사 시점 기준(변동 가능) · 평점 미공개 품목은 가격만 표시</p>
+    <p class="all-note">가정에서 자주 다시 사는 생활필수템 중심 · 평점 확인 상품은 4.5+ 선별 · 가격·평점·후기 수는 2026-12-22~23 조사 시점 기준(변동 가능) · 평점 미공개 품목은 가격만 표시</p>
     <div class="thead" aria-hidden="true"><span>상품</span><span>가격</span><span>평점·후기</span><span></span></div>
     <div id="allList" class="all-list"></div>
   </section>
@@ -310,7 +310,7 @@
     <h2 id="faqTitle">이용 안내 · FAQ</h2>
     <details>
       <summary>어떤 상품을 비교하나요?</summary>
-      <p>가정에서 자주 다시 사는 세탁·청소, 주방·보관, 욕실·위생, 계절·가전, 생수·식품 생활필수템을 중심으로, 쿠팡·네이버에서 실제 판매 중이면서 평점·후기 수가 확인된 상품과 직접 검증한 제휴 링크만 추립니다. 평점이 확인된 상품은 4.5 이상만 선별했고, 가격·평점·후기 수는 2026-12-22 조사 시점 기준이라 판매처 사정에 따라 달라질 수 있습니다. 평점이 공개되지 않은 품목은 가격만 표시합니다.</p>
+      <p>가정에서 자주 다시 사는 세탁·청소, 주방·보관, 욕실·위생, 계절·가전, 생수·식품 생활필수템을 중심으로, 쿠팡·네이버에서 실제 판매 중이면서 평점·후기 수가 확인된 상품과 직접 검증한 제휴 링크만 추립니다. 평점이 확인된 상품은 4.5 이상만 선별했고, 가격·평점·후기 수는 2026-12-22~23 조사 시점 기준이라 판매처 사정에 따라 달라질 수 있습니다. 평점이 공개되지 않은 품목은 가격만 표시합니다.</p>
     </details>
     <details>
       <summary>무료배송 필터는 모든 사이트에 적용되나요?</summary>
@@ -408,7 +408,7 @@
     }
   };
 
-  /* ── verified product pool (205) ───────── */
+  /* ── verified product pool (210) ───────── */
   var PRODUCTS = [
     { id:"hanil-seat", name:"한일의료기 1인용 전기방석 HL-100 골드", mall:"쿠팡", cat:"season", price:15900, rating:4.5, reviews:5149, note:"1인용 · 450×450", href:"https://link.coupang.com/a/jyD1jCnIgm",
       keys:["전기방석","방석","온열방석"] },
@@ -820,6 +820,16 @@
       keys:["만두","고향만두","간편식"] },
     { id:"instant-cupramen", name:"왕뚜껑 컵라면 110g", mall:"쿠팡", cat:"food", price:4920, rating:5.0, reviews:49646, note:"110g", href:"https://link.coupang.com/a/jFlcL0lxU4",
       keys:["컵라면","라면","왕뚜껑","간편식"] },
+    { id:"goyuji-saltpaste", name:"고유지 잇몸 케어 소금 치약 120g", mall:"네이버", cat:"bath", price:10000, rating:4.81, reviews:2725, note:"120g · 무불소·비건", href:"https://naver.me/5Gc2qvEF",
+      keys:["치약","소금치약","잇몸치약","불소없는치약","비건치약","임산부치약","고유지"] },
+    { id:"dearcus-bamboo500", name:"디어커스 뱀부500 키친타월 2겹 140매 4롤 1팩", mall:"네이버", cat:"kitchen", price:15800, rating:4.69, reviews:883, note:"140매 × 4롤 · 2겹 · 무형광", href:"https://naver.me/59l3g890",
+      keys:["키친타월","키친타올","주방티슈","대나무키친타월","디어커스","뱀부500"] },
+    { id:"wiicare-zipperbag", name:"위케어 지퍼백 위생백 50매 소형", mall:"네이버", cat:"kitchen", price:4130, rating:4.92, reviews:447, note:"소형 · 50매 · 생분해", href:"https://naver.me/FCZ2jzOn",
+      keys:["지퍼백","위생백","소형지퍼백","생분해지퍼백","위생지퍼백","위케어"] },
+    { id:"wiicare-gloves", name:"위케어 위생 비닐 일회용 장갑 200매", mall:"네이버", cat:"kitchen", price:7900, rating:4.87, reviews:989, note:"200매 · 일회용 · 생분해", href:"https://naver.me/GHLjSc6m",
+      keys:["위생장갑","일회용장갑","비닐장갑","일회용비닐장갑","폴리글러브","위생비닐장갑","위케어"] },
+    { id:"k1water-eco12l", name:"천년동안 해양심층수 에코 무라벨 1.2L 9개", mall:"네이버", cat:"food", price:12240, rating:4.89, reviews:5380, note:"1.2L × 9개 · 무라벨", href:"https://naver.me/GO6lpHzX",
+      keys:["생수","해양심층수","무라벨생수","천년동안","미네랄워터","생수1.2L"] },
   ];
 
   /* ── helpers ───────────────────────────── */
