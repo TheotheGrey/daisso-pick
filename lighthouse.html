@@ -104,6 +104,13 @@
   .sort-btn:hover{color:var(--ink)}
   .sort-btn[aria-pressed="true"]{color:var(--ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--ink)}
 
+  /* ── 카테고리 탭 ─────────────────────────────── */
+  .cat-tabs{display:flex;align-items:center;gap:2px;margin:0 0 8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .cat-tabs::-webkit-scrollbar{display:none}
+  .cat-btn{flex:0 0 auto;background:none;border:0;padding:5px 6px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.2px;cursor:pointer;white-space:nowrap;border-radius:0}
+  .cat-btn:hover{color:var(--ink)}
+  .cat-btn[aria-pressed="true"]{color:var(--ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--ink)}
+
   /* ── 즉시 결과 ───────────────────────────────── */
   .results{margin-top:14px}
   .res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
@@ -236,7 +243,12 @@
       <button type="button" class="qchip" data-q="진공포장기" aria-pressed="false">진공포장기</button><span class="qsep" aria-hidden="true">·</span>
       <button type="button" class="qchip" data-q="프라이팬" aria-pressed="false">프라이팬</button><span class="qsep" aria-hidden="true">·</span>
       <button type="button" class="qchip" data-q="손난로" aria-pressed="false">손난로</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="차렵이불" aria-pressed="false">차렵이불</button>
+      <button type="button" class="qchip" data-q="차렵이불" aria-pressed="false">차렵이불</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="세탁세제" aria-pressed="false">세탁세제</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="건조기시트" aria-pressed="false">건조기시트</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="수세미" aria-pressed="false">수세미</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="물티슈" aria-pressed="false">물티슈</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="습기제거제" aria-pressed="false">습기제거제</button>
     </div>
   </section>
 
@@ -271,9 +283,16 @@
   <section class="all" aria-labelledby="allTitle">
     <div class="all-head">
       <h2 id="allTitle">전체 검증 상품</h2>
-      <span class="all-count num" id="allCount">16종</span>
+      <span class="all-count num" id="allCount">119종</span>
     </div>
-    <p class="all-note">평점 확인 상품은 4.5+ 선별 · 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준(변동 가능) · 평점 미공개 품목은 가격만 표시</p>
+    <div class="cat-tabs" id="catTabs" role="group" aria-label="카테고리">
+      <button type="button" class="cat-btn" data-cat="all" aria-pressed="true">전체</button>
+      <button type="button" class="cat-btn" data-cat="winter" aria-pressed="false">겨울가전</button>
+      <button type="button" class="cat-btn" data-cat="laundry" aria-pressed="false">세탁/청소</button>
+      <button type="button" class="cat-btn" data-cat="kitchen" aria-pressed="false">주방/보관</button>
+      <button type="button" class="cat-btn" data-cat="living" aria-pressed="false">생활/위생</button>
+    </div>
+    <p class="all-note">가정에서 자주 다시 사는 생필품·살림템 중심 · 평점 확인 상품은 4.5+ 선별 · 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준(변동 가능) · 평점 미공개 품목은 가격만 표시</p>
     <div class="thead" aria-hidden="true"><span>상품</span><span>가격</span><span>평점·후기</span><span></span></div>
     <div id="allList" class="all-list"></div>
   </section>
@@ -282,7 +301,7 @@
     <h2 id="faqTitle">이용 안내 · FAQ</h2>
     <details>
       <summary>어떤 상품을 비교하나요?</summary>
-      <p>쿠팡·네이버에서 실제 판매 중인 상품 중 평점·후기 수가 확인된 상품과 직접 검증한 제휴 링크만 추립니다. 평점이 확인된 상품은 4.5 이상만 선별했고, 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준이라 판매처 사정에 따라 달라질 수 있습니다. 네이버 상품 중 평점이 공개되지 않은 품목은 가격만 표시합니다.</p>
+      <p>가정에서 자주 다시 사는 세탁·청소, 주방·보관, 생활·위생 생필품과 겨울가전을 중심으로, 쿠팡·네이버에서 실제 판매 중이면서 평점·후기 수가 확인된 상품과 직접 검증한 제휴 링크만 추립니다. 평점이 확인된 상품은 4.5 이상만 선별했고, 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준이라 판매처 사정에 따라 달라질 수 있습니다. 네이버 상품 중 평점이 공개되지 않은 품목은 가격만 표시합니다.</p>
     </details>
     <details>
       <summary>무료배송 필터는 모든 사이트에 적용되나요?</summary>
@@ -323,11 +342,20 @@
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   /* ── state ─────────────────────────────── */
-  var INITIAL = { q: "전기요", free: true, sort: "price_asc" };
+  var INITIAL = { q: "전기요", free: true, sort: "price_asc", cat: "all" };
   var KEY = "shopping_lighthouse_cond_v1";
-  var state = { q: INITIAL.q, free: INITIAL.free, sort: INITIAL.sort };
+  var state = { q: INITIAL.q, free: INITIAL.free, sort: INITIAL.sort, cat: INITIAL.cat };
 
   var SORT_TEXT = { price_asc: "가격 낮은순", price_desc: "가격 높은순", review: "리뷰 많은순" };
+  var CATS = [
+    { id: "all", label: "전체" },
+    { id: "winter", label: "겨울가전" },
+    { id: "laundry", label: "세탁/청소" },
+    { id: "kitchen", label: "주방/보관" },
+    { id: "living", label: "생활/위생" }
+  ];
+  var CAT_LABEL = {};
+  CATS.forEach(function(c){ CAT_LABEL[c.id] = c.label; });
 
   var NA_SORT = { price_asc: "price_asc", price_desc: "price_dsc", review: "review" };
   var CP_SORT = { price_asc: "salePriceAsc", price_desc: "salePriceDesc", review: "saleCountDesc" };
@@ -370,40 +398,246 @@
     }
   };
 
-  /* ── verified product pool (16) ────────── */
+  /* ── verified product pool (119) ───────── */
   var PRODUCTS = [
-    { id:"hanil-hl", name:"한일의료기 탄소열선 전기요 HL-D205 100×180", mall:"쿠팡", price:27900, rating:4.7, reviews:75264, note:"100×180 · 탄소열선", href:"https://link.coupang.com/a/jvP4EwSJ4K",
-      keys:["전기요","전기장판","전기매트","탄소매트","온열매트"] },
-    { id:"kumang", name:"꾸망 워셔블 카본 전기요 싱글", mall:"네이버", price:64900, rating:4.84, reviews:9849, note:"싱글 · 워셔블", href:"https://naver.me/FHOaqss7",
-      keys:["전기요","전기장판","전기매트","탄소매트","온열매트"] },
-    { id:"hanil-blanket", name:"한일 전기장판 1인용 27년형", mall:"네이버", price:119000, rating:4.87, reviews:439, note:"1인용 · 27년형", href:"https://naver.me/5wrQVytO",
-      keys:["전기요","전기장판","전기매트","탄소매트","온열매트"] },
-    { id:"seat", name:"전기방석 카본 온열 소파 전기요", mall:"쿠팡", price:49800, rating:4.5, reviews:1578, note:"소파·의자용 · 카본", href:"https://link.coupang.com/a/jyzXrlBmU0",
-      keys:["전기요","전기방석","방석","전기매트","온열매트"] },
-    { id:"duplex-dehum", name:"듀플렉스 D11 제습기", mall:"네이버", price:118000, rating:4.83, reviews:6960, note:"D11 · 가정용", href:"https://naver.me/x1unjGGV",
-      keys:["제습기"] },
-    { id:"moisture", name:"생활공식 습기제거제 본품 280g, 72개", mall:"쿠팡", price:79200, rating:5.0, reviews:16357, note:"280g × 72개", href:"https://link.coupang.com/a/jyDr2VhB5o",
-      keys:["습기제거제","습기제거","제습제"] },
-    { id:"batum", name:"바툼 욕실 온풍기 4.0", mall:"네이버", price:138000, rating:4.81, reviews:5233, note:"욕실용", href:"https://naver.me/F930iXe6",
-      keys:["전기히터","욕실온풍기","온풍기","히터"] },
-    { id:"homeplanet", name:"홈플래닛 전기히터 NDFKB2401 화이트", mall:"쿠팡", price:29990, rating:4.5, reviews:6186, note:"화이트 · 책상·방 보조난방", href:"https://link.coupang.com/a/jyD0iDnNkq",
-      keys:["전기히터","온풍기","히터"] },
-    { id:"edgehome", name:"엣지홈 옷장형 빨래건조기 10kg", mall:"네이버", price:79900, rating:4.9, reviews:823, note:"10kg · 옷장형", href:"https://naver.me/G2YOLuBN",
-      keys:["빨래건조기","건조기"] },
-    { id:"humel", name:"휴멜 무선 진공포장기 퓨어씰", mall:"네이버", price:47900, rating:4.74, reviews:192, note:"무선 · 퓨어씰", href:"https://naver.me/xRgY5pJ8",
-      keys:["진공포장기","진공포장"] },
-    { id:"silbart28", name:"실바트 까리노 IH 인덕션 프라이팬 28cm", mall:"네이버", price:39900, rating:4.85, reviews:7460, note:"28cm · IH 인덕션", href:"https://naver.me/5qLFyYYa",
-      keys:["프라이팬","후라이팬"] },
-    { id:"silbart20", name:"실바트 까리노 IH 인덕션 프라이팬 20cm", mall:"네이버", price:33900, rating:4.85, reviews:7460, note:"20cm · IH 인덕션", href:"https://naver.me/5T0xuKKv",
-      keys:["프라이팬","후라이팬"] },
-    { id:"duplex-humid", name:"듀플렉스 초음파 가습기 3.5L (무드등·무소음)", mall:"네이버", price:36900, note:"3.5L · 무드등", href:"https://naver.me/G2YkYBMr",
-      keys:["가습기"] },
-    { id:"juko", name:"주코 포그니 스텐 가열식 가습기 4L", mall:"네이버", price:199000, note:"4L · 가열식", href:"https://naver.me/FVFR1FH5",
-      keys:["가습기"] },
-    { id:"handwarmer", name:"티엘팩토리 충전식 손난로 RY-HW5000 실버", mall:"쿠팡", price:14000, rating:4.5, reviews:4485, note:"충전식 · 실버", href:"https://link.coupang.com/a/jyD2PEHw5I",
-      keys:["손난로","핫팩"] },
-    { id:"blanket", name:"먼지없는 차렵이불 SS (겨울·자취)", mall:"네이버", price:98000, note:"SS · 겨울", href:"https://naver.me/xm0Xvse1",
-      keys:["차렵이불"] }
+    { id:"hanil-seat", name:"한일의료기 1인용 전기방석 HL-100 골드", mall:"쿠팡", cat:"winter", price:15900, rating:4.5, reviews:5149, note:"1인용 · 450×450", href:"https://link.coupang.com/a/jyD1jCnIgm",
+      keys:["전기방석","방석","온열방석"] },
+    { id:"homeplanet-humid4l", name:"홈플래닛 초음파 가습기 4L H1001D10", mall:"쿠팡", cat:"winter", price:23690, rating:4.5, reviews:48252, note:"4L", href:"https://link.coupang.com/a/jjmYL3dvoq?subid=threadsqna",
+      keys:["가습기","초음파가습기","홈플래닛"] },
+    { id:"hanil-hl", name:"한일의료기 탄소열선 전기요 HL-D205 100×180", mall:"쿠팡", cat:"winter", price:27900, rating:4.7, reviews:75264, note:"100×180 · 탄소열선", href:"https://link.coupang.com/a/jvP4EwSJ4K",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트","한일의료기","매트"] },
+    { id:"hanil-small", name:"한일의료기 탄소열선 고급 전기요 스몰 67.5×180", mall:"쿠팡", cat:"winter", price:28900, rating:4.5, reviews:8846, note:"67.5×180 · 스몰", href:"https://link.coupang.com/a/jyDYS8Zz9U",
+      keys:["전기요","전기장판","전기매트","탄소매트","스몰","한일의료기","매트"] },
+    { id:"hunkyunghee-mulmeong", name:"한경희 물멍 무드등 초음파 가습기 4L", mall:"쿠팡", cat:"winter", price:29900, rating:4.5, reviews:1632, note:"4L · 무드등", href:"https://link.coupang.com/a/jsV5uW8cJE",
+      keys:["가습기","초음파가습기","한경희","물멍"] },
+    { id:"homeplanet-heater", name:"홈플래닛 전기히터 NDFKB2401 화이트", mall:"쿠팡", cat:"winter", price:29990, rating:4.5, reviews:6186, note:"화이트 · 책상·방 보조난방", href:"https://link.coupang.com/a/jyD0iDnNkq",
+      keys:["전기히터","히터","온풍기","난방","보조난방"] },
+    { id:"hanil-seat2", name:"한일전기 정원 양면 전기방석", mall:"쿠팡", cat:"winter", price:31410, rating:4.5, reviews:5015, note:"정원형 · 양면", href:"https://link.coupang.com/a/jyD1EnJN0v",
+      keys:["전기방석","방석","양면"] },
+    { id:"duplex-humid", name:"듀플렉스 초음파 가습기 3.5L (무드등·무소음)", mall:"네이버", cat:"winter", price:36900, note:"3.5L · 무드등", href:"https://naver.me/G2YkYBMr",
+      keys:["가습기","초음파가습기"] },
+    { id:"triaina-heater", name:"트리아이나 전기온풍기 TN-XP50", mall:"쿠팡", cat:"winter", price:39900, rating:5.0, reviews:430, note:"미니 온풍기", href:"https://link.coupang.com/a/jyAmnr7u2e",
+      keys:["온풍기","전기온풍기","전기히터","히터","난방"] },
+    { id:"bugang", name:"부강의료기 탄소 전기요 그레이사각 패턴 대형 135×180", mall:"쿠팡", cat:"winter", price:40800, rating:4.5, reviews:1739, note:"135×180 · 대형", href:"https://link.coupang.com/a/jyEckfnJv2",
+      keys:["전기요","전기장판","전기매트","탄소매트","대형","매트"] },
+    { id:"nico-radiator", name:"니코 전기 라디에이터 WH-0505", mall:"쿠팡", cat:"winter", price:45900, rating:4.5, reviews:2043, note:"5핀 · 1,200W", href:"https://link.coupang.com/a/jyD9gZ1xaC",
+      keys:["라디에이터","전기히터","히터","난방"] },
+    { id:"seat-cushion", name:"전기방석 카본 온열 소파 전기요", mall:"쿠팡", cat:"winter", price:49800, rating:4.5, reviews:1578, note:"소파·의자용 · 카본", href:"https://link.coupang.com/a/jyzXrlBmU0",
+      keys:["전기방석","방석","온열방석"] },
+    { id:"hanil-double", name:"한일의료기 EMF 탄소 전기요 그레이웨이브 더블 135×180", mall:"쿠팡", cat:"winter", price:49900, rating:4.5, reviews:1268, note:"135×180 · 더블", href:"https://link.coupang.com/a/jyzZ7Ifbvo",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트","더블","한일의료기","매트"] },
+    { id:"oa-pure-tank", name:"오아 퓨어탱크 대용량 초음파 가습기 3.5L", mall:"네이버", cat:"winter", price:59900, rating:4.79, reviews:1727, note:"3.5L · 통세척", href:"https://naver.me/5mvdWx21",
+      keys:["가습기","초음파가습기","대용량가습기","오아"] },
+    { id:"kumang", name:"꾸망 전자파안심 탄소매트 워셔블 카본 전기요 싱글", mall:"네이버", cat:"winter", price:64900, rating:4.84, reviews:9849, note:"싱글 · 워셔블", href:"https://naver.me/FHOaqss7",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트","꾸망","워셔블"] },
+    { id:"kerif-humid", name:"케리프 이지핸들 AIR UV살균 자동건조 가습기 5L KLH-4000UV", mall:"네이버", cat:"winter", price:69900, rating:4.84, reviews:1602, note:"5L · UV살균·자동건조", href:"https://naver.me/5OlYy4CI",
+      keys:["가습기","초음파가습기","UV가습기","케리프"] },
+    { id:"duplex-steam-humid", name:"듀플렉스 간편세척 포트형 가열식 가습기 4.5L DP-XB40SH", mall:"쿠팡", cat:"winter", price:79000, rating:5.0, reviews:590, note:"4.5L · 가열식", href:"https://link.coupang.com/a/jiaqBqWq4q?subid=threadsqna",
+      keys:["가습기","가열식가습기","스팀가습기","듀플렉스"] },
+    { id:"edgehome-dryer", name:"엣지홈 옷장형 빨래건조기 스타일러 10kg", mall:"네이버", cat:"winter", price:79900, rating:4.9, reviews:823, note:"10kg · 옷장형", href:"https://naver.me/G2YOLuBN",
+      keys:["빨래건조기","옷장형건조기","스타일러"] },
+    { id:"drkim-blanket", name:"닥터김강 전기담요 FE242", mall:"쿠팡", cat:"winter", price:99500, rating:5.0, reviews:588, note:"전기담요", href:"https://link.coupang.com/a/jyDNhFkqWG",
+      keys:["전기담요","전기요","전기장판","전기매트","온열담요","담요","매트"] },
+    { id:"duplex-dehum", name:"듀플렉스 제습기 D11", mall:"네이버", cat:"winter", price:118000, rating:4.83, reviews:6960, note:"D11 · 가정용", href:"https://naver.me/x1unjGGV",
+      keys:["제습기","가정용제습기","결로"] },
+    { id:"hanil-blanket", name:"한일 전기장판 1인용 27년형", mall:"네이버", cat:"winter", price:119000, rating:4.87, reviews:439, note:"1인용 · 27년형", href:"https://naver.me/5wrQVytO",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트","한일"] },
+    { id:"oa-plentisteam", name:"오아 플렌티스팀 3L 올스텐 가열식 가습기 OHM-067WH", mall:"네이버", cat:"winter", price:128000, note:"3L · 올스텐", href:"https://naver.me/G4dUoAN8",
+      keys:["가습기","가열식가습기","스팀가습기","오아"] },
+    { id:"batum", name:"바툼 욕실 온풍기 4.0 벽걸이", mall:"네이버", cat:"winter", price:138000, rating:4.81, reviews:5233, note:"욕실용 · 벽걸이", href:"https://naver.me/F930iXe6",
+      keys:["온풍기","욕실온풍기","전기히터","히터"] },
+    { id:"juko-humid", name:"주코 포그니 스텐 가열식 가습기 4L", mall:"네이버", cat:"winter", price:199000, note:"4L · 가열식", href:"https://naver.me/FVFR1FH5",
+      keys:["가습기","가열식가습기","스텐가습기"] },
+    { id:"winix-dehum12", name:"위닉스 뽀송 제습기 12L DXTE120-MPK", mall:"쿠팡", cat:"winter", price:216430, rating:4.7, reviews:3242, note:"12L · 가정용", href:"https://link.coupang.com/a/jvdh0ZhR4m",
+      keys:["제습기","가정용제습기","결로"] },
+    { id:"hk-steam5l", name:"한경희 가열식 가습기 5L, 스텐 스팀", mall:"네이버", cat:"winter", price:249000, note:"5L · 가열식", href:"https://naver.me/5DZQsRut",
+      keys:["가습기","가열식가습기","스팀가습기","한경희"] },
+    { id:"winix-dehum17", name:"위닉스 뽀송 제습기 17L DXSM170-IWK", mall:"쿠팡", cat:"winter", price:364550, rating:4.5, reviews:1099, note:"17L · 1등급", href:"https://link.coupang.com/a/jyz4JOiVum",
+      keys:["제습기","가정용제습기","대용량제습기","결로"] },
+    { id:"komem-rag", name:"코멧 키친 빨아쓰는 극세사 행주 30×30 10개", mall:"쿠팡", cat:"laundry", price:3900, rating:4.5, reviews:430, note:"30×30 · 10개", href:"https://link.coupang.com/a/jblXTKLpRI?subid=threadsqna",
+      keys:["행주","극세사행주","빨아쓰는행주","걸레"] },
+    { id:"tossa-citric", name:"탐사 프리미엄 구연산 1kg", mall:"쿠팡", cat:"laundry", price:4410, rating:5.0, reviews:2273, note:"1kg", href:"https://link.coupang.com/a/jblLDUPV8e?subid=threadsqna",
+      keys:["구연산","세척","가습기청소","청소"] },
+    { id:"tossa-washtub-cleaner", name:"탐사 세탁조 크리너 150g × 4개", mall:"쿠팡", cat:"laundry", price:5490, rating:4.5, reviews:29015, note:"150g × 4개", href:"https://link.coupang.com/a/jltyS6nrA4",
+      keys:["세탁조크리너","세탁조세정제","세탁조클리너","청소"] },
+    { id:"downy-cotton-fresh", name:"다우니 실내건조 코튼&프레시 1L", mall:"쿠팡", cat:"laundry", price:7900, note:"1L", href:"https://link.coupang.com/a/jlopZ5Y3SC?subid=threadsqna",
+      keys:["섬유유연제","유연제","다우니","실내건조"] },
+    { id:"homestar-mold", name:"홈스타 바르는 곰팡이 싹 세정제 120ml × 3개", mall:"쿠팡", cat:"laundry", price:8850, reviews:46962, note:"120ml × 3개", href:"https://link.coupang.com/a/jmXfy2HBwO",
+      keys:["곰팡이제거제","곰팡이","욕실청소","홈스타"] },
+    { id:"tossa-powerwash", name:"탐사 파워워시 세탁세제 2.5L × 4개", mall:"쿠팡", cat:"laundry", price:10990, rating:5.0, reviews:203850, note:"2.5L × 4개", href:"https://link.coupang.com/a/jmJDSVRjqK",
+      keys:["세탁세제","빨래세제","액체세제","탐사","파워워시","세제"] },
+    { id:"lifeworks-washtub-cleaner", name:"생활공작소 세탁조 크리너 450g × 5개", mall:"쿠팡", cat:"laundry", price:11170, rating:4.5, reviews:23715, note:"450g × 5개", href:"https://link.coupang.com/a/juEuv9hKNg",
+      keys:["세탁조크리너","세탁조세정제","세탁조클리너","청소"] },
+    { id:"downy-indoor", name:"다우니 실내건조 프레시 클린 1L × 2개", mall:"쿠팡", cat:"laundry", price:11800, note:"1L × 2개", href:"https://link.coupang.com/a/jqEWcuR5sy",
+      keys:["섬유유연제","유연제","다우니","실내건조"] },
+    { id:"triangle-laundry-basket", name:"삼각 뚜껑 빨래바구니 베이지 38×29×47cm", mall:"쿠팡", cat:"laundry", price:11900, rating:5.0, reviews:774, note:"삼각 뚜껑 · 베이지", href:"https://link.coupang.com/a/jyDJ68gcVg",
+      keys:["빨래바구니","세탁","빨래"] },
+    { id:"pijon-pinkrose", name:"피죤 강력탈취 섬유유연제 핑크로즈 3.1L × 4개", mall:"쿠팡", cat:"laundry", price:13600, rating:5.0, reviews:233062, note:"3.1L × 4개", href:"https://link.coupang.com/a/jltpAYbdue",
+      keys:["섬유유연제","유연제","피죤","빨래"] },
+    { id:"pijon-softener", name:"피죤 섬유유연제 2.1L × 4개", mall:"쿠팡", cat:"laundry", price:13900, rating:5.0, reviews:43961, note:"2.1L × 4개", href:"https://link.coupang.com/a/jyDqnWMzCK",
+      keys:["섬유유연제","유연제","피죤"] },
+    { id:"snuggles-dryer", name:"스너글 Blue Sparkle 건조기시트 120매", mall:"쿠팡", cat:"laundry", price:16220, rating:4.5, reviews:2004, note:"120매", href:"https://link.coupang.com/a/jyD9ZzkyqG",
+      keys:["건조기시트","드라이시트","섬유유연제","유연제","스너글"] },
+    { id:"bnb-softener", name:"비앤비 섬유유연제 1.8L", mall:"쿠팡", cat:"laundry", price:17490, rating:5.0, reviews:37299, note:"1.8L", href:"https://link.coupang.com/a/jyDqXnS3fE",
+      keys:["섬유유연제","유연제","비앤비","아기유연제"] },
+    { id:"persil-indoor", name:"퍼실 실내건조 세탁세제", mall:"쿠팡", cat:"laundry", price:24300, note:"실내건조", href:"https://link.coupang.com/a/jf4j7EDJ0e?subid=threadsqna",
+      keys:["세탁세제","빨래세제","퍼실","세제","실내건조"] },
+    { id:"bory-vacuum", name:"보아르 워시스핀C 욕실 무선 미니청소기 화이트 VCL-031WH", mall:"쿠팡", cat:"laundry", price:24800, note:"욕실용 · 무선", href:"https://link.coupang.com/a/juWpsfq4WW",
+      keys:["욕실청소기","미니청소기","무선청소기","청소기"] },
+    { id:"everybot-mop", name:"에브리봇 분섬사 걸레 3p + 극세사 걸레 3p 세트", mall:"쿠팡", cat:"laundry", price:25500, rating:5.0, reviews:516, note:"분섬사 3p + 극세사 3p", href:"https://link.coupang.com/a/jyDONuuhgW",
+      keys:["걸레","극세사걸레","물걸레","청소"] },
+    { id:"philips-iron", name:"필립스 스팀다리미 3000시리즈 DST3020/20", mall:"쿠팡", cat:"laundry", price:32420, rating:5.0, reviews:1662, note:"3000시리즈", href:"https://link.coupang.com/a/jyDDp3DuMu",
+      keys:["스팀다리미","다리미"] },
+    { id:"bonpul-remover", name:"티나인 보풀제거기 TN-3000", mall:"쿠팡", cat:"laundry", price:39800, rating:5.0, reviews:6830, note:"TN-3000", href:"https://link.coupang.com/a/jyDwwRkJGu",
+      keys:["보풀제거기","보풀"] },
+    { id:"downy-sheet", name:"다우니 섬유유연제 쿨 코튼 240매 시트 × 2개", mall:"쿠팡", cat:"laundry", price:43900, rating:4.5, reviews:463, note:"240매 시트 × 2개", href:"https://link.coupang.com/a/jyAjEFGGDk",
+      keys:["섬유유연제","유연제","건조기시트","다우니"] },
+    { id:"iroom-vacuum", name:"iRoom 무선청소기 AST-009 MEGA", mall:"쿠팡", cat:"laundry", price:90200, rating:5.0, reviews:522, note:"무선 · 90,200원", href:"https://link.coupang.com/a/jyAbWdPVLM",
+      keys:["무선청소기","청소기","핸디청소기"] },
+    { id:"3m-gloves", name:"스카치브라이트 3M 고리형 고무장갑 다크그린 (M)", mall:"쿠팡", cat:"kitchen", price:2900, note:"다크그린 · M 1개", href:"https://link.coupang.com/a/juWnAcJh1g",
+      keys:["고무장갑","주방장갑","설거지","3M"] },
+    { id:"tossa-dishsoap", name:"탐사 주방세제 리필 2L", mall:"쿠팡", cat:"kitchen", price:3990, rating:5.0, reviews:93328, note:"2L", href:"https://link.coupang.com/a/jlog3MJUQ0?subid=threadsqna",
+      keys:["주방세제","세제","설거지","탐사"] },
+    { id:"houseclass-scrubber", name:"하우스클래스 자연주의 일회용 수세미 80개입 × 2개", mall:"쿠팡", cat:"kitchen", price:4800, rating:5.0, reviews:17281, note:"80개입 × 2개", href:"https://link.coupang.com/a/juaN8c9ZKe",
+      keys:["수세미","일회용수세미","설거지","위생수세미"] },
+    { id:"garlic-press", name:"아루아 스테인리스 마늘다지기", mall:"쿠팡", cat:"kitchen", price:6400, rating:4.5, reviews:1352, note:"스테인리스 · 1개", href:"https://link.coupang.com/a/jD7YXn9HSm",
+      keys:["마늘다지기","마늘프레스","마늘","주방"] },
+    { id:"3sss-scrubber", name:"3SSS 연마수세미 10개입", mall:"쿠팡", cat:"kitchen", price:11070, rating:5.0, reviews:1989, note:"10개입 · 연마", href:"https://link.coupang.com/a/jyDCzaw5EP",
+      keys:["수세미","연마수세미","찌든때","설거지"] },
+    { id:"queensense-pot18", name:"퀸센스 인덕션 모던 304 양수냄비 18cm", mall:"쿠팡", cat:"kitchen", price:14250, note:"18cm · 스테인리스", href:"https://link.coupang.com/a/jp9UwDUV0m",
+      keys:["냄비","양수냄비","편수냄비","스텐냄비"] },
+    { id:"ecober-tablet", name:"에코버 식기세척기 타블렛 제로 500g", mall:"쿠팡", cat:"kitchen", price:18900, rating:5.0, reviews:4319, note:"500g · 무향", href:"https://link.coupang.com/a/jltsOPe4g8",
+      keys:["식기세척기세제","식세기세제","타블렛","에코버","세제"] },
+    { id:"3m-scrubber", name:"3M 수세미 96 다목적수세미 20개입", mall:"쿠팡", cat:"kitchen", price:19700, rating:5.0, reviews:919, note:"20개입", href:"https://link.coupang.com/a/jyDIXQ4OcK",
+      keys:["수세미","3M수세미","설거지"] },
+    { id:"locknlock-container", name:"락앤락 비스프리 모듈러 직사각 밀폐용기 4개", mall:"쿠팡", cat:"kitchen", price:21100, rating:5.0, reviews:4073, note:"비스프리 모듈러 4개", href:"https://link.coupang.com/a/jqEVcfhYgS",
+      keys:["밀폐용기","반찬통","락앤락","용기"] },
+    { id:"danmini-gloves", name:"단미니 고무장갑 10켤레", mall:"쿠팡", cat:"kitchen", price:22000, rating:4.5, reviews:7479, note:"10켤레", href:"https://link.coupang.com/a/jyDZDwGJ3I",
+      keys:["고무장갑","주방장갑","설거지","장갑"] },
+    { id:"hood-filter", name:"하츠 주방 후드 필터 A60 2개", mall:"쿠팡", cat:"kitchen", price:26900, rating:5.0, reviews:676, note:"2개", href:"https://link.coupang.com/a/jyDMGkG0Bg",
+      keys:["후드필터","주방후드","필터"] },
+    { id:"tefal-pan20", name:"테팔 인덕션 티타늄 1X 프라이팬 20cm", mall:"쿠팡", cat:"kitchen", price:26900, note:"20cm · 인덕션", href:"https://link.coupang.com/a/joKVDuDxL2",
+      keys:["프라이팬","후라이팬","팬","인덕션프라이팬"] },
+    { id:"bear-egg", name:"Bear 올스텐 다용도 7구 계란찜기 ZDQ-B07C3", mall:"쿠팡", cat:"kitchen", price:28200, rating:5.0, reviews:3126, note:"7구 · 스테인리스", href:"https://link.coupang.com/a/jyDzgnyaTk",
+      keys:["계란찜기","에그쿠커","삶은계란","반숙"] },
+    { id:"kimchi-box", name:"락앤락 김치통의 정석 숨쉬는 김치통 6L × 2개", mall:"쿠팡", cat:"kitchen", price:29500, rating:5.0, reviews:6379, note:"6L × 2개", href:"https://link.coupang.com/a/jyDwQfIxNY",
+      keys:["김치통","김치용기","김치냉장고","밀폐용기"] },
+    { id:"braun-blender", name:"BRAUN 핸드블렌더 MQ10202MWH", mall:"쿠팡", cat:"kitchen", price:32600, rating:5.0, reviews:364, note:"핸드블렌더", href:"https://link.coupang.com/a/jyDRc4xQFo",
+      keys:["핸드블렌더","블렌더","믹서"] },
+    { id:"silbart20", name:"실바트 까리노 IH 인덕션 프라이팬 20cm", mall:"네이버", cat:"kitchen", price:33900, rating:4.85, reviews:7460, note:"20cm · IH 인덕션", href:"https://naver.me/5T0xuKKv",
+      keys:["프라이팬","후라이팬","팬","인덕션프라이팬"] },
+    { id:"silbart28", name:"실바트 까리노 IH 인덕션 프라이팬 28cm", mall:"네이버", cat:"kitchen", price:39900, rating:4.85, reviews:7460, note:"28cm · IH 인덕션", href:"https://naver.me/5qLFyYYa",
+      keys:["프라이팬","후라이팬","팬","인덕션프라이팬"] },
+    { id:"philips-kettle", name:"필립스 무선전기포트 HD9348/13", mall:"쿠팡", cat:"kitchen", price:41590, rating:5.0, reviews:1476, note:"1L · 무선", href:"https://link.coupang.com/a/jyDFjD4G28",
+      keys:["전기포트","무선전기포트","커피포트","전기주전자"] },
+    { id:"pongpong-dish", name:"퐁퐁 주방세제 2.9L × 6개", mall:"쿠팡", cat:"kitchen", price:43410, rating:5.0, reviews:4066, note:"2.9L × 6개", href:"https://link.coupang.com/a/jyDx6HOOJw",
+      keys:["주방세제","세제","퐁퐁","설거지"] },
+    { id:"humel-vacuum", name:"휴멜 무선 진공포장기 퓨어씰", mall:"네이버", cat:"kitchen", price:47900, rating:4.74, reviews:192, note:"무선 · 퓨어씰", href:"https://naver.me/xRgY5pJ8",
+      keys:["진공포장기","진공포장","밀봉기","퓨어씰"] },
+    { id:"lakujin-airfryer", name:"라쿠진 에어프라이어 3L LCZ0101MT 민트", mall:"쿠팡", cat:"kitchen", price:51300, rating:5.0, reviews:1657, note:"3L · 민트", href:"https://link.coupang.com/a/jyDDMrVlrE",
+      keys:["에어프라이어","에어후라이어","튀김기"] },
+    { id:"philips-toaster", name:"필립스 데일리 컬렉션 토스터 HD2582/90", mall:"쿠팡", cat:"kitchen", price:57000, rating:5.0, reviews:2290, note:"2구 · 블랙", href:"https://link.coupang.com/a/jyDBzezx12",
+      keys:["토스터","토스터기","토스트기"] },
+    { id:"cuisinart-waffle", name:"쿠진아트 투웨이 와플메이커 WAF-V400KR", mall:"쿠팡", cat:"kitchen", price:69000, rating:5.0, reviews:302, note:"와플툴 3종", href:"https://link.coupang.com/a/jyDS8kDSNM",
+      keys:["와플메이커","와플기","샌드위치메이커"] },
+    { id:"tefal-grill", name:"테팔 컴팩트 전기그릴 TG300DKR", mall:"쿠팡", cat:"kitchen", price:74790, rating:4.5, reviews:1197, note:"컴팩트 전기그릴", href:"https://link.coupang.com/a/jyz1ZObnTo",
+      keys:["전기그릴","그릴"] },
+    { id:"philips-airfryer", name:"필립스 1000 시리즈 에어프라이어 6.2L NA130/00", mall:"쿠팡", cat:"kitchen", price:76970, rating:5.0, reviews:120, note:"6.2L · 1000 시리즈", href:"https://link.coupang.com/a/jlSCOvSF4e",
+      keys:["에어프라이어","에어후라이어","필립스"] },
+    { id:"trio-dish", name:"트리오 주방세제 14kg, 6개", mall:"쿠팡", cat:"kitchen", price:81550, rating:5.0, reviews:3611, note:"대용량 × 6개", href:"https://link.coupang.com/a/jyDyullNiC",
+      keys:["주방세제","세제","트리오","설거지"] },
+    { id:"cuckoo-toaster", name:"쿠쿠 스팀 토스터 CT-AS101W", mall:"쿠팡", cat:"kitchen", price:84950, rating:5.0, reviews:454, note:"스팀 · 상하 열선", href:"https://link.coupang.com/a/jyAkW3RhAa",
+      keys:["토스터","토스터기","토스트기","스팀토스터"] },
+    { id:"ricebin", name:"스텐 쿠보닉 무선 진공 쌀통 10kg", mall:"네이버", cat:"kitchen", price:129900, note:"10kg · 진공", href:"https://naver.me/xfb2owiM",
+      keys:["쌀통","쌀보관","진공쌀통","쌀독"] },
+    { id:"lg-microwave", name:"LG전자 23L 전자레인지 MW23GD", mall:"쿠팡", cat:"kitchen", price:209900, rating:5.0, reviews:1503, note:"23L", href:"https://link.coupang.com/a/jyDEZt1uJo",
+      keys:["전자레인지","전자렌지"] },
+    { id:"scotch-windstrip", name:"스카치 실내용 문풍지 대형 13mm×19mm×4.15m 2개입", mall:"쿠팡", cat:"living", price:4550, note:"2개입", href:"https://link.coupang.com/a/joulZEfi0X",
+      keys:["문풍지","틈막이","스카치","단열"] },
+    { id:"compact-bag-clothes", name:"코멧 의류용 압축팩 6개입 50×60", mall:"쿠팡", cat:"living", price:4990, rating:4.5, reviews:11904, note:"50×60 · 6개입", href:"https://link.coupang.com/a/jyDXLVdQjY",
+      keys:["압축팩","의류압축팩","옷보관","여행"] },
+    { id:"water-barrier", name:"갓벽해 욕실 물막이 샤워부스 물막이 흰색", mall:"쿠팡", cat:"living", price:5100, rating:4.6, reviews:434, note:"흰색 · 높이 3.5cm", href:"https://link.coupang.com/a/jD7V3rBDuC",
+      keys:["물막이","욕실물막이","샤워부스","물넘침","욕실"] },
+    { id:"songwol-shower-towel", name:"송월타월 후레쉬 샤워타월 3개", mall:"쿠팡", cat:"living", price:5680, rating:4.5, reviews:2615, note:"3개", href:"https://link.coupang.com/a/jyD6lUOy3o",
+      keys:["샤워타월","때타올","타월"] },
+    { id:"compact-bag-cushion", name:"코멧 이불 압축팩 중형 4개입", mall:"쿠팡", cat:"living", price:5960, rating:4.5, reviews:21505, note:"중형 4개입", href:"https://link.coupang.com/a/jyDWkQcmLk",
+      keys:["압축팩","이불압축팩","이불보관","수납"] },
+    { id:"shower-filter", name:"닥터피엘 샤워기 필터 3p", mall:"쿠팡", cat:"living", price:7720, rating:5.0, reviews:1093, note:"3p", href:"https://link.coupang.com/a/jyDGRcYbAa",
+      keys:["샤워기필터","샤워필터","필터"] },
+    { id:"hanger", name:"공간한수 2세대 어깨뿔방지 논슬립 옷걸이 그레이 30개", mall:"쿠팡", cat:"living", price:9900, rating:4.7, reviews:654, note:"그레이 · 30개", href:"https://link.coupang.com/a/jvPxBigIjA",
+      keys:["옷걸이","논슬립옷걸이","어깨뿔","옷정리"] },
+    { id:"trash-bag", name:"국내생산 쓰레기봉투 투명 80L 100매", mall:"쿠팡", cat:"living", price:10400, rating:5.0, reviews:35155, note:"투명 100p · 80L", href:"https://link.coupang.com/a/jyDrjPdhtY",
+      keys:["쓰레기봉투","봉투","분리수거"] },
+    { id:"komem-toiletpaper", name:"코멧 코지 파우더 도톰한 3겹 화장지 30m × 30롤", mall:"쿠팡", cat:"living", price:10730, rating:4.5, reviews:6764, note:"30m×30롤", href:"https://link.coupang.com/a/jmJELIw6z6",
+      keys:["화장지","휴지","두루마리","롤화장지","코멧"] },
+    { id:"bebesup-wipes", name:"베베숲 오리진 유아물티슈 캡형 100매 × 10팩", mall:"쿠팡", cat:"living", price:10900, rating:5.0, reviews:108061, note:"100매 × 10팩", href:"https://link.coupang.com/a/jltoHNdTzg",
+      keys:["물티슈","아기물티슈","물티슈캡형","베베숲"] },
+    { id:"basic-toiletpaper", name:"베이직 천연펄프 3겹 화장지 30m × 30롤", mall:"쿠팡", cat:"living", price:11890, rating:5.0, reviews:335021, note:"30m×30롤", href:"https://link.coupang.com/a/jf4iVU8r0e?subid=threadsqna",
+      keys:["화장지","휴지","두루마리","롤화장지"] },
+    { id:"haruon-hotpack", name:"하루온 핫팩 160g × 30개", mall:"쿠팡", cat:"living", price:12660, reviews:15979, note:"160g × 30개", href:"https://link.coupang.com/a/jn0apSszv2?subid=threadsqna",
+      keys:["핫팩","손난로","군인핫팩","하루온"] },
+    { id:"handwarmer", name:"티엘팩토리 충전식 손난로 RY-HW5000 실버", mall:"쿠팡", cat:"living", price:14000, rating:4.5, reviews:4485, note:"충전식 · 실버", href:"https://link.coupang.com/a/jyD2PEHw5I",
+      keys:["손난로","핫팩","충전식손난로"] },
+    { id:"livingcore-shelf", name:"LIVINGCORE 올스텐 욕실 코너선반 2단", mall:"쿠팡", cat:"living", price:14450, rating:4.5, reviews:2035, note:"올스텐 · 2단", href:"https://link.coupang.com/a/jyD9CdoHVA",
+      keys:["욕실선반","코너선반","선반"] },
+    { id:"happydays-hotpack", name:"해피데이 따뜻해 포켓용 핫팩 100g × 40개", mall:"쿠팡", cat:"living", price:14620, note:"100g × 40개", href:"https://link.coupang.com/a/jpCD99Na44",
+      keys:["핫팩","손난로","포켓핫팩","해피데이"] },
+    { id:"storage-box-90l", name:"깔꼼샵 이불정리함 옷정리함 90L", mall:"쿠팡", cat:"living", price:17200, rating:4.5, reviews:342, note:"90L", href:"https://link.coupang.com/a/jyBFjWKa96",
+      keys:["이불정리함","옷정리함","수납","정리함"] },
+    { id:"bath-mat", name:"월광매트 미끄럼방지 욕실매트 100×60", mall:"쿠팡", cat:"living", price:17300, rating:5.0, reviews:31208, note:"100×60", href:"https://link.coupang.com/a/jyDrFmsnls",
+      keys:["욕실매트","미끄럼방지","욕실","매트"] },
+    { id:"mat-door", name:"자카드 발매트 브릭 40×60", mall:"쿠팡", cat:"living", price:17810, rating:5.0, reviews:1107, note:"40×60", href:"https://link.coupang.com/a/jyz3oCY1ca",
+      keys:["발매트","매트","현관"] },
+    { id:"hetras-handwash", name:"헤트라스 퍼퓸 버블 핸드워시 515ml, 1+1", mall:"네이버", cat:"living", price:18000, note:"515ml · 1+1", href:"https://naver.me/5HymQFtQ",
+      keys:["핸드워시","손세정제","비누","헤트라스"] },
+    { id:"doorcloser", name:"RUNHome 도어클로저 현관문 자동 문닫힘 와이어 1500g 3개", mall:"쿠팡", cat:"living", price:18140, rating:4.6, reviews:464, note:"장력 1500g · 3개", href:"https://link.coupang.com/a/jD7WYgGZFs",
+      keys:["도어클로저","문닫힘","자동문","현관문"] },
+    { id:"fasen-towel", name:"FASEN 호텔수건 먼지없는수건 128g", mall:"쿠팡", cat:"living", price:19900, rating:4.5, reviews:1938, note:"128g", href:"https://link.coupang.com/a/jyEaGDw81A",
+      keys:["수건","호텔수건","타월"] },
+    { id:"nailclipper", name:"4in1 무선 멀티 자동 손톱깎이 화이트", mall:"쿠팡", cat:"living", price:23800, rating:4.5, reviews:3224, note:"충전식 · 화이트", href:"https://link.coupang.com/a/jD7XXWdQya",
+      keys:["손톱깎이","전동손톱깎이","자동손톱깎이","손톱"] },
+    { id:"door-windstrip", name:"바로 실외용 문풍지 3M 9개", mall:"쿠팡", cat:"living", price:24900, rating:4.5, reviews:4693, note:"3M · 9개", href:"https://link.coupang.com/a/jyD10kqzQq",
+      keys:["문풍지","틈막이","단열"] },
+    { id:"iris-box", name:"아이리스 시스템 수납박스 BC-450 클리어 × 2개", mall:"쿠팡", cat:"living", price:25750, rating:4.5, reviews:3411, note:"BC-450 × 2개", href:"https://link.coupang.com/a/jyzRyNyABE",
+      keys:["수납박스","수납","정리"] },
+    { id:"yankee-candle", name:"양키캔들 라지자 캔들 라벤더 바닐라 623g", mall:"쿠팡", cat:"living", price:27000, rating:4.5, reviews:63349, note:"623g · 라벤더 바닐라", href:"https://link.coupang.com/a/jyDV0GG828",
+      keys:["캔들","양키캔들","방향제"] },
+    { id:"tossa-dehum-pack", name:"탐사 습기제거제 260g × 40개", mall:"쿠팡", cat:"living", price:28290, rating:5.0, reviews:2751, note:"260g × 40개", href:"https://link.coupang.com/a/jyDBfvhQNU",
+      keys:["습기제거제","제습제","습기제거"] },
+    { id:"blind", name:"창안애 다크니스 암막 블라인드 롤스크린 90×150cm 베이지", mall:"쿠팡", cat:"living", price:28600, rating:4.6, reviews:630, note:"90×150 · 무타공", href:"https://link.coupang.com/a/jD7RNHDBTM",
+      keys:["암막블라인드","블라인드","롤스크린","암막","창문가리개"] },
+    { id:"blackout-curtain", name:"온더플로어 딥슬립 암막커튼 2P 140×232cm", mall:"쿠팡", cat:"living", price:29900, rating:5.0, reviews:407, note:"2P · 140×232", href:"https://link.coupang.com/a/jyDQsB1vyu",
+      keys:["암막커튼","커튼"] },
+    { id:"happydays-foot", name:"해피데이 발난로 핫팩 20g × 30개", mall:"쿠팡", cat:"living", price:30210, rating:4.5, reviews:5844, note:"20g × 30개", href:"https://link.coupang.com/a/jyD0D75IFU",
+      keys:["핫팩","발난로"] },
+    { id:"moms-hotpack", name:"엄마손난로 포켓용 대형 핫팩 160g × 50개", mall:"쿠팡", cat:"living", price:33700, rating:5.0, reviews:289, note:"160g × 50개", href:"https://link.coupang.com/a/jyDTStowxw",
+      keys:["핫팩","손난로","대형핫팩"] },
+    { id:"insulation-film", name:"지킴이 단열필름 반사필름 + 밀대 세트", mall:"쿠팡", cat:"living", price:34730, rating:4.5, reviews:1618, note:"반사필름 + 밀대", href:"https://link.coupang.com/a/jyEdNK0LK0",
+      keys:["단열필름","뽁뽁이","단열"] },
+    { id:"blanket-eblanc", name:"이블랑 순면 차렵이불 페이즐 네이비 SS", mall:"쿠팡", cat:"living", price:36900, rating:4.5, reviews:1365, note:"SS · 페이즐 네이비", href:"https://link.coupang.com/a/jyzYJYDkmy",
+      keys:["차렵이불","이불","순면"] },
+    { id:"homeplanet-dehum-pack", name:"홈플래닛 스탠드형 제습제 150g × 60개", mall:"쿠팡", cat:"living", price:43140, rating:5.0, reviews:3015, note:"150g × 60개", href:"https://link.coupang.com/a/jyDzZBZ08W",
+      keys:["습기제거제","제습제","습기제거","스탠드형"] },
+    { id:"hotpack-foot", name:"따뜻 HOT팩 붙이는 발난로 2p × 200개", mall:"쿠팡", cat:"living", price:43200, rating:4.5, reviews:14193, note:"2p × 200개", href:"https://link.coupang.com/a/jyDXruiRWu",
+      keys:["핫팩","발난로","붙이는핫팩"] },
+    { id:"oralb-toothbrush", name:"오랄비 전동칫솔 PRO 1000 · 블랙", mall:"쿠팡", cat:"living", price:49500, rating:4.5, reviews:2684, note:"PRO 1000 · 블랙", href:"https://link.coupang.com/a/jyzUw2UAoe",
+      keys:["전동칫솔","칫솔"] },
+    { id:"obbo-spray", name:"오브보 룸스프레이 섬유탈취제 시그니처", mall:"네이버", cat:"living", price:49800, note:"룸스프레이 · 시그니처", href:"https://naver.me/xfb20OZ1",
+      keys:["탈취제","섬유탈취제","룸스프레이","방향제"] },
+    { id:"terry-towel", name:"테리크 고급 호텔 수건 40수 10장 세트", mall:"네이버", cat:"living", price:49900, note:"40수 · 10장", href:"https://naver.me/x0OdbrHt",
+      keys:["수건","호텔수건","타월"] },
+    { id:"blanket-basic", name:"베이직톤 이음선없는 고밀도 80수 사계절 차렵이불", mall:"쿠팡", cat:"living", price:74900, note:"80수 · 사계절", href:"https://link.coupang.com/a/joLeYsQYDI",
+      keys:["차렵이불","이불","겨울이불"] },
+    { id:"moisture-72", name:"생활공식 습기제거제 본품 280g × 72개", mall:"쿠팡", cat:"living", price:79200, rating:5.0, reviews:16357, note:"280g × 72개", href:"https://link.coupang.com/a/jyDr2VhB5o",
+      keys:["습기제거제","제습제","습기제거","방습"] },
+    { id:"blanket-naver", name:"먼지없는 차렵이불 SS (겨울·자취)", mall:"네이버", cat:"living", price:98000, note:"SS · 겨울", href:"https://naver.me/xm0Xvse1",
+      keys:["차렵이불","이불","겨울이불","자취이불"] },
+    { id:"ondasup3", name:"온다숲 힐링 탈취제 선물세트 330g, 3개입", mall:"네이버", cat:"living", price:99900, note:"330g × 3개입", href:"https://naver.me/FUi2qTio",
+      keys:["탈취제","고체탈취제","방향제","디퓨저","온다숲"] },
+    { id:"calico-towel", name:"캘리코튼 산타바버라 호텔 수건 40수 페이스타올 5장", mall:"네이버", cat:"living", price:100000, note:"40수 · 5장", href:"https://naver.me/Fet4WSmj",
+      keys:["수건","호텔수건","타월"] },
+    { id:"silica-gel", name:"실리카겔 20g 방습제 1,000개", mall:"쿠팡", cat:"living", price:160600, rating:5.0, reviews:5375, note:"20g × 1,000개", href:"https://link.coupang.com/a/jyDxnvBwZ2",
+      keys:["실리카겔","방습제","제습제","습기제거"] }
   ];
 
   /* ── helpers ───────────────────────────── */
@@ -425,14 +659,23 @@
     });
     return arr;
   }
+  function keyHit(n, key){
+    var k = normText(key);
+    if (!k) return false;
+    return n === k || (k.length >= 3 && n.indexOf(k) !== -1);
+  }
   function findMatches(q, sort){
     var n = normText(q);
     if (!n) return [];
     var hits = PRODUCTS.filter(function(p){
-      for (var i = 0; i < p.keys.length; i++){ if (n.indexOf(p.keys[i]) !== -1) return true; }
+      for (var i = 0; i < p.keys.length; i++){ if (keyHit(n, p.keys[i])) return true; }
       return false;
     });
     return sortItems(hits, sort || state.sort);
+  }
+  function catItems(cat){
+    var arr = (cat && cat !== "all") ? PRODUCTS.filter(function(p){ return p.cat === cat; }) : PRODUCTS;
+    return sortItems(arr, state.sort);
   }
 
   /* ── prompt builder ────────────────────── */
@@ -462,6 +705,7 @@
   var els = {
     form: $("#searchForm"), q: $("#q"), searchBtn: $("#searchBtn"),
     qChips: $("#qChips"),
+    catTabs: $("#catTabs"),
     free: $("#freeToggle"), sortTabs: $("#sortTabs"),
     results: $("#results"),
     mallLinks: $("#mallLinks"),
@@ -486,6 +730,14 @@
       var hit = c.getAttribute("data-q") === cur;
       c.classList.toggle("on", hit);
       c.setAttribute("aria-pressed", hit ? "true" : "false");
+    });
+  }
+  function syncCat(){
+    if (!els.catTabs) return;
+    $$(".cat-btn", els.catTabs).forEach(function(b){
+      var hit = b.getAttribute("data-cat") === state.cat;
+      b.classList.toggle("on", hit);
+      b.setAttribute("aria-pressed", hit ? "true" : "false");
     });
   }
 
@@ -594,12 +846,12 @@
     if (!els.allList) return;
     var q = String(state.q || "").trim();
     var matches = findMatches(q, state.sort);
-    var list = matches.length ? matches : sortItems(PRODUCTS, state.sort);
+    var list = q ? matches : catItems(state.cat);
     els.allList.innerHTML = "";
     if (els.allCount){
-      els.allCount.textContent = matches.length
-        ? ("‘" + q + "’ " + list.length + "종 표시 · 전체 " + PRODUCTS.length + "종")
-        : (PRODUCTS.length + "종");
+      if (q) els.allCount.textContent = "‘" + q + "’ " + list.length + "종 표시 · 전체 " + PRODUCTS.length + "종";
+      else if (state.cat !== "all") els.allCount.textContent = CAT_LABEL[state.cat] + " " + list.length + "종 · 전체 " + PRODUCTS.length + "종";
+      else els.allCount.textContent = PRODUCTS.length + "종";
     }
     list.forEach(function(p){
       var row = el("div", "trow");
@@ -624,13 +876,14 @@
     renderLinks();
     renderTable();
     syncQChips();
+    syncCat();
     save();
   }
 
   /* ── persistence (whitelist only) ──────── */
   function save(){
     try {
-      localStorage.setItem(KEY, JSON.stringify({ q: state.q, free: state.free, sort: state.sort }));
+      localStorage.setItem(KEY, JSON.stringify({ q: state.q, free: state.free, sort: state.sort, cat: state.cat }));
     } catch(e){}
   }
   function load(){
@@ -640,10 +893,11 @@
       var s = JSON.parse(raw);
       if (!s || typeof s !== "object") return;
       /* 예전 필드(eta, min, max, exclude 등)는 읽지 않고 무시 */
-      var next = { q: INITIAL.q, free: INITIAL.free, sort: INITIAL.sort };
+      var next = { q: INITIAL.q, free: INITIAL.free, sort: INITIAL.sort, cat: INITIAL.cat };
       if (typeof s.q === "string") next.q = s.q.slice(0, 60);
       if (typeof s.free === "boolean") next.free = s.free;
       if (typeof s.sort === "string" && SORT_TEXT[s.sort]) next.sort = s.sort;
+      if (typeof s.cat === "string" && CAT_LABEL[s.cat]) next.cat = s.cat;
       state = next;
     } catch(e){}
   }
@@ -653,18 +907,21 @@
     var sp;
     try { sp = new URLSearchParams(window.location.search); } catch(e){ return; }
     if (!sp) return;
-    if (sp.has("q")) state.q = (sp.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (sp.has("q")){ state.q = (sp.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 60); if (!sp.has("cat")) state.cat = "all"; }
     var f = sp.get("free");
     if (f === "1" || f === "true") state.free = true;
     else if (f === "0" || f === "false") state.free = false;
     var so = sp.get("sort");
     if (so && SORT_TEXT[so]) state.sort = so;
+    var c = sp.get("cat");
+    if (c && CAT_LABEL[c]) state.cat = c;
   }
 
   /* ── events ────────────────────────────── */
   function syncQFromInput(){
     if (!els.q) return;
     state.q = els.q.value.slice(0, 60);
+    state.cat = "all";
     render();
   }
   function submitSearch(){
@@ -712,6 +969,19 @@
     var chip = e.target.closest ? e.target.closest(".qchip") : null;
     if (!chip) return;
     state.q = chip.getAttribute("data-q") || "";
+    state.cat = "all";
+    syncInput();
+    if (els.q) els.q.blur();
+    render();
+  });
+
+  on(els.catTabs, "click", function(e){
+    var btn = e.target.closest ? e.target.closest(".cat-btn") : null;
+    if (!btn) return;
+    var c = btn.getAttribute("data-cat");
+    if (!CAT_LABEL[c]) return;
+    state.cat = c;
+    state.q = "";
     syncInput();
     if (els.q) els.q.blur();
     render();
@@ -793,6 +1063,7 @@
   syncFree();
   syncSort();
   syncQChips();
+  syncCat();
   render();
 
   /* read-only QA snapshot */
@@ -800,7 +1071,8 @@
     var q = String(state.q || "").trim();
     var m = findMatches(q, state.sort);
     return {
-      state: { q: state.q, free: state.free, sort: state.sort },
+      state: { q: state.q, free: state.free, sort: state.sort, cat: state.cat },
+      poolCount: PRODUCTS.length,
       prompt: buildPrompt(state),
       nomatch: q !== "" && m.length === 0,
       results: $$(".item", els.results).map(function(card){
