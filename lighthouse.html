@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F2744">
+<meta name="theme-color" content="#FFFFFF">
 <title>쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교</title>
 <meta name="description" content="쇼핑등대는 품목·무료배송·도착 기한·정렬 조건만 고르면 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트가 한 번에 만들어지는 무료 쇼핑 도구입니다.">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="조건만 찍으면 최저가·배송은 등대가 비춰요.">
 <link rel="canonical" href="https://okpick.me/lighthouse.html">
 <meta property="og:url" content="https://okpick.me/lighthouse.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2744'/%3E%3Cpath d='M32 12 8 20v8l24-8zM32 12l24 8v8l-24-8z' fill='%23F59E0B'/%3E%3Cpath d='M27 24h10l4 24H23z' fill='%23F8FAFC'/%3E%3Crect x='23' y='32' width='18' height='5' fill='%230F2744'/%3E%3Crect x='26' y='18' width='12' height='7' rx='1.5' fill='%23FDE68A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23DC2626'/%3E%3Cpath d='M20 15 8 10v10zM28 15 40 10v10z' fill='%23FDE047'/%3E%3Cpath d='M19.5 15.5 24 9.5l4.5 6z' fill='%23FACC15'/%3E%3Crect x='20' y='15' width='8' height='4.2' rx='1' fill='%23FACC15'/%3E%3Cpath d='M19.6 40.5 21.5 19.2h5l1.9 21.3z' fill='%23FFFFFF'/%3E%3Cpath d='M21.2 26.2h5.6M20.7 32.2h6.6' fill='none' stroke='%23DC2626' stroke-width='2.3'/%3E%3Crect x='15.5' y='39.5' width='17' height='3.2' rx='1.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목·무료배송·도착 기한·정렬 조건으로 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
@@ -50,7 +50,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none !important}
-  html{margin:0;padding:0;scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+  html{margin:0;padding:0;scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
   body{
     margin:0;padding:0;min-height:100vh;
     background:
@@ -572,6 +572,126 @@
     .ok-top-in,.ok-foot-in{padding-left:15px;padding-right:15px}
   }
 
+  /* ── 컬러 리뉴얼 (v3): 화이트 베이스 + 절제된 레드·옐로 포인트 ── */
+  body{background:#FFFFFF;color:#111111}
+  ::selection{background:#FDE047;color:#111111}
+  :focus-visible{outline:2px solid #DC2626;outline-offset:2px}
+  .ok-top .ok-nav a[aria-current="page"]{background:#DC2626}
+  .hero{
+    background:
+      radial-gradient(620px 320px at 78% 30%,rgba(253,224,71,.18),transparent 68%),
+      radial-gradient(420px 240px at 8% 100%,rgba(239,68,68,.04),transparent 70%),
+      #FAFAFA;
+    color:#111111;border-bottom:1px solid #E5E5E5;border-radius:0;
+  }
+  .hero::before{display:none}
+  .kicker{color:#B91C1C}
+  .kicker::before{background:linear-gradient(90deg,#DC2626,#FACC15)}
+  .hero h1{color:#111111;font-weight:800}
+  .hero h1 .hl{color:#DC2626}
+  .hero h1 .hl::after{bottom:2px;height:8px;border-radius:3px;background:linear-gradient(90deg,rgba(253,224,71,.8),rgba(250,204,21,.35))}
+  .lede{color:#555555;margin-bottom:0}
+  .lede b{color:#111111}
+  .lede .amber{color:#DC2626}
+  .hero-stat{background:#FFFFFF;border:1px solid #E5E5E5}
+  .hero-stat b{color:#DC2626}
+  .hero-stat span{color:#666666}
+  .btn-amber{background:linear-gradient(180deg,#EF4444,#DC2626);color:#FFFFFF;box-shadow:0 8px 20px rgba(220,38,38,.24)}
+  .btn-amber:hover{background:linear-gradient(180deg,#DC2626,#B91C1C);box-shadow:0 10px 24px rgba(220,38,38,.3)}
+  .btn-ghost{background:#FFFFFF;color:#111111;border:1px solid #E5E5E5}
+  .btn-ghost:hover{background:#FFFDF5;color:#B91C1C;border-color:#FDE047}
+  .hero-art svg.lh-svg{filter:none}
+  .float-pill{background:#FFFDF5;border:1px solid #FDE68A;color:#854D0E;box-shadow:0 6px 16px rgba(220,38,38,.1);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .float-pill::before{background:#DC2626;box-shadow:0 0 0 3px rgba(253,224,71,.6)}
+  .sec-kicker{color:#B91C1C}
+  .sec-title{color:#111111;font-weight:800}
+  .sec-title em{color:#DC2626}
+  .sec-sub{color:#555555}
+  .card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:0 1px 2px rgba(17,17,17,.03)}
+  .step{background:#DC2626;color:#FFFFFF;box-shadow:0 3px 8px rgba(220,38,38,.24)}
+  .card-head h2{color:#111111;font-weight:800}
+  .text-btn{color:#666666}
+  .text-btn:hover{background:#FEF2F2;color:#B91C1C}
+  .flabel{color:#111111}
+  .tag.req{background:#FEF3C7;color:#92400E}
+  .tag.opt{background:#F3F4F6;color:#666666}
+  .fhint{color:#666666}
+  .input-wrap .in-ico{color:#9A9A9A}
+  input[type="text"],input[type="search"]{border:1px solid #E5E5E5;background:#FFFFFF;color:#111111}
+  input:hover{border-color:#BDBDBD}
+  input:focus{border-color:#DC2626;background:#FFFFFF;box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+  .chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#444444}
+  .chip:hover{border-color:#DC2626;color:#B91C1C;background:#FFFDF5}
+  .chip[aria-pressed="true"]{background:#DC2626;border-color:#DC2626;color:#FFFFFF}
+  .switch{background:#D4D4D4;box-shadow:none}
+  .switch .knob{box-shadow:0 1px 3px rgba(17,17,17,.25)}
+  .switch[aria-checked="true"]{background:#DC2626}
+  .seg{background:#F7F7F7;border:1px solid #E5E5E5}
+  .seg-btn{color:#666666}
+  .seg-btn:hover{color:#111111}
+  .seg-btn[aria-checked="true"]{background:#DC2626;color:#FFFFFF;box-shadow:0 2px 8px rgba(220,38,38,.22)}
+  .prompt-card{background:#FFFFFF;border-color:#E5E5E5}
+  .ai-badge{background:#FEF3C7;color:#92400E}
+  .prompt-box{background:#111111;border:1px solid #111111;box-shadow:none}
+  .pb-dots i{background:rgba(255,255,255,.24)}
+  .pb-dots i:first-child{background:#EF4444}
+  .pb-dots i:nth-child(2){background:#FACC15}
+  .pb-dots i:nth-child(3){background:#A1A1AA}
+  .pb-title{color:rgba(255,255,255,.55)}
+  .pb-tag{color:#FDE047}
+  .prompt-box.is-empty .pb-tag{color:rgba(255,255,255,.4)}
+  .btn-copy.is-done{background:linear-gradient(180deg,#34D399,#10B981);color:#04281F;box-shadow:none}
+  .btn-copy.is-fail{background:linear-gradient(180deg,#FDA4AF,#F43F5E);color:#3F0713}
+  .copy-status{color:#047857}
+  .copy-status.is-warn{color:#B91C1C}
+  .prompt-hint{color:#666666}
+  .live{color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA}
+  .live i{background:#EF4444}
+  .card-sub{color:#666666}
+  .card-sub b{color:#111111}
+  .link-card{background:#FAFAFA;border:1px solid #E5E5E5}
+  .link-card:hover,.link-card:focus-visible{border-color:#DC2626;background:#FFFDF5;box-shadow:0 8px 18px rgba(220,38,38,.08);transform:translateY(-1px)}
+  .link-card:hover .lc-arrow{color:#DC2626}
+  .lc-chip{background:#F3F4F6;color:#444444}
+  .lc-chip.hot{background:#FEF3C7;color:#92400E}
+  .link-card.is-off:hover{border-color:#E5E5E5;background:#FAFAFA;box-shadow:none;transform:none}
+  .disc-pill{background:#FFFBEB;border:1px solid #FDE68A;color:#854D0E}
+  .pick-card{box-shadow:none;border:1px solid #E5E5E5}
+  .pick-card:hover{transform:none;box-shadow:0 10px 24px rgba(220,38,38,.08);border-color:#FDE047}
+  .mall.cp{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+  .mall.nv{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+  .pick-tag{background:#F3F4F6;color:#444444}
+  .pick-ico{background:linear-gradient(180deg,#FFFBEB,#FEF3C7);color:#B45309;border:1px solid #FDE68A}
+  .pick-rate{color:#B45309}
+  .pick-rate small{color:#9A9A9A}
+  .pick-rate.na-only{color:#9A9A9A}
+  .pick-link{background:#DC2626;color:#FFFFFF}
+  .pick-link:hover{background:#B91C1C;color:#FFFFFF}
+  .howto{background:linear-gradient(180deg,#FFFBEB,#FFFFFF);border:1px solid #FDE68A}
+  .steps li{background:#FFFFFF;border:1px solid #E5E5E5}
+  .step-num{background:#DC2626;color:#FFFFFF}
+  .steps h3{color:#111111;font-weight:800}
+  .steps p{color:#666666}
+  .faq details{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .faq summary{color:#111111}
+  .faq summary::before{background:#FEF3C7;color:#B45309}
+  .faq summary::after{color:#9A9A9A}
+  .faq details p{color:#666666}
+  .site-foot{background:#FAFAFA;color:#666666;border-radius:0;border-top:1px solid #E5E5E5}
+  .foot-brand{color:#111111}
+  .foot-brand svg{filter:none}
+  .foot-brand small{color:#9A9A9A}
+  .foot-disc{background:#FFFBEB;border:1px solid #FDE68A;color:#854D0E}
+  .site-foot p{color:#666666}
+  .foot-copy{color:#9A9A9A !important}
+  .aff-note{background:#FFFBEB;border-bottom:1px solid #FDE68A;color:#854D0E}
+  .ok-info{box-shadow:none;border:1px solid #E5E5E5}
+  .ok-info h3{color:#111111}
+  .ok-info dt{color:#111111}
+  @media (max-width:520px){
+    .hero-inner{padding:10px 15px 18px}
+  }
+
 </style>
 </head>
 <body>
@@ -588,14 +708,14 @@
 
 <!-- inline icon sprite -->
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-mark" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="15" fill="#0F2744"/>
-    <path d="M32 14 7 22v9l25-8zM32 14l25 8v9l-25-8z" fill="#F59E0B"/>
-    <path d="M26 25h12l5 25H21z" fill="#F8FAFC"/>
-    <rect x="21" y="34" width="22" height="5" fill="#0F2744"/>
-    <rect x="25" y="18" width="14" height="8" rx="2" fill="#FDE68A"/>
-    <path d="M22 42h20l6 10H16z" fill="#0B1F3A"/>
-    <circle cx="32" cy="20.5" r="15" fill="#FBBF24" opacity=".22"/>
+  <symbol id="i-mark" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="11" fill="#DC2626"/>
+    <path d="M20 15 8 10v10zM28 15 40 10v10z" fill="#FDE047"/>
+    <path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/>
+    <rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/>
+    <path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/>
+    <path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/>
+    <rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/>
   </symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
@@ -610,66 +730,42 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
 </svg>
 
-<header class="site-head">
-  <div class="head-inner">
-    <a class="brand" href="#top" aria-label="쇼핑등대 맨 위로">
-      <svg aria-hidden="true"><use href="#i-mark"/></svg>
-      <span class="brand-name">쇼핑등대</span>
-      <span class="brand-en">SHOPPING LIGHTHOUSE</span>
-    </a>
-    <nav class="head-nav" aria-label="주요 메뉴">
-      <a href="#builder">조건 빌더</a>
-      <a href="#links">최저가 직링크</a>
-      <a href="#picks">검증 추천</a>
-    </nav>
-  </div>
-</header>
-
 <p class="aff-note" role="note">※ 이 페이지의 추천 상품 링크는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 구매 가격은 같습니다.</p>
 
 <section class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="kicker">AI SHOPPING CONDITION BUILDER</p>
+      <p class="kicker">쇼핑등대 · AI CONDITION BUILDER</p>
       <h1>원하는 조건만 찍으면,<br><span class="hl">최저가·배송</span>은 등대가 비춰요.</h1>
-      <p class="lede">품목·무료배송·도착 기한만 고르면 <b>네이버쇼핑·쿠팡·다나와·11번가</b> 검색 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 만들어집니다.</p>
-      <div class="hero-stats" aria-label="쇼핑등대 특징">
-        <div class="hero-stat"><b>4</b><span>가격비교 사이트 직링크</span></div>
-        <div class="hero-stat"><b>1초</b><span>조건 → 프롬프트</span></div>
-        <div class="hero-stat"><b>8</b><span>검증 제휴 추천</span></div>
-      </div>
-      <div class="hero-cta">
-        <a class="btn btn-amber" href="#builder">조건 만들기 →</a>
-        <a class="btn btn-ghost" href="#picks">검증 추천 보기</a>
-      </div>
+      <p class="lede">품목·무료배송·도착 기한만 고르면 <b>네이버·쿠팡·다나와·11번가</b> 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 완성돼요.</p>
     </div>
 
     <div class="hero-art" aria-hidden="true">
       <svg class="lh-svg" viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="lhGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FDE68A" stop-opacity=".85"/>
-            <stop offset="44%" stop-color="#F59E0B" stop-opacity=".26"/>
-            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#FDE047" stop-opacity=".78"/>
+            <stop offset="44%" stop-color="#FACC15" stop-opacity=".24"/>
+            <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="beamL" x1="220" y1="100" x2="0" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FDE68A" stop-opacity=".72"/>
-            <stop offset=".55" stop-color="#FBBF24" stop-opacity=".22"/>
-            <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+            <stop offset="0" stop-color="#FDE047" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#FACC15" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="beamR" x1="220" y1="100" x2="440" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FDE68A" stop-opacity=".72"/>
-            <stop offset=".55" stop-color="#FBBF24" stop-opacity=".22"/>
-            <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+            <stop offset="0" stop-color="#FDE047" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#FACC15" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="towerGrad" x1="196" y1="112" x2="252" y2="268" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#FFFFFF"/>
-            <stop offset=".55" stop-color="#E6EDF6"/>
-            <stop offset="1" stop-color="#9FB3CC"/>
+            <stop offset=".62" stop-color="#FFF5F5"/>
+            <stop offset="1" stop-color="#FECACA"/>
           </linearGradient>
-          <linearGradient id="seaGrad" x1="0" y1="312" x2="0" y2="380" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#1B3A61"/>
-            <stop offset="1" stop-color="#07172C"/>
+          <linearGradient id="seaGrad" x1="0" y1="320" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#DBEAFE"/>
+            <stop offset="1" stop-color="#EFF6FF"/>
           </linearGradient>
           <clipPath id="towerClip"><path d="M206 112h28l30 154H176z"/></clipPath>
         </defs>
@@ -678,63 +774,64 @@
         <circle cx="220" cy="100" r="176" fill="url(#lhGlow)"/>
 
         <!-- stars -->
-        <g fill="#FDE68A">
-          <circle class="tw" cx="48" cy="58" r="1.7" opacity=".7"/>
-          <circle class="tw t2" cx="96" cy="30" r="1.3" opacity=".6"/>
-          <circle class="tw t3" cx="146" cy="66" r="1.2" opacity=".55"/>
-          <circle class="tw t2" cx="322" cy="40" r="1.6" opacity=".7"/>
-          <circle class="tw" cx="374" cy="78" r="1.3" opacity=".6"/>
-          <circle class="tw t3" cx="404" cy="36" r="1.5" opacity=".65"/>
-          <circle class="tw t2" cx="66" cy="118" r="1.1" opacity=".45"/>
-          <circle class="tw" cx="352" cy="132" r="1.1" opacity=".45"/>
+        <g fill="#FACC15">
+          <circle class="tw" cx="48" cy="58" r="2" opacity=".8"/>
+          <circle class="tw t2" cx="96" cy="30" r="1.5" opacity=".7"/>
+          <circle class="tw t3" cx="146" cy="66" r="1.4" opacity=".65"/>
+          <circle class="tw t2" cx="322" cy="40" r="1.8" opacity=".8"/>
+          <circle class="tw" cx="374" cy="78" r="1.5" opacity=".7"/>
+          <circle class="tw t3" cx="404" cy="36" r="1.7" opacity=".75"/>
+          <circle class="tw t2" cx="66" cy="118" r="1.3" opacity=".55"/>
+          <circle class="tw" cx="352" cy="132" r="1.3" opacity=".55"/>
         </g>
 
         <!-- beams -->
         <g class="beam beam-l">
-          <path d="M220 100 0 26v150L220 100z" fill="url(#beamL)" opacity=".78"/>
+          <path d="M220 100 0 26v150L220 100z" fill="url(#beamL)" opacity=".9"/>
         </g>
         <g class="beam beam-r">
-          <path d="M220 100 440 26v150L220 100z" fill="url(#beamR)" opacity=".78"/>
+          <path d="M220 100 440 26v150L220 100z" fill="url(#beamR)" opacity=".9"/>
         </g>
 
         <!-- lighthouse -->
         <g>
-          <!-- tower body -->
-          <path d="M206 112h28l30 154H176z" fill="url(#towerGrad)" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- tower body (white + red stripes) -->
+          <path d="M206 112h28l30 154H176z" fill="url(#towerGrad)" stroke="#B91C1C" stroke-width="2.5" stroke-linejoin="round"/>
           <g clip-path="url(#towerClip)">
-            <rect x="168" y="144" width="104" height="24" fill="#0F2744"/>
-            <rect x="168" y="192" width="104" height="24" fill="#0F2744"/>
-            <rect x="168" y="240" width="104" height="26" fill="#F59E0B" opacity=".9"/>
-            <path d="M206 112 220 112v154h-10z" fill="#FFFFFF" opacity=".14"/>
+            <rect x="168" y="143" width="104" height="22" fill="#EF4444"/>
+            <rect x="168" y="191" width="104" height="22" fill="#DC2626"/>
+            <rect x="168" y="239" width="104" height="27" fill="#EF4444"/>
+            <path d="M206 112 220 112v154h-10z" fill="#FFFFFF" opacity=".30"/>
           </g>
-          <path d="M206 112h28l30 154H176z" fill="none" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M206 112h28l30 154H176z" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-linejoin="round"/>
           <!-- window -->
-          <rect x="213" y="124" width="14" height="16" rx="7" fill="#FDE68A" stroke="#0B1F3A" stroke-width="1.8"/>
+          <rect x="213" y="124" width="14" height="16" rx="7" fill="#FDE047" stroke="#B91C1C" stroke-width="1.8"/>
           <!-- door -->
-          <path d="M211 232h18v34h-18z" fill="#0B1F3A"/>
-          <circle cx="224.5" cy="250" r="1.5" fill="#FBBF24"/>
+          <path d="M211 232h18v34h-18z" fill="#B91C1C"/>
+          <circle cx="224.5" cy="250" r="1.7" fill="#FDE047"/>
           <!-- gallery deck -->
-          <rect x="195" y="103" width="50" height="10" rx="3.5" fill="#0B1F3A"/>
-          <path d="M199 103v-5M207 103v-5M215 103v-5M225 103v-5M233 103v-5M241 103v-5" stroke="#0B1F3A" stroke-width="1.5" opacity=".65"/>
+          <rect x="195" y="103" width="50" height="10" rx="3.5" fill="#DC2626"/>
+          <path d="M199 103v-5M207 103v-5M215 103v-5M225 103v-5M233 103v-5M241 103v-5" stroke="#DC2626" stroke-width="1.6" opacity=".7"/>
           <!-- lantern room -->
-          <rect x="206" y="76" width="28" height="26" rx="5" fill="#FEF3C7" stroke="#0B1F3A" stroke-width="2.5"/>
-          <path d="M215.5 78v22M224.5 78v22" stroke="#0B1F3A" stroke-width="1.4" opacity=".45"/>
-          <circle cx="220" cy="88" r="9" fill="#FDE68A" opacity=".85"/>
+          <rect x="206" y="76" width="28" height="26" rx="5" fill="#FEF3C7" stroke="#B91C1C" stroke-width="2.5"/>
+          <path d="M215.5 78v22M224.5 78v22" stroke="#B45309" stroke-width="1.4" opacity=".45"/>
+          <circle cx="220" cy="88" r="10" fill="#FDE047" opacity=".95"/>
           <!-- roof -->
-          <path d="M201 77 220 57l19 20z" fill="#0B1F3A"/>
-          <path d="M220 57v-9" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="220" cy="46" r="4" fill="#FBBF24"/>
+          <path d="M201 77 220 57l19 20z" fill="#DC2626"/>
+          <path d="M220 57v-9" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="220" cy="46" r="4.2" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
         </g>
 
-        <!-- rocks -->
-        <path d="M52 322 108 286l44 8 24-30h90l28 30 40-10 54 38z" fill="#0B1F3A"/>
-        <path d="M108 286l44 8-18 26-42-8zM264 264l28 30-22 26-32-28zM296 296l40-10 30 20-32 16z" fill="#132C4C" opacity=".9"/>
+        <!-- red rocks -->
+        <path d="M52 322 108 286l44 8 24-30h90l28 30 40-10 54 38z" fill="#DC2626"/>
+        <path d="M108 286l44 8-18 26-42-8zM264 264l28 30-22 26-32-28zM296 296l40-10 30 20-32 16z" fill="#B91C1C"/>
+        <path d="M52 322 108 286l44 8-18 26z" fill="#EF4444" opacity=".8"/>
 
         <!-- sea -->
         <path d="M0 320q55-14 110 0t110 0 110 0 110 0v60H0z" fill="url(#seaGrad)"/>
-        <ellipse cx="220" cy="330" rx="86" ry="13" fill="#F59E0B" opacity=".16"/>
-        <path d="M0 338q40-8 80 0t80 0 80 0 80 0 80 0 40 0" fill="none" stroke="#7DB3F5" stroke-width="1.6" opacity=".20"/>
-        <path d="M0 356q46-8 92 0t92 0 92 0 92 0 72 0" fill="none" stroke="#7DB3F5" stroke-width="1.4" opacity=".14"/>
+        <ellipse cx="220" cy="332" rx="86" ry="13" fill="#FACC15" opacity=".30"/>
+        <path d="M0 338q40-8 80 0t80 0 80 0 80 0 80 0 40 0" fill="none" stroke="#60A5FA" stroke-width="1.6" opacity=".45"/>
+        <path d="M0 356q46-8 92 0t92 0 92 0 92 0 72 0" fill="none" stroke="#60A5FA" stroke-width="1.4" opacity=".28"/>
       </svg>
       <span class="float-pill fp-1">무료배송 필수</span>
       <span class="float-pill fp-2">가격 낮은순</span>
@@ -1263,14 +1360,17 @@
       b.setAttribute("tabindex", on ? "0" : "-1");
     });
   }
+  function syncQChips(){
+    if (els.qChips) $$(".chip", els.qChips).forEach(function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-q") === state.q.trim() ? "true" : "false");
+    });
+  }
   function syncControls(){
     if (els.q) els.q.value = state.q;
     if (els.free) els.free.setAttribute("aria-checked", state.free ? "true" : "false");
     setRadio(els.etaGroup, "data-eta", state.eta);
     setRadio(els.sortGroup, "data-sort", state.sort);
-    if (els.qChips) $$(".chip", els.qChips).forEach(function(c){
-      c.setAttribute("aria-pressed", c.getAttribute("data-q") === state.q.trim() ? "true" : "false");
-    });
+    syncQChips();
   }
 
   /* ── render prompt + links ─────────────── */
@@ -1357,7 +1457,7 @@
   }
 
   /* ── events ────────────────────────────── */
-  on(els.q, "input", function(){ state.q = els.q.value.slice(0, 60); render(); });
+  on(els.q, "input", function(){ state.q = els.q.value.slice(0, 60); syncQChips(); render(); });
 
   on(els.free, "click", function(){
     state.free = !state.free;
