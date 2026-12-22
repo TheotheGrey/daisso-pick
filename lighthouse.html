@@ -1612,7 +1612,15 @@
   }
 
   /* ── events ────────────────────────────── */
-  on(els.q, "input", function(){ state.q = els.q.value.slice(0, 60); syncQChips(); render(); });
+  function syncQFromInput(){
+    if (!els.q) return;
+    state.q = els.q.value.slice(0, 60);
+    syncQChips();
+    render();
+  }
+  on(els.q, "input", syncQFromInput);
+  on(els.q, "compositionend", syncQFromInput);
+  on(els.q, "change", syncQFromInput);
 
   on(els.free, "click", function(){
     state.free = !state.free;
@@ -1643,9 +1651,16 @@
 
   on(els.q, "keydown", function(e){
     if (e.key === "Enter") {
+      if (e.isComposing || e.keyCode === 229) return;
       e.preventDefault();
-      if (state.q.trim()) { var first = $(".link-card[data-site='naver']"); if (first && first.href) window.open(first.href, "_blank", "noopener"); }
+      syncQFromInput();
+      if (els.q) els.q.blur();
+      var linksCard = document.getElementById("links");
+      if (linksCard && linksCard.scrollIntoView) linksCard.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  });
+  $$(".link-card").forEach(function(a){
+    a.addEventListener("click", function(){ syncQFromInput(); });
   });
 
   on(els.qChips, "click", function(e){
