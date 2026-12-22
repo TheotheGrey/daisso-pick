@@ -915,11 +915,16 @@
     });
   }
 
-  /* ── 인기 칩: 클릭순 자동 정렬 (localStorage · 정적 페이지 호환) ── */
+  /* ── 인기 칩: 클릭순 자동 정렬 (localStorage 즉시 렌더 + 전체 방문자 서버 집계) ── */
   var CHIP_CLICK_KEY = "lh_chip_clicks_v1";
+  var CHIP_API = "https://okpick-clicks.jinsonamoo.workers.dev";
   var chipBaseOrder = els.qChips ? $$(".qchip", els.qChips).slice() : [];
   var chipClicks = {};
+  var globalCounts = {};
+  var globalCountsReady = false;
+  var chipTouched = {};
   var chipSortTimer = null;
+  var chipCountsTimer = null;
   try {
     var rawChipClicks = window.localStorage.getItem(CHIP_CLICK_KEY);
     if (rawChipClicks){
@@ -935,6 +940,75 @@
   function saveChipClicks(){
     try { window.localStorage.setItem(CHIP_CLICK_KEY, JSON.stringify(chipClicks)); } catch (e) {}
   }
+  function chipCount(key){
+    /* 서버 집계를 받아오기 전에는 localStorage, 성공 후에는 전체 방문자 합산값 */
+    if (globalCountsReady) return globalCounts[key] || 0;
+    return chipClicks[key] || 0;
+  }
+  function scheduleChipSort(){
+    if (chipSortTimer) clearTimeout(chipSortTimer);
+    chipSortTimer = setTimeout(function(){ chipSortTimer = null; sortQChips(true); }, 250);
+  }
+  function chipFetch(url, opts){
+    if (typeof window.fetch !== "function") return null;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+    try { return window.fetch(url, opts); } catch (e) { return null; }
+  }
+  function fetchGlobalCounts(){
+    /* GET /counts → 전체 방문자 합산 클릭수 (실패·오프라인 시 조용히 localStorage 유지) */
+    var req = chipFetch(CHIP_API + "/counts", { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!req || typeof req.then !== "function") return;
+    req.then(function(r){
+      if (!r || !r.ok) throw new Error("counts_" + (r ? r.status : 0));
+      return r.json();
+    }).then(function(d){
+      if (!d || d.ok !== true || !d.counts || typeof d.counts !== "object") return;
+      var next = {};
+      Object.keys(d.counts).forEach(function(k){
+        var n = Number(d.counts[k]);
+        if (isFinite(n) && n > 0) next[k] = Math.floor(n);
+      });
+      /* 엣지 캐시(max-age=15)가 방금 클릭·낙관적 반영값보다 낮아도 뒤로 가지 않게 */
+      Object.keys(chipTouched).forEach(function(k){
+        if ((globalCounts[k] || 0) > (next[k] || 0)) next[k] = globalCounts[k];
+      });
+      globalCounts = next;
+      globalCountsReady = true;
+      sortQChips(true);
+    }).catch(function(){ /* 실패 시 조용히 무시 */ });
+  }
+  function scheduleChipCountsRefresh(){
+    /* README 권장: 클릭 직후 엣지 캐시(max-age=15) 만료 뒤 다시 조회 */
+    if (chipCountsTimer) clearTimeout(chipCountsTimer);
+    chipCountsTimer = setTimeout(function(){ chipCountsTimer = null; fetchGlobalCounts(); }, 16000);
+  }
+  function sendChipClick(key){
+    var req = chipFetch(CHIP_API + "/click", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chip: key }),
+      keepalive: true,
+      credentials: "omit",
+      referrerPolicy: "no-referrer"
+    });
+    if (!req || typeof req.then !== "function") return;
+    req.then(function(r){
+      if (!r || !r.ok) throw new Error("click_" + (r ? r.status : 0));
+      return r.json();
+    }).then(function(d){
+      if (!d || d.ok !== true) return;
+      var n = Number(d.count);
+      if (!isFinite(n) || n <= 0) return;
+      n = Math.floor(n);
+      if (n <= chipCount(key)) return; /* 현재 화면 숫자보다 클 때만 갱신 */
+      globalCounts[key] = globalCountsReady ? n : Math.max(globalCounts[key] || 0, n);
+      if (!globalCountsReady){
+        chipClicks[key] = Math.max(chipClicks[key] || 0, n);
+        saveChipClicks();
+      }
+      if (!chipSortTimer) sortQChips(true);
+    }).catch(function(){ /* 실패 시 조용히 무시 */ });
+  }
   function sortQChips(animate){
     if (!els.qChips || !chipBaseOrder.length) return;
     var before = null;
@@ -943,7 +1017,7 @@
       chipBaseOrder.forEach(function(c){ before[c.getAttribute("data-q")] = c.getBoundingClientRect(); });
     }
     var ordered = chipBaseOrder.map(function(c, i){
-      return { c: c, i: i, n: chipClicks[c.getAttribute("data-q")] || 0 };
+      return { c: c, i: i, n: chipCount(c.getAttribute("data-q")) };
     });
     /* 클릭 수 내림차순 · 동점이면 기존 기본 순서(안정 정렬) */
     ordered.sort(function(a, b){ return (b.n - a.n) || (a.i - b.i); });
@@ -1233,13 +1307,16 @@
     syncInput();
     if (els.q) els.q.blur();
     render();
-    /* 클릭 수 +1 즉시 저장 → 250ms 뒤 클릭순으로 부드럽게 재정렬 */
+    /* 클릭 수 +1 즉시 반영(localStorage + 서버 집계 낙관적) → 250ms 뒤 클릭순으로 부드럽게 재정렬 */
     var key = chip.getAttribute("data-q") || "";
     if (key){
       chipClicks[key] = (chipClicks[key] || 0) + 1;
       saveChipClicks();
-      if (chipSortTimer) clearTimeout(chipSortTimer);
-      chipSortTimer = setTimeout(function(){ chipSortTimer = null; sortQChips(true); }, 250);
+      globalCounts[key] = (globalCounts[key] || 0) + 1;
+      chipTouched[key] = true;
+      scheduleChipSort();
+      sendChipClick(key);
+      scheduleChipCountsRefresh();
     }
   });
 
@@ -1333,6 +1410,7 @@
   syncFree();
   syncSort();
   sortQChips(false);
+  fetchGlobalCounts();
   syncQChips();
   syncCat();
   render();
