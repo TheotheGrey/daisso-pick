@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>okpick — 생활 결정 10초 웹툴 허브</title>
-<meta name="description" content="생활 결정, 10초면 끝. 냉장고 레시피·쇼핑등대·선물·뷰티·추천템·포춘쿠키 6가지 무료 웹툴과 생활 가이드 8편을 한곳에. 무가입·광고 없이 바로 쓰는 okpick.me.">
+<meta name="description" content="생활 결정, 10초면 끝. 냉장고 파먹기 10초 레시피·쇼핑등대 2가지 무료 웹툴과 생활 가이드 8편을 한곳에. 무가입·광고 없이 바로 쓰는 okpick.me.">
 <meta property="og:title" content="okpick — 생활 결정 10초 웹툴 허브">
-<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 생활 결정 10초 웹툴 6종과 생활 가이드 8편.">
+<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 냉장고 레시피·쇼핑등대 2종과 생활 가이드 8편.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okpick.me/">
 <meta property="og:site_name" content="okpick">
@@ -96,12 +96,12 @@
   .sec-head .idx{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute)}
   .sec-sub{margin:-4px 2px 11px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
 
-  /* 대표 웹툴 카드 */
+  /* 대표 웹툴 카드 (메인 2종) */
   .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .tool{
     position:relative;display:flex;flex-direction:column;
     background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:13px 13px 13px;min-height:140px;
+    padding:15px 14px 15px;min-height:168px;
     text-decoration:none;color:var(--ink);
     transition:border-color .15s ease,background .15s ease,transform .12s ease;
   }
@@ -110,13 +110,13 @@
   .tool:active{transform:scale(.985)}
   .tool-top{display:flex;align-items:center;justify-content:space-between}
   .tool-ico{
-    width:38px;height:38px;border-radius:11px;background:#FFFFFF;border:1px solid var(--line);
-    display:grid;place-items:center;font-size:19px;line-height:1;
+    width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:22px;line-height:1;
   }
-  .tool-go{font-size:15px;line-height:1;color:var(--mute);transition:transform .15s ease,color .15s ease}
+  .tool-go{font-size:16px;line-height:1;color:var(--mute);transition:transform .15s ease,color .15s ease}
   .tool:hover .tool-go{transform:translateX(2px);color:var(--ink)}
-  .tool-t{margin:12px 0 0;font-size:15px;font-weight:800;letter-spacing:-.45px;line-height:1.32;word-break:keep-all}
-  .tool-d{margin:5px 0 0;font-size:11.8px;font-weight:500;color:var(--soft);line-height:1.5;letter-spacing:-.15px;word-break:keep-all}
+  .tool-t{margin:14px 0 0;font-size:16px;font-weight:800;letter-spacing:-.45px;line-height:1.32;word-break:keep-all}
+  .tool-d{margin:6px 0 0;font-size:12.2px;font-weight:500;color:var(--soft);line-height:1.5;letter-spacing:-.15px;word-break:keep-all}
   .tool-d b{color:var(--ink);font-weight:800}
 
   /* 생활 가이드 리스트 */
@@ -162,7 +162,8 @@
 
   @media (max-width:359px){
     .tools{grid-template-columns:1fr}
-    .tool{min-height:0}
+    .tool{min-height:0;padding:14px 13px}
+    .tool-ico{width:40px;height:40px;font-size:20px}
   }
 </style>
 </head>
@@ -173,8 +174,6 @@
     <nav class="ok-nav" aria-label="주요 메뉴">
       <a href="./recipe.html">레시피</a>
       <a href="./lighthouse.html">쇼핑등대</a>
-      <a href="./gift.html">선물</a>
-      <a href="./skin.html">뷰티</a>
       <a href="./guides/fridge-storage.html">가이드</a>
     </nav>
   </div>
@@ -186,7 +185,7 @@
     <h1 id="hero-h">생활 결정, <em>10초면 끝.</em></h1>
     <p class="sub">무료 · 무가입 · 필요한 도구만 바로 고르세요</p>
     <ul class="trust-chips" aria-label="okpick 주요 특징">
-      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>무료 도구 6종</li>
+      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>무료 도구 2종</li>
       <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>생활 가이드 8편</li>
       <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>광고·가입 강요 없음</li>
     </ul>
@@ -194,8 +193,8 @@
 
   <section class="sec" aria-labelledby="tools-h">
     <div class="sec-head">
-      <h2 id="tools-h">바로 쓰는 웹툴 6종</h2>
-      <span class="idx">TOOLS · 06</span>
+      <h2 id="tools-h">바로 쓰는 웹툴 2종</h2>
+      <span class="idx">TOOLS · 02</span>
     </div>
     <div class="tools">
       <a class="tool" href="./recipe.html">
@@ -207,26 +206,6 @@
         <span class="tool-top"><span class="tool-ico" aria-hidden="true">🗼</span><span class="tool-go" aria-hidden="true">→</span></span>
         <span class="tool-t">쇼핑등대</span>
         <span class="tool-d">조건별 4개 몰 최저가 비교 · <b>AI 프롬프트</b></span>
-      </a>
-      <a class="tool" href="./gift.html">
-        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🎁</span><span class="tool-go" aria-hidden="true">→</span></span>
-        <span class="tool-t">10초 선물 처방기</span>
-        <span class="tool-d">성별·나이·예산별 <b>570종</b> + 월드컵</span>
-      </a>
-      <a class="tool" href="./skin.html">
-        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🧴</span><span class="tool-go" aria-hidden="true">→</span></span>
-        <span class="tool-t">뷰티 체크</span>
-        <span class="tool-d">피부 타입·고민별 <b>68종</b></span>
-      </a>
-      <a class="tool" href="./picks.html">
-        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🔎</span><span class="tool-go" aria-hidden="true">→</span></span>
-        <span class="tool-t">추천템 필터</span>
-        <span class="tool-d">조건 체크로 좁혀 보는 <b>57개</b></span>
-      </a>
-      <a class="tool" href="./fortune.html">
-        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🍪</span><span class="tool-go" aria-hidden="true">→</span></span>
-        <span class="tool-t">2027 신년 포춘쿠키</span>
-        <span class="tool-d">가볍게 열어 보는 오늘의 운세</span>
       </a>
     </div>
   </section>
