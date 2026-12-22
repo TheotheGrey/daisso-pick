@@ -4,407 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<title>쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교</title>
-<meta name="description" content="쇼핑등대는 품목·무료배송·정렬 조건만 고르면 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트가 한 번에 만들어지는 무료 쇼핑 도구입니다.">
+<title>쇼핑등대 — 조건별 가격·리뷰 비교</title>
+<meta name="description" content="쇼핑등대는 검증된 상품을 조건별로 비교하는 무료 도구입니다. 품목을 입력하면 가격·평점·리뷰순 검증 상품 비교, 네이버쇼핑·쿠팡·다나와·11번가 외부 몰 검색, AI 비교 프롬프트 복사까지 한 화면에서.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼핑등대">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교">
-<meta property="og:description" content="조건만 찍으면 가격·배송 비교, 등대가 도와줘요. 4개 사이트 직링크 + AI 비교 프롬프트를 1초 만에.">
+<meta property="og:title" content="쇼핑등대 — 조건별 가격·리뷰 비교">
+<meta property="og:description" content="검증 상품 조건별 가격·리뷰 비교 · 외부 몰 직링크 · AI 비교 프롬프트.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교">
-<meta name="twitter:description" content="가격·배송 비교, 등대가 도와줘요.">
+<meta name="twitter:title" content="쇼핑등대 — 조건별 가격·리뷰 비교">
+<meta name="twitter:description" content="검증 상품 조건별 가격·리뷰 비교.">
 <link rel="canonical" href="https://okpick.me/lighthouse.html">
 <meta property="og:url" content="https://okpick.me/lighthouse.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23DC2626'/%3E%3Cpath d='M20 15 8 10v10zM28 15 40 10v10z' fill='%23FDE047'/%3E%3Cpath d='M19.5 15.5 24 9.5l4.5 6z' fill='%23FACC15'/%3E%3Crect x='20' y='15' width='8' height='4.2' rx='1' fill='%23FACC15'/%3E%3Cpath d='M19.6 40.5 21.5 19.2h5l1.9 21.3z' fill='%23FFFFFF'/%3E%3Cpath d='M21.2 26.2h5.6M20.7 32.2h6.6' fill='none' stroke='%23DC2626' stroke-width='2.3'/%3E%3Crect x='15.5' y='39.5' width='17' height='3.2' rx='1.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목·무료배송·정렬 조건으로 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목을 입력하면 가격·평점·리뷰순으로 검증 상품을 비교하고 네이버쇼핑·쿠팡·다나와·11번가 외부 몰 검색 직링크와 AI 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
 <style>
   :root{
-    --navy-950:#FFFFFF;
-    --navy-900:#FFFFFF;
-    --navy:#111111;
-    --navy-700:#333333;
-    --navy-600:#444444;
-    --navy-soft:#F3F4F6;
-    --amber:#111111;
-    --amber-400:#111111;
-    --amber-300:#111111;
-    --amber-soft:#F3F4F6;
-    --amber-ink:#111111;
-    --surface:#FFFFFF;
-    --card:#FFFFFF;
+    --bg:#FFFFFF;
+    --soft:#FAFAFA;
     --ink:#111111;
-    --ink-2:#444444;
-    --ink-3:#666666;
-    --line:#E5E5E5;
-    --line-2:#EFEFEF;
-    --mint:#111111;
-    --red:#111111;
-    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK KR","Noto Sans KR",monospace;
-    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    --radius:20px;
-    --shadow:0 1px 2px rgba(17,17,17,.04);
+    --muted:#6B7280;
+    --line:#E5E7EB;
+    --line-2:#F1F2F4;
+    --accent:#DC2626;
+    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none !important}
-  html{margin:0;padding:0;scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-  body{
-    margin:0;padding:0;min-height:100vh;
-    background:
-      radial-gradient(900px 480px at 88% -4%,rgba(245,158,11,.10),transparent 62%),
-      radial-gradient(760px 420px at -6% 18%,rgba(15,39,68,.07),transparent 60%),
-      var(--surface);
-    color:var(--ink);font-family:var(--sans);
-    font-size:15px;line-height:1.55;letter-spacing:-.25px;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
+  html{margin:0;padding:0;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
+  body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   button{font-family:inherit;color:inherit}
-  ::selection{background:var(--amber-300);color:var(--navy-900)}
-  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+  input{font-family:inherit}
+  ::selection{background:#111111;color:#FFFFFF}
+  :focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:6px}
   .sr-only{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .sprite{position:absolute;width:0;height:0;overflow:hidden}
-  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
-  /* ── header ─────────────────────────────── */
-  .site-head{position:sticky;top:0;z-index:60;background:rgba(8,26,48,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
-  .head-inner{max-width:1120px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;min-height:32px}
-  .brand svg{width:30px;height:30px;flex:0 0 auto;display:block}
-  .brand-name{font-weight:900;font-size:17px;letter-spacing:-.6px;white-space:nowrap}
-  .brand-en{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.6px;color:rgba(226,232,240,.52);margin-left:2px;transform:translateY(1px)}
-  .head-nav{display:flex;align-items:center;gap:4px}
-  .head-nav a{text-decoration:none;color:rgba(226,232,240,.82);font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:999px;transition:background .18s,color .18s;white-space:nowrap}
-  .head-nav a:hover{background:rgba(255,255,255,.09);color:#fff}
-
-  /* ── hero ───────────────────────────────── */
-  .hero{
-    position:relative;overflow:hidden;color:#E2E8F0;
-    background:
-      radial-gradient(640px 320px at 78% 24%,rgba(245,158,11,.26),transparent 68%),
-      radial-gradient(520px 320px at 8% 110%,rgba(37,99,235,.26),transparent 70%),
-      linear-gradient(168deg,#0B2240 0%,#0F2744 46%,#0A1D37 100%);
-    border-radius:0 0 30px 30px;
-  }
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px);
-    background-size:24px 24px;
-    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 72%);
-    mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 72%);
-  }
-  .hero-inner{position:relative;max-width:1120px;margin:0 auto;padding:26px 20px 30px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px;align-items:center}
-  .hero-copy{min-width:0}
-  .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.7px;color:var(--amber-300)}
-  .kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--amber-400),transparent)}
-  .hero h1{margin:0 0 12px;font-size:clamp(27px,4.4vw,47px);line-height:1.16;font-weight:900;letter-spacing:-1.8px;color:#fff;word-break:keep-all}
-  .hero h1 .hl{color:var(--amber-300);position:relative;z-index:0;white-space:nowrap}
-  .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:7px;border-radius:4px;background:linear-gradient(90deg,rgba(245,158,11,.42),rgba(245,158,11,0));z-index:-1}
-  .lede{margin:0 0 16px;max-width:520px;font-size:14.5px;line-height:1.62;color:rgba(226,232,240,.86);word-break:keep-all}
-  .lede b{color:#fff;font-weight:800}
-  .lede .amber{color:var(--amber-300);font-weight:800}
-  .hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-  .hero-stat{display:inline-flex;align-items:baseline;gap:6px;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11)}
-  .hero-stat b{font-family:var(--mono);font-size:15px;font-weight:800;color:var(--amber-300);letter-spacing:0}
-  .hero-stat span{font-size:11.5px;font-weight:700;color:rgba(226,232,240,.78)}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:9px}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:13px;border:0;cursor:pointer;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:-.3px;transition:transform .16s,box-shadow .16s,background .16s,color .16s,border-color .16s;white-space:nowrap}
-  .btn:active{transform:translateY(1px) scale(.995)}
-  .btn-amber{background:linear-gradient(180deg,#FCD34D,#F59E0B);color:#0B1F3A;box-shadow:0 8px 22px rgba(245,158,11,.32),inset 0 1px 0 rgba(255,255,255,.55)}
-  .btn-amber:hover{box-shadow:0 10px 26px rgba(245,158,11,.42),inset 0 1px 0 rgba(255,255,255,.55);transform:translateY(-1px)}
-  .btn-ghost{background:rgba(255,255,255,.07);color:#E2E8F0;border:1px solid rgba(255,255,255,.18)}
-  .btn-ghost:hover{background:rgba(255,255,255,.13);color:#fff;transform:translateY(-1px)}
-
-  .hero-art{position:relative;width:100%;max-width:460px;justify-self:end;min-width:0}
-  .hero-art svg.lh-svg{display:block;width:100%;height:auto;overflow:visible}
-  .beam{transform-box:view-box;transform-origin:220px 100px}
-  .beam-l{animation:sweepL 6.4s ease-in-out infinite alternate}
-  .beam-r{animation:sweepR 6.4s ease-in-out infinite alternate}
-  @keyframes sweepL{from{transform:rotate(-3.5deg)}to{transform:rotate(3deg)}}
-  @keyframes sweepR{from{transform:rotate(3.5deg)}to{transform:rotate(-3deg)}}
-  .tw{animation:twinkle 3.2s ease-in-out infinite}
-  .tw.t2{animation-delay:1.1s}
-  .tw.t3{animation-delay:2s}
-  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.95}}
-  .float-pill{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(8,26,48,.72);border:1px solid rgba(253,230,138,.34);box-shadow:0 8px 20px rgba(3,10,22,.34);font-size:11.5px;font-weight:800;color:#FDE68A;letter-spacing:-.2px;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:bob 4.6s ease-in-out infinite alternate}
-  .float-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber-400);box-shadow:0 0 8px var(--amber-400)}
-  .fp-1{left:0;top:9%}
-  .fp-2{right:-6px;top:33%;animation-delay:.9s}
-  .fp-3{left:8%;bottom:13%;animation-delay:1.7s}
-  @keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-
-  /* ── sections ───────────────────────────── */
-  main{position:relative;z-index:1}
-  .sec{margin-top:26px}
-  .sec-head{margin:0 0 14px}
-  .sec-kicker{margin:0 0 5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.7px;color:#B45309}
-  .sec-title{margin:0;font-size:clamp(20px,2.6vw,27px);font-weight:900;letter-spacing:-1px;line-height:1.25;color:var(--navy);word-break:keep-all}
-  .sec-title em{font-style:normal;color:#B45309}
-  .sec-sub{margin:6px 0 0;font-size:13px;color:var(--ink-2);word-break:keep-all}
-
-  .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-  .col{display:grid;gap:16px;min-width:0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 20px;box-shadow:var(--shadow);min-width:0}
-  .card-head{display:flex;align-items:center;gap:9px;margin-bottom:14px;flex-wrap:wrap}
-  .step{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 7px;border-radius:8px;background:var(--navy);color:var(--amber-300);font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.4px}
-  .card-head h2{margin:0;font-size:17px;font-weight:900;letter-spacing:-.5px;color:var(--navy)}
-  .head-right{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
-  .text-btn{border:0;background:none;padding:6px 9px;border-radius:8px;font-size:12px;font-weight:800;color:var(--ink-3);cursor:pointer;transition:background .15s,color .15s}
-  .text-btn:hover{background:var(--navy-soft);color:var(--navy)}
-
-  /* ── builder form ───────────────────────── */
-  .field{padding:0 0 15px;margin:0 0 15px;border-bottom:1px dashed var(--line);min-width:0}
-  .field:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-  .field-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
-  .field-top .ft-text{min-width:0}
-  .flabel{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
-  .field-top .flabel{margin-bottom:2px}
-  .tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:0}
-  .tag.req{background:var(--amber-soft);color:var(--amber-ink)}
-  .tag.opt{background:var(--navy-soft);color:#50617A}
-  .fhint{margin:0;font-size:11.5px;color:var(--ink-3);font-weight:600}
-
-  .input-wrap{position:relative;display:flex;align-items:center}
-  .input-wrap .in-ico{position:absolute;left:13px;width:18px;height:18px;color:#8595AB;pointer-events:none}
-  .input-wrap .unit{position:absolute;right:13px;font-size:12.5px;font-weight:800;color:var(--ink-3);pointer-events:none}
-  input[type="text"],input[type="search"]{
-    width:100%;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid #D3DDEA;background:#FBFCFE;
-    font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.3px;
-    transition:border-color .16s,box-shadow .16s,background .16s;appearance:none;-webkit-appearance:none;
-  }
-  input::placeholder{color:#9AA8BA;font-weight:600}
-  input:hover{border-color:#B9C8DB}
-  input:focus{outline:none;border-color:var(--amber);background:#fff;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
-  .input-wrap.has-ico input{padding-left:40px}
-
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-  .chip{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid #DCE5F0;background:#F4F7FB;color:#43546B;font-size:12px;font-weight:800;letter-spacing:-.2px;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;white-space:nowrap}
-  .chip:hover{border-color:#A9BDD6;background:#fff}
-  .chip:active{transform:scale(.97)}
-  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-
-  /* toggle switch */
-  .switch{position:relative;flex:0 0 auto;width:54px;height:31px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#C6D2E1;box-shadow:inset 0 1px 3px rgba(15,39,68,.18);transition:background .2s}
-  .switch .knob{position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(15,39,68,.28);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
-  .switch[aria-checked="true"]{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
-  .switch[aria-checked="true"] .knob{transform:translateX(23px)}
-
-  /* segmented controls */
-  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;border-radius:14px;background:#EDF2F8;border:1px solid #E0E8F2}
-  .seg-btn{min-width:0;min-height:40px;padding:6px 4px;border:0;border-radius:10px;background:transparent;color:#4C5E77;font-size:12.5px;font-weight:800;letter-spacing:-.35px;cursor:pointer;transition:background .16s,color .16s,box-shadow .16s;white-space:nowrap;line-height:1.15}
-  .seg-btn:hover{color:var(--navy)}
-  .seg-btn[aria-checked="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,39,68,.14),inset 0 -2px 0 var(--amber)}
-  .seg-btn:focus-visible{outline-offset:-2px}
-
-  /* ── prompt card ────────────────────────── */
-  .prompt-card{background:linear-gradient(180deg,#fff,#FBFDFF);border-color:#CFDDEE}
-  .ai-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--navy-soft);color:#29466B;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
-  .prompt-box{position:relative;border-radius:14px;background:linear-gradient(180deg,#0C2442,#081A30);border:1px solid #16345A;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(8,26,48,.22);overflow:hidden}
-  .pb-bar{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
-  .pb-dots{display:inline-flex;gap:4px}
-  .pb-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
-  .pb-dots i:first-child{background:#F87171}
-  .pb-dots i:nth-child(2){background:#FBBF24}
-  .pb-dots i:nth-child(3){background:#34D399}
-  .pb-title{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.5px;color:rgba(226,232,240,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pb-tag{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--amber-300);white-space:nowrap}
-  #promptOut{
-    margin:0;padding:14px 15px 16px;max-height:372px;overflow:auto;
-    font-family:var(--mono);font-size:12px;line-height:1.72;letter-spacing:-.1px;color:#E2E8F0;
-    white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;
-    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
-  }
-  #promptOut::-webkit-scrollbar{width:6px}
-  #promptOut::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px}
-  .prompt-box.is-empty #promptOut{color:#8EA3BD;font-style:normal}
-  .prompt-box.is-empty .pb-tag{color:rgba(226,232,240,.4)}
-  .prompt-actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-  .btn-copy{flex:1 1 200px;min-height:50px;font-size:14.5px;border-radius:14px}
-  .btn-copy svg{width:18px;height:18px;flex:0 0 auto}
-  .btn-copy[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none;filter:grayscale(.4)}
-  .btn-copy.is-done{background:linear-gradient(180deg,#34D399,#10B981);color:#04281F;box-shadow:0 8px 20px rgba(16,185,129,.3),inset 0 1px 0 rgba(255,255,255,.45)}
-  .btn-copy.is-fail{background:linear-gradient(180deg,#FDA4AF,#F43F5E);color:#3F0713}
-  .copy-status{flex:1 1 150px;margin:0;min-height:18px;font-size:11.5px;font-weight:700;color:#047857;line-height:1.4;word-break:keep-all}
-  .copy-status.is-warn{color:#B91C1C}
-  .prompt-hint{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
-
-  /* ── deep links card ────────────────────── */
-  .links-card .card-head{margin-bottom:6px}
-  .live{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:1px;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:3px 7px;border-radius:999px}
-  .live i{width:6px;height:6px;border-radius:50%;background:#10B981;animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
-  .card-sub{margin:0 0 12px;font-size:12px;color:var(--ink-2);word-break:keep-all}
-  .card-sub b{color:var(--navy)}
-  .links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .link-card{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px 12px 11px;border-radius:15px;background:#F8FAFD;border:1.5px solid #DCE5F0;text-decoration:none;color:inherit;transition:transform .16s,border-color .16s,box-shadow .16s,background .16s}
-  .link-card:hover,.link-card:focus-visible{transform:translateY(-2px);border-color:var(--amber);background:#fff;box-shadow:0 10px 22px rgba(15,39,68,.10)}
-  .lc-top{display:flex;align-items:center;gap:8px;min-width:0}
-  .lc-logo{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-  .lc-logo.nv{background:linear-gradient(135deg,#05D76B,#03C75A)}
-  .lc-logo.cp{background:linear-gradient(135deg,#FF5A36,#E52528)}
-  .lc-logo.dw{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
-  .lc-logo.el{background:linear-gradient(135deg,#FF4D63,#E11D48);font-size:12.5px}
-  .lc-name{min-width:0;font-size:13.5px;font-weight:900;color:var(--navy);letter-spacing:-.4px;line-height:1.2;white-space:nowrap}
-  .lc-name small{display:block;font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-top:1px}
-  .lc-arrow{margin-left:auto;flex:0 0 auto;font-size:14px;font-weight:800;color:#8A99AD;transition:transform .16s,color .16s}
-  .link-card:hover .lc-arrow{transform:translate(2px,-2px);color:#B45309}
-  .lc-meta{display:flex;flex-wrap:wrap;gap:4px;min-height:20px}
-  .lc-chip{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;background:#E9F0F9;color:#324B6B;font-size:10px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-  .lc-chip.hot{background:var(--amber-soft);color:var(--amber-ink)}
-  .lc-url{margin-top:auto;font-family:var(--mono);font-size:9.5px;color:#8A99AD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .link-card.is-off{opacity:.55;cursor:not-allowed}
-  .link-card.is-off:hover{transform:none;border-color:#DCE5F0;box-shadow:none;background:#F8FAFD}
-  .links-note{margin:10px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
-
-  /* ── ad slots ───────────────────────────── */
-  .ad-slot{width:100%;margin:22px auto 0;max-width:1120px}
-  .ad-slot:empty{display:none}
-
-  /* ── picks ──────────────────────────────── */
-  .picks{padding-top:4px}
-  .picks-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-  .disc-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;background:#FFF7E6;border:1px solid #FDE1A8;color:#8A4B08;font-size:11px;font-weight:800;line-height:1.4;max-width:100%;word-break:keep-all}
-  .picks-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .pick-card{display:flex;flex-direction:column;min-width:0;padding:15px 15px 14px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 18px rgba(15,39,68,.06);transition:transform .18s,box-shadow .18s,border-color .18s}
-  .pick-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,39,68,.12);border-color:#C6D5E8}
-  .pick-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-  .mall{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:-.2px}
-  .mall.cp{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
-  .mall.nv{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
-  .pick-tag{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:7px;background:var(--navy-soft);color:#2F507B;font-size:10px;font-weight:800;letter-spacing:-.2px}
-  .pick-ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#FFF7DE,#FDE9B3);color:#9A5106;margin-bottom:9px;border:1px solid #FCDD93}
-  .pick-ico svg{width:22px;height:22px}
-  .pick-name{margin:0 0 5px;font-size:14.5px;font-weight:900;line-height:1.34;letter-spacing:-.55px;color:var(--navy);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .pick-desc{margin:0 0 11px;font-size:11.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
-  .pick-foot{margin-top:auto}
-  .pick-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-  .pick-price{font-family:var(--mono);font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
-  .pick-price small{font-family:var(--sans);font-size:11.5px;font-weight:800;color:var(--ink-2);margin-left:1px}
-  .pick-rate{font-size:11.5px;font-weight:800;color:#8A5B06}
-  .pick-rate small{color:var(--ink-3);font-weight:700;margin-left:2px}
-  .pick-rate.na-only{color:var(--ink-3);font-weight:700}
-  .pick-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:0 13px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:-.2px;transition:background .16s,color .16s,transform .14s}
-  .pick-link span{font-weight:800;transition:transform .16s}
-  .pick-link:hover{background:linear-gradient(180deg,#FCD34D,#F59E0B);color:#0B1F3A}
-  .pick-link:hover span{transform:translate(2px,-2px)}
-  .pick-link:active{transform:scale(.985)}
-  .picks-note{margin:12px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
-
-  /* ── how-to ─────────────────────────────── */
-  .howto{background:linear-gradient(180deg,#F0F5FB,#E9F1FA);border:1px solid #D9E4F1;border-radius:22px;padding:22px 20px}
-  .steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .steps li{position:relative;padding:15px 14px 14px;background:#fff;border:1px solid #D9E4F1;border-radius:15px;min-width:0}
-  .step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--amber-300);font-family:var(--mono);font-size:12px;font-weight:800;margin-bottom:9px}
-  .steps h3{margin:0 0 4px;font-size:14px;font-weight:900;letter-spacing:-.5px;color:var(--navy);word-break:keep-all}
-  .steps p{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
-
-  /* ── FAQ ────────────────────────────────── */
-  .faq{display:grid;gap:8px;margin-top:12px}
-  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 15px;box-shadow:0 3px 10px rgba(15,39,68,.04)}
-  .faq summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:52px;cursor:pointer;font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.4px;word-break:keep-all}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::before{content:"Q";flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--amber-soft);color:var(--amber-ink);font-family:var(--mono);font-size:11px;font-weight:800}
-  .faq summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:600;color:#8A99AD;transition:transform .18s}
-  .faq details[open] summary::after{transform:rotate(45deg)}
-  .faq details p{margin:0 0 14px;padding-left:31px;font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
-
-  /* ── footer ─────────────────────────────── */
-  .site-foot{margin-top:34px;background:linear-gradient(180deg,#0C2240,#081A30);color:rgba(226,232,240,.78);border-radius:28px 28px 0 0;overflow:hidden}
-  .foot-inner{max-width:1120px;margin:0 auto;padding:26px 20px 30px}
-  .foot-brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.5px;margin-bottom:10px}
-  .foot-brand svg{width:24px;height:24px}
-  .foot-brand small{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.4px;color:rgba(226,232,240,.45);margin-left:2px}
-  .foot-disc{display:inline-block;margin:0 0 10px;padding:7px 11px;border-radius:10px;background:rgba(245,158,11,.10);border:1px solid rgba(253,230,138,.22);color:#FDE68A;font-size:11.5px;font-weight:800;line-height:1.45;word-break:keep-all}
-  .site-foot p{margin:0 0 7px;font-size:11.5px;line-height:1.65;word-break:keep-all;color:rgba(203,213,225,.74)}
-  .foot-copy{margin-top:14px !important;font-family:var(--mono);font-size:10px !important;letter-spacing:.4px;color:rgba(148,163,184,.65) !important}
-
-  /* ── responsive ─────────────────────────── */
-  @media (max-width:960px){
-    .hero-inner{grid-template-columns:minmax(0,1fr);padding:14px 20px 26px;gap:4px}
-    .hero-art{order:-1;max-width:190px;height:158px;justify-self:center;margin-bottom:2px}
-    .hero-art svg.lh-svg{height:158px;width:auto;max-width:100%;margin:0 auto}
-    .float-pill{display:none}
-    .hero-copy{text-align:left}
-    .workspace{grid-template-columns:minmax(0,1fr)}
-    .picks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .brand-en{display:none}
-  }
-  @media (max-width:720px){
-    .wrap{padding:0 15px}
-    .head-inner{padding:10px 15px}
-    .head-nav a{padding:7px 8px;font-size:12px}
-    .hero h1{letter-spacing:-1.2px}
-    .steps{grid-template-columns:minmax(0,1fr)}
-    .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-items:start;padding:13px}
-    .steps li .step-num{grid-row:span 2;margin:0;width:28px;height:28px}
-    .steps h3{margin-top:1px}
-  }
-  @media (max-width:520px){
-    body{font-size:14.5px}
-    .hero{border-radius:0 0 22px 22px}
-    .hero-inner{padding:8px 15px 22px}
-    .hero-art{max-width:164px;height:136px}
-    .hero-art svg.lh-svg{height:136px}
-    .kicker{font-size:9.5px;letter-spacing:1.3px;margin-bottom:9px}
-    .hero h1{font-size:clamp(23px,6.7vw,30px);margin-bottom:9px}
-    .lede{font-size:13px;line-height:1.58;margin-bottom:12px}
-    .hero-stats{gap:6px;margin-bottom:13px}
-    .hero-stat{padding:6px 9px}
-    .hero-stat b{font-size:13.5px}
-    .hero-stat span{font-size:10.5px}
-    .hero-cta .btn{flex:1 1 140px;min-height:44px;padding:0 12px;font-size:13.5px}
-    .head-nav{gap:2px}
-    .head-nav a{padding:6px 7px;font-size:11.5px}
-    .sec{margin-top:20px}
-    .card{padding:16px 15px;border-radius:18px}
-    .card-head h2{font-size:16px}
-    .field{padding-bottom:13px;margin-bottom:13px}
-    .seg-btn{font-size:12px;min-height:40px;letter-spacing:-.5px}
-    .chips{margin-top:8px}
-    .chip{min-height:31px;padding:0 10px;font-size:11.5px}
-    #promptOut{font-size:11.5px;line-height:1.68;max-height:300px;padding:12px 12px 14px}
-    .links-grid{gap:8px}
-    .link-card{padding:10px 10px 9px;border-radius:13px;gap:6px}
-    .lc-logo{width:28px;height:28px;border-radius:9px;font-size:13.5px}
-    .lc-logo.el{font-size:11px}
-    .lc-name{font-size:12.5px}
-    .lc-name small{display:none}
-    .lc-chip{font-size:9.5px;padding:0 5px;height:19px}
-    .lc-url{font-size:8.5px}
-    .picks-head{align-items:flex-start;flex-direction:column;gap:9px}
-    .picks-grid{gap:10px}
-    .pick-card{padding:13px 12px 12px;border-radius:15px}
-    .pick-ico{width:36px;height:36px;border-radius:11px;margin-bottom:8px}
-    .pick-name{font-size:13.5px}
-    .pick-desc{font-size:11px}
-    .pick-price{font-size:16.5px}
-    .pick-link{min-height:40px;font-size:12px;padding:0 11px}
-    .howto{padding:17px 15px;border-radius:18px}
-    .faq summary{font-size:13px;min-height:50px}
-    .faq details p{padding-left:0;font-size:12px}
-    .site-foot{border-radius:22px 22px 0 0;margin-top:26px}
-    .foot-inner{padding:22px 15px 26px}
-  }
-  @media (max-width:370px){
-    .seg{gap:2px;padding:3px}
-    .seg-btn{font-size:11px;letter-spacing:-.6px;min-height:38px}
-    .links-grid{grid-template-columns:minmax(0,1fr)}
-    .picks-grid{grid-template-columns:minmax(0,1fr)}
-    .head-nav a{padding:6px 6px;font-size:11px}
-    .brand-name{font-size:16px}
-  }
-  @media (max-width:345px){
-    .head-nav{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none !important;transition:none !important}
-  }
-  /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
+  /* ── okpick 공통 상단 바 · 푸터 ───────────────── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
   .ok-top-in{max-width:520px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
   .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
@@ -424,303 +64,141 @@
   .ok-foot p{margin:0 0 5px}
   .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
   .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
-
   .ok-top-in,.ok-foot-in{max-width:1120px;padding-left:20px;padding-right:20px}
 
-  .aff-note{margin:0;padding:7px 16px;background:var(--amber-soft);border-bottom:1px solid #F3DEA6;color:var(--amber-ink);font-size:11px;font-weight:700;line-height:1.5;text-align:center;letter-spacing:-.2px;word-break:keep-all}
-  .ok-info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(15,39,68,.08),0 2px 6px rgba(15,39,68,.04)}
-  .ok-info h3{margin:0 0 6px;font-size:14px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
-  .ok-info h3:not(:first-child){margin-top:14px}
-  .ok-info p,.ok-info li,.ok-info dd{font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
-  .ok-info p{margin:0}
-  .ok-info ol{margin:0;padding-left:18px}
-  .ok-info dl{margin:0}
-  .ok-info dt{font-size:12.5px;font-weight:800;color:var(--navy);margin-top:7px}
-  .ok-info dd{margin:1px 0 0}
+  /* ── 공정위 1줄 고지 ─────────────────────────── */
+  .aff-line{margin:0;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:-.1px;text-align:center;word-break:keep-all}
 
+  /* ── 페이지 프레임 ───────────────────────────── */
+  .page{width:100%;max-width:760px;margin:0 auto;padding:0 16px 36px}
 
-  /* ── 모노 미니멀 (2단계) ── */
-  body{background:#FFFFFF;font-size:15px;line-height:1.6}
-  ::selection{background:#E5E5E5;color:#111111}
-  :focus-visible{outline:2px solid #111111;outline-offset:2px}
-  .site-head{background:rgba(255,255,255,.94);border-bottom:1px solid #E5E5E5}
-  .brand{color:#111111}
-  .brand svg{filter:grayscale(1)}
-  .brand-en{color:#9A9A9A}
-  .head-nav a{color:#666666}
-  .head-nav a:hover{background:#F3F4F6;color:#111111}
-  .hero{background:#FAFAFA;color:#111111;border-bottom:1px solid #E5E5E5;border-radius:0}
-  .hero::before{display:none}
-  .kicker{color:#666666}
-  .kicker::before{background:#111111}
-  .hero h1{color:#111111;font-weight:800}
-  .hero h1 .hl{color:#111111}
-  .hero h1 .hl::after{bottom:2px;height:8px;border-radius:2px;background:#E5E5E5}
-  .lede{color:#666666}
-  .lede b{color:#111111}
-  .lede .amber{color:#111111}
-  .hero-stat{background:#FFFFFF;border:1px solid #E5E5E5}
-  .hero-stat b{color:#111111}
-  .hero-stat span{color:#666666}
-  .btn{font-weight:700}
-  .btn-amber{background:#111111;color:#FFFFFF;box-shadow:none}
-  .btn-amber:hover{background:#333333;box-shadow:none}
-  .btn-ghost{background:#FFFFFF;color:#111111;border:1px solid #111111}
-  .btn-ghost:hover{background:#F3F4F6;color:#111111}
-  .hero-art svg.lh-svg{filter:grayscale(1) contrast(1.04)}
-  .float-pill{background:rgba(255,255,255,.92);border:1px solid #E5E5E5;color:#111111;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .float-pill::before{background:#111111;box-shadow:none}
-  .sec-kicker{color:#666666}
-  .sec-title{color:#111111;font-weight:800}
-  .sec-title em{color:#111111}
-  .sec-sub{color:#666666}
-  .card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
-  .step{background:#111111;color:#FFFFFF}
-  .card-head h2{color:#111111;font-weight:800}
-  .text-btn{color:#666666}
-  .text-btn:hover{background:#F3F4F6;color:#111111}
-  .flabel{color:#111111}
-  .tag.req{background:#111111;color:#FFFFFF}
-  .tag.opt{background:#F3F4F6;color:#666666}
-  .fhint{color:#666666}
-  .input-wrap .in-ico{color:#9A9A9A}
-  input[type="text"],input[type="search"]{border:1px solid #E5E5E5;background:#FFFFFF;color:#111111}
-  input::placeholder{color:#9A9A9A}
-  input:hover{border-color:#BDBDBD}
-  input:focus{border-color:#111111;background:#FFFFFF;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
-  .chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#444444}
-  .chip:hover{border-color:#111111;background:#FFFFFF}
-  .chip[aria-pressed="true"]{background:#111111;border-color:#111111;color:#FFFFFF}
-  .switch{background:#D4D4D4;box-shadow:none}
-  .switch .knob{box-shadow:0 1px 3px rgba(17,17,17,.25)}
-  .switch[aria-checked="true"]{background:#111111}
-  .seg{background:#F3F4F6;border:1px solid #E5E5E5}
-  .seg-btn{color:#666666}
-  .seg-btn:hover{color:#111111}
-  .seg-btn[aria-checked="true"]{background:#111111;color:#FFFFFF;box-shadow:none}
-  .prompt-card{background:#FFFFFF;border-color:#E5E5E5}
-  .ai-badge{background:#F3F4F6;color:#111111}
-  .prompt-box{background:#111111;border:1px solid #111111;box-shadow:none}
-  .pb-bar{border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
-  .pb-dots i{background:rgba(255,255,255,.24)}
-  .pb-dots i:first-child{background:#FFFFFF}
-  .pb-dots i:nth-child(2){background:#A0A0A0}
-  .pb-dots i:nth-child(3){background:#666666}
-  .pb-title{color:rgba(255,255,255,.55)}
-  .pb-tag{color:#FFFFFF}
-  #promptOut{color:#F3F4F6;scrollbar-color:rgba(255,255,255,.22) transparent}
-  #promptOut::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22)}
-  .prompt-box.is-empty #promptOut{color:#8A8A8A}
-  .prompt-box.is-empty .pb-tag{color:rgba(255,255,255,.4)}
-  .btn-copy.is-done{background:#333333;color:#FFFFFF;box-shadow:none}
-  .btn-copy.is-fail{background:#666666;color:#FFFFFF}
-  .copy-status{color:#111111}
-  .copy-status.is-warn{color:#111111}
-  .prompt-hint{color:#666666}
-  .live{color:#111111;background:#F3F4F6;border:1px solid #E5E5E5}
-  .live i{background:#111111}
-  .card-sub{color:#666666}
-  .card-sub b{color:#111111}
-  .link-card{background:#FAFAFA;border:1px solid #E5E5E5}
-  .link-card:hover,.link-card:focus-visible{border-color:#111111;background:#FFFFFF;box-shadow:none;transform:none}
-  .lc-name{color:#111111}
-  .lc-name small{color:#9A9A9A}
-  .lc-arrow{color:#9A9A9A}
-  .link-card:hover .lc-arrow{color:#111111}
-  .lc-chip{background:#F3F4F6;color:#444444}
-  .lc-chip.hot{background:#111111;color:#FFFFFF}
-  .lc-url{color:#9A9A9A}
-  .link-card.is-off:hover{border-color:#E5E5E5;background:#FAFAFA;box-shadow:none}
-  .links-note{color:#9A9A9A}
-  .disc-pill{background:#F3F4F6;border:1px solid #E5E5E5;color:#444444}
-  .pick-card{box-shadow:none;border:1px solid #E5E5E5}
-  .pick-card:hover{transform:none;box-shadow:none;border-color:#111111}
-  .mall.cp,.mall.nv{background:#F3F4F6;color:#111111;border:1px solid #E5E5E5}
-  .pick-tag{background:#F3F4F6;color:#444444}
-  .pick-ico{background:#F3F4F6;color:#111111;border:1px solid #E5E5E5}
-  .pick-name{color:#111111;font-weight:800}
-  .pick-desc{color:#666666}
-  .pick-price{color:#111111}
-  .pick-price small{color:#666666}
-  .pick-rate{color:#111111}
-  .pick-rate small{color:#9A9A9A}
-  .pick-link{background:#111111;color:#FFFFFF}
-  .pick-link:hover{background:#333333;color:#FFFFFF}
-  .picks-note{color:#9A9A9A}
-  .howto{background:#FAFAFA;border:1px solid #E5E5E5}
-  .steps li{background:#FFFFFF;border:1px solid #E5E5E5}
-  .step-num{background:#111111;color:#FFFFFF}
-  .steps h3{color:#111111;font-weight:800}
-  .steps p{color:#666666}
-  .faq details{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
-  .faq summary{color:#111111}
-  .faq summary::before{background:#111111;color:#FFFFFF}
-  .faq summary::after{color:#9A9A9A}
-  .faq details p{color:#666666}
-  .site-foot{background:#FAFAFA;color:#666666;border-radius:0;border-top:1px solid #E5E5E5}
-  .foot-brand{color:#111111}
-  .foot-brand svg{filter:grayscale(1)}
-  .foot-brand small{color:#9A9A9A}
-  .foot-disc{background:#FFFFFF;border:1px solid #E5E5E5;color:#444444}
-  .site-foot p{color:#666666}
-  .foot-copy{color:#9A9A9A !important}
-  .aff-note{background:#F3F4F6;border-bottom:1px solid #E5E5E5;color:#444444}
-  .ok-info{box-shadow:none;border:1px solid #E5E5E5}
-  .ok-info h3{color:#111111}
-  .ok-info dt{color:#111111}
-  @media (max-width:720px){
-    .ok-top-in,.ok-foot-in{padding-left:15px;padding-right:15px}
+  /* ── 히어로 검색 ─────────────────────────────── */
+  .hero{padding-top:16px}
+  .hero-title{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .hero-title h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.7px;line-height:1.2}
+  .hero-title .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:#D1D5DB;align-self:center}
+  .hero-sub{margin:0;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:-.2px}
+  .search{display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:#FFFFFF;box-shadow:0 6px 20px rgba(17,17,17,.05);transition:border-color .15s,box-shadow .15s}
+  .search:focus-within{border-color:#111111;box-shadow:0 6px 20px rgba(17,17,17,.07)}
+  .search input{flex:1 1 auto;min-width:0;height:42px;padding:0 10px;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;font-weight:600;letter-spacing:-.3px;-webkit-appearance:none;appearance:none}
+  .search input::placeholder{color:#9CA3AF;font-size:13.5px;font-weight:500;letter-spacing:-.4px;opacity:1}
+  .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .search-btn{flex:0 0 auto;height:42px;padding:0 18px;border:0;border-radius:11px;background:var(--ink);color:#FFFFFF;font-size:14px;font-weight:700;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;transition:background .15s}
+  .search-btn:hover{background:#000000}
+  .search-btn:active{transform:translateY(1px)}
+  .qchips{display:flex;align-items:center;gap:4px;margin:10px 0 0;padding:0 2px 2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .qchips::-webkit-scrollbar{display:none}
+  .qchip{flex:0 0 auto;background:none;border:0;padding:4px 3px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;letter-spacing:-.2px;line-height:1.4}
+  .qchip:hover{color:var(--ink)}
+  .qchip.on{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+  .qsep{flex:0 0 auto;color:#D1D5DB;font-size:11px;user-select:none;-webkit-user-select:none}
+
+  /* ── 1줄 필터 바 ─────────────────────────────── */
+  .controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .free-toggle{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 8px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s}
+  .free-box{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1.5px solid #C4C9D0;border-radius:4px;font-size:10px;font-weight:800;line-height:1;color:transparent}
+  .free-toggle[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+  .free-toggle[aria-checked="true"] .free-box{background:#FFFFFF;border-color:#FFFFFF;color:var(--ink)}
+  .sort-tabs{display:flex;align-items:center;min-width:0}
+  .sort-btn{background:none;border:0;padding:6px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.2px;cursor:pointer;white-space:nowrap;border-radius:0}
+  .sort-btn:hover{color:var(--ink)}
+  .sort-btn[aria-pressed="true"]{color:var(--ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--ink)}
+
+  /* ── 즉시 결과 ───────────────────────────────── */
+  .results{margin-top:14px}
+  .res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+  .res-title{margin:0;font-size:12px;font-weight:700;color:var(--muted)}
+  .res-title b{color:var(--ink);font-weight:800}
+  .res-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted)}
+  .res-badge i{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .item{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FFFFFF;margin:0 0 8px}
+  .item:last-child{margin-bottom:0}
+  .item-top{display:flex;align-items:center;gap:6px;margin:0 0 5px;min-height:18px}
+  .mall-tag{display:inline-flex;align-items:center;height:18px;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:var(--soft);font-size:10px;font-weight:700;color:#374151;letter-spacing:0;white-space:nowrap}
+  .item-note{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aff{margin-left:auto;font-size:10px;font-weight:500;color:#9CA3AF;letter-spacing:.1px;white-space:nowrap}
+  .item-name{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.38;letter-spacing:-.35px;word-break:keep-all}
+  .item-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px}
+  .item-data{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0}
+  .item-price{font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+  .item-rate{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+  .go-btn{display:inline-flex;align-items:center;gap:3px;height:34px;padding:0 13px;border-radius:8px;background:var(--ink);color:#FFFFFF;font-size:12.5px;font-weight:700;letter-spacing:-.2px;text-decoration:none;white-space:nowrap;margin-left:auto;flex:0 0 auto;transition:background .15s}
+  .go-btn:hover{background:#000000}
+  .nomatch{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+  .nm-head{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+  .nm-title{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+  .nm-q{font-size:12px;font-weight:600;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nm-desc{margin:0;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .nm-desc a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .empty{padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  /* ── 외부 몰 검색 · AI 프롬프트 ──────────────── */
+  .direct{margin-top:14px;padding:12px 0 0;border-top:1px solid var(--line)}
+  .direct-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+  .direct-title{font-size:12px;font-weight:700;color:var(--muted)}
+  .copy-btn{height:30px;padding:0 11px;border:1px solid #D1D5DB;border-radius:8px;background:#FFFFFF;color:var(--ink);font-size:11.5px;font-weight:600;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+  .copy-btn:hover{border-color:#111111}
+  .copy-btn.is-done{border-color:var(--ink);background:var(--ink);color:#FFFFFF}
+  .mall-links{display:flex;flex-wrap:wrap;gap:6px}
+  .mall{display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:-.2px;text-decoration:none;white-space:nowrap;transition:border-color .15s}
+  .mall:hover{border-color:#111111}
+  .mall .ar{font-size:11px;font-weight:500;color:#9CA3AF}
+  .mall.is-off{color:#9CA3AF;border-color:var(--line);background:var(--soft);pointer-events:none}
+  .direct-note{margin:8px 0 0;font-size:10.5px;color:#9CA3AF;line-height:1.55;word-break:keep-all}
+  .copy-msg{margin:7px 0 0;font-size:11.5px;font-weight:700;color:var(--ink)}
+
+  /* ── 전체 검증 상품 비교표 ───────────────────── */
+  .all{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .all-head{display:flex;align-items:baseline;gap:7px;margin:0 0 3px}
+  .all-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.4px}
+  .all-count{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .all-note{margin:0 0 8px;font-size:10.5px;color:#9CA3AF;line-height:1.55;word-break:keep-all}
+  .thead{display:none}
+  .all-list{display:block}
+  .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main price" "rate go";column-gap:10px;row-gap:4px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2)}
+  .t-main{grid-area:main;min-width:0}
+  .t-name{display:block;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:-.25px;word-break:keep-all}
+  .t-sub{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:10.5px;color:var(--muted);min-width:0}
+  .t-feat{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .t-aff{flex:0 0 auto;font-size:9.5px;color:#9CA3AF;white-space:nowrap}
+  .t-price{grid-area:price;justify-self:end;font-size:14px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+  .t-rate{grid-area:rate;font-size:11px;color:var(--muted);white-space:nowrap}
+  .t-go{grid-area:go;justify-self:end;display:inline-flex;align-items:center;height:28px;padding:0 9px;border:1px solid var(--line);border-radius:6px;background:#FFFFFF;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:-.2px;text-decoration:none;white-space:nowrap}
+  .t-go:hover{border-color:#111111}
+  @media (min-width:600px){
+    .thead{display:grid;grid-template-columns:minmax(0,1fr) 96px 150px 82px;gap:10px;padding:0 0 7px;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:600;color:#9CA3AF;text-align:right}
+    .thead span:first-child{text-align:left}
+    .trow{grid-template-columns:minmax(0,1fr) 96px 150px 82px;grid-template-areas:"main price rate go";column-gap:10px;row-gap:0;padding:9px 0;border-top:0;border-bottom:1px solid var(--line-2)}
+    .t-rate{font-size:12px;text-align:right}
   }
 
-  /* ── 컬러 리뉴얼 (v3): 화이트 베이스 + 절제된 레드·옐로 포인트 ── */
-  body{background:#FFFFFF;color:#111111}
-  ::selection{background:#FDE047;color:#111111}
-  :focus-visible{outline:2px solid #DC2626;outline-offset:2px}
-  .ok-top .ok-nav a[aria-current="page"]{background:#DC2626}
-  .hero{
-    background:
-      radial-gradient(620px 320px at 78% 30%,rgba(253,224,71,.18),transparent 68%),
-      radial-gradient(420px 240px at 8% 100%,rgba(239,68,68,.04),transparent 70%),
-      #FAFAFA;
-    color:#111111;border-bottom:1px solid #E5E5E5;border-radius:0;
-  }
-  .hero::before{display:none}
-  .kicker{color:#B91C1C}
-  .kicker::before{background:linear-gradient(90deg,#DC2626,#FACC15)}
-  .hero h1{color:#111111;font-weight:800}
-  .hero h1 .hl{color:#DC2626}
-  .hero h1 .hl::after{bottom:2px;height:8px;border-radius:3px;background:linear-gradient(90deg,rgba(253,224,71,.8),rgba(250,204,21,.35))}
-  .lede{color:#555555;margin-bottom:0}
-  .lede b{color:#111111}
-  .lede .amber{color:#DC2626}
-  .hero-stat{background:#FFFFFF;border:1px solid #E5E5E5}
-  .hero-stat b{color:#DC2626}
-  .hero-stat span{color:#666666}
-  .btn-amber{background:linear-gradient(180deg,#EF4444,#DC2626);color:#FFFFFF;box-shadow:0 8px 20px rgba(220,38,38,.24)}
-  .btn-amber:hover{background:linear-gradient(180deg,#DC2626,#B91C1C);box-shadow:0 10px 24px rgba(220,38,38,.3)}
-  .btn-ghost{background:#FFFFFF;color:#111111;border:1px solid #E5E5E5}
-  .btn-ghost:hover{background:#FFFDF5;color:#B91C1C;border-color:#FDE047}
-  .hero-art svg.lh-svg{filter:none}
-  .float-pill{background:#FFFDF5;border:1px solid #FDE68A;color:#854D0E;box-shadow:0 6px 16px rgba(220,38,38,.1);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .float-pill::before{background:#DC2626;box-shadow:0 0 0 3px rgba(253,224,71,.6)}
-  .sec-kicker{color:#B91C1C}
-  .sec-title{color:#111111;font-weight:800}
-  .sec-title em{color:#DC2626}
-  .sec-sub{color:#555555}
-  .card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:0 1px 2px rgba(17,17,17,.03)}
-  .step{background:#DC2626;color:#FFFFFF;box-shadow:0 3px 8px rgba(220,38,38,.24)}
-  .card-head h2{color:#111111;font-weight:800}
-  .text-btn{color:#666666}
-  .text-btn:hover{background:#FEF2F2;color:#B91C1C}
-  .flabel{color:#111111}
-  .tag.req{background:#FEF3C7;color:#92400E}
-  .tag.opt{background:#F3F4F6;color:#666666}
-  .fhint{color:#666666}
-  .input-wrap .in-ico{color:#9A9A9A}
-  input[type="text"],input[type="search"]{border:1px solid #E5E5E5;background:#FFFFFF;color:#111111}
-  input:hover{border-color:#BDBDBD}
-  input:focus{border-color:#DC2626;background:#FFFFFF;box-shadow:0 0 0 3px rgba(220,38,38,.12)}
-  .chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#444444}
-  .chip:hover{border-color:#DC2626;color:#B91C1C;background:#FFFDF5}
-  .chip[aria-pressed="true"]{background:#DC2626;border-color:#DC2626;color:#FFFFFF}
-  .switch{background:#D4D4D4;box-shadow:none}
-  .switch .knob{box-shadow:0 1px 3px rgba(17,17,17,.25)}
-  .switch[aria-checked="true"]{background:#DC2626}
-  .seg{background:#F7F7F7;border:1px solid #E5E5E5}
-  .seg-btn{color:#666666}
-  .seg-btn:hover{color:#111111}
-  .seg-btn[aria-checked="true"]{background:#DC2626;color:#FFFFFF;box-shadow:0 2px 8px rgba(220,38,38,.22)}
-  .prompt-card{background:#FFFFFF;border-color:#E5E5E5}
-  .ai-badge{background:#FEF3C7;color:#92400E}
-  .prompt-box{background:#111111;border:1px solid #111111;box-shadow:none}
-  .pb-dots i{background:rgba(255,255,255,.24)}
-  .pb-dots i:first-child{background:#EF4444}
-  .pb-dots i:nth-child(2){background:#FACC15}
-  .pb-dots i:nth-child(3){background:#A1A1AA}
-  .pb-title{color:rgba(255,255,255,.55)}
-  .pb-tag{color:#FDE047}
-  .prompt-box.is-empty .pb-tag{color:rgba(255,255,255,.4)}
-  .btn-copy.is-done{background:linear-gradient(180deg,#34D399,#10B981);color:#04281F;box-shadow:none}
-  .btn-copy.is-fail{background:linear-gradient(180deg,#FDA4AF,#F43F5E);color:#3F0713}
-  .copy-status{color:#047857}
-  .copy-status.is-warn{color:#B91C1C}
-  .prompt-hint{color:#666666}
-  .live{color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA}
-  .live i{background:#EF4444}
-  .card-sub{color:#666666}
-  .card-sub b{color:#111111}
-  .link-card{background:#FAFAFA;border:1px solid #E5E5E5}
-  .link-card:hover,.link-card:focus-visible{border-color:#DC2626;background:#FFFDF5;box-shadow:0 8px 18px rgba(220,38,38,.08);transform:translateY(-1px)}
-  .link-card:hover .lc-arrow{color:#DC2626}
-  .lc-chip{background:#F3F4F6;color:#444444}
-  .lc-chip.hot{background:#FEF3C7;color:#92400E}
-  .link-card.is-off:hover{border-color:#E5E5E5;background:#FAFAFA;box-shadow:none;transform:none}
-  .disc-pill{background:#FFFBEB;border:1px solid #FDE68A;color:#854D0E}
-  .pick-card{box-shadow:none;border:1px solid #E5E5E5}
-  .pick-card:hover{transform:none;box-shadow:0 10px 24px rgba(220,38,38,.08);border-color:#FDE047}
-  .mall.cp{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
-  .mall.nv{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
-  .pick-tag{background:#F3F4F6;color:#444444}
-  .pick-ico{background:linear-gradient(180deg,#FFFBEB,#FEF3C7);color:#B45309;border:1px solid #FDE68A}
-  .pick-rate{color:#B45309}
-  .pick-rate small{color:#9A9A9A}
-  .pick-rate.na-only{color:#9A9A9A}
-  .pick-link{background:#DC2626;color:#FFFFFF}
-  .pick-link:hover{background:#B91C1C;color:#FFFFFF}
-  .howto{background:linear-gradient(180deg,#FFFBEB,#FFFFFF);border:1px solid #FDE68A}
-  .steps li{background:#FFFFFF;border:1px solid #E5E5E5}
-  .step-num{background:#DC2626;color:#FFFFFF}
-  .steps h3{color:#111111;font-weight:800}
-  .steps p{color:#666666}
-  .faq details{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
-  .faq summary{color:#111111}
-  .faq summary::before{background:#FEF3C7;color:#B45309}
-  .faq summary::after{color:#9A9A9A}
-  .faq details p{color:#666666}
-  .site-foot{background:#FAFAFA;color:#666666;border-radius:0;border-top:1px solid #E5E5E5}
-  .foot-brand{color:#111111}
-  .foot-brand svg{filter:none}
-  .foot-brand small{color:#9A9A9A}
-  .foot-disc{background:#FFFBEB;border:1px solid #FDE68A;color:#854D0E}
-  .site-foot p{color:#666666}
-  .foot-copy{color:#9A9A9A !important}
-  .aff-note{background:#FFFBEB;border-bottom:1px solid #FDE68A;color:#854D0E}
-  .ok-info{box-shadow:none;border:1px solid #E5E5E5}
-  .ok-info h3{color:#111111}
-  .ok-info dt{color:#111111}
-  @media (max-width:520px){
-    .hero-inner{padding:10px 15px 18px}
-  }
+  /* ── 이용 안내 · FAQ ─────────────────────────── */
+  .faq{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .faq h2{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.4px}
+  .faq details{border-bottom:1px solid var(--line-2)}
+  .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;font-size:12.5px;font-weight:600;letter-spacing:-.25px;color:var(--ink);cursor:pointer}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:0 0 auto;font-size:15px;font-weight:400;line-height:1;color:#9CA3AF}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 12px;font-size:12px;line-height:1.65;color:var(--muted);word-break:keep-all}
 
-  /* ── 동적 매칭 제휴 추천 (미니 카드) ── */
-  .match{margin-top:12px}
-  .match-head{margin:0 0 7px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.2px;color:#B45309}
-  .match-list{display:grid;gap:7px}
-  .match-item{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:13px;background:#FFFBEB;border:1px solid #FDE68A;text-decoration:none;color:inherit;transition:border-color .16s,background .16s,transform .16s}
-  .match-item:hover,.match-item:focus-visible{border-color:#DC2626;background:#FFFDF5;transform:translateY(-1px)}
-  .match-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
-  .match-name{font-size:13px;font-weight:800;line-height:1.32;letter-spacing:-.35px;color:#111111;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .match-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;min-width:0}
-  .match-mall{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:9.5px;font-weight:800;letter-spacing:-.2px;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;white-space:nowrap}
-  .match-mall.cp{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
-  .match-note{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:9.5px;font-weight:800;letter-spacing:-.2px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;white-space:nowrap}
-  .match-price{font-family:var(--mono);font-size:12px;font-weight:800;color:#111111;letter-spacing:-.3px;white-space:nowrap}
-  .match-rate{font-size:10.5px;font-weight:700;color:#8A5B06;white-space:nowrap}
-  .match-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-  .match-aff{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:5px;background:#FEE2E2;color:#B91C1C;font-size:9px;font-weight:800;letter-spacing:0;line-height:1}
-  .match-arrow{font-size:13px;font-weight:800;color:#B91C1C;line-height:1}
-  .match-more{display:inline-flex;align-items:center;gap:5px;margin-top:11px;padding:2px 0;font-size:12px;font-weight:800;color:#555555;text-decoration:none;border-bottom:1px solid #D4D4D4}
-  .match-more:hover{color:#B91C1C;border-bottom-color:#DC2626}
-  @media (max-width:520px){
-    .match-item{padding:9px 10px;gap:8px}
-    .match-name{font-size:12.5px}
-    .match-price{font-size:11.5px}
-    .match-rate{font-size:10px}
+  @media (max-width:340px){
+    .page{padding-left:12px;padding-right:12px}
+    .free-toggle{padding:0 9px 0 7px;font-size:11.5px;gap:4px}
+    .sort-btn{padding:6px 4px;font-size:11.5px}
+    .item{padding:11px 12px}
+    .item-price{font-size:16px}
+    .item-name{font-size:14.5px}
+    .search-btn{padding:0 14px}
   }
-
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
 </style>
 </head>
 <body>
+
 <header class="ok-top" role="banner">
   <div class="ok-top-in">
     <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
@@ -732,519 +210,97 @@
   </div>
 </header>
 
-<!-- inline icon sprite -->
-<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-mark" viewBox="0 0 48 48">
-    <rect width="48" height="48" rx="11" fill="#DC2626"/>
-    <path d="M20 15 8 10v10zM28 15 40 10v10z" fill="#FDE047"/>
-    <path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/>
-    <rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/>
-    <path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/>
-    <path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/>
-    <rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/>
-  </symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 7"/></symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
-  <symbol id="i-heat" viewBox="0 0 24 24"><path d="M5 20h14M7 16h10M8 12c0-1.4 1-1.9 1-3.3S8 6 8 6M12 12c0-1.4 1-1.9 1-3.3S12 6 12 6M16 12c0-1.4 1-1.9 1-3.3S16 6 16 6"/></symbol>
-  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/><path d="M4 18v2M20 18v2"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
-  <symbol id="i-mist" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 6h.01M19 6h.01M8 21h8"/></symbol>
-  <symbol id="i-steam" viewBox="0 0 24 24"><path d="M4 16h16M6 20h12M8 12c0-1.5 1-2 1-3.5S8 5 8 5M12 12c0-1.5 1-2 1-3.5S12 5 12 5M16 12c0-1.5 1-2 1-3.5S16 5 16 5"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
-</svg>
+<p class="aff-line" role="note">※ 제휴 링크 포함 · 구매 시 수수료 발생 가능 (가격 동일)</p>
 
-<p class="aff-note" role="note">※ 이 페이지의 추천 상품 링크는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 구매 가격은 같습니다.</p>
+<main class="page">
 
-<section class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="kicker">쇼핑등대 · AI CONDITION BUILDER</p>
-      <h1>원하는 조건만 찍으면,<br><span class="hl">가격·배송 비교</span>, 등대가 도와줘요.</h1>
-      <p class="lede">품목·무료배송·정렬만 고르면 <b>네이버·쿠팡·다나와·11번가</b> 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 완성돼요.</p>
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-title">
+      <h1 id="pageTitle">쇼핑등대</h1>
+      <span class="dot" aria-hidden="true"></span>
+      <p class="hero-sub">조건별 가격·리뷰 비교</p>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <svg class="lh-svg" viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="lhGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FDE047" stop-opacity=".78"/>
-            <stop offset="44%" stop-color="#FACC15" stop-opacity=".24"/>
-            <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="beamL" x1="220" y1="100" x2="0" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FDE047" stop-opacity=".95"/>
-            <stop offset=".55" stop-color="#FACC15" stop-opacity=".32"/>
-            <stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="beamR" x1="220" y1="100" x2="440" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FDE047" stop-opacity=".95"/>
-            <stop offset=".55" stop-color="#FACC15" stop-opacity=".32"/>
-            <stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="towerGrad" x1="196" y1="112" x2="252" y2="268" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FFFFFF"/>
-            <stop offset=".62" stop-color="#FFF5F5"/>
-            <stop offset="1" stop-color="#FECACA"/>
-          </linearGradient>
-          <linearGradient id="seaGrad" x1="0" y1="320" x2="0" y2="380" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#DBEAFE"/>
-            <stop offset="1" stop-color="#EFF6FF"/>
-          </linearGradient>
-          <clipPath id="towerClip"><path d="M206 112h28l30 154H176z"/></clipPath>
-        </defs>
+    <form id="searchForm" class="search" role="search" autocomplete="off" novalidate>
+      <label class="sr-only" for="q">찾을 상품</label>
+      <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="찾을 상품 입력 (예: 전기요, 제습기, 프라이팬)">
+      <button type="submit" class="search-btn" id="searchBtn">검색</button>
+    </form>
 
-        <!-- glow -->
-        <circle cx="220" cy="100" r="176" fill="url(#lhGlow)"/>
-
-        <!-- stars -->
-        <g fill="#FACC15">
-          <circle class="tw" cx="48" cy="58" r="2" opacity=".8"/>
-          <circle class="tw t2" cx="96" cy="30" r="1.5" opacity=".7"/>
-          <circle class="tw t3" cx="146" cy="66" r="1.4" opacity=".65"/>
-          <circle class="tw t2" cx="322" cy="40" r="1.8" opacity=".8"/>
-          <circle class="tw" cx="374" cy="78" r="1.5" opacity=".7"/>
-          <circle class="tw t3" cx="404" cy="36" r="1.7" opacity=".75"/>
-          <circle class="tw t2" cx="66" cy="118" r="1.3" opacity=".55"/>
-          <circle class="tw" cx="352" cy="132" r="1.3" opacity=".55"/>
-        </g>
-
-        <!-- beams -->
-        <g class="beam beam-l">
-          <path d="M220 100 0 26v150L220 100z" fill="url(#beamL)" opacity=".9"/>
-        </g>
-        <g class="beam beam-r">
-          <path d="M220 100 440 26v150L220 100z" fill="url(#beamR)" opacity=".9"/>
-        </g>
-
-        <!-- lighthouse -->
-        <g>
-          <!-- tower body (white + red stripes) -->
-          <path d="M206 112h28l30 154H176z" fill="url(#towerGrad)" stroke="#B91C1C" stroke-width="2.5" stroke-linejoin="round"/>
-          <g clip-path="url(#towerClip)">
-            <rect x="168" y="143" width="104" height="22" fill="#EF4444"/>
-            <rect x="168" y="191" width="104" height="22" fill="#DC2626"/>
-            <rect x="168" y="239" width="104" height="27" fill="#EF4444"/>
-            <path d="M206 112 220 112v154h-10z" fill="#FFFFFF" opacity=".30"/>
-          </g>
-          <path d="M206 112h28l30 154H176z" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- window -->
-          <rect x="213" y="124" width="14" height="16" rx="7" fill="#FDE047" stroke="#B91C1C" stroke-width="1.8"/>
-          <!-- door -->
-          <path d="M211 232h18v34h-18z" fill="#B91C1C"/>
-          <circle cx="224.5" cy="250" r="1.7" fill="#FDE047"/>
-          <!-- gallery deck -->
-          <rect x="195" y="103" width="50" height="10" rx="3.5" fill="#DC2626"/>
-          <path d="M199 103v-5M207 103v-5M215 103v-5M225 103v-5M233 103v-5M241 103v-5" stroke="#DC2626" stroke-width="1.6" opacity=".7"/>
-          <!-- lantern room -->
-          <rect x="206" y="76" width="28" height="26" rx="5" fill="#FEF3C7" stroke="#B91C1C" stroke-width="2.5"/>
-          <path d="M215.5 78v22M224.5 78v22" stroke="#B45309" stroke-width="1.4" opacity=".45"/>
-          <circle cx="220" cy="88" r="10" fill="#FDE047" opacity=".95"/>
-          <!-- roof -->
-          <path d="M201 77 220 57l19 20z" fill="#DC2626"/>
-          <path d="M220 57v-9" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="220" cy="46" r="4.2" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
-        </g>
-
-        <!-- red rocks -->
-        <path d="M52 322 108 286l44 8 24-30h90l28 30 40-10 54 38z" fill="#DC2626"/>
-        <path d="M108 286l44 8-18 26-42-8zM264 264l28 30-22 26-32-28zM296 296l40-10 30 20-32 16z" fill="#B91C1C"/>
-        <path d="M52 322 108 286l44 8-18 26z" fill="#EF4444" opacity=".8"/>
-
-        <!-- sea -->
-        <path d="M0 320q55-14 110 0t110 0 110 0 110 0v60H0z" fill="url(#seaGrad)"/>
-        <ellipse cx="220" cy="332" rx="86" ry="13" fill="#FACC15" opacity=".30"/>
-        <path d="M0 338q40-8 80 0t80 0 80 0 80 0 80 0 40 0" fill="none" stroke="#60A5FA" stroke-width="1.6" opacity=".45"/>
-        <path d="M0 356q46-8 92 0t92 0 92 0 92 0 72 0" fill="none" stroke="#60A5FA" stroke-width="1.4" opacity=".28"/>
-      </svg>
-      <span class="float-pill fp-1">무료배송 필수</span>
-      <span class="float-pill fp-2">가격 낮은순</span>
-      <span class="float-pill fp-3">판매량·리뷰순</span>
-    </div>
-  </div>
-</section>
-
-<main class="wrap">
-
-  <!-- ═══ 1. 조건 빌더 + 2. 직링크 + 3. AI 비교 프롬프트 ═══ -->
-  <section class="sec" id="builder" aria-label="쇼핑 조건 빌더, 최저가 검색 직링크, AI 비교 프롬프트">
-    <div class="workspace">
-
-      <div class="col">
-        <form class="card builder-card" id="condForm" autocomplete="off" novalidate>
-          <div class="card-head">
-            <span class="step">01</span>
-            <h2>쇼핑 조건 빌더</h2>
-            <div class="head-right">
-              <button type="button" class="text-btn" id="resetBtn">초기화</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="flabel" for="q">품목 <span class="tag req">필수</span></label>
-            <div class="input-wrap has-ico">
-              <svg class="in-ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-search"/></svg>
-              <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" placeholder="예: 전기요, 가습기, 무선 마우스" maxlength="60" value="전기요" aria-describedby="qHint">
-            </div>
-            <div class="chips" id="qChips" role="group" aria-label="인기 품목 빠른 선택">
-              <button type="button" class="chip" data-q="전기요">전기요</button>
-              <button type="button" class="chip" data-q="가습기">가습기</button>
-              <button type="button" class="chip" data-q="제습기">제습기</button>
-              <button type="button" class="chip" data-q="전기히터">전기히터</button>
-              <button type="button" class="chip" data-q="손난로">손난로</button>
-              <button type="button" class="chip" data-q="차렵이불">차렵이불</button>
-              <button type="button" class="chip" data-q="빨래건조기">빨래건조기</button>
-              <button type="button" class="chip" data-q="진공포장기">진공포장기</button>
-              <button type="button" class="chip" data-q="프라이팬">프라이팬</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <div class="field-top">
-              <div class="ft-text">
-                <label class="flabel" id="freeShipLabel" for="freeShip">무료배송 필수</label>
-                <p class="fhint">배송비 포함 총액으로 비교해요</p>
-              </div>
-              <button type="button" class="switch" id="freeShip" role="switch" aria-checked="true" aria-labelledby="freeShipLabel">
-                <span class="knob"></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="flabel" id="sortLabel">정렬</label>
-            <div class="seg" role="radiogroup" aria-labelledby="sortLabel" id="sortGroup">
-              <button type="button" class="seg-btn" role="radio" aria-checked="true" data-sort="price_asc" tabindex="0">가격 낮은순</button>
-              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sort="price_desc" tabindex="-1">가격 높은순</button>
-              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sort="review" tabindex="-1">판매/리뷰순</button>
-              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sort="latest" tabindex="-1">최신순</button>
-            </div>
-          </div>
-
-        </form>
-      </div>
-
-      <div class="col">
-        <div class="card links-card" id="links">
-          <div class="card-head">
-            <span class="step">02</span>
-            <h2>최저가 검색 직링크</h2>
-            <span class="live"><i></i>LIVE</span>
-          </div>
-          <p class="card-sub">조건을 바꾸면 아래 4개 검색 링크가 <b>실시간</b>으로 갱신돼요. 카드를 누르면 같은 조건·정렬로 바로 열립니다.</p>
-
-          <div class="links-grid" id="linkGrid">
-            <a class="link-card" data-site="naver" href="https://search.shopping.naver.com/search/all?query=%EC%A0%84%EA%B8%B0%EC%9A%94&amp;sort=price_asc&amp;freeDelivery=true" target="_blank" rel="noopener">
-              <div class="lc-top">
-                <span class="lc-logo nv" aria-hidden="true">N</span>
-                <span class="lc-name">네이버쇼핑<small>가격비교</small></span>
-                <span class="lc-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="lc-meta"><span class="lc-chip">낮은 가격순</span><span class="lc-chip hot">무료배송</span></div>
-              <div class="lc-url">search.shopping.naver.com/search/all</div>
-            </a>
-
-            <a class="link-card" data-site="coupang" href="https://www.coupang.com/np/search?q=%EC%A0%84%EA%B8%B0%EC%9A%94&amp;sorter=salePriceAsc&amp;filterType=free&amp;filterSetByUser=true" target="_blank" rel="noopener">
-              <div class="lc-top">
-                <span class="lc-logo cp" aria-hidden="true">C</span>
-                <span class="lc-name">쿠팡<small>로켓·무료배송</small></span>
-                <span class="lc-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="lc-meta"><span class="lc-chip">낮은가격순</span><span class="lc-chip hot">무료배송</span></div>
-              <div class="lc-url">www.coupang.com/np/search</div>
-            </a>
-
-            <a class="link-card" data-site="danawa" href="https://search.danawa.com/dsearch.php?query=%EC%A0%84%EA%B8%B0%EC%9A%94&amp;sort=priceASC" target="_blank" rel="noopener">
-              <div class="lc-top">
-                <span class="lc-logo dw" aria-hidden="true">D</span>
-                <span class="lc-name">다나와<small>최저가 비교</small></span>
-                <span class="lc-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="lc-meta"><span class="lc-chip">낮은가격순</span></div>
-              <div class="lc-url">search.danawa.com/dsearch.php</div>
-            </a>
-
-            <a class="link-card" data-site="eleven" href="https://search.11st.co.kr/pc/total-search?kwd=%EC%A0%84%EA%B8%B0%EC%9A%94&amp;sortCd=L&amp;tabId=TOTAL_SEARCH&amp;benefits=FREE_DLV" target="_blank" rel="noopener">
-              <div class="lc-top">
-                <span class="lc-logo el" aria-hidden="true">11</span>
-                <span class="lc-name">11번가<small>오늘출발</small></span>
-                <span class="lc-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="lc-meta"><span class="lc-chip">낮은 가격순</span><span class="lc-chip hot">무료배송</span></div>
-              <div class="lc-url">search.11st.co.kr/pc/total-search</div>
-            </a>
-          </div>
-          <div class="match" id="matchBox" hidden>
-            <p class="match-head">같은 품목 검증 추천</p>
-            <div class="match-list" id="matchList"></div>
-          </div>
-          <a class="match-more" id="matchMore" href="#picks" hidden>인기 제휴 추천 보기 ↓</a>
-          <p class="links-note">네이버쇼핑·쿠팡은 <b>무료배송</b>까지 링크에 반영되고, 11번가는 무료배송, 다나와는 정렬만 반영돼요. 실제 배송일은 각 사이트의 배송 표기를 확인해 주세요.</p>
-        </div>
-
-        <div class="card prompt-card" id="promptCard">
-          <div class="card-head">
-            <span class="step">03</span>
-            <h2>AI 비교 프롬프트</h2>
-            <span class="head-right ai-badge">ChatGPT · Claude · Gemini · Pickle</span>
-          </div>
-
-          <div class="prompt-box" id="promptBox">
-            <div class="pb-bar">
-              <span class="pb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="pb-title">shopping-lighthouse.prompt</span>
-              <span class="pb-tag" id="promptCount">—</span>
-            </div>
-            <pre id="promptOut" tabindex="0" aria-label="AI 비교 프롬프트">쇼핑등대 조건으로 실제 판매 중인 상품만 찾아 비교해 줘.
-
-[조건]
-- 품목: 전기요
-- 배송: 무료배송 필수 (상품가 + 배송비 총액 기준)
-- 정렬 우선: 가격 낮은순
-
-조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.
-1) 상품명 | 판매처 | 배송비 포함 가격 | 배송 예상일 | 평점·리뷰 수 | 장점 한 줄 | 주의점 한 줄 | 구매 링크
-마지막에 "최종 추천 1개"와 그 이유를 두 줄로 정리해 줘.
-확인할 수 없는 가격·배송·평점은 지어내지 말고 "확인 불가"라고 적어 줘.</pre>
-          </div>
-
-          <div class="prompt-actions">
-            <button type="button" class="btn btn-amber btn-copy" id="copyBtn">
-              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy" id="copyIcon"/></svg>
-              <span id="copyLabel">프롬프트 복사</span>
-            </button>
-            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-          </div>
-          <p class="prompt-hint">복사한 뒤 쓰시는 AI 대화창에 붙여넣으면 조건에 맞는 상품 3개를 비교표로 정리해 줘요. 확인할 수 없는 정보는 지어내지 않도록 프롬프트에 못 박아 두었어요.</p>
-        </div>
-      </div>
+    <div class="qchips" id="qChips" role="group" aria-label="인기 검색어">
+      <button type="button" class="qchip" data-q="전기요" aria-pressed="false">전기요</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="가습기" aria-pressed="false">가습기</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="제습기" aria-pressed="false">제습기</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="전기히터" aria-pressed="false">전기히터</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="빨래건조기" aria-pressed="false">빨래건조기</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="진공포장기" aria-pressed="false">진공포장기</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="프라이팬" aria-pressed="false">프라이팬</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="손난로" aria-pressed="false">손난로</button><span class="qsep" aria-hidden="true">·</span>
+      <button type="button" class="qchip" data-q="차렵이불" aria-pressed="false">차렵이불</button>
     </div>
   </section>
 
-  <!-- ═══ 4. 검증 제휴 추천 ═══ -->
-  <section class="sec picks" id="picks" aria-labelledby="picksTitle">
-    <div class="picks-head">
-      <div class="sec-head" style="margin:0">
-        <p class="sec-kicker">CURATED · VERIFIED LINKS</p>
-        <h2 class="sec-title" id="picksTitle">겨울·생활 인기템 <em>검증 추천 8선</em></h2>
-        <p class="sec-sub">실제 판매 중인 겨울·생활 인기 상품만 골랐어요. 쿠팡 상품은 평점·후기 수까지 확인했고, 가격 정보는 조사 시점 기준 그대로 적었습니다.</p>
-      </div>
-      <div class="disc-pill">※ 쿠팡 파트너스/네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.</div>
-    </div>
-
-    <div class="picks-grid">
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall cp">쿠팡</span><span class="pick-tag">겨울 필수</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-flame"/></svg></span>
-        <h3 class="pick-name">한일의료기 탄소열선 전기요 HL-D205 100×180</h3>
-        <p class="pick-desc">2만 원대 탄소열선 전기요. 후기 7.5만 개로 검증된 겨울 스테디셀러.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">27,900<small>원</small></span>
-            <span class="pick-rate">★ 4.7<small>후기 75,264</small></span>
-          </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jvP4EwSJ4K" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="한일의료기 탄소열선 전기요 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall cp">쿠팡</span><span class="pick-tag">난방 가성비</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-heat"/></svg></span>
-        <h3 class="pick-name">홈플래닛 전기히터 NDFKB2401 화이트</h3>
-        <p class="pick-desc">3만 원 이하 가성비 전기히터. 책상·방 보조난방용으로 부담 없는 가격.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">29,990<small>원</small></span>
-            <span class="pick-rate">★ 4.5<small>후기 6,186</small></span>
-          </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyD0iDnNkq" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="홈플래닛 전기히터 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall cp">쿠팡</span><span class="pick-tag">소파·사무실</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sofa"/></svg></span>
-        <h3 class="pick-name">전기방석 카본 온열 소파 전기요</h3>
-        <p class="pick-desc">의자·소파에 얹어 쓰는 카본 온열 방석. 거실·사무실 겨울 필수품.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">49,800<small>원</small></span>
-            <span class="pick-rate">★ 4.5<small>후기 1,578</small></span>
-          </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyzXrlBmU0" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="전기방석 카본 온열 소파 전기요 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall cp">쿠팡</span><span class="pick-tag">출퇴근 필수</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bolt"/></svg></span>
-        <h3 class="pick-name">티엘팩토리 충전식 손난로 RY-HW5000 실버</h3>
-        <p class="pick-desc">USB 충전식 손난로. 1만 원대로 챙기는 겨울 야외·출퇴근 필수템.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">14,000<small>원</small></span>
-            <span class="pick-rate">★ 4.5<small>후기 4,485</small></span>
-          </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyD2PEHw5I" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="티엘팩토리 충전식 손난로 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall cp">쿠팡</span><span class="pick-tag">결로·곰팡이</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-drop"/></svg></span>
-        <h3 class="pick-name">생활공식 습기제거제 본품 280g, 72개</h3>
-        <p class="pick-desc">겨울 결로·옷장 습기 잡는 습기제거제 72개 대용량 구성. 후기 1.6만 개.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">79,200<small>원</small></span>
-            <span class="pick-rate">★ 5.0<small>후기 16,357</small></span>
-          </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyDr2VhB5o" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="생활공식 습기제거제 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall nv">네이버</span><span class="pick-tag">건조한 방</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mist"/></svg></span>
-        <h3 class="pick-name">듀플렉스 초음파 가습기 3.5L (무드등·무소음)</h3>
-        <p class="pick-desc">원룸·사무실 책상에 두기 좋은 3만 원대 3.5L 가습기. 물때는 자주 청소.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">36,900<small>원</small></span>
-            <span class="pick-rate na-only">네이버 쇼핑</span>
-          </div>
-          <a class="pick-link" href="https://naver.me/G2YkYBMr" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="듀플렉스 초음파 가습기 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall nv">네이버</span><span class="pick-tag">가열식 가습기</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-steam"/></svg></span>
-        <h3 class="pick-name">주코 포그니 스텐 가열식 가습기 4L</h3>
-        <p class="pick-desc">겨울 건조한 신혼집·아이방용 4L 스텐 가열식. 전기를 더 쓰고 뜨거움 주의.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">199,000<small>원</small></span>
-            <span class="pick-rate na-only">네이버 쇼핑</span>
-          </div>
-          <a class="pick-link" href="https://naver.me/FVFR1FH5" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="주코 포그니 가열식 가습기 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <article class="pick-card">
-        <div class="pick-top"><span class="mall nv">네이버</span><span class="pick-tag">겨울 침구</span></div>
-        <span class="pick-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moon"/></svg></span>
-        <h3 class="pick-name">먼지없는 차렵이불 SS (겨울·자취)</h3>
-        <p class="pick-desc">자취·신혼집에 쓰기 좋은 SS 사이즈 겨울 차렵이불. 색상 선택은 없음.</p>
-        <div class="pick-foot">
-          <div class="pick-meta">
-            <span class="pick-price">98,000<small>원</small></span>
-            <span class="pick-rate na-only">네이버 쇼핑</span>
-          </div>
-          <a class="pick-link" href="https://naver.me/xm0Xvse1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="먼지없는 차렵이불 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-    </div>
-    <p class="picks-note">※ 쿠팡 파트너스/네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다. 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준이며 판매처 사정에 따라 달라질 수 있습니다. 링크를 눌러도 구매 가격은 같습니다. 네이버 상품은 평점·후기 정보가 제공되지 않아 가격만 표시했어요.</p>
-  </section>
-
-  <!-- ═══ 사용법 3단계 ═══ -->
-  <section class="sec" aria-labelledby="howTitle">
-    <div class="howto">
-      <p class="sec-kicker">HOW IT WORKS</p>
-      <h2 class="sec-title" id="howTitle">조건 → 직링크 → AI 비교, 3단계면 끝</h2>
-      <ol class="steps">
-        <li>
-          <span class="step-num">1</span>
-          <h3>조건만 찍기</h3>
-          <p>품목·무료배송·정렬을 고르면 1초 만에 세팅 끝.</p>
-        </li>
-        <li>
-          <span class="step-num">2</span>
-          <h3>4개 사이트에서 최저가 훑기</h3>
-          <p>네이버쇼핑·쿠팡·다나와·11번가가 같은 조건·정렬로 바로 열려요.</p>
-        </li>
-        <li>
-          <span class="step-num">3</span>
-          <h3>AI 프롬프트로 비교표 받기</h3>
-          <p>복사한 프롬프트를 ChatGPT·Claude·Gemini·Pickle에 붙여넣으면 끝.</p>
-        </li>
-      </ol>
+  <section class="controls" aria-label="필터와 정렬">
+    <button type="button" id="freeToggle" class="free-toggle" role="switch" aria-checked="true">
+      <span class="free-box" aria-hidden="true">✓</span><span>무료배송</span>
+    </button>
+    <div class="sort-tabs" id="sortTabs" role="group" aria-label="정렬">
+      <button type="button" class="sort-btn" data-sort="price_asc" aria-pressed="true">가격 낮은순</button>
+      <button type="button" class="sort-btn" data-sort="price_desc" aria-pressed="false">가격 높은순</button>
+      <button type="button" class="sort-btn" data-sort="review" aria-pressed="false">리뷰순</button>
     </div>
   </section>
 
-  <!-- ═══ FAQ ═══ -->
-  <section class="sec" aria-labelledby="faqTitle">
-    <div class="sec-head">
-      <p class="sec-kicker">FAQ</p>
-      <h2 class="sec-title" id="faqTitle">자주 묻는 질문</h2>
+  <section id="results" class="results" aria-live="polite" aria-label="검색 결과"></section>
+
+  <section class="direct" id="direct" aria-label="외부 몰 검색 및 AI 비교">
+    <div class="direct-head">
+      <span class="direct-title">외부 몰 검색</span>
+      <button type="button" id="copyBtn" class="copy-btn">AI 비교 프롬프트 복사</button>
     </div>
-    <div class="faq">
-      <details>
-        <summary>쇼핑등대는 무료인가요?</summary>
-        <p>네, 조건 빌더·직링크·AI 프롬프트·검증 추천 모두 무료로 쓸 수 있어요. 페이지의 제휴 링크를 통해 구매가 이뤄지면 쇼핑등대가 일정 수수료를 받지만, 구매 가격은 달라지지 않아요.</p>
-      </details>
-      <details>
-        <summary>표시된 가격·평점은 얼마나 정확한가요?</summary>
-        <p>추천 상품의 가격·평점·후기 수는 조사 시점(2026-12-18~22) 기준이고, 실시간 가격·재고는 직링크로 들어가 판매처에서 확인해 주세요. 판매처 사정으로 가격이 수시로 바뀔 수 있어요.</p>
-      </details>
-      <details>
-        <summary>무료배송 필터가 모든 사이트에 적용되나요?</summary>
-        <p>네이버쇼핑·쿠팡·11번가는 무료배송이 링크에 반영돼요. 다나와는 정렬만 반영되니 상품의 배송비를 한 번 더 확인해 주세요.</p>
-      </details>
-      <details>
-        <summary>어떤 AI에 붙여넣으면 되나요?</summary>
-        <p>ChatGPT·Claude·Gemini·Pickle 같은 대화형 AI 어디에나 붙여넣어도 돼요. 프롬프트에 "확인할 수 없는 정보는 지어내지 말 것"을 포함해 두어 비교표를 더 믿고 볼 수 있어요.</p>
-      </details>
+    <div class="mall-links" id="mallLinks">
+      <a class="mall" data-site="naver" target="_blank" rel="noopener">네이버쇼핑 <span class="ar" aria-hidden="true">↗</span></a>
+      <a class="mall" data-site="coupang" target="_blank" rel="noopener">쿠팡 <span class="ar" aria-hidden="true">↗</span></a>
+      <a class="mall" data-site="danawa" target="_blank" rel="noopener">다나와 <span class="ar" aria-hidden="true">↗</span></a>
+      <a class="mall" data-site="eleven" target="_blank" rel="noopener">11번가 <span class="ar" aria-hidden="true">↗</span></a>
     </div>
+    <p class="direct-note">네이버쇼핑·쿠팡·11번가는 무료배송까지 링크에 반영 · 다나와는 정렬만 반영</p>
+    <p class="copy-msg" id="copyMsg" role="status" aria-live="polite" hidden></p>
   </section>
 
-  <section class="sec" id="summary" aria-labelledby="sumTitle">
-    <div class="sec-head">
-      <p class="sec-kicker">QUICK CHECK</p>
-      <h2 class="sec-title" id="sumTitle">쇼핑등대 사용법·선정 기준 한눈에</h2>
+  <section class="all" aria-labelledby="allTitle">
+    <div class="all-head">
+      <h2 id="allTitle">전체 검증 상품</h2>
+      <span class="all-count num" id="allCount">16종</span>
     </div>
-    <div class="ok-info">
-      <h3>이렇게 써요</h3>
-      <ol>
-        <li>품목과 무료배송·정렬 조건을 고릅니다.</li>
-        <li>네이버쇼핑·쿠팡·다나와·11번가 직링크로 같은 조건의 상품을 한 번에 훑어봅니다.</li>
-        <li>AI 프롬프트를 복사해 대화형 AI에 붙여넣으면 조건에 맞는 비교표를 받아볼 수 있어요.</li>
-      </ol>
-      <h3>선정 기준</h3>
-      <p>검증 추천 8선은 실제 판매 중인 겨울·생활 인기 상품 가운데 평점·후기 수·가격을 직접 확인한 것만 골랐습니다. 가격·후기 수는 조사 시점(2026-12-18~22) 기준이고, 판매처 사정에 따라 달라질 수 있어요. 표시된 가격은 조사 시점 그대로 적었으니 결제 전 판매처에서 한 번 더 확인해 주세요.</p>
-      <h3>자주 묻는 질문</h3>
-      <dl>
-        <dt>직링크는 최저가를 보장하나요?</dt>
-        <dd>아니요. 조건이 반영된 검색 결과로 이동할 뿐이니 실제 가격·재고·배송은 판매처에서 확인해 주세요.</dd>
-        <dt>제휴 링크를 눌러도 가격이 바뀌나요?</dt>
-        <dd>아니요. 쿠팡 파트너스·네이버 쇼핑 커넥트 활동 링크를 통해 구매해도 결제 금액은 같습니다.</dd>
-        <dt>어떤 AI에 붙여넣으면 되나요?</dt>
-        <dd>ChatGPT·Claude·Gemini 같은 대화형 AI 어디에나 붙여넣어도 돼요. 프롬프트에 “확인할 수 없는 정보는 지어내지 말 것”을 넣어 두었어요.</dd>
-      </dl>
-    </div>
+    <p class="all-note">평점 확인 상품은 4.5+ 선별 · 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준(변동 가능) · 평점 미공개 품목은 가격만 표시</p>
+    <div class="thead" aria-hidden="true"><span>상품</span><span>가격</span><span>평점·후기</span><span></span></div>
+    <div id="allList" class="all-list"></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">이용 안내 · FAQ</h2>
+    <details>
+      <summary>어떤 상품을 비교하나요?</summary>
+      <p>쿠팡·네이버에서 실제 판매 중인 상품 중 평점·후기 수가 확인된 상품과 직접 검증한 제휴 링크만 추립니다. 평점이 확인된 상품은 4.5 이상만 선별했고, 가격·평점·후기 수는 2026-12-18~22 조사 시점 기준이라 판매처 사정에 따라 달라질 수 있습니다. 네이버 상품 중 평점이 공개되지 않은 품목은 가격만 표시합니다.</p>
+    </details>
+    <details>
+      <summary>무료배송 필터는 모든 사이트에 적용되나요?</summary>
+      <p>네이버쇼핑·쿠팡·11번가는 무료배송이 외부 몰 직링크에 반영되고, 다나와는 정렬만 반영됩니다. 상품 카드와 비교표의 가격은 조사 시점 상품가 기준이니 실제 배송비는 판매처 페이지에서 확인해 주세요.</p>
+    </details>
+    <details>
+      <summary>제휴 링크인가요?</summary>
+      <p>네. 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    </details>
+    <details>
+      <summary>AI 비교 프롬프트는 어떻게 쓰나요?</summary>
+      <p>‘AI 비교 프롬프트 복사’를 누른 뒤 ChatGPT·퍼플렉시티 등에 붙여넣으면 현재 품목·무료배송·정렬 조건으로 실제 판매 중인 후보 3개를 비교해 줍니다. 확인할 수 없는 가격·배송·평점은 지어내지 말라고 함께 요청합니다.</p>
+    </details>
   </section>
 
 </main>
 
-<!-- ads-slot: lighthouse-after-comparison — 비교·추천 카드와 분리된 본문 하단 자리 (애드센스 승인 후 스크립트 삽입) -->
-
-<footer class="site-foot">
-  <div class="foot-inner">
-    <div class="foot-brand">
-      <svg aria-hidden="true"><use href="#i-mark"/></svg>
-      쇼핑등대 <small>SHOPPING LIGHTHOUSE</small>
-    </div>
-    <p class="foot-disc">※ 쿠팡 파트너스/네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.</p>
-    <p>쇼핑등대는 가격비교·검색을 돕는 무료 도구이며 상품 거래의 당사자가 아닙니다. 표시된 가격·평점·배송 정보는 조사 시점 기준으로 판매처 사정에 따라 달라질 수 있습니다.</p>
-    <p>상품의 책임과 거래 조건은 각 판매처에서 확인해 주세요.</p>
-    <p class="foot-copy">© 2026 SHOPPING LIGHTHOUSE</p>
-  </div>
-</footer>
+<!-- ads-slot: lighthouse-after-comparison — 본문 하단 자리 (애드센스 승인 후 스크립트 삽입) -->
 
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
@@ -1268,40 +324,28 @@
 
   /* ── state ─────────────────────────────── */
   var INITIAL = { q: "전기요", free: true, sort: "price_asc" };
-  var CLEARED = { q: "", free: true, sort: "price_asc" };
   var KEY = "shopping_lighthouse_cond_v1";
-  var state = Object.assign({}, INITIAL);
+  var state = { q: INITIAL.q, free: INITIAL.free, sort: INITIAL.sort };
 
-  var SORT_TEXT = { price_asc: "가격 낮은순", price_desc: "가격 높은순", review: "판매량·리뷰 많은순", latest: "최신 등록순" };
+  var SORT_TEXT = { price_asc: "가격 낮은순", price_desc: "가격 높은순", review: "리뷰 많은순" };
 
-  var NA_SORT = { price_asc: "price_asc", price_desc: "price_dsc", review: "review", latest: "date" };
-  var NA_LABEL = { price_asc: "낮은 가격순", price_desc: "높은 가격순", review: "리뷰 많은순", latest: "등록일순" };
-  var CP_SORT = { price_asc: "salePriceAsc", price_desc: "salePriceDesc", review: "saleCountDesc", latest: "latestAsc" };
-  var CP_LABEL = { price_asc: "낮은가격순", price_desc: "높은가격순", review: "판매량순", latest: "최신순" };
-  var DW_SORT = { price_asc: "priceASC", price_desc: "priceDESC", review: "opinionDESC", latest: "dateDESC" };
-  var DW_LABEL = { price_asc: "낮은가격순", price_desc: "높은가격순", review: "상품평 많은순", latest: "신상품순" };
-  var ST_SORT = { price_asc: "L", price_desc: "H", review: "A", latest: "N" };
-  var ST_LABEL = { price_asc: "낮은 가격순", price_desc: "높은 가격순", review: "누적 판매순", latest: "최신순" };
+  var NA_SORT = { price_asc: "price_asc", price_desc: "price_dsc", review: "review" };
+  var CP_SORT = { price_asc: "salePriceAsc", price_desc: "salePriceDesc", review: "saleCountDesc" };
+  var DW_SORT = { price_asc: "priceASC", price_desc: "priceDESC", review: "opinionDESC" };
+  var ST_SORT = { price_asc: "L", price_desc: "H", review: "A" };
 
-  /* ── helpers ───────────────────────────── */
+  /* ── deep link builders ────────────────── */
   function qs(params){
     var sp = new URLSearchParams();
     Object.keys(params).forEach(function(k){ if (params[k] !== "" && params[k] != null) sp.set(k, params[k]); });
     return sp.toString();
   }
-
-  /* ── deep link builders ────────────────── */
   var SITES = {
     naver: {
       build: function(s, q){
         return "https://search.shopping.naver.com/search/all?" + qs({
           query: q, sort: NA_SORT[s.sort], freeDelivery: s.free ? "true" : ""
         });
-      },
-      chips: function(s){
-        var c = [NA_LABEL[s.sort]];
-        if (s.free) c.push("무료배송");
-        return c;
       }
     },
     coupang: {
@@ -1310,89 +354,90 @@
           q: q, sorter: CP_SORT[s.sort],
           filterType: s.free ? "free" : "", filterSetByUser: s.free ? "true" : ""
         });
-      },
-      chips: function(s){
-        var c = [CP_LABEL[s.sort]];
-        if (s.free) c.push("무료배송");
-        return c;
       }
     },
     danawa: {
       build: function(s, q){
         return "https://search.danawa.com/dsearch.php?" + qs({ query: q, sort: DW_SORT[s.sort] });
-      },
-      chips: function(s){ return [DW_LABEL[s.sort]]; }
+      }
     },
     eleven: {
       build: function(s, q){
         return "https://search.11st.co.kr/pc/total-search?" + qs({
           kwd: q, sortCd: ST_SORT[s.sort], tabId: "TOTAL_SEARCH", benefits: s.free ? "FREE_DLV" : ""
         });
-      },
-      chips: function(s){
-        var c = [ST_LABEL[s.sort]];
-        if (s.free) c.push("무료배송");
-        return c;
       }
     }
   };
 
-  /* ── dynamic match (검증 제휴 추천) ─────── */
-  var MATCH = [
-    { keys: ["전기요", "전기장판", "전기매트", "탄소매트", "온열매트"], items: [
-      { name: "꾸망 워셔블 카본 전기요 싱글", mall: "네이버", price: 64900, rating: 4.84, reviews: 9849, href: "https://naver.me/FHOaqss7" },
-      { name: "한일 전기장판 1인용 27년형", mall: "네이버", price: 119000, rating: 4.87, reviews: 439, href: "https://naver.me/5wrQVytO" }
-    ] },
-    { keys: ["제습기"], items: [
-      { name: "듀플렉스 D11 제습기", mall: "네이버", price: 118000, rating: 4.83, reviews: 6960, href: "https://naver.me/x1unjGGV" }
-    ] },
-    { keys: ["습기제거제", "습기제거", "제습제"], items: [
-      { name: "생활공식 습기제거제 본품 280g, 72개", mall: "쿠팡", price: 79200, rating: 5.0, reviews: 16357, href: "https://link.coupang.com/a/jyDr2VhB5o" }
-    ] },
-    { keys: ["전기히터", "욕실온풍기", "온풍기", "히터"], items: [
-      { name: "바툼 욕실 온풍기 4.0", note: "욕실용", mall: "네이버", price: 138000, rating: 4.81, reviews: 5233, href: "https://naver.me/F930iXe6" },
-      { name: "홈플래닛 전기히터 NDFKB2401 화이트", mall: "쿠팡", price: 29990, rating: 4.5, reviews: 6186, href: "https://link.coupang.com/a/jyD0iDnNkq" }
-    ] },
-    { keys: ["빨래건조기", "건조기"], items: [
-      { name: "엣지홈 옷장형 빨래건조기 10kg", mall: "네이버", price: 79900, rating: 4.9, reviews: 823, href: "https://naver.me/G2YOLuBN" }
-    ] },
-    { keys: ["진공포장기", "진공포장"], items: [
-      { name: "휴멜 무선 진공포장기 퓨어씰", mall: "네이버", price: 47900, rating: 4.74, reviews: 192, href: "https://naver.me/xRgY5pJ8" }
-    ] },
-    { keys: ["프라이팬", "후라이팬"], items: [
-      { name: "실바트 까리노 IH 인덕션 프라이팬 28cm", mall: "네이버", price: 39900, rating: 4.85, reviews: 7460, href: "https://naver.me/5qLFyYYa" },
-      { name: "실바트 까리노 IH 인덕션 프라이팬 20cm", mall: "네이버", price: 33900, rating: 4.85, reviews: 7460, href: "https://naver.me/5T0xuKKv" }
-    ] },
-    { keys: ["가습기"], items: [
-      { name: "듀플렉스 초음파 가습기 3.5L (무드등·무소음)", mall: "네이버", price: 36900, href: "https://naver.me/G2YkYBMr" },
-      { name: "주코 포그니 스텐 가열식 가습기 4L", mall: "네이버", price: 199000, href: "https://naver.me/FVFR1FH5" }
-    ] },
-    { keys: ["손난로", "핫팩"], items: [
-      { name: "티엘팩토리 충전식 손난로 RY-HW5000 실버", mall: "쿠팡", price: 14000, rating: 4.5, reviews: 4485, href: "https://link.coupang.com/a/jyD2PEHw5I" }
-    ] },
-    { keys: ["차렵이불"], items: [
-      { name: "먼지없는 차렵이불 SS (겨울·자취)", mall: "네이버", price: 98000, href: "https://naver.me/xm0Xvse1" }
-    ] },
-    { keys: ["전기방석"], items: [
-      { name: "전기방석 카본 온열 소파 전기요", mall: "쿠팡", price: 49800, rating: 4.5, reviews: 1578, href: "https://link.coupang.com/a/jyzXrlBmU0" }
-    ] }
+  /* ── verified product pool (16) ────────── */
+  var PRODUCTS = [
+    { id:"hanil-hl", name:"한일의료기 탄소열선 전기요 HL-D205 100×180", mall:"쿠팡", price:27900, rating:4.7, reviews:75264, note:"100×180 · 탄소열선", href:"https://link.coupang.com/a/jvP4EwSJ4K",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트"] },
+    { id:"kumang", name:"꾸망 워셔블 카본 전기요 싱글", mall:"네이버", price:64900, rating:4.84, reviews:9849, note:"싱글 · 워셔블", href:"https://naver.me/FHOaqss7",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트"] },
+    { id:"hanil-blanket", name:"한일 전기장판 1인용 27년형", mall:"네이버", price:119000, rating:4.87, reviews:439, note:"1인용 · 27년형", href:"https://naver.me/5wrQVytO",
+      keys:["전기요","전기장판","전기매트","탄소매트","온열매트"] },
+    { id:"seat", name:"전기방석 카본 온열 소파 전기요", mall:"쿠팡", price:49800, rating:4.5, reviews:1578, note:"소파·의자용 · 카본", href:"https://link.coupang.com/a/jyzXrlBmU0",
+      keys:["전기요","전기방석","방석","전기매트","온열매트"] },
+    { id:"duplex-dehum", name:"듀플렉스 D11 제습기", mall:"네이버", price:118000, rating:4.83, reviews:6960, note:"D11 · 가정용", href:"https://naver.me/x1unjGGV",
+      keys:["제습기"] },
+    { id:"moisture", name:"생활공식 습기제거제 본품 280g, 72개", mall:"쿠팡", price:79200, rating:5.0, reviews:16357, note:"280g × 72개", href:"https://link.coupang.com/a/jyDr2VhB5o",
+      keys:["습기제거제","습기제거","제습제"] },
+    { id:"batum", name:"바툼 욕실 온풍기 4.0", mall:"네이버", price:138000, rating:4.81, reviews:5233, note:"욕실용", href:"https://naver.me/F930iXe6",
+      keys:["전기히터","욕실온풍기","온풍기","히터"] },
+    { id:"homeplanet", name:"홈플래닛 전기히터 NDFKB2401 화이트", mall:"쿠팡", price:29990, rating:4.5, reviews:6186, note:"화이트 · 책상·방 보조난방", href:"https://link.coupang.com/a/jyD0iDnNkq",
+      keys:["전기히터","온풍기","히터"] },
+    { id:"edgehome", name:"엣지홈 옷장형 빨래건조기 10kg", mall:"네이버", price:79900, rating:4.9, reviews:823, note:"10kg · 옷장형", href:"https://naver.me/G2YOLuBN",
+      keys:["빨래건조기","건조기"] },
+    { id:"humel", name:"휴멜 무선 진공포장기 퓨어씰", mall:"네이버", price:47900, rating:4.74, reviews:192, note:"무선 · 퓨어씰", href:"https://naver.me/xRgY5pJ8",
+      keys:["진공포장기","진공포장"] },
+    { id:"silbart28", name:"실바트 까리노 IH 인덕션 프라이팬 28cm", mall:"네이버", price:39900, rating:4.85, reviews:7460, note:"28cm · IH 인덕션", href:"https://naver.me/5qLFyYYa",
+      keys:["프라이팬","후라이팬"] },
+    { id:"silbart20", name:"실바트 까리노 IH 인덕션 프라이팬 20cm", mall:"네이버", price:33900, rating:4.85, reviews:7460, note:"20cm · IH 인덕션", href:"https://naver.me/5T0xuKKv",
+      keys:["프라이팬","후라이팬"] },
+    { id:"duplex-humid", name:"듀플렉스 초음파 가습기 3.5L (무드등·무소음)", mall:"네이버", price:36900, note:"3.5L · 무드등", href:"https://naver.me/G2YkYBMr",
+      keys:["가습기"] },
+    { id:"juko", name:"주코 포그니 스텐 가열식 가습기 4L", mall:"네이버", price:199000, note:"4L · 가열식", href:"https://naver.me/FVFR1FH5",
+      keys:["가습기"] },
+    { id:"handwarmer", name:"티엘팩토리 충전식 손난로 RY-HW5000 실버", mall:"쿠팡", price:14000, rating:4.5, reviews:4485, note:"충전식 · 실버", href:"https://link.coupang.com/a/jyD2PEHw5I",
+      keys:["손난로","핫팩"] },
+    { id:"blanket", name:"먼지없는 차렵이불 SS (겨울·자취)", mall:"네이버", price:98000, note:"SS · 겨울", href:"https://naver.me/xm0Xvse1",
+      keys:["차렵이불"] }
   ];
 
-  function findMatch(q){
-    var norm = q.replace(/\s+/g, "").toLowerCase();
-    if (!norm) return null;
-    for (var i = 0; i < MATCH.length; i++){
-      for (var j = 0; j < MATCH[i].keys.length; j++){
-        if (norm.indexOf(MATCH[i].keys[j]) !== -1) return MATCH[i].items.slice(0, 2);
-      }
-    }
-    return null;
+  /* ── helpers ───────────────────────────── */
+  function fmtPrice(n){ try { return Number(n).toLocaleString("ko-KR") + "원"; } catch(e){ return n + "원"; } }
+  function rateText(p){
+    if (typeof p.rating !== "number") return "평점 미제공";
+    var r = (Math.round(p.rating * 100) / 100).toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+    if (r.length === 1) r += ".0";
+    return "★ " + r + " · 후기 " + Number(p.reviews || 0).toLocaleString("ko-KR");
   }
-  function fmtPrice(n){ try { return n.toLocaleString("ko-KR") + "원"; } catch(e){ return n + "원"; } }
+  function normText(s){ return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+  function reviewCount(p){ return typeof p.reviews === "number" ? p.reviews : -1; }
+  function sortItems(items, sort){
+    var arr = items.slice();
+    arr.sort(function(a, b){
+      if (sort === "price_desc") return (b.price - a.price) || (reviewCount(b) - reviewCount(a));
+      if (sort === "review") return (reviewCount(b) - reviewCount(a)) || (a.price - b.price);
+      return (a.price - b.price) || (reviewCount(b) - reviewCount(a));
+    });
+    return arr;
+  }
+  function findMatches(q, sort){
+    var n = normText(q);
+    if (!n) return [];
+    var hits = PRODUCTS.filter(function(p){
+      for (var i = 0; i < p.keys.length; i++){ if (n.indexOf(p.keys[i]) !== -1) return true; }
+      return false;
+    });
+    return sortItems(hits, sort || state.sort);
+  }
 
   /* ── prompt builder ────────────────────── */
   function buildPrompt(s){
-    var q = s.q.trim();
+    var q = String(s.q || "").trim();
     if (!q) return "";
     var L = [];
     L.push("쇼핑등대 조건으로 실제 판매 중인 상품만 찾아 비교해 줘.");
@@ -1400,7 +445,11 @@
     L.push("[조건]");
     L.push("- 품목: " + q);
     L.push("- 배송: " + (s.free ? "무료배송 필수 (상품가 + 배송비 총액 기준)" : "유료배송 허용 (배송비 포함 총액으로 비교)"));
-    L.push("- 정렬 우선: " + SORT_TEXT[s.sort]);
+    L.push("- 정렬 우선: " + (SORT_TEXT[s.sort] || SORT_TEXT.price_asc));
+    var m = findMatches(q, s.sort);
+    if (m.length){
+      L.push("- 참고 검증 후보: " + m.map(function(p){ return p.name + " (" + fmtPrice(p.price) + ")"; }).join(", "));
+    }
     L.push("");
     L.push("조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.");
     L.push("1) 상품명 | 판매처 | 배송비 포함 가격 | 배송 예상일 | 평점·리뷰 수 | 장점 한 줄 | 주의점 한 줄 | 구매 링크");
@@ -1411,173 +460,178 @@
 
   /* ── DOM refs ──────────────────────────── */
   var els = {
-    form: $("#condForm"), q: $("#q"),
-    free: $("#freeShip"), sortGroup: $("#sortGroup"),
-    reset: $("#resetBtn"),
-    promptBox: $("#promptBox"), promptOut: $("#promptOut"), promptCount: $("#promptCount"),
-    copyBtn: $("#copyBtn"), copyLabel: $("#copyLabel"), copyStatus: $("#copyStatus"), copyIcon: $("#copyIcon"),
+    form: $("#searchForm"), q: $("#q"), searchBtn: $("#searchBtn"),
     qChips: $("#qChips"),
-    matchBox: $("#matchBox"), matchList: $("#matchList"), matchMore: $("#matchMore")
+    free: $("#freeToggle"), sortTabs: $("#sortTabs"),
+    results: $("#results"),
+    mallLinks: $("#mallLinks"),
+    copyBtn: $("#copyBtn"), copyMsg: $("#copyMsg"),
+    allList: $("#allList"), allCount: $("#allCount")
   };
-  var currentPrompt = "";
-
-  /* null-safe event binding */
   function on(el, ev, fn){ if (el) el.addEventListener(ev, fn); }
 
-  /* ── sync controls from state ──────────── */
-  function setRadio(group, attr, value){
-    if (!group) return;
-    $$(".seg-btn", group).forEach(function(b){
-      var on = b.getAttribute(attr) === value;
-      b.setAttribute("aria-checked", on ? "true" : "false");
-      b.setAttribute("tabindex", on ? "0" : "-1");
+  /* ── sync controls ─────────────────────── */
+  function syncInput(){ if (els.q && els.q.value !== state.q) els.q.value = state.q; }
+  function syncFree(){ if (els.free) els.free.setAttribute("aria-checked", state.free ? "true" : "false"); }
+  function syncSort(){
+    if (!els.sortTabs) return;
+    $$(".sort-btn", els.sortTabs).forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-sort") === state.sort ? "true" : "false");
     });
   }
   function syncQChips(){
-    if (els.qChips) $$(".chip", els.qChips).forEach(function(c){
-      c.setAttribute("aria-pressed", c.getAttribute("data-q") === state.q.trim() ? "true" : "false");
+    if (!els.qChips) return;
+    var cur = String(state.q || "").trim();
+    $$(".qchip", els.qChips).forEach(function(c){
+      var hit = c.getAttribute("data-q") === cur;
+      c.classList.toggle("on", hit);
+      c.setAttribute("aria-pressed", hit ? "true" : "false");
     });
   }
-  function syncControls(){
-    if (els.q) els.q.value = state.q;
-    if (els.free) els.free.setAttribute("aria-checked", state.free ? "true" : "false");
-    setRadio(els.sortGroup, "data-sort", state.sort);
-    syncQChips();
-  }
 
-  /* ── render prompt + links ─────────────── */
-  function renderPrompt(){
-    if (!els.promptOut) return;
-    var q = state.q.trim();
-    currentPrompt = buildPrompt(state);
-    if (!q) {
-      els.promptBox.classList.add("is-empty");
-      els.promptOut.textContent = "품목을 입력하면 AI가 바로 비교해 볼 수 있는 쇼핑 프롬프트가 여기에 만들어져요.\n\n예: 전기요 · 무료배송 · 가격 낮은순";
-      els.promptCount.textContent = "대기";
-      els.copyBtn.disabled = true;
-      els.copyBtn.setAttribute("aria-disabled", "true");
-    } else {
-      els.promptBox.classList.remove("is-empty");
-      els.promptOut.textContent = currentPrompt;
-      els.promptCount.textContent = currentPrompt.length + "자";
-      els.copyBtn.disabled = false;
-      els.copyBtn.removeAttribute("aria-disabled");
+  /* ── render: results ───────────────────── */
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function makeGo(href, name, cls){
+    var a = el("a", cls);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "sponsored nofollow noopener noreferrer";
+    a.setAttribute("aria-label", name + " 보러가기 (새 창)");
+    a.appendChild(document.createTextNode("보러가기 "));
+    var ar = el("span", "", "↗");
+    ar.setAttribute("aria-hidden", "true");
+    a.appendChild(ar);
+    return a;
+  }
+  function renderResults(){
+    var root = els.results;
+    if (!root) return;
+    root.innerHTML = "";
+    var q = String(state.q || "").trim();
+    if (!q){
+      root.appendChild(el("div", "empty", "찾을 상품을 입력하면 검증 상품 비교가 바로 표시됩니다."));
+      return;
     }
+    var items = findMatches(q, state.sort);
+    if (!items.length){
+      var box = el("div", "nomatch");
+      var head = el("div", "nm-head");
+      head.appendChild(el("span", "nm-title", "직접 비교 검색"));
+      head.appendChild(el("span", "nm-q", "‘" + q + "’"));
+      box.appendChild(head);
+      var desc = el("p", "nm-desc");
+      desc.appendChild(document.createTextNode("검증 풀에 없는 품목입니다. 검증되지 않은 상품은 표시하지 않습니다. "));
+      var link = el("a", "", "외부 몰 검색");
+      link.href = "#direct";
+      desc.appendChild(link);
+      desc.appendChild(document.createTextNode("과 AI 비교 프롬프트로 이어서 비교하세요."));
+      box.appendChild(desc);
+      root.appendChild(box);
+      return;
+    }
+    var resHead = el("div", "res-head");
+    var title = el("p", "res-title");
+    title.appendChild(document.createTextNode("검증 상품 "));
+    title.appendChild(el("b", "num", String(items.length)));
+    resHead.appendChild(title);
+    var badge = el("span", "res-badge");
+    badge.appendChild(el("i"));
+    badge.appendChild(document.createTextNode("실측 기준"));
+    resHead.appendChild(badge);
+    root.appendChild(resHead);
+
+    items.forEach(function(p){
+      var card = el("article", "item");
+      var top = el("div", "item-top");
+      top.appendChild(el("span", "mall-tag", p.mall));
+      if (p.note) top.appendChild(el("span", "item-note", p.note));
+      top.appendChild(el("span", "aff", "제휴"));
+      card.appendChild(top);
+      card.appendChild(el("h3", "item-name", p.name));
+      var bottom = el("div", "item-bottom");
+      var data = el("div", "item-data");
+      data.appendChild(el("span", "item-price num", fmtPrice(p.price)));
+      data.appendChild(el("span", "item-rate num", rateText(p)));
+      bottom.appendChild(data);
+      bottom.appendChild(makeGo(p.href, p.name, "go-btn"));
+      card.appendChild(bottom);
+      root.appendChild(card);
+    });
   }
 
+  /* ── render: mall links ────────────────── */
   function renderLinks(){
-    var q = state.q.trim();
-    $$(".link-card").forEach(function(a){
+    if (!els.mallLinks) return;
+    var q = String(state.q || "").trim();
+    $$(".mall", els.mallLinks).forEach(function(a){
       var site = SITES[a.getAttribute("data-site")];
       if (!site) return;
-      var meta = $(".lc-meta", a);
-      var urlEl = $(".lc-url", a);
-      var name = $(".lc-name", a);
-      var siteName = name ? name.childNodes[0].textContent : "";
-      if (!q) {
+      if (!q){
         a.classList.add("is-off");
         a.removeAttribute("href");
         a.setAttribute("aria-disabled", "true");
-        a.removeAttribute("title");
-        if (meta) meta.innerHTML = '<span class="lc-chip">품목을 입력하면 열려요</span>';
-        if (urlEl) urlEl.textContent = "—";
+        a.setAttribute("title", "품목을 입력하면 열려요");
         return;
       }
       var url = site.build(state, q);
-      var chipTexts = site.chips(state);
       a.classList.remove("is-off");
       a.removeAttribute("aria-disabled");
       a.setAttribute("href", url);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
       a.setAttribute("title", url);
-      a.setAttribute("aria-label", siteName + "에서 '" + q + "' " + chipTexts.join(" · ") + " 검색 열기 (새 창)");
-      if (meta) {
-        meta.innerHTML = "";
-        chipTexts.forEach(function(t, i){
-          var sp = document.createElement("span");
-          sp.className = "lc-chip" + (i > 0 ? " hot" : "");
-          sp.textContent = t;
-          meta.appendChild(sp);
-        });
-      }
-      if (urlEl) { try { urlEl.textContent = new URL(url).host + new URL(url).pathname; } catch(e){ urlEl.textContent = url; } }
+      a.setAttribute("aria-label", a.textContent.replace(/\s+/g, " ").trim() + " — '" + q + "' 검색 (새 창)");
     });
   }
 
-  function renderMatch(){
-    if (!els.matchBox || !els.matchList) return;
-    var q = state.q.trim();
-    var items = findMatch(q);
-    els.matchList.innerHTML = "";
-    if (!items || !items.length) {
-      els.matchBox.hidden = true;
-      if (els.matchMore) els.matchMore.hidden = !q;
-      return;
+  /* ── render: full table ────────────────── */
+  function renderTable(){
+    if (!els.allList) return;
+    var q = String(state.q || "").trim();
+    var matches = findMatches(q, state.sort);
+    var list = matches.length ? matches : sortItems(PRODUCTS, state.sort);
+    els.allList.innerHTML = "";
+    if (els.allCount){
+      els.allCount.textContent = matches.length
+        ? ("‘" + q + "’ " + list.length + "종 표시 · 전체 " + PRODUCTS.length + "종")
+        : (PRODUCTS.length + "종");
     }
-    if (els.matchMore) els.matchMore.hidden = true;
-    items.forEach(function(it){
-      var a = document.createElement("a");
-      a.className = "match-item";
-      a.href = it.href;
-      a.target = "_blank";
-      a.rel = "sponsored nofollow noopener noreferrer";
-      a.setAttribute("aria-label", it.name + (it.note ? " (" + it.note + ")" : "") + " " + fmtPrice(it.price) + " 제휴 추천 보러가기 (새 창)");
-      var body = document.createElement("span");
-      body.className = "match-body";
-      var nm = document.createElement("span");
-      nm.className = "match-name";
-      nm.textContent = it.name;
-      body.appendChild(nm);
-      var meta = document.createElement("span");
-      meta.className = "match-meta";
-      var mall = document.createElement("span");
-      mall.className = "match-mall" + (it.mall === "쿠팡" ? " cp" : "");
-      mall.textContent = it.mall;
-      meta.appendChild(mall);
-      if (it.note){
-        var note = document.createElement("span");
-        note.className = "match-note";
-        note.textContent = it.note;
-        meta.appendChild(note);
-      }
-      var pr = document.createElement("span");
-      pr.className = "match-price";
-      pr.textContent = fmtPrice(it.price);
-      meta.appendChild(pr);
-      if (it.rating){
-        var rt = document.createElement("span");
-        rt.className = "match-rate";
-        rt.textContent = "★ " + it.rating + (it.reviews ? " · 후기 " + it.reviews.toLocaleString("ko-KR") : "");
-        meta.appendChild(rt);
-      }
-      body.appendChild(meta);
-      a.appendChild(body);
-      var side = document.createElement("span");
-      side.className = "match-side";
-      var aff = document.createElement("span");
-      aff.className = "match-aff";
-      aff.textContent = "제휴";
-      side.appendChild(aff);
-      var arr = document.createElement("span");
-      arr.className = "match-arrow";
-      arr.setAttribute("aria-hidden", "true");
-      arr.textContent = "↗";
-      side.appendChild(arr);
-      a.appendChild(side);
-      els.matchList.appendChild(a);
+    list.forEach(function(p){
+      var row = el("div", "trow");
+      var main = el("div", "t-main");
+      main.appendChild(el("span", "t-name", p.name));
+      var sub = el("span", "t-sub");
+      sub.appendChild(el("span", "mall-tag", p.mall));
+      if (p.note) sub.appendChild(el("span", "t-feat", p.note));
+      sub.appendChild(el("span", "t-aff", "제휴"));
+      main.appendChild(sub);
+      row.appendChild(main);
+      row.appendChild(el("span", "t-price num", fmtPrice(p.price)));
+      row.appendChild(el("span", "t-rate num", rateText(p)));
+      var go = makeGo(p.href, p.name, "t-go");
+      row.appendChild(go);
+      els.allList.appendChild(row);
     });
-    els.matchBox.hidden = false;
   }
 
   function render(){
-    renderPrompt();
+    renderResults();
     renderLinks();
-    renderMatch();
+    renderTable();
+    syncQChips();
     save();
   }
 
-  /* ── persistence (safe) ────────────────── */
+  /* ── persistence (whitelist only) ──────── */
   function save(){
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ q: state.q, free: state.free, sort: state.sort }));
+    } catch(e){}
   }
   function load(){
     try {
@@ -1585,95 +639,100 @@
       if (!raw) return;
       var s = JSON.parse(raw);
       if (!s || typeof s !== "object") return;
-      var next = Object.assign({}, INITIAL);
+      /* 예전 필드(eta, min, max, exclude 등)는 읽지 않고 무시 */
+      var next = { q: INITIAL.q, free: INITIAL.free, sort: INITIAL.sort };
       if (typeof s.q === "string") next.q = s.q.slice(0, 60);
       if (typeof s.free === "boolean") next.free = s.free;
-      if (SORT_TEXT[s.sort]) next.sort = s.sort;
+      if (typeof s.sort === "string" && SORT_TEXT[s.sort]) next.sort = s.sort;
       state = next;
     } catch(e){}
   }
 
-  /* URL 쿼리스트링 (?q=프라이팬 등) — 저장값보다 우선 적용 */
+  /* URL 쿼리스트링 (?q=프라이팬 등) — 저장값보다 우선 */
   function readQuery(){
     var sp;
-    try { sp = new URLSearchParams(window.location.search); } catch(e){ return false; }
-    if (!sp) return false;
-    var used = false;
-    if (sp.has("q")) {
-      state.q = (sp.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 60);
-      used = true;
-    }
+    try { sp = new URLSearchParams(window.location.search); } catch(e){ return; }
+    if (!sp) return;
+    if (sp.has("q")) state.q = (sp.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 60);
     var f = sp.get("free");
-    if (f === "1" || f === "true") { state.free = true; used = true; }
-    else if (f === "0" || f === "false") { state.free = false; used = true; }
+    if (f === "1" || f === "true") state.free = true;
+    else if (f === "0" || f === "false") state.free = false;
     var so = sp.get("sort");
-    if (so && SORT_TEXT[so]) { state.sort = so; used = true; }
-    return used;
+    if (so && SORT_TEXT[so]) state.sort = so;
   }
 
   /* ── events ────────────────────────────── */
   function syncQFromInput(){
     if (!els.q) return;
     state.q = els.q.value.slice(0, 60);
-    syncQChips();
     render();
   }
+  function submitSearch(){
+    syncQFromInput();
+    if (els.q) els.q.blur();
+    render();
+  }
+
   on(els.q, "input", syncQFromInput);
   on(els.q, "compositionend", syncQFromInput);
   on(els.q, "change", syncQFromInput);
 
-  on(els.free, "click", function(){
-    state.free = !state.free;
-    syncControls(); render();
+  on(els.form, "submit", function(e){
+    e.preventDefault();
+    submitSearch();
   });
 
-  function bindSeg(group, attr, apply){
-    if (!group) return;
-    $$(".seg-btn", group).forEach(function(btn){
-      btn.addEventListener("click", function(){ apply(btn.getAttribute(attr)); });
-      btn.addEventListener("keydown", function(e){
-        var keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
-        if (keys.indexOf(e.key) === -1) return;
-        e.preventDefault();
-        var btns = $$(".seg-btn", group);
-        var idx = btns.indexOf(btn);
-        var next = idx;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % btns.length;
-        if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + btns.length) % btns.length;
-        if (e.key === "Home") next = 0;
-        if (e.key === "End") next = btns.length - 1;
-        btns[next].focus();
-        btns[next].click();
+  on(els.q, "keydown", function(e){
+    if (e.key === "Enter"){
+      if (e.isComposing || e.keyCode === 229) return; /* 한글 IME 조합 확정 Enter */
+      e.preventDefault();
+      submitSearch();
+    }
+  });
+
+  on(els.free, "click", function(){
+    state.free = !state.free;
+    syncFree();
+    render();
+  });
+
+  if (els.sortTabs){
+    $$(".sort-btn", els.sortTabs).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var v = btn.getAttribute("data-sort");
+        if (!SORT_TEXT[v]) return;
+        state.sort = v;
+        syncSort();
+        render();
       });
     });
   }
-  bindSeg(els.sortGroup, "data-sort", function(v){ if (!SORT_TEXT[v]) return; state.sort = v; syncControls(); render(); });
-
-  on(els.q, "keydown", function(e){
-    if (e.key === "Enter") {
-      if (e.isComposing || e.keyCode === 229) return;
-      e.preventDefault();
-      syncQFromInput();
-      if (els.q) els.q.blur();
-      var linksCard = document.getElementById("links");
-      if (linksCard && linksCard.scrollIntoView) linksCard.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-  $$(".link-card").forEach(function(a){
-    a.addEventListener("click", function(){ syncQFromInput(); });
-  });
 
   on(els.qChips, "click", function(e){
-    var chip = e.target.closest(".chip"); if (!chip) return;
-    state.q = chip.getAttribute("data-q");
-    syncControls(); render();
+    var chip = e.target.closest ? e.target.closest(".qchip") : null;
+    if (!chip) return;
+    state.q = chip.getAttribute("data-q") || "";
+    syncInput();
+    if (els.q) els.q.blur();
+    render();
   });
 
-  on(els.reset, "click", function(){
-    state = Object.assign({}, CLEARED);
-    syncControls(); render();
-    if (els.q) els.q.focus();
+  /* 링크 클릭 직전 최신 입력값 동기화 */
+  $$("a.mall, a.go-btn, a.t-go").forEach(function(a){
+    a.addEventListener("click", function(){ syncQFromInput(); });
   });
+  if (els.mallLinks){
+    els.mallLinks.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a.mall") : null;
+      if (a) syncQFromInput();
+    });
+  }
+  if (els.results){
+    els.results.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a.go-btn") : null;
+      if (a) syncQFromInput();
+    });
+  }
 
   /* ── copy ──────────────────────────────── */
   function legacyCopy(text){
@@ -1684,89 +743,86 @@
       ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
       ta.style.fontSize = "16px";
       document.body.appendChild(ta);
-      var sel = window.getSelection ? window.getSelection() : null;
-      var prev = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
       ta.focus(); ta.select();
       try { ta.setSelectionRange(0, ta.value.length); } catch(e){}
       var ok = false;
       try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
       document.body.removeChild(ta);
-      if (prev && sel) { try { sel.removeAllRanges(); sel.addRange(prev); } catch(e){} }
       if (ok) resolve(); else reject(new Error("execCommand failed"));
     });
   }
   function copyText(text){
-    if (navigator.clipboard && window.isSecureContext) {
+    if (navigator.clipboard && window.isSecureContext){
       return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
     }
     return legacyCopy(text);
   }
-
   var copyTimer = null;
-  function setCopyState(mode, msg){
-    els.copyBtn.classList.remove("is-done", "is-fail");
-    els.copyStatus.classList.remove("is-warn");
-    if (mode === "done") {
-      els.copyBtn.classList.add("is-done");
-      els.copyLabel.textContent = "복사 완료!";
-      els.copyIcon.setAttribute("href", "#i-check");
-      els.copyStatus.textContent = msg || "복사 완료! 기다리는 동안 위 검증 추천도 함께 확인해 보세요 ↑";
-    } else if (mode === "fail") {
-      els.copyBtn.classList.add("is-fail");
-      els.copyLabel.textContent = "직접 복사해 주세요";
-      els.copyIcon.setAttribute("href", "#i-copy");
-      els.copyStatus.classList.add("is-warn");
-      els.copyStatus.textContent = msg || "자동 복사가 막혀 있어요. 프롬프트 영역을 길게 눌러 직접 복사해 주세요.";
-    } else {
-      els.copyLabel.textContent = "프롬프트 복사";
-      els.copyIcon.setAttribute("href", "#i-copy");
-      els.copyStatus.textContent = "";
+  function setCopyMsg(msg, done){
+    if (!els.copyMsg) return;
+    if (copyTimer){ clearTimeout(copyTimer); copyTimer = null; }
+    if (els.copyBtn) els.copyBtn.classList.toggle("is-done", !!done);
+    if (!msg){
+      els.copyMsg.hidden = true;
+      els.copyMsg.textContent = "";
+      return;
     }
-    if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
-    if (mode === "done" || mode === "fail") {
-      copyTimer = setTimeout(function(){ setCopyState("idle"); }, 2600);
-    }
+    els.copyMsg.hidden = false;
+    els.copyMsg.textContent = msg;
+    copyTimer = setTimeout(function(){ setCopyMsg("", false); }, 2600);
   }
   on(els.copyBtn, "click", function(){
-    var text = currentPrompt;
-    if (!text) {
-      setCopyState("fail", "품목을 먼저 입력해 주세요.");
+    syncQFromInput();
+    var text = buildPrompt(state);
+    if (!text){
+      setCopyMsg("검색어를 먼저 입력하세요", false);
       return;
     }
     copyText(text).then(function(){
-      setCopyState("done");
+      setCopyMsg("복사됨 · AI에 붙여넣어 비교하세요", true);
       if (window.console && console.info) console.info("[쇼핑등대] prompt copied", text.length + " chars");
     }).catch(function(){
-      setCopyState("fail");
+      setCopyMsg("복사가 막혔어요 · 길게 눌러 직접 복사하세요", false);
     });
   });
 
   /* ── init ──────────────────────────────── */
   load();
   readQuery();
-  syncControls();
+  syncInput();
+  syncFree();
+  syncSort();
+  syncQChips();
   render();
 
-  /* small QA hook (read-only snapshot for automated checks) */
+  /* read-only QA snapshot */
   window.__lighthouseState = function(){
+    var q = String(state.q || "").trim();
+    var m = findMatches(q, state.sort);
     return {
-      state: Object.assign({}, state),
-      prompt: currentPrompt,
-      links: $$(".link-card").map(function(a){
-        return { site: a.getAttribute("data-site"), href: a.getAttribute("href"), off: a.classList.contains("is-off") };
-      }),
-      match: $$(".match-item").map(function(a){
+      state: { q: state.q, free: state.free, sort: state.sort },
+      prompt: buildPrompt(state),
+      nomatch: q !== "" && m.length === 0,
+      results: $$(".item", els.results).map(function(card){
+        var go = $(".go-btn", card);
         return {
-          name: (($(".match-name", a) || {}).textContent || ""),
-          mall: (($(".match-mall", a) || {}).textContent || ""),
-          note: (($(".match-note", a) || {}).textContent || ""),
-          price: (($(".match-price", a) || {}).textContent || ""),
-          href: a.getAttribute("href"), rel: a.getAttribute("rel"), target: a.getAttribute("target"),
-          label: (($(".match-aff", a) || {}).textContent || "")
+          name: ($(".item-name", card) || {}).textContent || "",
+          mall: ($(".mall-tag", card) || {}).textContent || "",
+          note: ($(".item-note", card) || {}).textContent || "",
+          price: ($(".item-price", card) || {}).textContent || "",
+          rate: ($(".item-rate", card) || {}).textContent || "",
+          aff: ($(".aff", card) || {}).textContent || "",
+          href: go ? go.getAttribute("href") : "",
+          rel: go ? go.getAttribute("rel") : "",
+          target: go ? go.getAttribute("target") : ""
         };
       }),
-      matchHidden: els.matchBox ? els.matchBox.hidden : true,
-      matchMoreHidden: els.matchMore ? els.matchMore.hidden : true
+      tableCount: $$(".trow", els.allList).length,
+      tableOrder: $$(".t-name", els.allList).map(function(n){ return n.textContent; }),
+      links: $$(".mall").map(function(a){
+        return { site: a.getAttribute("data-site"), href: a.getAttribute("href"), off: a.classList.contains("is-off") };
+      }),
+      copyMsg: els.copyMsg ? els.copyMsg.textContent : ""
     };
   };
 })();
