@@ -3,173 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0D10">
-<title>다이쏘 추천템 필터 | 체크할수록 좁혀집니다</title>
-<meta name="description" content="분야·예산·상황·성향을 체크할수록 후보가 실시간으로 좁혀지는 다이쏘 추천템 필터. 실제 가격과 후기를 확인한 아이템 중에서 딱 하나를 골라드립니다.">
-<meta property="og:title" content="다이쏘 추천템 필터">
-<meta property="og:description" content="체크할수록 좁혀집니다. 실제 가격·후기를 확인한 아이템에서 딱 하나.">
+<meta name="theme-color" content="#FFFFFF">
+<title>okpick — 생활 결정 10초 웹툴 허브</title>
+<meta name="description" content="생활 결정, 10초면 끝. 냉장고 레시피·쇼핑등대·선물·뷰티·추천템·포춘쿠키 6가지 무료 웹툴과 생활 가이드 8편을 한곳에. 무가입·광고 없이 바로 쓰는 okpick.me.">
+<meta property="og:title" content="okpick — 생활 결정 10초 웹툴 허브">
+<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 생활 결정 10초 웹툴 6종과 생활 가이드 8편.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okpick.me/">
+<meta property="og:site_name" content="okpick">
+<meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://okpick.me/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
 <style>
   :root{
     --bg:#FFFFFF;
-    --panel:#FAFAFA;
-    --panel2:#FFFFFF;
-    --line:#E5E5E5;
+    --card:#FAFAFA;
+    --card2:#F3F4F6;
     --ink:#111111;
-    --muted:#666666;
-    --accent:#111111;
-    --accent-soft:#F3F4F6;
-    --radius:18px;
+    --soft:#666666;
+    --mute:#9A9A9A;
+    --line:#E5E5E5;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
-    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.55;
+    letter-spacing:-.2px;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
   }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(720px 380px at 50% -12%,rgba(249,115,22,.16),transparent 70%),
-      radial-gradient(500px 320px at 100% 8%,rgba(120,140,200,.08),transparent 70%);
-  }
-  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:24px 18px 60px}
+  a{color:inherit}
+  .wrap{position:relative;max-width:560px;margin:0 auto;padding:0 14px 40px}
 
-  header{margin-bottom:20px}
-  .brand{display:flex;align-items:center;gap:9px;margin-bottom:16px}
-  .logo{
-    width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--accent),#C2410C);
-    display:grid;place-items:center;font-weight:800;font-size:15px;color:#0B0D10;letter-spacing:-.5px;
-  }
-  .brand-name{font-weight:800;letter-spacing:-.4px;font-size:15px}
-  .brand-name span{color:var(--muted);font-weight:600;margin-left:6px;font-size:12.5px}
-  h1{margin:0 0 9px;font-size:26px;line-height:1.26;letter-spacing:-1px;font-weight:800}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lede{margin:0;color:var(--muted);font-size:14px;letter-spacing:-.2px}
-
-  /* sticky counter */
-  .bar{
-    position:sticky;top:0;z-index:10;margin:0 -18px 18px;padding:12px 18px;
-    background:rgba(11,13,16,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-    display:flex;align-items:center;gap:10px;
-  }
-  .count{flex:1;font-size:14px;letter-spacing:-.2px;color:var(--muted);font-weight:600}
-  .count b{color:var(--ink);font-size:19px;letter-spacing:-.7px;font-weight:800;margin:0 2px}
-  .count b.flash{animation:pop .3s ease}
-  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.22);color:var(--accent)}100%{transform:scale(1)}}
-  .reset{
-    background:var(--panel);border:1px solid var(--line);color:var(--muted);
-    border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;
-    cursor:pointer;font-family:inherit;min-height:38px;letter-spacing:-.2px;
-  }
-  .reset:hover{color:var(--ink);border-color:#3B434F}
-  .reset:disabled{opacity:.35;pointer-events:none}
-
-  /* filter groups */
-  .group{margin-bottom:20px}
-  .glabel{
-    display:block;margin-bottom:9px;
-    font-size:12px;font-weight:800;letter-spacing:.4px;color:#7C8695;
-  }
-  .glabel small{display:block;font-weight:600;letter-spacing:-.1px;color:#5C6673;font-size:11.5px;margin-top:3px;line-height:1.55}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{
-    display:inline-flex;align-items:center;gap:6px;
-    background:var(--panel);border:1px solid var(--line);color:#CDD3DB;
-    border-radius:999px;padding:11px 14px;font-size:13.8px;font-weight:700;letter-spacing:-.3px;
-    cursor:pointer;font-family:inherit;transition:.15s;min-height:44px;
-  }
-  .chip .n{font-size:10.5px;color:#66707E;font-weight:800}
-  .chip:active{transform:scale(.97)}
-  .chip:hover{border-color:#3B434F;color:var(--ink)}
-  .chip.on{
-    background:var(--accent-soft);border-color:rgba(249,115,22,.65);color:#FBB27E;
-  }
-  .chip.on .n{color:#E39A63}
-  .chip.dim{color:#5A6370}
-  .chip.dim .n{color:#4B535F}
-  .chip.on.dim{opacity:.9}
-  .hint{margin:9px 0 0;font-size:11.5px;color:#5F6875;line-height:1.6}
-
-  /* result */
-  .divider{border-top:1px solid var(--line);margin:24px 0 20px}
-  .rq{font-size:11.5px;font-weight:800;letter-spacing:.4px;color:#7C8695;margin:0 0 4px}
-  .rh{font-size:20px;font-weight:800;letter-spacing:-.7px;margin:0 0 14px}
-
-  .card{
-    background:linear-gradient(180deg,var(--panel2),var(--panel));
-    border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;
-    box-shadow:0 24px 60px -30px rgba(0,0,0,.9);
-  }
-  .tagrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
-  .tag{font-size:11px;font-weight:800;letter-spacing:.3px;padding:6px 10px;border-radius:8px;background:#1D222A;color:#AEB7C3}
-  .tag.acc{background:var(--accent-soft);color:#FBA968}
-  .card h2{font-size:20.5px;line-height:1.34;letter-spacing:-.8px;margin:0 0 12px;font-weight:800}
-  .price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:17px}
-  .price strong{font-size:25px;letter-spacing:-1px;font-weight:800}
-  .price .was{font-size:13px;color:#6F7885;text-decoration:line-through}
-  .price .off{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:7px}
-  .price .pm{font-size:12.5px;color:var(--muted);width:100%}
-  .block{margin:0 0 14px}
-  .block h3{font-size:11.5px;letter-spacing:.5px;color:#6F7885;margin:0 0 6px;font-weight:800}
-  .block p{margin:0;font-size:14.6px;line-height:1.62;letter-spacing:-.25px;color:#DFDCD5}
-  .block.warn h3{color:#9A7E45}
-  .block.warn p{color:#CBB68A}
-  .review{
-    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
-    background:#1A1E24;border:1px solid var(--line);border-radius:9px;padding:7px 11px;margin-bottom:17px;
-  }
-  .cta{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    background:var(--accent);color:#0B0D10;text-decoration:none;font-weight:800;font-size:16.5px;
-    letter-spacing:-.4px;border-radius:15px;padding:17px;min-height:56px;transition:.16s;
-    white-space:nowrap;
-  }
-  .cta:active{transform:scale(.985);filter:brightness(.94)}
-  .disc{margin:12px 0 0;font-size:11px;color:#5F6875;line-height:1.55;text-align:center;letter-spacing:-.1px}
-
-  .alts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-  .alt{
-    display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
-    background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px;
-  }
-  .alt:hover{border-color:#3B434F}
-  .alt .a1{flex:1;min-width:0}
-  .alt .a1 b{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1.45;
-    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .alt .a1 small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-  .alt .go{color:var(--accent);font-size:17px;font-weight:800;flex:0 0 auto}
-  .more{margin:12px 0 0;font-size:12.5px;color:#6F7885;text-align:center}
-
-  .empty{
-    background:var(--panel);border:1px dashed var(--line);border-radius:18px;
-    padding:26px 18px;text-align:center;
-  }
-  .empty b{display:block;font-size:16px;margin-bottom:6px}
-  .empty p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.6}
-  .empty button{
-    background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:12px;
-    padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;
-  }
-
-  footer{
-    margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
-    font-size:11.5px;color:#646D7A;line-height:1.75;letter-spacing:-.1px;
-  }
-  footer b{color:#8B94A1;font-weight:700}
-  footer p{margin:0 0 7px}
-
-  .toast{
-    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
-    background:#EDEAE3;color:#0B0D10;font-size:13.5px;font-weight:800;
-    padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;
-    z-index:20;letter-spacing:-.3px;box-shadow:0 12px 30px rgba(0,0,0,.5);
-  }
-  .toast.on{opacity:1;transform:translate(-50%,0)}
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
   .ok-top-in{max-width:520px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
@@ -190,74 +61,109 @@
   .ok-foot p{margin:0 0 5px}
   .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
   .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
+  .ok-top-in,.ok-foot-in{max-width:560px}
 
-  footer a{color:var(--accent);font-weight:700;text-decoration:none}
+  /* ── 허브 ── */
+  .kicker{margin:0;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--soft)}
+  .hero{padding:24px 2px 24px}
+  .hero h1{
+    margin:10px 0 0;
+    font-size:clamp(23px, 7vw, 32px);
+    line-height:1.22;
+    font-weight:800;
+    letter-spacing:-1px;
+    word-break:keep-all;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(transparent 64%, #E5E5E5 64%);
+    padding:0 2px;
+  }
+  .hero .sub{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:-.25px}
+  .trust-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+  .trust-chips li{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 10px 6px 8px;
+    font-size:11.5px;font-weight:700;letter-spacing:-.15px;color:var(--ink);line-height:1.2;
+    white-space:nowrap;
+  }
+  .trust-chips svg{width:11px;height:11px;flex:0 0 auto;color:var(--ink)}
 
+  .sec{margin-top:26px;scroll-margin-top:12px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+  .sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .sec-head .idx{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute)}
+  .sec-sub{margin:-4px 2px 11px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
 
-  /* ── 모노 미니멀 (2단계) ── */
-  body{background:#FFFFFF;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15.5px;line-height:1.6}
-  body::before{display:none}
-  .wrap{padding:20px 18px 52px}
-  header{margin-bottom:18px}
-  .logo{background:#111111;color:#FFFFFF;border-radius:9px}
-  .brand-name{font-weight:800}
-  .brand-name span{color:#666666;font-weight:600}
-  h1{font-size:26px;line-height:1.28;letter-spacing:-.9px;font-weight:800;color:#111111}
-  h1 em{color:#111111;background:linear-gradient(transparent 66%,#E5E5E5 66%)}
-  .lede{color:#666666;font-size:14px;line-height:1.6}
-  .bar{background:rgba(255,255,255,.94);border-bottom:1px solid #E5E5E5}
-  .count{color:#666666}
-  .count b{color:#111111}
-  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18);color:#111111}100%{transform:scale(1)}}
-  .reset{background:#FFFFFF;border:1px solid #E5E5E5;color:#666666}
-  .reset:hover{color:#111111;border-color:#111111}
-  .glabel{color:#666666;font-size:12px;letter-spacing:.2px}
-  .glabel small{color:#9A9A9A;font-weight:600}
-  .chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#333333}
-  .chip .n{color:#9A9A9A}
-  .chip:hover{border-color:#111111;color:#111111}
-  .chip.on{background:#111111;border-color:#111111;color:#FFFFFF}
-  .chip.on .n{color:rgba(255,255,255,.66)}
-  .chip.dim{color:#B5B5B5}
-  .chip.dim .n{color:#BDBDBD}
-  .chip.on.dim{opacity:1}
-  .hint{color:#9A9A9A}
-  .divider{border-top:1px solid #E5E5E5}
-  .rq{color:#666666}
-  .rh{color:#111111;font-weight:800}
-  .card{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:20px;box-shadow:none}
-  .tag{background:#F3F4F6;color:#666666}
-  .tag.acc{background:#111111;color:#FFFFFF}
-  .card h2{color:#111111;font-weight:800}
-  .price strong{color:#111111}
-  .price .was{color:#9A9A9A}
-  .price .off{color:#111111;background:#F3F4F6}
-  .price .pm{color:#666666}
-  .block h3{color:#666666}
-  .block p{color:#333333}
-  .block.warn h3{color:#666666}
-  .block.warn p{color:#444444}
-  .review{background:#FAFAFA;border:1px solid #E5E5E5;color:#666666}
-  .cta{background:#111111;color:#FFFFFF}
-  .cta:hover{background:#333333}
-  .cta:active{transform:none;filter:none}
-  .disc{color:#9A9A9A}
-  .alts{gap:8px}
-  .alt{background:#FAFAFA;border:1px solid #E5E5E5}
-  .alt:hover{border-color:#111111}
-  .alt .a1 b{color:#111111}
-  .alt .a1 small{color:#666666}
-  .alt .go{color:#111111}
-  .more{color:#9A9A9A}
-  .empty{background:#FAFAFA;border:1px dashed #D4D4D4}
-  .empty b{color:#111111}
-  .empty p{color:#666666}
-  .empty button{background:#111111;border:1px solid #111111;color:#FFFFFF}
-  footer{color:#666666;border-top:1px solid #E5E5E5}
-  footer b{color:#111111}
-  footer a{color:#111111;text-decoration:underline;text-underline-offset:2px}
-  .toast{background:#111111;color:#FFFFFF;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  /* 대표 웹툴 카드 */
+  .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tool{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 13px 13px;min-height:140px;
+    text-decoration:none;color:var(--ink);
+    transition:border-color .15s ease,background .15s ease,transform .12s ease;
+  }
+  .tool:hover,.tool:focus-visible{border-color:var(--ink);background:#FFFFFF;outline:none}
+  .tool:focus-visible{box-shadow:0 0 0 3px var(--line)}
+  .tool:active{transform:scale(.985)}
+  .tool-top{display:flex;align-items:center;justify-content:space-between}
+  .tool-ico{
+    width:38px;height:38px;border-radius:11px;background:#FFFFFF;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:19px;line-height:1;
+  }
+  .tool-go{font-size:15px;line-height:1;color:var(--mute);transition:transform .15s ease,color .15s ease}
+  .tool:hover .tool-go{transform:translateX(2px);color:var(--ink)}
+  .tool-t{margin:12px 0 0;font-size:15px;font-weight:800;letter-spacing:-.45px;line-height:1.32;word-break:keep-all}
+  .tool-d{margin:5px 0 0;font-size:11.8px;font-weight:500;color:var(--soft);line-height:1.5;letter-spacing:-.15px;word-break:keep-all}
+  .tool-d b{color:var(--ink);font-weight:800}
 
+  /* 생활 가이드 리스트 */
+  .guides{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .guides li{min-width:0}
+  .guide{
+    display:flex;align-items:center;gap:11px;
+    background:#FFFFFF;border:1px solid var(--line);border-radius:14px;
+    padding:11px 12px;text-decoration:none;color:var(--ink);
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .guide:hover,.guide:focus-visible{border-color:var(--ink);background:var(--card);outline:none}
+  .guide:focus-visible{box-shadow:0 0 0 3px var(--line)}
+  .g-ico{width:36px;height:36px;flex:0 0 auto;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;line-height:1}
+  .guide:hover .g-ico{background:#FFFFFF}
+  .g-tx{flex:1;min-width:0}
+  .g-t{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.35}
+  .g-d{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.1px;word-break:keep-all}
+  .g-go{flex:0 0 auto;font-size:14px;line-height:1;color:var(--mute)}
+
+  /* 신뢰 블록 */
+  .trust{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+  .trust h2{margin:7px 0 12px;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .trust ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .trust li{position:relative;padding-left:27px;font-size:12.8px;line-height:1.6;letter-spacing:-.2px;color:#333333;word-break:keep-all}
+  .trust li .n{
+    position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.3px;color:var(--ink);
+    background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:1px 4px;line-height:1.55;
+  }
+  .tlinks{display:flex;gap:8px;margin-top:15px}
+  .tbtn{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 10px;border-radius:11px;
+    border:1px solid var(--line);background:#FFFFFF;color:var(--ink);
+    font-size:13px;font-weight:800;letter-spacing:-.25px;text-decoration:none;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .tbtn:hover,.tbtn:focus-visible{border-color:var(--ink);outline:none}
+  .tbtn.primary{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+  .tbtn.primary:hover{background:#333333}
+  .tnote{margin:11px 0 0;font-size:10.5px;line-height:1.55;color:var(--mute);text-align:center;word-break:keep-all}
+
+  @media (max-width:359px){
+    .tools{grid-template-columns:1fr}
+    .tool{min-height:0}
+  }
 </style>
 </head>
 <body>
@@ -273,37 +179,124 @@
     </nav>
   </div>
 </header>
-<div class="wrap">
 
-  <header>
-    <div class="brand">
-      <div class="logo">다</div>
-      <div class="brand-name">다이쏘<span>추천템 필터</span></div>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-h">
+    <p class="kicker">OKPICK.ME · 생활 결정 10초 웹툴</p>
+    <h1 id="hero-h">생활 결정, <em>10초면 끝.</em></h1>
+    <p class="sub">무료 · 무가입 · 필요한 도구만 바로 고르세요</p>
+    <ul class="trust-chips" aria-label="okpick 주요 특징">
+      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>무료 도구 6종</li>
+      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>생활 가이드 8편</li>
+      <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>광고·가입 강요 없음</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">바로 쓰는 웹툴 6종</h2>
+      <span class="idx">TOOLS · 06</span>
     </div>
-    <h1>체크할수록 <em>후보가 줄어듭니다</em></h1>
-    <p class="lede">가격·후기를 직접 확인한 <b id="total">40</b>개 안에서만 골라요. 하나만 남으면 그게 답입니다.</p>
-  </header>
+    <div class="tools">
+      <a class="tool" href="./recipe.html">
+        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🍳</span><span class="tool-go" aria-hidden="true">→</span></span>
+        <span class="tool-t">냉장고 파먹기 10초 레시피</span>
+        <span class="tool-d">있는 재료만 누르면 바로 조리법 · <b>513종</b></span>
+      </a>
+      <a class="tool" href="./lighthouse.html">
+        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🗼</span><span class="tool-go" aria-hidden="true">→</span></span>
+        <span class="tool-t">쇼핑등대</span>
+        <span class="tool-d">조건별 4개 몰 최저가 비교 · <b>AI 프롬프트</b></span>
+      </a>
+      <a class="tool" href="./gift.html">
+        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🎁</span><span class="tool-go" aria-hidden="true">→</span></span>
+        <span class="tool-t">10초 선물 처방기</span>
+        <span class="tool-d">성별·나이·예산별 <b>570종</b> + 월드컵</span>
+      </a>
+      <a class="tool" href="./skin.html">
+        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🧴</span><span class="tool-go" aria-hidden="true">→</span></span>
+        <span class="tool-t">뷰티 체크</span>
+        <span class="tool-d">피부 타입·고민별 <b>68종</b></span>
+      </a>
+      <a class="tool" href="./picks.html">
+        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🔎</span><span class="tool-go" aria-hidden="true">→</span></span>
+        <span class="tool-t">추천템 필터</span>
+        <span class="tool-d">조건 체크로 좁혀 보는 <b>57개</b></span>
+      </a>
+      <a class="tool" href="./fortune.html">
+        <span class="tool-top"><span class="tool-ico" aria-hidden="true">🍪</span><span class="tool-go" aria-hidden="true">→</span></span>
+        <span class="tool-t">2027 신년 포춘쿠키</span>
+        <span class="tool-d">가볍게 열어 보는 오늘의 운세</span>
+      </a>
+    </div>
+  </section>
 
-  <div class="bar">
-    <div class="count">조건에 맞는 템 <b id="cnt">30</b>개</div>
-    <button class="reset" id="reset" type="button" disabled>초기화</button>
-  </div>
+  <section class="sec" id="guides" aria-labelledby="guides-h">
+    <div class="sec-head">
+      <h2 id="guides-h">생활 가이드 8편</h2>
+      <span class="idx">GUIDES · 08</span>
+    </div>
+    <p class="sec-sub">표 하나로 바로 꺼내 보는 식재료·양념·조리 시간 정리. 가이드에는 제휴 링크를 넣지 않습니다.</p>
+    <ul class="guides">
+      <li><a class="guide" href="./guides/egg-shelf-life.html">
+        <span class="g-ico" aria-hidden="true">🥚</span>
+        <span class="g-tx"><span class="g-t">계란 소비기한</span><span class="g-d">냉장 보관 기간과 물에 띄워 상한 것 구별하기</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/tofu-storage.html">
+        <span class="g-ico" aria-hidden="true">🧊</span>
+        <span class="g-tx"><span class="g-t">두부 보관</span><span class="g-d">남은 두부 물 교체 주기와 며칠 가는지, 냉동 두부 해동법</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/green-onion-freeze.html">
+        <span class="g-ico" aria-hidden="true">🌱</span>
+        <span class="g-tx"><span class="g-t">대파 냉동</span><span class="g-d">씻지 않고 냉동해 1~2개월 쓰는 법, 용도별 썰기</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/frozen-rice-reheat.html">
+        <span class="g-ico" aria-hidden="true">🍚</span>
+        <span class="g-tx"><span class="g-t">밥 냉동해동</span><span class="g-d">납작하게 얼려 전자레인지로 갓 지은 듯 데우는 시간표</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/essential-seasonings.html">
+        <span class="g-ico" aria-hidden="true">🧂</span>
+        <span class="g-tx"><span class="g-t">자취 필수 양념</span><span class="g-d">1·2·3순위 우선순위와 처음 살 때 크기, 소량 구매 체크리스트</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/fridge-storage.html">
+        <span class="g-ico" aria-hidden="true">❄️</span>
+        <span class="g-tx"><span class="g-t">냉장고 보관표</span><span class="g-d">핵심 20재료 냉장·냉동 보관 기간과 소분법</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/seasoning-ratio.html">
+        <span class="g-ico" aria-hidden="true">🥄</span>
+        <span class="g-tx"><span class="g-t">양념 황금비율</span><span class="g-d">밥숟가락 하나로 맞추는 10가지 양념 비율</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="guide" href="./guides/microwave-time.html">
+        <span class="g-ico" aria-hidden="true">⚡</span>
+        <span class="g-tx"><span class="g-t">전자레인지 시간표</span><span class="g-d">700W·1000W 환산, 계란찜·감자·만두·떡 시간과 온도</span></span>
+        <span class="g-go" aria-hidden="true">→</span>
+      </a></li>
+    </ul>
+  </section>
 
-  <div id="filters"></div>
+  <section class="trust" aria-labelledby="trust-h">
+    <p class="kicker">HOW WE MAKE · 검수 원칙</p>
+    <h2 id="trust-h">okpick은 이렇게 만듭니다</h2>
+    <ol>
+      <li><span class="n">01</span>식약처 등 공식 자료와 판매처 공개 안내를 확인해 적고, 확인할 수 없는 내용은 단정하지 않습니다.</li>
+      <li><span class="n">02</span>모든 도구는 로그인·회원가입 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.</li>
+      <li><span class="n">03</span>추천에는 아쉬운 점도 함께 적고, 생활 가이드에는 제휴 링크를 넣지 않습니다.</li>
+    </ol>
+    <div class="tlinks">
+      <a class="tbtn primary" href="./about.html">소개 전체 보기</a>
+      <a class="tbtn" href="./privacy.html">개인정보처리방침</a>
+    </div>
+    <p class="tnote">이 홈 화면에는 광고 스크립트와 제휴 링크를 넣지 않았습니다.</p>
+  </section>
+</main>
 
-  <div class="divider"></div>
-
-  <div id="result"></div>
-
-  <footer>
-    <p><b>가격·후기 수치는 2026년 12월 15일 확인 기준</b>이고, 판매처 사정으로 언제든 바뀔 수 있어요. 결제 전 상품 페이지에서 최종 가격을 확인해 주세요.</p>
-    <p><b>대가성 고지</b> — 이 페이지의 상품 링크는 쿠팡 파트너스 및 링크프라이스 활동으로 일정액의 수수료를 제공받습니다. 링크를 통해 구매해도 결제 금액은 같습니다.</p>
-    <p>‘로켓배송’ 표시는 판매처에서 직접 확인한 상품에만 붙였습니다. 숙소·eSIM·교통은 날짜와 기간에 따라 요금이 달라 예산 체크 시 후보에서 빠집니다.</p>
-    <p>추천은 판매처의 평점·후기·가격을 확인해 고른 것이며, 의학적·전문적 판단을 대신하지 않습니다. 건강 관련 제품은 사용 전 전문가와 상담하세요.</p>
-    <p><b>다른 도구</b> · <a href="./recipe.html">🍳 냉장고 파먹기 10초 레시피</a> · <a href="./lighthouse.html">🔭 쇼핑등대</a> · <a href="./gift.html">🎁 선물 처방기</a> · <a href="./skin.html">💄 피부 처방기</a></p>
-    <p><b>가이드</b> · <a href="./guides/fridge-storage.html">냉장·냉동 보관표</a> · <a href="./guides/seasoning-ratio.html">자취 양념 황금비율</a> · <a href="./guides/microwave-time.html">렌지·에어프라이어 시간표</a> · <a href="./guides/egg-shelf-life.html">계란 보관·상함 구별</a> · <a href="./guides/tofu-storage.html">두부 보관</a> · <a href="./guides/green-onion-freeze.html">대파 냉동 보관</a> · <a href="./guides/frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./guides/essential-seasonings.html">자취 양념 체크리스트</a></p>
-  </footer>
-</div>
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
@@ -316,777 +309,5 @@
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>
-<div class="toast" id="toast"></div>
-
-<script>
-(function(){
-  "use strict";
-
-  var GROUPS = [
-    { id:"cat",  label:"분야",  hint:"", multi:true,
-      opts:[
-        {v:"living", t:"🏠 살림·가전"},
-        {v:"beauty", t:"💄 K-뷰티"},
-        {v:"pet",    t:"🐾 반려동물"},
-        {v:"travel", t:"✈️ 여행·eSIM"},
-        {v:"it",     t:"💻 IT·테크"},
-        {v:"gift",   t:"🎁 선물"}
-      ]},
-    { id:"budget", label:"예산", hint:"숙소·eSIM은 날짜별 요금이라 예산을 체크하면 목록에서 빠져요.",
-      opts:[
-        {v:"u1",  t:"1만원 이하"},
-        {v:"m3",  t:"3만원 이하"},
-        {v:"m10", t:"10만원 이하"},
-        {v:"h10", t:"10만원 이상"}
-      ]},
-    { id:"sit", label:"쓰는 상황", hint:"",
-      opts:[
-        {v:"자취·1인", t:"자취·1인"},
-        {v:"겨울·건조", t:"겨울·건조"},
-        {v:"부모님·감사 선물", t:"부모님·감사 선물"},
-        {v:"일본여행 준비", t:"일본여행 준비"},
-        {v:"아이·반려동물", t:"아이·반려동물"},
-        {v:"매일 쓰는 생필품", t:"매일 쓰는 생필품"},
-        {v:"집들이·정리", t:"집들이·정리"},
-        {v:"업무·영상", t:"업무·영상"},
-        {v:"휴대·외출", t:"휴대·외출"},
-        {v:"혼자 듣는 음악·영화", t:"혼자 듣는 음악·영화"}
-      ]},
-    { id:"pref", label:"성향", hint:"",
-      opts:[
-        {v:"로켓배송", t:"로켓배송"},
-        {v:"가성비", t:"가성비"},
-        {v:"대용량", t:"대용량"},
-        {v:"선물용", t:"선물용"},
-        {v:"후기 검증", t:"후기 검증"},
-        {v:"애플·아이폰", t:"애플·아이폰"},
-        {v:"가성비·입문", t:"가성비·입문"},
-        {v:"프리미엄·플래그십", t:"프리미엄·플래그십"}
-      ]}
-  ];
-
-  var CAT_LABEL = {living:"살림·가전", beauty:"K-뷰티", pet:"반려동물", travel:"여행·eSIM", it:"IT·테크", gift:"선물"};
-  var AFF_TEXT = {
-    coupang:"쿠팡 파트너스 활동으로 수수료를 제공받습니다.",
-    brandconnect:"네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.",
-    linkprice:"링크프라이스 활동으로 수수료를 제공받습니다."
-  };
-
-  // pv = 확인된 판매가(원). null = 날짜·기간별 요금
-  var ITEMS = [
-    // ── 살림·가전 ──
-    { cat:"living", pv:22900, prio:8,
-      title:"런치버스 전기가열 보온 도시락 600ml",
-      price:"22,900원", was:"27,900원", off:"17%↓", meta:"600ml · 5V 3A 충전기·보조배터리 연결 · 스테인리스",
-      reason:"겨울에 도시락 밥이 식어서 반찬만 남는 게 문제라면 이게 제일 실용적입니다. 꽂아두면 아래에서 데워져서 한 끼는 따뜻하게 먹을 수 있어요.",
-      fit:"직장에 도시락 싸 가는 분, 사무실에 콘센트·보조배터리 있는 자리",
-      caution:"전원 없으면 그냥 통입니다. 1년 넘게 쓰면 충전단자 접촉이 약해졌다는 후기도 있어요.",
-      review:"리뷰 639건 · 평점 4.76(4점 이상 95%)",
-      sit:["자취·1인","겨울·건조"], pref:["가성비","후기 검증"],
-      url:"https://naver.me/x2YXSDAu", aff:"brandconnect", cta:"상품 보기" },
-
-    { cat:"living", pv:14900, prio:7,
-      title:"불멍 무드등 벽난로 LED 조명 A형",
-      price:"14,900원", was:"29,800원", off:"50%↓", meta:"배송비 3,000원 별도 · 장작 타는 소리는 없음(영상 틀어야 함)",
-      reason:"히터 역할은 없고 분위기만 내는 물건입니다. 2만 원 아래로 겨울 저녁 방 분위기를 바꾸는 데는 이만한 게 없었어요.",
-      fit:"원룸·자취방 분위기용, 벽난로 없는 집의 겨울 소품",
-      caution:"밝기가 낮아 방을 밝히는 용도로는 못 씁니다. 조명 대용으로 보면 비추.",
-      review:"리뷰 7,544건 · 평점 4.84(4점 이상 97%)",
-      sit:["자취·1인","겨울·건조"], pref:["가성비","후기 검증"],
-      url:"https://naver.me/F2LzXLB5", aff:"brandconnect", cta:"상품 보기" },
-
-    { cat:"living", pv:4800, prio:9,
-      title:"하우스클래스 자연주의 일회용 수세미 80개입 2개",
-      price:"4,800원", was:"7,800원", off:"38%↓", meta:"한 장 30원꼴 · 그레이 · 로켓배송",
-      reason:"삶아 쓰던 수세미를 그냥 버리게 되는 게 제일 큽니다. 80개입 두 통이라 한 장 30원꼴이고, 냄새 나면 미련 없이 갈 수 있어요.",
-      fit:"수세미 냄새·세균이 신경 쓰였던 분, 설거지 자주 하는 1~2인 가구",
-      caution:"얇아서 눌은 팬엔 두 장 써야 합니다. 도톰한 걸 원하면 비추.",
-      review:"상품평 17,281 · 평점 5.0",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","가성비","대용량","후기 검증"],
-      url:"https://link.coupang.com/a/juaN8c9ZKe", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:3990, prio:7,
-      title:"탐사 주방세제 리필 2L",
-      price:"3,990원", meta:"100ml당 200원",
-      reason:"2L에 3,990원이면 100ml당 200원입니다. 리필만 두 통 쌓아두면 두 달은 가고, 통을 들고 다닐 일이 없어져요.",
-      fit:"주방세제를 자주 사는 집, 대용량 리필만 찾는 분",
-      caution:"향이 있는 편이라 무향을 찾는다면 비추.",
-      review:"상품평 9만 개 이상",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["가성비","대용량","후기 검증"],
-      url:"https://link.coupang.com/a/jlog3MJUQ0", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:14250, prio:8,
-      title:"퀸센스 인덕션 모던 304 양수냄비 18cm",
-      price:"14,250원", meta:"스테인리스 304 · 3중 바닥 · 인덕션 사용 가능",
-      reason:"2인 솥밥·라면에 딱 맞는 18cm입니다. 3중 바닥 스텐이라 무쇠처럼 눌어붙은 걸 버티지 않아도 되고, 세척이 훨씬 편해요.",
-      fit:"솥밥 세척이 귀찮았던 분, 인덕션 쓰는 자취",
-      caution:"센불로 오래 두면 눌어붙습니다. 무쇠 특유의 밥맛을 기대하면 비추.",
-      sit:["자취·1인"], pref:["가성비"],
-      url:"https://link.coupang.com/a/jp9UwDUV0m", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:28900, prio:8,
-      title:"한일의료기 탄소열선 전기요 HL-D205",
-      price:"28,900원", meta:"150W · 6단 온도 · 타이머 · 물세탁 가능",
-      reason:"150W 저전력에 6단·타이머가 다 있는 시트형입니다. 방 전체를 데우는 대신 몸만 데우면 난방비가 확 줄어요.",
-      fit:"난방비 아끼려는 분, 중앙난방 구축에서 잘 때 추운 분",
-      caution:"전기장판보다 국소적입니다. 방 전체를 데우려는 목적이면 비추.",
-      sit:["겨울·건조","자취·1인"], pref:["가성비"],
-      url:"https://link.coupang.com/a/jb0Mg28Q6m", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:46390, prio:7,
-      title:"마켓비 피하 서랍장 화이트 6단",
-      price:"46,390원", was:"58,900원", off:"21%↓", meta:"철제 · 6단",
-      reason:"철제 6단이라 자잘한 게 한 번에 정리됩니다. 좁은 방에서 가로가 아니라 세로로 쓰는 수납이라 바닥을 덜 먹어요.",
-      fit:"원룸·자취방 정리, 서랍장 살까 고민하던 분",
-      caution:"철제라 조립 후엔 옮기기 번거롭습니다. 이불·겨울옷 대용량 수납엔 비추.",
-      sit:["집들이·정리","자취·1인"], pref:[],
-      url:"https://link.coupang.com/a/joQfbjb0VM", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:79000, prio:8,
-      title:"듀플렉스 간편세척 가열식 가습기 4.5L",
-      price:"79,000원", meta:"가열식 · 4.5L · 상단 개방 세척",
-      reason:"위에서 통째로 열려 손이 들어가는 가열식입니다. 4.5L라 밤새 리필 없이 가고, 물때·세균 걱정이 초음파식보다 덜해요.",
-      fit:"겨울 건조·코막힘이 심한 분, 세척 때문에 가습기를 버린 적 있는 분",
-      caution:"가열식은 증기가 뜨겁습니다. 아이·반려동물 손 닿는 자리에 두려면 비추.",
-      sit:["겨울·건조"], pref:[],
-      url:"https://link.coupang.com/a/jiaqBqWq4q", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:69900, prio:8,
-      title:"케리프 이지핸들 AIR UV살균 자동건조 가습기 5L",
-      price:"69,900원", was:"120,000원", off:"41%↓", meta:"초음파식 · 5L · UV살균·자동건조·잠금",
-      reason:"물통 세척이 귀찮아 가습기를 버렸다면 자동건조·UV살균이 붙은 초음파식이 답입니다. 5L라 밤새 리필 없이 가고, 잠금 기능이 있어 아이 있는 집도 안심이에요.",
-      fit:"겨울 건조·코막힘이 심한 분, 통세척·자동건조로 관리 편한 걸 찾는 분",
-      caution:"끓여서 살균하는 가열식은 아닙니다. 좁은 책상 위에는 5L가 큽니다.",
-      review:"리뷰 1,602건 · 평점 4.84(4점 이상 97%)",
-      sit:["겨울·건조","자취·1인"], pref:["후기 검증"],
-      url:"https://naver.me/5OlYy4CI", aff:"brandconnect", cta:"상품 보기" },
-
-    // ── K-뷰티 ──
-    { cat:"beauty", pv:7260, prio:8,
-      title:"롬앤 더 쥬시 래스팅 틴트 05 쥬쥬브",
-      price:"7,260원", was:"13,000원", off:"44%↓", meta:"1개 · 로켓배송",
-      reason:"맑은 MLBB 한 색을 7,260원에 끝냅니다. 촉촉하게 발려서 입술 건조한 날에도 각질이 도드라지지 않아요.",
-      fit:"첫 틴트 고르는 분, 진한 색보다 맑은 색 취향인 분",
-      caution:"지속력·각질 커버를 기대하면 아쉽습니다.",
-      sit:[], pref:["로켓배송","가성비"],
-      url:"https://link.coupang.com/a/jucb96OsOi", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:12000, prio:8,
-      title:"넘버즈인 1번 진정 맑게담은 청초토너 300ml",
-      price:"12,000원", meta:"300ml · 1개 · 로켓배송",
-      reason:"300ml에 12,000원이라 닦토로 아낌없이 씁니다. 끈적임이 없어서 손으로 두드리기보다 화장솜으로 닦아내는 쪽에 맞아요.",
-      fit:"끈적한 토너가 싫은 분, 매일 닦토 하는 분",
-      caution:"속건조가 심하면 이 물토너 하나로는 부족합니다.",
-      review:"상품평 989",
-      sit:["매일 쓰는 생필품"], pref:["로켓배송","가성비","대용량","후기 검증"],
-      url:"https://link.coupang.com/a/jub3EFi3d6", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:14590, prio:8,
-      title:"아누아 어성초 77 히알루론산 수분 진정 토너 150ml",
-      price:"14,590원", was:"17,500원", off:"16%↓", meta:"150ml · 1개 · 로켓배송",
-      reason:"어성초 77% 진정 라인이라 트러블이 올라올 때 첫 단계로 쓰기 좋습니다. 열감 있을 때 화장솜에 적셔 얹으면 진정이 빠릅니다.",
-      fit:"환절기마다 붉은기·열감이 올라오는 분",
-      caution:"어성초 향이나 성분이 안 맞는 분에겐 비추.",
-      sit:["겨울·건조"], pref:["로켓배송"],
-      url:"https://link.coupang.com/a/jub43MARzw", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:15490, prio:7,
-      title:"스킨푸드 당근 PDRN 속수분 패드 100매",
-      price:"15,490원", was:"26,000원", off:"40%↓", meta:"210g · 100매입 · 로켓배송",
-      reason:"100매에 15,490원이면 한 장 155원꼴입니다. 매일 각질·모공 정리하는 용도라면 이 가격이어야 계속 손이 가요.",
-      fit:"패드로 매일 각질 정리하는 분",
-      caution:"피부가 민감한 날엔 마찰이 부담입니다. 그런 날은 비추.",
-      sit:[], pref:["로켓배송","가성비","대용량"],
-      url:"https://link.coupang.com/a/jub7XIzJG8", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:17500, prio:9,
-      title:"달바 화이트 트러플 미스트 세럼 50ml 2개",
-      price:"17,500원", was:"58,000원", off:"69%↓", meta:"50ml × 2개 · 로켓배송",
-      reason:"두 개에 17,500원이라 하나는 화장대, 하나는 가방에 두게 됩니다. 메이크업 전에 스프레이처럼 뿌리면 들뜸이 덜해요.",
-      fit:"겉은 기름지고 속은 당기는 분, 손 안 대고 수분 보충하고 싶은 분",
-      caution:"미스트만으로 겨울 보습은 부족합니다. 크림은 따로 챙기세요.",
-      review:"상품평 28,872 · 평점 5.0",
-      sit:["겨울·건조"], pref:["로켓배송","대용량","후기 검증"],
-      url:"https://link.coupang.com/a/jub6DxwQ6S", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:17330, prio:7,
-      title:"바닐라코 클린 잇 제로 클렌징밤 오리지널 180ml",
-      price:"17,330원", was:"28,000원", off:"38%↓", meta:"180ml · 1개 · 로켓배송",
-      reason:"진한 선크림·워터프루프 메이크업을 한 번에 녹입니다. 180ml 대용량이라 한 통으로 두 달은 씁니다.",
-      fit:"선크림을 두껍게 바르는 분, 클렌징 오일이 안 맞았던 분",
-      caution:"2차 세안이 귀찮으면 오히려 트러블이 올라옵니다. 그 경우 비추.",
-      sit:[], pref:["로켓배송","대용량"],
-      url:"https://link.coupang.com/a/jub9ihGFEq", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:19740, prio:8,
-      title:"라로슈포제 시카플라스트 밤 B5+ 100ml",
-      price:"19,740원", meta:"100ml · 1개 · 로켓직구",
-      reason:"피부과에서 이름을 듣는 진정 밤입니다. 붉은기·각질·시술 직후처럼 피부가 뒤집힌 날 마지막 단계로 얇게 덮기 좋아요.",
-      fit:"시술 후·환절기 붉은기 관리하는 분",
-      caution:"지성·모공 고민엔 무겁습니다. 로켓직구라 도착이 느린 것도 감안하세요.",
-      sit:["겨울·건조"], pref:[],
-      url:"https://link.coupang.com/a/jub0VW9PWe", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"beauty", pv:26930, prio:8,
-      title:"에스트라 아토베리어365 크림 플러스 90ml",
-      price:"26,930원", was:"38,500원", off:"30%↓", meta:"90ml · 1개 · 오늘도착",
-      reason:"민감·건조 피부 장벽 크림의 정석입니다. 90ml라 얼굴은 물론 목까지 넉넉히 바를 수 있어요.",
-      fit:"환절기마다 피부가 뒤집히는 민감 피부",
-      caution:"산뜻한 사용감을 원하면 무겁게 느껴집니다.",
-      sit:["겨울·건조"], pref:["로켓배송","대용량"],
-      url:"https://link.coupang.com/a/jsDHszZ1ps", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── 반려동물 ──
-    { cat:"pet", pv:4790, prio:8,
-      title:"반려동물 털 청소기 (스크레이퍼형)",
-      price:"4,790원", meta:"물 없이 긁어 모으는 방식",
-      reason:"소파·옷에 붙은 털을 물 없이 긁어 모읍니다. 4,790원이라 안 맞으면 버리면 그만인 가격이에요.",
-      fit:"털 빠지는 시기, 매일 털 제거하는 집",
-      caution:"카펫 깊숙이 박힌 털엔 약합니다.",
-      review:"상품평 550 · 평점 4.5",
-      sit:["아이·반려동물","매일 쓰는 생필품"], pref:["가성비","후기 검증"],
-      url:"https://link.coupang.com/a/jtlnXYq5KK", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:6200, prio:9,
-      title:"미스터추추 강아지 배변패드 무향 15g 100매",
-      price:"6,200원", meta:"100개입 · 한 장 62원",
-      reason:"100매에 6,200원, 한 장 62원입니다. 무향이라 냄새에 예민한 아이도 거부감이 덜하고, 하루 여러 장 쓰는 집에 맞아요.",
-      fit:"패드를 하루 여러 장 갈아주는 집",
-      caution:"얇은 편이라 대형견이나 다량 배변엔 두 장 겹쳐야 합니다.",
-      sit:["아이·반려동물","매일 쓰는 생필품"], pref:["가성비","대용량"],
-      url:"https://link.coupang.com/a/jsGTGWjXUG", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:11900, prio:8,
-      title:"닥터블랭크 강아지 발바닥 풋 케어 밤 7.5g",
-      price:"11,900원", meta:"7.5g · 소용량",
-      reason:"겨울 염화칼슘·눈길 산책 뒤 갈라진 발바닥에 얇게 발라줍니다. 7.5g 소용량이라 한 철 쓰고 새로 사기 좋아요.",
-      fit:"겨울 산책 후 발바닥 갈라짐이 신경 쓰이는 분",
-      caution:"발라준 걸 핥아먹는 아이는 산책 직후 닦아주세요.",
-      sit:["겨울·건조","아이·반려동물"], pref:[],
-      url:"https://link.coupang.com/a/jsHhXTdxpQ", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:14390, prio:7,
-      title:"라비앙독 암컷 강아지 안심 기저귀 대용량 50매 (중형)",
-      price:"14,390원", was:"25,500원", off:"43%↓", meta:"50개입 · 중형",
-      reason:"꼬리 구멍까지 덮는 일체형이라 실내 배변 실수를 막아줍니다. 50매 대용량이라 병원·이동·발정기 한 철을 한 번에 커버해요.",
-      fit:"실내 배변 실수가 잦은 암컷, 병원·이동이 잦은 아이",
-      caution:"수컷은 소변 방향 때문에 못 씁니다. 허리둘레 실측은 필수.",
-      sit:["아이·반려동물"], pref:["가성비","대용량"],
-      url:"https://link.coupang.com/a/jt8Bwb9JAa", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:16800, prio:7,
-      title:"멍포우즈 벗겨지지 않는 강아지 겨울신발 기모 (2개)",
-      price:"16,800원", was:"24,800원", off:"32%↓", meta:"기모 · 미끄럼방지 · 2개입",
-      reason:"벨크로에 발목 스트랩까지 있어 신발을 자꾸 잃어버리는 아이도 버팁니다. 기모 안감이라 눈길·염화칼슘 막이가 돼요.",
-      fit:"겨울 산책에서 신발을 자꾸 벗는 아이",
-      caution:"2개입이라 네 발에는 2세트가 필요합니다. 다리 긴 아이는 목 부분이 짧을 수 있어요.",
-      sit:["겨울·건조","아이·반려동물"], pref:[],
-      url:"https://link.coupang.com/a/jtl2EWZ1ZQ", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:19800, prio:8,
-      title:"바비온 반려동물 미니 방수 이발기 SBC-31",
-      price:"19,800원", was:"42,300원", off:"53%↓", meta:"화이트블루 · 방수 · 소형",
-      reason:"소형·방수라 발바닥 털, 발톱 주변, 눈가처럼 좁은 곳만 집에서 정리하기 좋습니다. 19,800원이면 미용실 한 번 값이에요.",
-      fit:"미용실은 무서워하고 부분 정리만 하고 싶은 분",
-      caution:"전신 미용은 무리입니다. 피부 접힌 곳·귀 안쪽은 비추.",
-      sit:["아이·반려동물"], pref:["가성비"],
-      url:"https://link.coupang.com/a/jubv7MRboW", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── 여행·eSIM ──
-    { cat:"travel", pv:null, prio:9,
-      title:"유심사 일본 eSIM",
-      price:"요금제(일수·용량)별", meta:"로밍망 완전무제한 ~ 매일 500MB · 설치형",
-      reason:"공항에서 유심을 바꾸지 않고 출발 전에 설치해 두면 도착해서 바로 데이터가 잡힙니다. 완전무제한부터 매일 500MB까지 골라 쓸 수 있어요.",
-      fit:"일본 3~7일 여행, 공항 도착 후 바로 이동하는 일정",
-      caution:"eSIM을 지원하지 않는 기기는 쓸 수 없습니다. 설정에서 지원 여부 먼저 확인하세요.",
-      sit:["일본여행 준비"], pref:[],
-      url:"https://app.ac/LEw2jKS73", aff:"linkprice", cta:"요금 보기" },
-
-    { cat:"travel", pv:null, prio:8,
-      title:"난카이 라피트 특급열차 (간사이공항 → 난바)",
-      price:"구간·패스 조합별", meta:"간사이공항~난바 34분 직통 · 후기 8.2만",
-      reason:"간사이공항에서 난바까지 34분 직통입니다. 지하철 패스를 묶은 조합도 있어서 첫날 이동을 한 번에 정리할 수 있어요.",
-      fit:"오사카 첫날, 공항에서 짐 들고 난바로 바로 가는 일정",
-      caution:"이미 지하철 패스가 있다면 굳이 따로 살 필요는 없습니다.",
-      sit:["일본여행 준비"], pref:["후기 검증"],
-      url:"https://app.ac/y3CDElJ63", aff:"linkprice", cta:"요금 보기" },
-
-    { cat:"travel", pv:null, prio:9,
-      title:"소테츠 프레사 인 오사카-난바",
-      price:"날짜·인원별 실시간 요금", meta:"난바역 도보 1분 · 편의점 연결 · 평점 4.8 · 후기 1,000+",
-      reason:"난바역에서 도보 1분이고 건물 안으로 편의점이 연결됩니다. 평점 4.8·후기 1,000+라 오사카 가성비 숙소 중 실패가 적은 쪽이에요.",
-      fit:"오사카 2~4박, 이동 편한 난바에 한 번 정하고 싶은 분",
-      caution:"객실이 좁은 편입니다. 짐 많은 3인 이상이면 비추.",
-      sit:["일본여행 준비"], pref:["가성비","후기 검증"],
-      url:"https://app.ac/XbGRAKl63", aff:"linkprice", cta:"숙소 보기" },
-
-    { cat:"travel", pv:null, prio:7,
-      title:"호텔 닛코 오사카",
-      price:"날짜·인원별 실시간 요금", meta:"신사이바시역 도보 3분 · 평점 4.8 · 후기 3,000+ · USJ 무료 셔틀",
-      reason:"신사이바시역 도보 3분이라 쇼핑 동선과 붙어 있습니다. 평점 4.8·후기 3,000+에 USJ 무료 셔틀까지 있어 아이 동반이면 이쪽이 편해요.",
-      fit:"아이와 오사카, 신사이바시·도톤보리 중심으로 움직이는 일정",
-      caution:"난바 가성비 호텔보다 가격대가 높습니다.",
-      sit:["일본여행 준비","아이·반려동물"], pref:["후기 검증"],
-      url:"https://app.ac/bEw2EsS53", aff:"linkprice", cta:"숙소 보기" },
-
-    { cat:"travel", pv:null, prio:8,
-      title:"아고다 제주 숙소 검색",
-      price:"날짜·인원별 실시간 요금", meta:"제주 전 지역 · 무료취소 필터",
-      reason:"제주는 동쪽·서쪽 중 어디에 묵을지 먼저 정하면 절반이 끝납니다. 무료취소 되는 방으로 잡아두고 가격 보면서 갈아타는 게 안전해요.",
-      fit:"제주 2박 이상, 숙소 위치를 아직 못 정한 분",
-      caution:"연휴엔 반려동물·온수풀 객실이 먼저 마감됩니다. 서귀포·표선까지 넓혀 보세요.",
-      sit:[], pref:[],
-      url:"https://app.ac/vtnuHwM73", aff:"linkprice", cta:"숙소 보기" },
-
-    // ── 선물 ──
-    { cat:"gift", pv:23760, prio:7,
-      title:"한결맛담 수제 찹쌀 약과 선물세트 10구 400g",
-      price:"23,760원", was:"28,900원", off:"17%↓", meta:"보자기 포장 · 15구 600g도 있음",
-      reason:"보자기 포장까지 되는 한과 세트입니다. 과하게 비싸 보이지 않으면서 포장은 제대로 갖춰서 감사 인사에 쓰기 좋아요.",
-      fit:"선물 포장이 필요한데 너무 크게 보이고 싶지 않은 분",
-      caution:"유통기한이 짧은 편이라 미리 사두면 안 됩니다.",
-      sit:["부모님·감사 선물"], pref:["가성비","선물용"],
-      url:"https://link.coupang.com/a/joQF85DFxk", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"gift", pv:55520, prio:9,
-      title:"앙뜨레 HA9130 확장형 경량 하드캐리어 20인치",
-      price:"55,520원", was:"89,000원", off:"37%↓", meta:"기내 반입 사이즈 · 확장 지퍼",
-      reason:"기내에 들고 탈 수 있는 20인치에 확장 지퍼까지 있습니다. 짐이 늘어나도 닫히고, 24·28인치도 같은 링크에서 고를 수 있어요.",
-      fit:"국내선·2박3일 해외, 기내 캐리어를 처음 사는 분",
-      caution:"일주일 이상 장기 여행엔 20인치로는 부족합니다.",
-      sit:["일본여행 준비"], pref:["가성비","선물용"],
-      url:"https://link.coupang.com/a/joQbVBcUbk", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"gift", pv:119000, prio:9,
-      title:"풀리오 종아리 마사지기 V3 (P006, 다크퍼플)",
-      price:"119,000원", meta:"종아리 전용 · 다크퍼플",
-      reason:"부모님 선물 중 실패가 가장 적은 쪽입니다. 다리 붓기·종아리 뭉침은 쓰는 그날 바로 체감이 되고, 관리가 필요한지도 금방 드러나요.",
-      fit:"부모님 선물, 서서 일하는 분, 장거리 이동 많은 분",
-      caution:"정맥 질환 치료 중이거나 보조기를 착용 중이면 의사 확인이 먼저입니다.",
-      sit:["부모님·감사 선물"], pref:["선물용"],
-      url:"https://link.coupang.com/a/jqcGEnsBmS", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── IT·테크 ──
-    { cat:"it", pv:596710, prio:9,
-      title:"삼성전자 갤럭시 S25 자급제 SM-S931N, 네이비, 256GB",
-      price:"596,710원", meta:"자급제 · 256GB · 무료배송",
-      reason:"플래그십 256GB 자급제가 60만원 안쪽이면, 통신사 약정 없이 기기만 바꾸는 쪽이 오히려 남습니다. 2년 쓰고 바꾸던 분이라면 이 가격이 기준이 돼요.",
-      fit:"약정 끝나고 기기만 바꾸려는 분, 갤럭시 플래그십을 60만원대로 쓰고 싶은 분",
-      caution:"최신 S26을 원하면 비추. 3자 판매자라 색상·재고가 자주 바뀝니다.",
-      review:"상품평 6,739 · 평점 4.8",
-      sit:["휴대·외출"], pref:["프리미엄·플래그십","가성비·입문","후기 검증"],
-      url:"https://link.coupang.com/a/juiKByyqEC?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:1349900, prio:8,
-      title:"Apple 아이폰 17 자급제, 라벤더, 256GB",
-      price:"1,349,900원", was:"1,450,000원", off:"6%↓", meta:"자급제 · 256GB · 무료배송",
-      reason:"아이폰을 3~4년 쓰는 사람에게는 128GB보다 256GB가 결국 더 쌉니다. 사진·영상이 쌓여도 지우면서 쓸 일이 없어요.",
-      fit:"아이폰 오래 쓰는 분, 사진·영상 많이 찍는 분",
-      caution:"128GB로 충분하면 17e·16이 더 쌉니다. 색상별 가격 차이가 큽니다.",
-      sit:["휴대·외출"], pref:["애플·아이폰","프리미엄·플래그십"],
-      url:"https://link.coupang.com/a/jujszV70zQ?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:1110380, prio:9,
-      title:"Apple 2026 아이패드 에어 11(M4), 스타라이트, 128GB, Wi-Fi",
-      price:"1,110,380원", was:"1,249,000원", off:"11%↓", meta:"M4 · 128GB · Wi-Fi · 와우쿠폰 적용 시 1,054,860원",
-      reason:"필기·PDF·가벼운 영상편집까지 버티는 M4 에어가 111만원대입니다. 같은 크기 프로보다 60만원 이상 싸면서 체감 차이는 크지 않아요.",
-      fit:"강의 필기·PDF·영상편집 하는 대학생·직장인",
-      caution:"128GB는 영상 저장엔 금방 참. 256GB 이상 원하면 비추.",
-      review:"상품평 4,021 · 평점 4.8",
-      sit:["업무·영상"], pref:["애플·아이폰","프리미엄·플래그십","후기 검증"],
-      url:"https://link.coupang.com/a/jujw6IQueO?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:374000, prio:7,
-      title:"삼성전자 갤럭시탭 A11 플러스 128GB WIFI, 그레이 (SM-X230)",
-      price:"374,000원", was:"379,500원", off:"1%↓", meta:"11인치 · 128GB · Wi-Fi 전용",
-      reason:"37만원대에 11인치·128GB입니다. 인강·유튜브·PDF 보는 용도라면 이 가격대가 딱 맞아요.",
-      fit:"인강·영상·PDF 위주로 쓰는 분, 아이 태블릿 찾는 분",
-      caution:"필기감·고사양 게임은 비추. S펜 기본 포함 여부는 옵션에서 확인하세요.",
-      sit:["업무·영상"], pref:["가성비·입문"],
-      url:"https://link.coupang.com/a/jujuI5rEMm?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:2007140, prio:9,
-      title:"Apple 맥북 에어 13 M5, 실버, 16GB, 512GB",
-      price:"2,007,140원", was:"2,190,000원", off:"8%↓", meta:"M5 · 16GB · 512GB · 팬리스",
-      reason:"M5 에어에 16GB·512GB를 채워도 200만원대 초반입니다. 팬이 없어 조용하고, 512GB면 앱·사진 넣고도 남아요.",
-      fit:"오래 쓸 노트북 하나 고르는 분, 카페·출장이 잦은 분",
-      caution:"윈도우 전용 업무 툴·게임을 쓰면 비추.",
-      sit:["업무·영상"], pref:["애플·아이폰","프리미엄·플래그십"],
-      url:"https://link.coupang.com/a/jujoaBIU4y?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:1299000, prio:7,
-      title:"LG전자 2026 그램북 AI 14 (14U40V-GR5CK, 256GB, 8GB)",
-      price:"1,299,000원", meta:"14인치 · 256GB · 8GB · WIN11 Home",
-      reason:"그램 계열 14인치를 129만원에 듭니다. 1kg대로 가벼워서 매일 들고 다니는 날에도 부담이 적어요.",
-      fit:"문서·웹 업무 위주로 가볍게 들고 다니는 분",
-      caution:"8GB 램이라 영상편집·대형 엑셀엔 부족합니다.",
-      sit:["업무·영상"], pref:["가성비·입문"],
-      url:"https://link.coupang.com/a/jujpJQ0jmu?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:232700, prio:9,
-      title:"마샬 엠버튼3 블루투스 스피커, 크림",
-      price:"232,700원", meta:"블루투스 · 30시간 재생 · 크림",
-      reason:"한 번 충전에 30시간 가고 방 하나를 채우는 소리입니다. 인테리어 소품처럼 보이는 것도 만족도가 높은 이유예요.",
-      fit:"방에서 음악·영화 소리 제대로 듣고 싶은 분, 집들이 선물 찾는 분",
-      caution:"저음을 과하게 원하면 비추. 크림 색은 때가 탑니다.",
-      sit:["혼자 듣는 음악·영화"], pref:["프리미엄·플래그십"],
-      url:"https://link.coupang.com/a/jujiaptSRp?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:149900, prio:8,
-      title:"삼성공식파트너 JBL FLIP7 휴대용 무선 블루투스 스피커, 블랙",
-      price:"149,900원", was:"179,000원", off:"16%↓", meta:"방수·방진 · 휴대용 · 블랙",
-      reason:"캠핑·욕실에 들고 다니는 휴대용인데 방수·방진이 됩니다. 15만원대에 이 정도 소리면 야외에서도 안 먹혀요.",
-      fit:"캠핑·차박·욕실에서 쓰는 분",
-      caution:"실내에서 저음 위주로 듣는다면 마샬 쪽이 낫습니다.",
-      sit:["혼자 듣는 음악·영화","휴대·외출"], pref:["가성비·입문"],
-      url:"https://link.coupang.com/a/jujljhEd7k?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:198900, prio:9,
-      title:"Apple 2026 에어팟 5 액티브 노이즈 캔슬링 MKFW4KH/A, 화이트",
-      price:"198,900원", was:"199,000원", meta:"오픈형 · 노이즈 캔슬링 · 화이트",
-      reason:"오픈형인데 노캔이 됩니다. 귀를 막는 게 부담스러운데 지하철 소음은 줄이고 싶은 사람에게 딱 맞아요.",
-      fit:"커널형이 답답한 분, 아이폰 쓰면서 노캔 원하는 분",
-      caution:"저음·차음은 프로보다 약합니다. 완전 밀폐를 원하면 비추.",
-      sit:["휴대·외출","혼자 듣는 음악·영화"], pref:["애플·아이폰"],
-      url:"https://link.coupang.com/a/jblP180toq?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:132000, prio:7,
-      title:"삼성전자 갤럭시 버즈3 FE 블루투스 이어폰",
-      price:"132,000원", was:"159,000원", off:"16%↓", meta:"노이즈 캔슬링 · 갤럭시 연동",
-      reason:"13만원대에 노캔과 주변소리 모드가 다 됩니다. 갤럭시 폰과 쓰면 기기 전환이 알아서 되고요.",
-      fit:"갤럭시 폰 쓰고 10만원대 노캔 이어폰 찾는 분",
-      caution:"아이폰에서는 기능이 제한됩니다.",
-      sit:["휴대·외출"], pref:["가성비·입문"],
-      url:"https://link.coupang.com/a/i9S6SyuXn2?subid=cardreply", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:482700, prio:8,
-      title:"보스 QC 울트라 헤드폰 2세대 (드리프트우드샌드)",
-      price:"482,700원", was:"519,000원", off:"6%↓", meta:"노이즈 캔슬링 · 2세대",
-      reason:"노이즈 캔슬링에서 체감 차이가 가장 큰 제품군입니다. 비행기·지하철에서 귀를 막는 것과 소리를 지우는 것의 차이가 확실해요.",
-      fit:"출퇴근·장거리 비행에서 소음을 줄이고 싶은 분",
-      caution:"가격 변동이 큰 편입니다. 급하지 않으면 특가를 기다리는 게 낫습니다.",
-      sit:["휴대·외출","혼자 듣는 음악·영화"], pref:["프리미엄·플래그십"],
-      url:"https://link.coupang.com/a/joQddqKrgi", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"it", pv:632110, prio:8,
-      title:"레이밴 메타 젠 2 헤드라이너 스마트 편광 안경 (601ST350)",
-      price:"632,110원", was:"743,660원", off:"와우 15%↓", meta:"AI 안경 · 선글라스형 · 로켓직구",
-      reason:"선글라스 쓰고 다니면서 사진·통화·AI 질문이 됩니다. 여행지에서 폰을 꺼내지 않고 기록이 남는 게 핵심이에요.",
-      fit:"여행·촬영이 많고 손 안 대고 기록하고 싶은 분",
-      caution:"국내 렌즈 교정·AS 경로를 먼저 확인하세요. 도수 처방은 별도입니다.",
-      sit:["휴대·외출","일본여행 준비"], pref:["프리미엄·플래그십"],
-      url:"https://link.coupang.com/a/jt3iLLtkbc", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── 2026-12-20 루틴 신규 검증분 ──
-    { cat:"living", pv:32420, prio:9,
-      title:"필립스 스팀다리미 3000시리즈 DST3020/20",
-      price:"32,420원", meta:"2200W · 분당 35g 연속 스팀 · 160g 순간 스팀 · 세라믹 열판 · 300ml · 판매자배송",
-      reason:"2200W에 분당 35g 연속 스팀, 160g 순간 스팀이라 두꺼운 코트 주름도 잘 펴집니다. 세라믹 열판·300ml 물통·예열 45초·자동 전원 차단·자기세척까지 있어요.",
-      fit:"겨울 코트·셔츠를 집에서 다리는 직장인, 핸디형 스팀다리미의 약한 증기에 아쉬웠던 분",
-      caution:"유선 1.9m에 1.2kg이라 핸디형처럼 가볍진 않습니다. 물통이 300ml라 옷을 많이 쌓으면 중간에 물 보충이 필요해요.",
-      review:"리뷰 1,662건 · 평점 5.0",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["후기 검증"],
-      url:"https://link.coupang.com/a/jyDDp3DuMu", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:14450, prio:8,
-      title:"LIVINGCORE 올스텐 욕실 코너선반 1.소2단",
-      price:"14,450원", meta:"올스텐(스테인리스) · 조립 불필요 · 각 단 6kg · 33×36.5×24cm · 판매자로켓",
-      reason:"좁은 욕실 코너에 그냥 놓기만 하면 샴푸·바디워시 자리가 생깁니다. 올스텐이라 녹·물때 걱정이 적고 완제품이라 조립이 없어요.",
-      fit:"욕실 바닥에 샴푸병을 두고 사는 좁은 욕실·원룸",
-      caution:"소 사이즈(33×36.5×24cm)는 큰 통을 몇 개 못 올립니다. 벽 모서리가 경사진 곳은 높낮이 조절이 안 됩니다.",
-      review:"리뷰 2,035건 · 평점 4.5",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["가성비","후기 검증"],
-      url:"https://link.coupang.com/a/jyD9CdoHVA", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── 2026-12-19 루틴 신규 검증분 ──
-    { cat:"living", pv:32650, prio:9,
-      title:"Bear 올스텐 다용도 7구 계란찜기 ZDQ-B07C3",
-      price:"32,650원", meta:"스테인리스 304 · 계량컵 반숙/완숙 눈금 · 자동 차단 · 로켓배송",
-      reason:"물 넣고 다이얼만 돌리면 반숙이든 완숙이든 알아서 나오고, 물이 날아가면 자동으로 꺼집니다. 7구라 한 번에 삶아 냉장고에 넣어두기 좋아요.",
-      fit:"아침에 삶은 계란 하나 먹는 직장인, 냄비에 깜빡 잊고 태워본 분",
-      caution:"통째로 담가 씻기 어렵고 한 번에 7개까지만 됩니다(2단 옵션).",
-      review:"리뷰 3,126건 · 평점 5.0",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","후기 검증"],
-      url:"https://link.coupang.com/a/jyDzgnyaTk", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:16900, prio:8,
-      title:"레토 클립형 무선 LED스탠드 LLS-C10O",
-      price:"16,900원", meta:"클립형(최대 7cm) · 무선 · 밝기 3단계 · 색온도 3가지",
-      reason:"수면등은 너무 어둡고 책상 스탠드는 자리를 차지해서 아쉬웠다면, 침대·책상 모서리에 집어 끼우는 클립형 무선 조명이 답입니다.",
-      fit:"침대에서 자기 전에 책 한두 장 읽는 분, 좁은 책상 쓰는 자취",
-      caution:"5핀 USB 충전이라 요즘 C타입과 케이블이 따로 놉니다. 두꺼운 판·프레임엔 안 물립니다.",
-      review:"리뷰 4,616건 · 평점 4.5",
-      sit:["자취·1인","겨울·건조"], pref:["가성비","후기 검증"],
-      url:"https://link.coupang.com/a/jyD2tqA0Au", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:32400, prio:8,
-      title:"링크큐 눈싹 눈마사지기 Noon-Sak1",
-      price:"32,400원", meta:"공기압·온열 · 접이식 287g · 로켓배송",
-      reason:"히터 켜두고 모니터 오래 보면 눈이 뻑뻑해지는데, 공기압·온열로 눈 주위를 눌러주는 무선 마사지기입니다. 반으로 접혀서 가방에 넣고 다니기 좋아요.",
-      fit:"모니터·폰을 오래 보는 직장인, 겨울에 눈이 뻑뻑한 분",
-      caution:"렌즈 끼고 쓰면 불편합니다. 충전 케이블 따로 챙겨야 합니다.",
-      review:"리뷰 2,726건 · 평점 4.5",
-      sit:["자취·1인","재택·사무"], pref:["로켓배송","후기 검증"],
-      url:"https://link.coupang.com/a/jyD5Fiprye", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:27000, prio:8,
-      title:"양키캔들 라지자 캔들 라벤더 바닐라 623g",
-      price:"27,000원", meta:"623g 라지자 · 연소 110~150시간 · 판매자배송",
-      reason:"캔들 하나 켜두면 라벤더 바닐라 향이 퍼지면서 집 분위기가 확 달라집니다. 라지자 대용량이라 주말마다 켜도 오래 쓰고, 선물로 줘도 실패가 적어요.",
-      fit:"주말에 집 냄새·분위기를 바꾸고 싶은 분, 집들이·연말 선물 찾는 분",
-      caution:"향이 강한 편이라 작은 방에선 짧게 켜고 환기하세요. 불은 꼭 지켜보면서 켜야 합니다.",
-      review:"리뷰 63,349건 · 평점 4.5",
-      sit:["집들이·정리","겨울·건조"], pref:["후기 검증"],
-      url:"https://link.coupang.com/a/jyDV0GG828", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:24900, prio:8,
-      title:"바로 실외용 문풍지 3M 9개",
-      price:"24,900원", meta:"3M 실외용 · 9개(1개당 2,767원) · 판매자배송",
-      reason:"창틀·문틈으로 들어오는 우풍은 보일러를 올려도 그대로라, 틈을 먼저 막는 게 체감이 큽니다. 붙여만 놓으면 방이 덜 식어서 보일러 온도를 1~2도 낮춰도 버팁니다.",
-      fit:"꼭대기층·옆집 없는 아파트라 우풍이 심한 집, 창틀 틈으로 바람 들어오는 방",
-      caution:"이중창이라 틈이 거의 없거나 단열이 잘 된 집엔 효과가 작습니다. 가위로 길이 맞춰 붙여야 합니다.",
-      review:"리뷰 4,693건 · 평점 4.5",
-      sit:["자취·1인","겨울·건조"], pref:["가성비","후기 검증"],
-      url:"https://link.coupang.com/a/jyD10kqzQq", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── 2026-12-16 루틴 신규 검증분 ──
-    { cat:"living", pv:9900, prio:9,
-      title:"공간한수 2세대 어깨뿔방지 논슬립 옷걸이 (그레이, 30개)",
-      price:"9,900원", was:"35,000원", off:"71%↓", meta:"개당 330원 · 논슬립 · 로켓",
-      reason:"니트 어깨에 뿔이 생기는 건 옷걸이 때문입니다. 개당 330원짜리 논슬립으로 바꾸면 30개를 한 번에 갈아도 1만 원이 안 됩니다.",
-      fit:"니트·맨투맨을 자주 거는 분, 옷장 옷걸이를 통일하고 싶은 1~2인 가구",
-      caution:"두꺼운 후드·패딩은 이 옷걸이엔 얇습니다. 와이드형 따로 쓰세요.",
-      review:"상품평 654 · 평점 4.7",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","가성비","대용량","후기 검증"],
-      url:"https://link.coupang.com/a/jvPxBigIjA", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:29240, prio:8,
-      title:"카피어랜드 소형 문서세단기 12L SC3435",
-      price:"29,240원", was:"60,500원", off:"51%↓", meta:"6매 동시 · 투입폭 220mm · 12L",
-      reason:"택배 송장 스티커를 커터칼로 긁어내던 일이 없어집니다. 6매씩 한 번에 들어가고 12L라 책상 옆에 두기 괜찮아요.",
-      fit:"송장·카드명세서를 그냥 버리기 찝찝한 분, 서류가 쌓이는 자취·재택",
-      caution:"종이 6장 한도라 두꺼운 택배 봉투·박스는 못 넣습니다. 사무실처럼 오래 돌리기엔 비추.",
-      review:"상품평 678 · 한 달 500명 이상 구매",
-      sit:["자취·1인","재택·사무"], pref:["로켓배송","가성비","후기 검증"],
-      url:"https://link.coupang.com/a/jnYhpvcS6K", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    // ── 2026-12-15 루틴 신규 검증분 ──
-    { cat:"living", pv:13190, prio:9,
-      title:"스파이더락 수건 거치선반 (실버, 1개)",
-      price:"13,190원", was:"15,900원", off:"17%↓", meta:"타월걸이에 걸면 욕실 선반 · 로켓",
-      reason:"욕실 타월걸이에 그냥 걸기만 하면 선반이 하나 생깁니다. 못 안 뚫고 써서 원룸·전세 모두 부담이 없어요.",
-      fit:"욕실 수납이 없어 샴푸·바디워시를 바닥에 두던 집, 못 뚫기 싫은 세입자",
-      caution:"폭이 480mm라 수건걸이(봉)가 짧은 집엔 안 맞습니다. 실측 먼저 하세요.",
-      review:"상품평 2,098 · 평점 4.9",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","가성비","후기 검증"],
-      url:"https://link.coupang.com/a/juAEB1uEhg", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:2900, prio:8,
-      title:"스카치브라이트 3M 고리형 고무장갑 (다크그린, 중(M), 1개)",
-      price:"2,900원", was:"4,500원", off:"35%↓", meta:"손목까지 덮임 · 로켓",
-      reason:"2,900원인데 고리가 달려 있어 걸어 말리기 쉽습니다. 손목까지 덮여서 설거지할 때 소매가 덜 젖어요.",
-      fit:"겨울에 물이 차서 맨손 설거지가 힘든 분, 장갑을 자주 잃어버리는 집",
-      caution:"안감이 얇아 오래 끼면 손에 땀이 참니다. 두꺼운 걸 원하면 비추.",
-      sit:["자취·1인","매일 쓰는 생필품"], pref:["로켓배송","가성비"],
-      url:"https://link.coupang.com/a/juWnAcJh1g", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"living", pv:24800, prio:8,
-      title:"보아르 워시스핀C 욕실 무선 미니청소기 (화이트, VCL-031WH)",
-      price:"24,800원", meta:"무선 · 욕실 줄눈·세면대 · 로켓",
-      reason:"무선이라 욕실 어디든 들고 갈 수 있고, 손목에 힘이 덜 들어갑니다. 줄눈·세면대 때를 손으로 문지르는 시간이 확 줄어요.",
-      fit:"욕실 청소를 미루게 되는 1~2인 가구, 팔 힘이 약한 분",
-      caution:"회전력이 센 편은 아니라 줄눈 곰팡이는 결국 손으로 문질러야 합니다.",
-      sit:["자취·1인"], pref:["로켓배송"],
-      url:"https://link.coupang.com/a/juWpsfq4WW", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:21550, prio:8,
-      title:"쁘리엘르 원스 극세사 강아지방석 (그레이, 1개)",
-      price:"21,550원", meta:"극세사 · 겨울 방석 · 로켓",
-      reason:"마루 냉기가 덜 올라와서 겨울에 애가 새벽마다 침대로 올라오는 게 줄어듭니다. 극세사라 겨울 내내 쓰기 좋아요.",
-      fit:"바닥에서 자는 걸 싫어하는 중·소형견, 겨울에 방석을 새로 사는 집",
-      caution:"목욕 후 젖은 몸으로 누우면 눅눅해져서 자주 빨아야 합니다.",
-      sit:["아이·반려동물"], pref:["로켓배송","가성비"],
-      url:"https://link.coupang.com/a/juWZeEpoLQ", aff:"coupang", cta:"쿠팡에서 보기" },
-
-    { cat:"pet", pv:19740, prio:7,
-      title:"따수미펫 야외용 하우스 (그레이, 1개)",
-      price:"19,740원", was:"22,700원", off:"13%↓", meta:"낮은 텐트형 · 실내외 겸용 · 로켓",
-      reason:"낮고 입구가 넓어서 애가 스스로 들어갑니다. 실내에서는 펼쳐서 매트처럼 쓸 수 있어요.",
-      fit:"차박·야외 나들이가 잦은 반려인, 하우스에 잘 안 들어가는 강아지",
-      caution:"프레임이 얇아서 대형견이 물고 당기면 금방 찢어집니다.",
-      sit:["아이·반려동물"], pref:["가성비"],
-      url:"https://link.coupang.com/a/juW0ejqOKy", aff:"coupang", cta:"쿠팡에서 보기" }
-  ];
-
-  var state = { cat:[], budget:[], sit:[], pref:[] };
-  var BUD_DEF = {
-    u1:  function(v){ return v <= 10000; },
-    m3:  function(v){ return v <= 30000; },
-    m10: function(v){ return v <= 100000; },
-    h10: function(v){ return v > 100000; }
-  };
-
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-
-  function pass(it, gid, vals){
-    if (!vals.length) return true;
-    if (gid === "cat") return vals.indexOf(it.cat) !== -1;
-    if (gid === "budget"){
-      if (it.pv === null) return false;
-      return vals.some(function(b){ return BUD_DEF[b](it.pv); });
-    }
-    if (gid === "sit")  return vals.some(function(v){ return (it.sit || []).indexOf(v) !== -1; });
-    if (gid === "pref") return vals.some(function(v){ return (it.pref || []).indexOf(v) !== -1; });
-    return true;
-  }
-
-  function matches(it, skip){
-    return GROUPS.every(function(g){
-      if (g.id === skip) return true;
-      return pass(it, g.id, state[g.id]);
-    });
-  }
-
-  function current(){
-    return ITEMS.filter(function(it){ return matches(it, null); });
-  }
-
-  function countFor(gid, val){
-    return ITEMS.filter(function(it){
-      if (!matches(it, gid)) return false;
-      return pass(it, gid, [val]);
-    }).length;
-  }
-
-  function activeCount(){
-    return state.cat.length + state.budget.length + state.sit.length + state.pref.length;
-  }
-
-  function renderFilters(){
-    var box = $("filters");
-    box.innerHTML = "";
-    GROUPS.forEach(function(g){
-      var sec = document.createElement("div");
-      sec.className = "group";
-      var head = '<div class="glabel">' + g.label +
-                 (g.hint ? '<small>' + g.hint + '</small>' : '') + '</div>';
-      var chips = '<div class="chips">';
-      g.opts.forEach(function(o){
-        var on = state[g.id].indexOf(o.v) !== -1;
-        var n = countFor(g.id, o.v);
-        chips += '<button type="button" class="chip' + (on ? ' on' : '') + (n === 0 ? ' dim' : '') +
-                 '" data-g="' + g.id + '" data-v="' + esc(o.v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-                 esc(o.t) + '<span class="n">' + n + '</span></button>';
-      });
-      chips += '</div>';
-      sec.innerHTML = head + chips;
-      box.appendChild(sec);
-    });
-  }
-
-  function cardHTML(it){
-    var h = '<div class="card">';
-    h += '<div class="tagrow">';
-    h += '<span class="tag acc">' + CAT_LABEL[it.cat] + '</span>';
-    if ((it.sit || []).length) h += '<span class="tag">' + esc(it.sit[0]) + '</span>';
-    (it.pref || []).slice(0,2).forEach(function(p){ h += '<span class="tag">' + esc(p) + '</span>'; });
-    h += '</div>';
-    h += '<h2>' + esc(it.title) + '</h2>';
-    h += '<div class="price"><strong>' + esc(it.price) + '</strong>';
-    if (it.was) h += '<span class="was">' + esc(it.was) + '</span>';
-    if (it.off) h += '<span class="off">' + esc(it.off) + '</span>';
-    if (it.meta) h += '<span class="pm">' + esc(it.meta) + '</span>';
-    h += '</div>';
-    h += '<div class="block"><h3>왜 이거냐면</h3><p>' + esc(it.reason) + '</p></div>';
-    h += '<div class="block"><h3>이런 분께</h3><p>' + esc(it.fit) + '</p></div>';
-    h += '<div class="block warn"><h3>이런 분은 비추</h3><p>' + esc(it.caution) + '</p></div>';
-    if (it.review) h += '<div class="review">📊 ' + esc(it.review) + '</div>';
-    h += '<a class="cta" href="' + it.url + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
-         esc(it.cta) + ' →</a>';
-    h += '<p class="disc">' + AFF_TEXT[it.aff] + ' 구매 가격은 같습니다.</p>';
-    h += '</div>';
-    return h;
-  }
-
-  function renderResult(){
-    var list = current();
-    var body = $("result");
-
-    $("cnt").textContent = list.length;
-    $("reset").disabled = activeCount() === 0;
-
-    if (!list.length){
-      body.innerHTML =
-        '<div class="empty"><b>조건에 맞는 템이 없어요</b>' +
-        '<p>체크를 하나 풀면 바로 후보가 나옵니다.<br>예산이나 상황 쪽을 먼저 풀어보세요.</p>' +
-        '<button type="button" id="emptyReset">전체 초기화</button></div>';
-      document.getElementById("emptyReset").addEventListener("click", resetAll);
-      return;
-    }
-
-    var sorted = list.slice().sort(function(a,b){ return b.prio - a.prio; });
-    var top = sorted[0];
-    var rest = sorted.slice(1);
-
-    var h = '<p class="rq">' + (activeCount() ? "지금 조건에서" : "전체 " + ITEMS.length + "개 중") + '</p>';
-    h += '<h2 class="rh">' + (list.length === 1 ? "딱 하나 남았어요" : "하나만 고르면 이거예요") + '</h2>';
-    h += cardHTML(top);
-
-    if (rest.length){
-      var show = rest.slice(0, 6);
-      h += '<p class="rq" style="margin:22px 0 9px">남은 후보 ' + rest.length + '개</p>';
-      h += '<div class="alts">';
-      show.forEach(function(it){
-        h += '<a class="alt" href="' + it.url + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
-             '<span class="a1"><b>' + esc(it.title) + '</b>' +
-             '<small>' + esc(it.price) + ' · ' + esc(CAT_LABEL[it.cat]) + '</small></span>' +
-             '<span class="go">→</span></a>';
-      });
-      h += '</div>';
-      if (rest.length > show.length){
-        h += '<p class="more">외 ' + (rest.length - show.length) + '개는 조건을 조금 더 좁히면 위로 올라옵니다</p>';
-      }
-      h += '<p class="disc" style="text-align:left;margin-top:10px">후보 링크도 쿠팡 파트너스·링크프라이스 활동으로 수수료를 제공받습니다.</p>';
-    }
-    body.innerHTML = h;
-  }
-
-  function flash(){
-    var el = $("cnt");
-    el.classList.remove("flash");
-    void el.offsetWidth;
-    el.classList.add("flash");
-  }
-
-  function update(animate){
-    $("total").textContent = ITEMS.length;
-    renderFilters();
-    renderResult();
-    if (animate) flash();
-  }
-
-  function resetAll(){
-    state = { cat:[], budget:[], sit:[], pref:[] };
-    update(true);
-    window.scrollTo({ top:0, behavior:"smooth" });
-  }
-
-  $("filters").addEventListener("click", function(e){
-    var b = e.target.closest(".chip");
-    if (!b) return;
-    var g = b.getAttribute("data-g");
-    var v = b.getAttribute("data-v");
-    var arr = state[g];
-    var i = arr.indexOf(v);
-    if (i === -1) arr.push(v); else arr.splice(i, 1);
-    update(true);
-  });
-
-  $("reset").addEventListener("click", resetAll);
-
-  update(false);
-})();
-</script>
 </body>
 </html>
