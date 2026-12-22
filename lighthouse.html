@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교</title>
-<meta name="description" content="쇼핑등대는 품목·무료배송·도착 기한·정렬 조건만 고르면 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트가 한 번에 만들어지는 무료 쇼핑 도구입니다.">
+<meta name="description" content="쇼핑등대는 품목·무료배송·정렬 조건만 고르면 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트가 한 번에 만들어지는 무료 쇼핑 도구입니다.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼핑등대">
@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://okpick.me/lighthouse.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23DC2626'/%3E%3Cpath d='M20 15 8 10v10zM28 15 40 10v10z' fill='%23FDE047'/%3E%3Cpath d='M19.5 15.5 24 9.5l4.5 6z' fill='%23FACC15'/%3E%3Crect x='20' y='15' width='8' height='4.2' rx='1' fill='%23FACC15'/%3E%3Cpath d='M19.6 40.5 21.5 19.2h5l1.9 21.3z' fill='%23FFFFFF'/%3E%3Cpath d='M21.2 26.2h5.6M20.7 32.2h6.6' fill='none' stroke='%23DC2626' stroke-width='2.3'/%3E%3Crect x='15.5' y='39.5' width='17' height='3.2' rx='1.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목·무료배송·도착 기한·정렬 조건으로 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목·무료배송·정렬 조건으로 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
 <style>
   :root{
@@ -763,7 +763,7 @@
     <div class="hero-copy">
       <p class="kicker">쇼핑등대 · AI CONDITION BUILDER</p>
       <h1>원하는 조건만 찍으면,<br><span class="hl">가격·배송 비교</span>, 등대가 도와줘요.</h1>
-      <p class="lede">품목·무료배송·도착 기한만 고르면 <b>네이버·쿠팡·다나와·11번가</b> 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 완성돼요.</p>
+      <p class="lede">품목·무료배송·정렬만 고르면 <b>네이버·쿠팡·다나와·11번가</b> 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 완성돼요.</p>
     </div>
 
     <div class="hero-art" aria-hidden="true">
@@ -861,7 +861,7 @@
       </svg>
       <span class="float-pill fp-1">무료배송 필수</span>
       <span class="float-pill fp-2">가격 낮은순</span>
-      <span class="float-pill fp-3">3일 내 도착</span>
+      <span class="float-pill fp-3">판매량·리뷰순</span>
     </div>
   </div>
 </section>
@@ -910,16 +910,6 @@
               <button type="button" class="switch" id="freeShip" role="switch" aria-checked="true" aria-labelledby="freeShipLabel">
                 <span class="knob"></span>
               </button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="flabel" id="etaLabel">도착 기한</label>
-            <div class="seg" role="radiogroup" aria-labelledby="etaLabel" id="etaGroup">
-              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-eta="1d" tabindex="-1">오늘/내일</button>
-              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-eta="2d" tabindex="-1">2일 내</button>
-              <button type="button" class="seg-btn" role="radio" aria-checked="true" data-eta="3d" tabindex="0">3일 내</button>
-              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-eta="any" tabindex="-1">상관없음</button>
             </div>
           </div>
 
@@ -991,7 +981,7 @@
             <div class="match-list" id="matchList"></div>
           </div>
           <a class="match-more" id="matchMore" href="#picks" hidden>인기 제휴 추천 보기 ↓</a>
-          <p class="links-note">네이버쇼핑·쿠팡은 <b>무료배송·가격 범위</b>까지 링크에 반영되고, 11번가는 무료배송, 다나와는 정렬만 반영돼요. 도착 기한은 각 사이트의 배송 표기를 확인하고, AI 프롬프트에도 함께 담아 드려요.</p>
+          <p class="links-note">네이버쇼핑·쿠팡은 <b>무료배송</b>까지 링크에 반영되고, 11번가는 무료배송, 다나와는 정렬만 반영돼요. 실제 배송일은 각 사이트의 배송 표기를 확인해 주세요.</p>
         </div>
 
         <div class="card prompt-card" id="promptCard">
@@ -1012,7 +1002,6 @@
 [조건]
 - 품목: 전기요
 - 배송: 무료배송 필수 (상품가 + 배송비 총액 기준)
-- 도착 기한: 3일 내 도착
 - 정렬 우선: 가격 낮은순
 
 조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.
@@ -1172,7 +1161,7 @@
         <li>
           <span class="step-num">1</span>
           <h3>조건만 찍기</h3>
-          <p>품목·무료배송·도착 기한·정렬을 고르면 1초 만에 세팅 끝.</p>
+          <p>품목·무료배송·정렬을 고르면 1초 만에 세팅 끝.</p>
         </li>
         <li>
           <span class="step-num">2</span>
@@ -1204,8 +1193,8 @@
         <p>추천 상품의 가격·평점·후기 수는 조사 시점(2026-12-18~22) 기준이고, 실시간 가격·재고는 직링크로 들어가 판매처에서 확인해 주세요. 판매처 사정으로 가격이 수시로 바뀔 수 있어요.</p>
       </details>
       <details>
-        <summary>무료배송·가격 필터가 모든 사이트에 적용되나요?</summary>
-        <p>네이버쇼핑·쿠팡·11번가는 무료배송이 링크에 반영돼요. 다나와는 정렬만 반영되니 상품의 배송비를 한 번 더 확인해 주세요. 도착 기한은 사이트 필터로 고정되지 않아 AI 프롬프트에 함께 담아요.</p>
+        <summary>무료배송 필터가 모든 사이트에 적용되나요?</summary>
+        <p>네이버쇼핑·쿠팡·11번가는 무료배송이 링크에 반영돼요. 다나와는 정렬만 반영되니 상품의 배송비를 한 번 더 확인해 주세요.</p>
       </details>
       <details>
         <summary>어떤 AI에 붙여넣으면 되나요?</summary>
@@ -1222,7 +1211,7 @@
     <div class="ok-info">
       <h3>이렇게 써요</h3>
       <ol>
-        <li>품목과 무료배송·도착 기한·정렬 조건을 고릅니다.</li>
+        <li>품목과 무료배송·정렬 조건을 고릅니다.</li>
         <li>네이버쇼핑·쿠팡·다나와·11번가 직링크로 같은 조건의 상품을 한 번에 훑어봅니다.</li>
         <li>AI 프롬프트를 복사해 대화형 AI에 붙여넣으면 조건에 맞는 비교표를 받아볼 수 있어요.</li>
       </ol>
@@ -1234,8 +1223,6 @@
         <dd>아니요. 조건이 반영된 검색 결과로 이동할 뿐이니 실제 가격·재고·배송은 판매처에서 확인해 주세요.</dd>
         <dt>제휴 링크를 눌러도 가격이 바뀌나요?</dt>
         <dd>아니요. 쿠팡 파트너스·네이버 쇼핑 커넥트 활동 링크를 통해 구매해도 결제 금액은 같습니다.</dd>
-        <dt>도착 기한을 모든 사이트에 적용할 수 있나요?</dt>
-        <dd>사이트 필터로 고정되지 않아 AI 프롬프트에 함께 담아요. 실제 도착일은 판매처 배송 표기를 확인해 주세요.</dd>
         <dt>어떤 AI에 붙여넣으면 되나요?</dt>
         <dd>ChatGPT·Claude·Gemini 같은 대화형 AI 어디에나 붙여넣어도 돼요. 프롬프트에 “확인할 수 없는 정보는 지어내지 말 것”을 넣어 두었어요.</dd>
       </dl>
@@ -1280,12 +1267,11 @@
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   /* ── state ─────────────────────────────── */
-  var INITIAL = { q: "전기요", free: true, eta: "3d", sort: "price_asc" };
-  var CLEARED = { q: "", free: true, eta: "any", sort: "price_asc" };
+  var INITIAL = { q: "전기요", free: true, sort: "price_asc" };
+  var CLEARED = { q: "", free: true, sort: "price_asc" };
   var KEY = "shopping_lighthouse_cond_v1";
   var state = Object.assign({}, INITIAL);
 
-  var ETA_TEXT = { "1d": "오늘/내일 도착", "2d": "2일 내 도착", "3d": "3일 내 도착", "any": "도착 기한 상관없음" };
   var SORT_TEXT = { price_asc: "가격 낮은순", price_desc: "가격 높은순", review: "판매량·리뷰 많은순", latest: "최신 등록순" };
 
   var NA_SORT = { price_asc: "price_asc", price_desc: "price_dsc", review: "review", latest: "date" };
@@ -1414,7 +1400,6 @@
     L.push("[조건]");
     L.push("- 품목: " + q);
     L.push("- 배송: " + (s.free ? "무료배송 필수 (상품가 + 배송비 총액 기준)" : "유료배송 허용 (배송비 포함 총액으로 비교)"));
-    L.push("- 도착 기한: " + ETA_TEXT[s.eta]);
     L.push("- 정렬 우선: " + SORT_TEXT[s.sort]);
     L.push("");
     L.push("조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.");
@@ -1427,7 +1412,7 @@
   /* ── DOM refs ──────────────────────────── */
   var els = {
     form: $("#condForm"), q: $("#q"),
-    free: $("#freeShip"), etaGroup: $("#etaGroup"), sortGroup: $("#sortGroup"),
+    free: $("#freeShip"), sortGroup: $("#sortGroup"),
     reset: $("#resetBtn"),
     promptBox: $("#promptBox"), promptOut: $("#promptOut"), promptCount: $("#promptCount"),
     copyBtn: $("#copyBtn"), copyLabel: $("#copyLabel"), copyStatus: $("#copyStatus"), copyIcon: $("#copyIcon"),
@@ -1456,7 +1441,6 @@
   function syncControls(){
     if (els.q) els.q.value = state.q;
     if (els.free) els.free.setAttribute("aria-checked", state.free ? "true" : "false");
-    setRadio(els.etaGroup, "data-eta", state.eta);
     setRadio(els.sortGroup, "data-sort", state.sort);
     syncQChips();
   }
@@ -1604,7 +1588,6 @@
       var next = Object.assign({}, INITIAL);
       if (typeof s.q === "string") next.q = s.q.slice(0, 60);
       if (typeof s.free === "boolean") next.free = s.free;
-      if (ETA_TEXT[s.eta]) next.eta = s.eta;
       if (SORT_TEXT[s.sort]) next.sort = s.sort;
       state = next;
     } catch(e){}
@@ -1623,8 +1606,6 @@
     var f = sp.get("free");
     if (f === "1" || f === "true") { state.free = true; used = true; }
     else if (f === "0" || f === "false") { state.free = false; used = true; }
-    var e = sp.get("eta");
-    if (e && ETA_TEXT[e]) { state.eta = e; used = true; }
     var so = sp.get("sort");
     if (so && SORT_TEXT[so]) { state.sort = so; used = true; }
     return used;
@@ -1658,7 +1639,6 @@
       });
     });
   }
-  bindSeg(els.etaGroup, "data-eta", function(v){ if (!ETA_TEXT[v]) return; state.eta = v; syncControls(); render(); });
   bindSeg(els.sortGroup, "data-sort", function(v){ if (!SORT_TEXT[v]) return; state.sort = v; syncControls(); render(); });
 
   on(els.q, "keydown", function(e){
