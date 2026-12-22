@@ -86,12 +86,16 @@
   .search-btn{flex:0 0 auto;height:42px;padding:0 18px;border:0;border-radius:11px;background:var(--ink);color:#FFFFFF;font-size:14px;font-weight:700;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;transition:background .15s}
   .search-btn:hover{background:#000000}
   .search-btn:active{transform:translateY(1px)}
-  .qchips{display:flex;align-items:center;gap:4px;margin:10px 0 0;padding:0 2px 2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  /* 인기 칩 · 2줄 물방울(Liquid Glass) 가로 스크롤 */
+  .qchips-wrap{position:relative;margin:10px 0 0}
+  .qchips-wrap::before{content:"";position:absolute;inset:-5px -10px;border-radius:20px;pointer-events:none;z-index:0;background:radial-gradient(58% 120% at 14% 0%, rgba(186,201,226,0.10) 0%, rgba(186,201,226,0) 72%),radial-gradient(52% 130% at 84% 100%, rgba(196,206,224,0.09) 0%, rgba(196,206,224,0) 74%),linear-gradient(180deg, rgba(245,247,251,0.62) 0%, rgba(251,252,254,0.2) 100%);-webkit-mask-image:linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);mask-image:linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%)}
+  .qchips{position:relative;z-index:1;display:grid;grid-template-rows:repeat(2, auto);grid-auto-flow:column;grid-auto-columns:max-content;align-items:center;gap:7px 6px;margin:0;padding:3px 3px 9px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .qchips::-webkit-scrollbar{display:none}
-  .qchip{flex:0 0 auto;background:none;border:0;padding:4px 3px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;letter-spacing:-.2px;line-height:1.4}
-  .qchip:hover{color:var(--ink)}
-  .qchip.on{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-  .qsep{flex:0 0 auto;color:#D1D5DB;font-size:11px;user-select:none;-webkit-user-select:none}
+  .qchip{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:6px 12px;border:1px solid rgba(17,17,17,0.09);background:linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(244,246,250,0.68) 100%);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:0 2px 7px rgba(17,17,17,0.055), inset 0 1px 0 rgba(255,255,255,0.98), inset 0 -1px 2px rgba(17,17,17,0.045);font-size:12.5px;font-weight:600;line-height:1.3;letter-spacing:-.25px;color:#333840;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease, box-shadow .18s ease, background .2s ease, color .18s ease, border-color .18s ease}
+  .qchip:hover{color:var(--ink);box-shadow:0 3px 9px rgba(17,17,17,0.075), inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 2px rgba(17,17,17,0.05)}
+  .qchip:active{transform:scale(0.95)}
+  .qchip:focus-visible{border-radius:999px}
+  .qchip.on{color:#FFFFFF;font-weight:700;border-color:rgba(17,17,17,0.4);background:linear-gradient(180deg, rgba(35,38,44,0.92) 0%, rgba(17,17,17,0.96) 100%);box-shadow:0 3px 10px rgba(17,17,17,0.16), inset 0 1px 0 rgba(255,255,255,0.22)}
 
   /* ── 1줄 필터 바 ─────────────────────────────── */
   .controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -234,24 +238,25 @@
       <button type="submit" class="search-btn" id="searchBtn">검색</button>
     </form>
 
-    <div class="qchips" id="qChips" role="group" aria-label="인기 검색어">
-      <button type="button" class="qchip" data-q="빨래냄새" aria-pressed="false">빨래냄새</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="욕실물때" aria-pressed="false">욕실물때</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="곰팡이결로" aria-pressed="false">곰팡이결로</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="쌀벌레" aria-pressed="false">쌀벌레</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="수납부족" aria-pressed="false">수납부족</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="세탁세제" aria-pressed="false">세탁세제</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="건조기시트" aria-pressed="false">건조기시트</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="화장지" aria-pressed="false">화장지</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="물티슈" aria-pressed="false">물티슈</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="수세미" aria-pressed="false">수세미</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="주방세제" aria-pressed="false">주방세제</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="습기제거제" aria-pressed="false">습기제거제</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="전기요" aria-pressed="false">전기요</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="가습기" aria-pressed="false">가습기</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="제습기" aria-pressed="false">제습기</button><span class="qsep" aria-hidden="true">·</span>
-      <button type="button" class="qchip" data-q="프라이팬" aria-pressed="false">프라이팬</button>
-
+    <div class="qchips-wrap">
+      <div class="qchips" id="qChips" role="group" aria-label="인기 검색어">
+        <button type="button" class="qchip" data-q="빨래냄새" aria-pressed="false">빨래냄새</button>
+        <button type="button" class="qchip" data-q="욕실물때" aria-pressed="false">욕실물때</button>
+        <button type="button" class="qchip" data-q="곰팡이결로" aria-pressed="false">곰팡이결로</button>
+        <button type="button" class="qchip" data-q="쌀벌레" aria-pressed="false">쌀벌레</button>
+        <button type="button" class="qchip" data-q="수납부족" aria-pressed="false">수납부족</button>
+        <button type="button" class="qchip" data-q="세탁세제" aria-pressed="false">세탁세제</button>
+        <button type="button" class="qchip" data-q="건조기시트" aria-pressed="false">건조기시트</button>
+        <button type="button" class="qchip" data-q="화장지" aria-pressed="false">화장지</button>
+        <button type="button" class="qchip" data-q="물티슈" aria-pressed="false">물티슈</button>
+        <button type="button" class="qchip" data-q="수세미" aria-pressed="false">수세미</button>
+        <button type="button" class="qchip" data-q="주방세제" aria-pressed="false">주방세제</button>
+        <button type="button" class="qchip" data-q="습기제거제" aria-pressed="false">습기제거제</button>
+        <button type="button" class="qchip" data-q="전기요" aria-pressed="false">전기요</button>
+        <button type="button" class="qchip" data-q="가습기" aria-pressed="false">가습기</button>
+        <button type="button" class="qchip" data-q="제습기" aria-pressed="false">제습기</button>
+        <button type="button" class="qchip" data-q="프라이팬" aria-pressed="false">프라이팬</button>
+      </div>
     </div>
   </section>
 
@@ -909,6 +914,62 @@
       c.setAttribute("aria-pressed", hit ? "true" : "false");
     });
   }
+
+  /* ── 인기 칩: 클릭순 자동 정렬 (localStorage · 정적 페이지 호환) ── */
+  var CHIP_CLICK_KEY = "lh_chip_clicks_v1";
+  var chipBaseOrder = els.qChips ? $$(".qchip", els.qChips).slice() : [];
+  var chipClicks = {};
+  var chipSortTimer = null;
+  try {
+    var rawChipClicks = window.localStorage.getItem(CHIP_CLICK_KEY);
+    if (rawChipClicks){
+      var parsedChipClicks = JSON.parse(rawChipClicks);
+      if (parsedChipClicks && typeof parsedChipClicks === "object" && !Array.isArray(parsedChipClicks)){
+        Object.keys(parsedChipClicks).forEach(function(k){
+          var n = Number(parsedChipClicks[k]);
+          if (isFinite(n) && n > 0) chipClicks[k] = Math.floor(n);
+        });
+      }
+    }
+  } catch (e) { chipClicks = {}; }
+  function saveChipClicks(){
+    try { window.localStorage.setItem(CHIP_CLICK_KEY, JSON.stringify(chipClicks)); } catch (e) {}
+  }
+  function sortQChips(animate){
+    if (!els.qChips || !chipBaseOrder.length) return;
+    var before = null;
+    if (animate){
+      before = {};
+      chipBaseOrder.forEach(function(c){ before[c.getAttribute("data-q")] = c.getBoundingClientRect(); });
+    }
+    var ordered = chipBaseOrder.map(function(c, i){
+      return { c: c, i: i, n: chipClicks[c.getAttribute("data-q")] || 0 };
+    });
+    /* 클릭 수 내림차순 · 동점이면 기존 기본 순서(안정 정렬) */
+    ordered.sort(function(a, b){ return (b.n - a.n) || (a.i - b.i); });
+    ordered.forEach(function(o){ els.qChips.appendChild(o.c); });
+    if (animate && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+      ordered.forEach(function(o){
+        var b = before[o.c.getAttribute("data-q")];
+        var a = o.c.getBoundingClientRect();
+        var dx = b.left - a.left, dy = b.top - a.top;
+        if (!dx && !dy) return;
+        o.c.style.transition = "none";
+        o.c.style.transform = "translate(" + dx + "px," + dy + "px)";
+        o.c.getBoundingClientRect();
+        o.c.style.transition = "transform .26s cubic-bezier(.2,.8,.2,1)";
+        o.c.style.transform = "";
+        var done = function(){
+          o.c.style.transition = "";
+          o.c.style.transform = "";
+          o.c.removeEventListener("transitionend", onEnd);
+        };
+        var onEnd = function(ev){ if (!ev || !ev.propertyName || ev.propertyName === "transform") done(); };
+        o.c.addEventListener("transitionend", onEnd);
+        setTimeout(done, 380);
+      });
+    }
+  }
   function syncCat(){
     if (!els.catTabs) return;
     $$(".cat-btn", els.catTabs).forEach(function(b){
@@ -1172,6 +1233,14 @@
     syncInput();
     if (els.q) els.q.blur();
     render();
+    /* 클릭 수 +1 즉시 저장 → 250ms 뒤 클릭순으로 부드럽게 재정렬 */
+    var key = chip.getAttribute("data-q") || "";
+    if (key){
+      chipClicks[key] = (chipClicks[key] || 0) + 1;
+      saveChipClicks();
+      if (chipSortTimer) clearTimeout(chipSortTimer);
+      chipSortTimer = setTimeout(function(){ chipSortTimer = null; sortQChips(true); }, 250);
+    }
   });
 
   on(els.catTabs, "click", function(e){
@@ -1263,6 +1332,7 @@
   syncInput();
   syncFree();
   syncSort();
+  sortQChips(false);
   syncQChips();
   syncCat();
   render();
