@@ -407,9 +407,55 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+  /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
+  .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
+  .ok-top-in{max-width:520px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+  .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
+  .ok-mark{width:18px;height:18px;flex:0 0 auto;color:#111111;display:block}
+  .ok-name{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#111111;line-height:1}
+  .ok-nav{display:flex;align-items:center;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .ok-nav::-webkit-scrollbar{display:none}
+  .ok-nav a{display:inline-flex;align-items:center;min-height:30px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#666666;text-decoration:none;white-space:nowrap}
+  .ok-nav a:hover,.ok-nav a:focus-visible{color:#111111;background:#F3F4F6}
+  .ok-nav a[aria-current="page"]{color:#FFFFFF;background:#111111}
+  .ok-foot{background:#FFFFFF;color:#666666;border-top:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;line-height:1.7;letter-spacing:-.1px;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+  .ok-foot-in{max-width:520px;margin:0 auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
+  .ok-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:0 0 8px;font-size:11.5px;font-weight:700}
+  .ok-foot-nav a{color:#111111;text-decoration:none;border-bottom:1px solid #D4D4D4;padding:2px 1px}
+  .ok-foot-nav a:hover{color:#111111;border-bottom-color:#111111}
+  .ok-foot-nav .dot{color:#BDBDBD}
+  .ok-foot p{margin:0 0 5px}
+  .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
+  .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
+
+  .ok-top-in,.ok-foot-in{max-width:1120px;padding-left:20px;padding-right:20px}
+
+  .aff-note{margin:0;padding:7px 16px;background:var(--amber-soft);border-bottom:1px solid #F3DEA6;color:var(--amber-ink);font-size:11px;font-weight:700;line-height:1.5;text-align:center;letter-spacing:-.2px;word-break:keep-all}
+  .ok-info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(15,39,68,.08),0 2px 6px rgba(15,39,68,.04)}
+  .ok-info h3{margin:0 0 6px;font-size:14px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
+  .ok-info h3:not(:first-child){margin-top:14px}
+  .ok-info p,.ok-info li,.ok-info dd{font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+  .ok-info p{margin:0}
+  .ok-info ol{margin:0;padding-left:18px}
+  .ok-info dl{margin:0}
+  .ok-info dt{font-size:12.5px;font-weight:800;color:var(--navy);margin-top:7px}
+  .ok-info dd{margin:1px 0 0}
+
 </style>
 </head>
 <body>
+<header class="ok-top" role="banner">
+  <div class="ok-top-in">
+    <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
+    <nav class="ok-nav" aria-label="주요 메뉴">
+      <a href="./recipe.html">레시피</a>
+      <a href="./lighthouse.html" aria-current="page">쇼핑등대</a>
+      <a href="./gift.html">선물</a>
+      <a href="./skin.html">뷰티</a>
+      <a href="./guides/fridge-storage.html">가이드</a>
+    </nav>
+  </div>
+</header>
 
 <!-- inline icon sprite -->
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -449,6 +495,8 @@
     </nav>
   </div>
 </header>
+
+<p class="aff-note" role="note">※ 이 페이지의 추천 상품 링크는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 구매 가격은 같습니다.</p>
 
 <section class="hero" id="top">
   <div class="hero-inner">
@@ -753,9 +801,6 @@
     </div>
   </section>
 
-  <!-- 광고 슬롯 1/2: 상단 배너 — AdSense/제휴 배너 스크립트는 아래 div 안에 넣으세요 -->
-  <div class="ad-slot" data-ad-slot="mid" aria-hidden="true"><!-- ads-slot --></div>
-
   <!-- ═══ 4. 검증 제휴 추천 ═══ -->
   <section class="sec picks" id="picks" aria-labelledby="picksTitle">
     <div class="picks-head">
@@ -779,7 +824,7 @@
             <span class="pick-price">27,900<small>원</small></span>
             <span class="pick-rate">★ 4.7<small>후기 75,264</small></span>
           </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jvP4EwSJ4K" target="_blank" rel="sponsored nofollow noopener" aria-label="한일의료기 탄소열선 전기요 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://link.coupang.com/a/jvP4EwSJ4K" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="한일의료기 탄소열선 전기요 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -793,7 +838,7 @@
             <span class="pick-price">29,990<small>원</small></span>
             <span class="pick-rate">★ 4.5<small>후기 6,186</small></span>
           </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyD0iDnNkq" target="_blank" rel="sponsored nofollow noopener" aria-label="홈플래닛 전기히터 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://link.coupang.com/a/jyD0iDnNkq" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="홈플래닛 전기히터 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -807,7 +852,7 @@
             <span class="pick-price">49,800<small>원</small></span>
             <span class="pick-rate">★ 4.5<small>후기 1,578</small></span>
           </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyzXrlBmU0" target="_blank" rel="sponsored nofollow noopener" aria-label="전기방석 카본 온열 소파 전기요 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://link.coupang.com/a/jyzXrlBmU0" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="전기방석 카본 온열 소파 전기요 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -821,7 +866,7 @@
             <span class="pick-price">14,000<small>원</small></span>
             <span class="pick-rate">★ 4.5<small>후기 4,485</small></span>
           </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyD2PEHw5I" target="_blank" rel="sponsored nofollow noopener" aria-label="티엘팩토리 충전식 손난로 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://link.coupang.com/a/jyD2PEHw5I" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="티엘팩토리 충전식 손난로 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -835,7 +880,7 @@
             <span class="pick-price">79,200<small>원</small></span>
             <span class="pick-rate">★ 5.0<small>후기 16,357</small></span>
           </div>
-          <a class="pick-link" href="https://link.coupang.com/a/jyDr2VhB5o" target="_blank" rel="sponsored nofollow noopener" aria-label="생활공식 습기제거제 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://link.coupang.com/a/jyDr2VhB5o" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="생활공식 습기제거제 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -849,7 +894,7 @@
             <span class="pick-price">36,900<small>원</small></span>
             <span class="pick-rate na-only">네이버 쇼핑</span>
           </div>
-          <a class="pick-link" href="https://naver.me/G2YkYBMr" target="_blank" rel="sponsored nofollow noopener" aria-label="듀플렉스 초음파 가습기 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://naver.me/G2YkYBMr" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="듀플렉스 초음파 가습기 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -863,7 +908,7 @@
             <span class="pick-price">199,000<small>원</small></span>
             <span class="pick-rate na-only">네이버 쇼핑</span>
           </div>
-          <a class="pick-link" href="https://naver.me/FVFR1FH5" target="_blank" rel="sponsored nofollow noopener" aria-label="주코 포그니 가열식 가습기 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://naver.me/FVFR1FH5" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="주코 포그니 가열식 가습기 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -877,7 +922,7 @@
             <span class="pick-price">98,000<small>원</small></span>
             <span class="pick-rate na-only">네이버 쇼핑</span>
           </div>
-          <a class="pick-link" href="https://naver.me/xm0Xvse1" target="_blank" rel="sponsored nofollow noopener" aria-label="먼지없는 차렵이불 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
+          <a class="pick-link" href="https://naver.me/xm0Xvse1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="먼지없는 차렵이불 최저가 보러가기 (새 창)">최저가 보러가기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -936,10 +981,37 @@
     </div>
   </section>
 
+  <section class="sec" id="summary" aria-labelledby="sumTitle">
+    <div class="sec-head">
+      <p class="sec-kicker">QUICK CHECK</p>
+      <h2 class="sec-title" id="sumTitle">쇼핑등대 사용법·선정 기준 한눈에</h2>
+    </div>
+    <div class="ok-info">
+      <h3>이렇게 써요</h3>
+      <ol>
+        <li>품목과 예산, 무료배송·도착 기한·정렬 조건을 고릅니다. 빼고 싶은 조건은 ‘제외’에 적어요.</li>
+        <li>네이버쇼핑·쿠팡·다나와·11번가 직링크로 같은 조건의 상품을 한 번에 훑어봅니다.</li>
+        <li>AI 프롬프트를 복사해 대화형 AI에 붙여넣으면 조건에 맞는 비교표를 받아볼 수 있어요.</li>
+      </ol>
+      <h3>선정 기준</h3>
+      <p>검증 추천 8선은 실제 판매 중인 겨울·생활 인기 상품 가운데 평점·후기 수·가격을 직접 확인한 것만 골랐습니다. 가격·후기 수는 조사 시점(2026-12-18~22) 기준이고, 판매처 사정에 따라 달라질 수 있어요. 표시된 가격은 조사 시점 그대로 적었으니 결제 전 판매처에서 한 번 더 확인해 주세요.</p>
+      <h3>자주 묻는 질문</h3>
+      <dl>
+        <dt>직링크는 최저가를 보장하나요?</dt>
+        <dd>아니요. 조건이 반영된 검색 결과로 이동할 뿐이니 실제 가격·재고·배송은 판매처에서 확인해 주세요.</dd>
+        <dt>제휴 링크를 눌러도 가격이 바뀌나요?</dt>
+        <dd>아니요. 쿠팡 파트너스·네이버 쇼핑 커넥트 활동 링크를 통해 구매해도 결제 금액은 같습니다.</dd>
+        <dt>도착 기한을 모든 사이트에 적용할 수 있나요?</dt>
+        <dd>사이트 필터로 고정되지 않아 AI 프롬프트에 함께 담아요. 실제 도착일은 판매처 배송 표기를 확인해 주세요.</dd>
+        <dt>어떤 AI에 붙여넣으면 되나요?</dt>
+        <dd>ChatGPT·Claude·Gemini 같은 대화형 AI 어디에나 붙여넣어도 돼요. 프롬프트에 “확인할 수 없는 정보는 지어내지 말 것”을 넣어 두었어요.</dd>
+      </dl>
+    </div>
+  </section>
+
 </main>
 
-<!-- 광고 슬롯 2/2: 하단 배너 — AdSense/제휴 배너 스크립트는 아래 div 안에 넣으세요 -->
-<div class="ad-slot wrap" data-ad-slot="bottom" aria-hidden="true"><!-- ads-slot --></div>
+<!-- ads-slot: lighthouse-after-comparison — 비교·추천 카드와 분리된 본문 하단 자리 (애드센스 승인 후 스크립트 삽입) -->
 
 <footer class="site-foot">
   <div class="foot-inner">
@@ -951,6 +1023,19 @@
     <p>쇼핑등대는 가격비교·검색을 돕는 무료 도구이며 상품 거래의 당사자가 아닙니다. 표시된 가격·평점·배송 정보는 조사 시점 기준으로 판매처 사정에 따라 달라질 수 있습니다.</p>
     <p>상품의 책임과 거래 조건은 각 판매처에서 확인해 주세요.</p>
     <p class="foot-copy">© 2026 SHOPPING LIGHTHOUSE</p>
+  </div>
+</footer>
+
+<footer class="ok-foot" aria-label="okpick.me 사이트 정보">
+  <div class="ok-foot-in">
+    <nav class="ok-foot-nav" aria-label="사이트 안내">
+      <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./about.html#affiliate">제휴 고지</a>
+    </nav>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>
 

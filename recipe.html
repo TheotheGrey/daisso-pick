@@ -255,8 +255,9 @@
   .start.shake{animation:shake .28s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
+  #resultSpot[hidden] + #listTop{margin-top:12px}
   .spot{
-    margin:0 0 11px; padding:11px 11px 10px;
+    margin:12px 0 11px; padding:11px 11px 10px;
     background:var(--card); border:2px solid var(--line); border-radius:15px;
     box-shadow:0 4px 0 var(--line);
     animation:popIn .16s ease-out;
@@ -1100,9 +1101,55 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
   }
+  /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
+  .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
+  .ok-top-in{max-width:520px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+  .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
+  .ok-mark{width:18px;height:18px;flex:0 0 auto;color:#111111;display:block}
+  .ok-name{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#111111;line-height:1}
+  .ok-nav{display:flex;align-items:center;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .ok-nav::-webkit-scrollbar{display:none}
+  .ok-nav a{display:inline-flex;align-items:center;min-height:30px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#666666;text-decoration:none;white-space:nowrap}
+  .ok-nav a:hover,.ok-nav a:focus-visible{color:#111111;background:#F3F4F6}
+  .ok-nav a[aria-current="page"]{color:#FFFFFF;background:#111111}
+  .ok-foot{background:#FFFFFF;color:#666666;border-top:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;line-height:1.7;letter-spacing:-.1px;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+  .ok-foot-in{max-width:520px;margin:0 auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
+  .ok-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:0 0 8px;font-size:11.5px;font-weight:700}
+  .ok-foot-nav a{color:#111111;text-decoration:none;border-bottom:1px solid #D4D4D4;padding:2px 1px}
+  .ok-foot-nav a:hover{color:#111111;border-bottom-color:#111111}
+  .ok-foot-nav .dot{color:#BDBDBD}
+  .ok-foot p{margin:0 0 5px}
+  .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
+  .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
+
+  .ok-top-in,.ok-foot-in{max-width:430px}
+
+  .aff-note{margin:0 0 9px;padding:5px 8px;background:var(--card);border:1.5px dashed rgba(42,40,48,.32);border-radius:8px;font-size:10.5px;line-height:1.5;font-weight:700;color:var(--soft);text-align:center;word-break:keep-all}
+  .ok-info{margin:16px 0 0;padding:12px 10px 4px;border-top:2px dashed rgba(42,40,48,.22);font-size:11.5px;line-height:1.65;color:var(--ink);text-align:left}
+  .ok-info h2{margin:0 0 5px;font-size:12.5px;font-weight:900;letter-spacing:-.3px}
+  .ok-info h2+p,.ok-info h2+ol,.ok-info h2+dl{margin-top:0}
+  .ok-info h2:not(:first-child){margin-top:12px}
+  .ok-info p{margin:0 0 6px}
+  .ok-info ol{margin:0;padding-left:17px}
+  .ok-info li{margin-bottom:2px}
+  .ok-info dt{font-weight:900;margin-top:5px}
+  .ok-info dd{margin:0;color:var(--soft)}
+
 </style>
 </head>
 <body>
+<header class="ok-top" role="banner">
+  <div class="ok-top-in">
+    <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
+    <nav class="ok-nav" aria-label="주요 메뉴">
+      <a href="./recipe.html" aria-current="page">레시피</a>
+      <a href="./lighthouse.html">쇼핑등대</a>
+      <a href="./gift.html">선물</a>
+      <a href="./skin.html">뷰티</a>
+      <a href="./guides/fridge-storage.html">가이드</a>
+    </nav>
+  </div>
+</header>
 <div class="console">
   <div class="bezel-top"><span>FRIDGE QUEST · MK-10</span><span class="dots"><i></i><i></i><i></i></span></div>
   <main class="screen" id="screen" data-state="loading" aria-busy="true">
@@ -1114,6 +1161,8 @@
       <h1>냉장고 퀘스트 · 오늘의 한 끼</h1>
       <p class="sub">있는 재료로 찾고, 없는 건 바로 장보기<b id="statDb" hidden></b></p>
     </header>
+
+    <p class="aff-note" role="note">※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 구매 가격은 같습니다.</p>
 
     <noscript>
       <style>.boot{display:none !important}</style>
@@ -1173,23 +1222,6 @@
       <p class="pantry-note">🧂 소금·간장·고춧가루 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요. 기본양념 칩을 누르면 ‘없어요’로 바꿀 수 있어요.</p>
     </section>
 
-    <nav class="tabs" id="tabs" role="tablist" aria-label="조리법 필터">
-      <button type="button" class="tab" role="tab" data-m="all" aria-selected="true">전체</button>
-      <button type="button" class="tab" role="tab" data-m="불 안 씀" aria-selected="false">불 안 씀</button>
-      <button type="button" class="tab" role="tab" data-m="전자레인지" aria-selected="false">전자레인지</button>
-      <button type="button" class="tab" role="tab" data-m="에어프라이어" aria-selected="false">에어프라이어</button>
-      <button type="button" class="tab" role="tab" data-m="냄비·팬" aria-selected="false">냄비·팬</button>
-    </nav>
-
-    <button type="button" class="hint" id="filterHint" hidden></button>
-
-    <button type="button" class="start" id="startBtn" aria-label="START, 고른 재료로 레시피 찾기">▶ START</button>
-
-    <div class="bar">
-      <span class="count" id="listCount" role="status" aria-live="polite">레시피 0</span>
-      <button type="button" class="random" id="randomBtn">🎲 RANDOM STAGE</button>
-    </div>
-
     <section class="spot" id="resultSpot" hidden aria-live="polite">
       <div class="spot-top">
         <span class="combo-pixel">오늘의 냉파 콤보</span>
@@ -1200,14 +1232,12 @@
       <div class="combo" id="spotCombo"></div>
       <div class="spot-lock" id="spotLock" hidden></div>
       <div class="spot-actions">
-        <a class="spot-buy" id="spotBuy" target="_blank" rel="sponsored nofollow noopener" hidden></a>
+        <a class="spot-buy" id="spotBuy" target="_blank" rel="sponsored nofollow noopener noreferrer" hidden></a>
         <button type="button" class="spot-start" id="spotOpen">▶ 조리 시작</button>
         <button type="button" class="spot-copy" id="spotCopy"></button>
       </div>
     </section>
-    <!-- 광고 슬롯: 결과 카드 아래 딱 1곳 (추후 애드핏·애드센스 코드 삽입용, 지금은 표시 없음)
-    <div id="ad-slot-result"></div>
-    -->
+    <!-- ads-slot: recipe-after-result -->
 
     <div class="list" id="listTop"></div>
 
@@ -1238,7 +1268,7 @@
         <button type="button" class="tab" role="tab" data-m="냄비·팬" aria-selected="false">냄비·팬</button>
       </nav>
       <div class="bar">
-        <span class="count" id="browseCount" role="status" aria-live="polite">레시피 435개</span>
+        <span class="count" id="browseCount" role="status" aria-live="polite">레시피 513개</span>
       </div>
       <button type="button" class="browse-shop" id="browseShopBar" hidden></button>
       <div class="list" id="browseList"></div>
@@ -1246,14 +1276,49 @@
     </div>
     </div>
 
+    <section class="ok-info" aria-label="냉장고 퀘스트 사용법과 자주 묻는 질문">
+      <h2>냉장고 퀘스트 사용법</h2>
+      <ol>
+        <li>냉장고에 있는 재료를 탭해서 고릅니다. 소금·간장 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요.</li>
+        <li>재료를 고르는 순간 지금 바로 만들 수 있는 레시피부터, 다음으로 1개만 더 있으면 되는 레시피가 아래에 나타나요.</li>
+        <li>레시피를 열면 조리 단계와 타이머, 부족한 재료와 장보기 버튼을 한 화면에서 볼 수 있어요.</li>
+        <li>메뉴가 정해져 있다면 ‘레시피만 보기’에서 이름이나 재료로 검색해 보세요.</li>
+      </ol>
+      <h2>레시피 선정 기준</h2>
+      <p>집에서 흔히 쓰는 재료로 3~4단계 안에 끝나는 메뉴 513종을 모았습니다. 조리법은 가정 조리 기준으로 적었고, 불 안 씀·전자레인지·에어프라이어·냄비·팬과 식사·반찬·야식 같은 목적별로 찾아볼 수 있어요. 조리 시간과 양은 쓰는 기기와 재료 크기에 따라 조금씩 달라질 수 있으니, 처음에는 표시된 시간보다 짧게 두고 간을 보며 조절해 주세요.</p>
+      <h2>자주 묻는 질문</h2>
+      <dl>
+        <dt>회원가입이 필요한가요?</dt>
+        <dd>아니요. 무료·무가입으로 바로 쓸 수 있고, 고른 재료는 서버로 전송되지 않아요.</dd>
+        <dt>부족한 재료는 어떻게 사나요?</dt>
+        <dd>장보기 목록에 담아 쿠팡에서 찾아볼 수 있어요. 쿠팡 링크는 파트너스 활동 링크이며, 구매 시 일정액의 수수료를 받습니다. 구매 가격은 같아요.</dd>
+        <dt>전자레인지 조리에서 주의할 점은?</dt>
+        <dd>내열용기를 쓰고 랩은 살짝 열거나 구멍을 뚫어 주세요. 껍질째 계란은 터질 수 있어 반드시 깨서 그릇에 담아 조리합니다.</dd>
+      </dl>
+    </section>
+
     <footer class="foot">
       <p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="hub"><a href="./index.html">추천템 필터</a> · <a href="./gift.html">선물 처방기</a> · <a href="./skin.html">피부 처방기</a> · <a href="./lighthouse.html">쇼핑등대</a></p>
       <p class="hub guides-line"><a href="./guides/fridge-storage.html">냉장·냉동 보관표</a> · <a href="./guides/seasoning-ratio.html">자취 양념 황금비율</a> · <a href="./guides/microwave-time.html">렌지·에어프라이어 시간표</a></p>
+      <p class="hub guides-line"><a href="./guides/egg-shelf-life.html">계란 보관·상함 구별</a> · <a href="./guides/tofu-storage.html">두부 보관</a> · <a href="./guides/green-onion-freeze.html">대파 냉동 보관</a> · <a href="./guides/frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./guides/essential-seasonings.html">자취 양념 체크리스트</a></p>
       <p class="foot-links"><a href="./about.html">소개</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./privacy.html#contact">문의</a></p>
     </footer>
   </main>
 </div>
+
+<footer class="ok-foot" aria-label="okpick.me 사이트 정보">
+  <div class="ok-foot-in">
+    <nav class="ok-foot-nav" aria-label="사이트 안내">
+      <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./about.html#affiliate">제휴 고지</a>
+    </nav>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-copy">© 2026 okpick.me</p>
+  </div>
+</footer>
 
 <div class="modal" id="modal" hidden>
   <div class="backdrop" id="backdrop"></div>
@@ -1358,7 +1423,7 @@
 
     <a class="yt" id="ytBtn" target="_blank" rel="noopener noreferrer">▶ 유튜브 인기 영상 보기 <small>조회수순</small></a>
 
-    <a class="buy" id="buyBtn" target="_blank" rel="sponsored nofollow noopener">
+    <a class="buy" id="buyBtn" target="_blank" rel="sponsored nofollow noopener noreferrer">
       <span class="buy-main" id="buyMain">🛒 쿠팡에서 획득</span>
       <span class="buy-sub" id="buySub"></span>
     </a>
@@ -1640,7 +1705,7 @@
       var a = el("a", "shop-buy" + (ing.u ? "" : " store"), ing.u ? "구매하기" : "쿠팡에서 보기");
       a.href = ing.u || STORE;
       a.target = "_blank";
-      a.rel = "sponsored nofollow noopener";
+      a.rel = "sponsored nofollow noopener noreferrer";
       a.dataset.kind = ing.u ? "direct" : "store";
       a.dataset.target = ing.u ? ing.id : "store";
       a.setAttribute("aria-label", ing.nm + (ing.u ? " 쿠팡에서 구매하기" : " 다이쏘 쿠팡 스토어에서 보기"));
@@ -2016,13 +2081,18 @@
       b.appendChild(iconNode(i, "em"));
       b.appendChild(el("span", "nm", i.nm));
       b.addEventListener("click", function(){
+        var hadNone = state.picked.size === 0;
         if (state.picked.has(i.id)) state.picked.delete(i.id);
         else state.picked.add(i.id);
         state.expanded = false;
-        if (state.picked.size === 0) state.started = false;
+        state.started = state.picked.size > 0;   // v10: START 제거 — 재료를 고르면 바로 결과 카드 노출
         restoredFromLast = 0;   // 직접 바꾸면 ‘지난번 재료’ 바는 닫힘
         saveLastPicks();
         update();
+        var spotEl = $("resultSpot");
+        if (hadNone && spotEl && !spotEl.hidden){
+          try{ spotEl.scrollIntoView({ behavior:"smooth", block:"nearest" }); }catch(err){}
+        }
       });
       if (i.core) coreBox.appendChild(b); else extraBox.appendChild(b);
       slotEls[i.id] = b;
@@ -2130,7 +2200,7 @@
         var a = el("a", "staple-a", it.label);
         a.href = url;
         a.target = "_blank";
-        a.rel = "sponsored nofollow noopener";
+        a.rel = "sponsored nofollow noopener noreferrer";
         a.dataset.staple = it.label;
         a.setAttribute("aria-label", it.label + " 쿠팡에서 보기");
         box.appendChild(a);
@@ -2251,6 +2321,12 @@
   function setView(v){
     if (v !== "browse") v = "fridge";
     state.view = v;
+    if (v === "fridge" && state.filter !== "all"){   // v10: 홈에는 조리법 필터 칩이 없으므로 홈으로 오면 필터 해제
+      state.filter = "all";
+      v93.lastFilter = "all";
+      saveV93();
+      syncFilterTabs();
+    }
     $("fridgePane").hidden = v !== "fridge";
     $("browsePane").hidden = v !== "browse";
     var tabs = $("viewTabs").querySelectorAll(".view-tab");
@@ -2258,7 +2334,7 @@
       tabs[i].setAttribute("aria-selected", tabs[i].dataset.view === v ? "true" : "false");
     }
     if (v === "browse") renderBrowse();
-    else { renderList(); updateHint(); }
+    else { renderSpot(); renderList(); updateHint(); }
   }
 
   /* ── render list ── */
@@ -2363,7 +2439,7 @@
     var list = top;
     var pc = pickedCoreCount();
     var more = $("moreBtn");
-    var cnt = $("listCount");
+    var cnt = $("listCount") || { textContent: "" };
 
     if (pc > 0){
       var g = groupedList();
@@ -2514,7 +2590,7 @@
   }
   function renderSpot(){
     var spot = $("resultSpot");
-    if (!state.started || pickedCoreCount() === 0){ spot.hidden = true; return; }
+    if (pickedCoreCount() === 0){ spot.hidden = true; return; }
     var arr = orderedList();
     if (!arr.length){ spot.hidden = true; return; }
     var top = arr[0], r = top.r, m = top.m;
@@ -2566,6 +2642,7 @@
   /* ── filter hint: 지금 필터엔 0개 부족 레시피가 없고 '전체'엔 있을 때 ── */
   function updateHint(){
     var hint = $("filterHint");
+    if (!hint) return;
     hint.textContent = "";
     if (pickedCoreCount() === 0 || state.filter === "all"){ hint.hidden = true; return; }
     var cur = visibleBase().some(function(r){ return matchInfo(r).full; });
@@ -2622,6 +2699,11 @@
     renderList();
     updateHint();
     renderBrowse();
+    if (state.view === "fridge"){   // v10: START 제거 — 목적 칩을 누르면 결과로 바로 이동
+      var spot = $("resultSpot");
+      var target = (spot && !spot.hidden) ? spot : $("listTop");
+      if (target) try{ target.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(err){}
+    }
   }
 
   function update(){
@@ -2658,7 +2740,7 @@
     var a = el("a", "ins-btn" + (cls ? " " + cls : ""));
     a.href = item.url;
     a.target = "_blank";
-    a.rel = "sponsored nofollow noopener";
+    a.rel = "sponsored nofollow noopener noreferrer";
     a.dataset.id = item.id;
     var ic = el("span", "ic");
     ic.innerHTML = INSTANT_ICON[iconKey || item.id] || "";
@@ -2890,7 +2972,7 @@
         var a = el("a", "fill", ing.u ? "🛒 쿠팡" : "🛒 스토어");
         a.href = ing.u || STORE;
         a.target = "_blank";
-        a.rel = "sponsored nofollow noopener";
+        a.rel = "sponsored nofollow noopener noreferrer";
         a.dataset.kind = ing.u ? "direct" : "store";
         a.dataset.target = ing.u ? ing.id : "store";
         a.setAttribute("aria-label", ing.nm + (ing.u ? (ing.k === "search" ? " 쿠팡 검색 결과 보기" : " 쿠팡에서 획득") : " 쿠팡 스토어 보기"));
@@ -3020,7 +3102,7 @@
       var a = el("a", null, t.nm);
       a.href = t.u;
       a.target = "_blank";
-      a.rel = "sponsored nofollow noopener";
+      a.rel = "sponsored nofollow noopener noreferrer";
       a.dataset.kind = "direct";
       box.appendChild(a);
     });
@@ -3221,7 +3303,8 @@
     renderBrowse();
   });
   $("browseShopBar").addEventListener("click", goShop);
-  $("tabs").addEventListener("click", function(e){
+  var fridgeTabsEl = $("tabs");
+  if (fridgeTabsEl) fridgeTabsEl.addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".tab") : null;
     if (!b) return;
     setFilter(b.dataset.m);
@@ -3236,22 +3319,9 @@
     filterExtras(this.value);
   });
 
-  $("filterHint").addEventListener("click", function(){
+  var filterHintEl = $("filterHint");
+  if (filterHintEl) filterHintEl.addEventListener("click", function(){
     setFilter("all");
-  });
-
-  $("startBtn").addEventListener("click", function(){
-    if (pickedCoreCount() === 0){
-      toast("냉장고 재료를 하나 이상 장착해 주세요");
-      var sb = this;
-      sb.classList.remove("shake"); void sb.offsetWidth; sb.classList.add("shake");
-      return;
-    }
-    state.started = true;
-    state.expanded = false;
-    update();
-    var spot = $("resultSpot");
-    if (!spot.hidden) spot.scrollIntoView({ behavior:"smooth", block:"start" });
   });
 
   $("spotOpen").addEventListener("click", function(){
@@ -3289,13 +3359,6 @@
   $("moreBtn").addEventListener("click", function(){
     state.expanded = !state.expanded;
     renderList();
-  });
-
-  $("randomBtn").addEventListener("click", function(){
-    var arr = orderedList();
-    if (!arr.length) arr = RECIPES.map(function(r){ return { r:r }; });
-    var pick = arr[Math.floor(Math.random() * arr.length)].r;
-    openModal(pick.id);
   });
 
   var srvToggle = document.querySelector(".srv-toggle");
@@ -3441,8 +3504,9 @@
     (v93.lastPicked || []).forEach(function(id){
       if (ING_MAP[id] && tierOf(id) === "main"){ state.picked.add(id); restoredFromLast++; }
     });
+    if (state.picked.size > 0) state.started = true;   // v10: 복원된 재료가 있으면 결과 카드 바로 노출
     if (v93.lastPurpose && (v93.lastPurpose === "all" || PURPOSE_KO[v93.lastPurpose])) state.purpose = v93.lastPurpose;
-    state.filter = normalizeCookFilter(v93.lastFilter || "all");   // v9.8.1: 조리법 필터 복원(예전 값 안전 정규화)
+    state.filter = "all";   // v10: 홈 조리법 필터 칩 제거 — 조리법 필터는 ‘레시피만 보기’에서만 사용
     syncFilterTabs();
     syncPurposeBar();
     buildSlots();

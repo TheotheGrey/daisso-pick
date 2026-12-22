@@ -49,6 +49,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://okpick.me/guides/egg-shelf-life.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://okpick.me/guides/tofu-storage.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://okpick.me/guides/green-onion-freeze.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://okpick.me/guides/frozen-rice-reheat.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://okpick.me/guides/essential-seasonings.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://okpick.me/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
