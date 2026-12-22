@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2744">
 <title>쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교</title>
-<meta name="description" content="쇼핑등대는 품목·예산·무료배송·도착 기한·정렬 조건만 고르면 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트가 한 번에 만들어지는 무료 쇼핑 도구입니다.">
+<meta name="description" content="쇼핑등대는 품목·무료배송·도착 기한·정렬 조건만 고르면 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트가 한 번에 만들어지는 무료 쇼핑 도구입니다.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="쇼핑등대">
@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://okpick.me/lighthouse.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2744'/%3E%3Cpath d='M32 12 8 20v8l24-8zM32 12l24 8v8l-24-8z' fill='%23F59E0B'/%3E%3Cpath d='M27 24h10l4 24H23z' fill='%23F8FAFC'/%3E%3Crect x='23' y='32' width='18' height='5' fill='%230F2744'/%3E%3Crect x='26' y='18' width='12' height='7' rx='1.5' fill='%23FDE68A'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목·예산·무료배송·도착 기한·정렬 조건으로 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"쇼핑등대","alternateName":"Shopping Lighthouse","applicationCategory":"ShoppingApplication","operatingSystem":"Any","inLanguage":"ko","description":"품목·무료배송·도착 기한·정렬 조건으로 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 쇼핑 비교 프롬프트를 만들어 주는 무료 웹 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
 <style>
   :root{
@@ -180,9 +180,6 @@
   input:hover{border-color:#B9C8DB}
   input:focus{outline:none;border-color:var(--amber);background:#fff;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
   .input-wrap.has-ico input{padding-left:40px}
-  .input-wrap.has-unit input{padding-right:34px;text-align:right}
-  .range-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
-  .range-sep{font-weight:800;color:var(--ink-3);font-size:14px}
 
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
   .chip{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid #DCE5F0;background:#F4F7FB;color:#43546B;font-size:12px;font-weight:800;letter-spacing:-.2px;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;white-space:nowrap}
@@ -582,7 +579,7 @@
   <div class="ok-top-in">
     <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
     <nav class="ok-nav" aria-label="주요 메뉴">
-      <a href="./recipe.html">레시피</a>
+      <a href="./recipe.html">오늘뭐먹지</a>
       <a href="./lighthouse.html" aria-current="page">쇼핑등대</a>
       <a href="./guides/fridge-storage.html">가이드</a>
     </nav>
@@ -635,7 +632,7 @@
     <div class="hero-copy">
       <p class="kicker">AI SHOPPING CONDITION BUILDER</p>
       <h1>원하는 조건만 찍으면,<br><span class="hl">최저가·배송</span>은 등대가 비춰요.</h1>
-      <p class="lede">품목·예산·무료배송·도착 기한만 고르면 <b>네이버쇼핑·쿠팡·다나와·11번가</b> 검색 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 만들어집니다.</p>
+      <p class="lede">품목·무료배송·도착 기한만 고르면 <b>네이버쇼핑·쿠팡·다나와·11번가</b> 검색 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 만들어집니다.</p>
       <div class="hero-stats" aria-label="쇼핑등대 특징">
         <div class="hero-stat"><b>4</b><span>가격비교 사이트 직링크</span></div>
         <div class="hero-stat"><b>1초</b><span>조건 → 프롬프트</span></div>
@@ -779,27 +776,6 @@
           </div>
 
           <div class="field">
-            <label class="flabel" id="budgetLabel">예산 범위 <span class="tag opt">선택</span></label>
-            <div class="range-row" role="group" aria-labelledby="budgetLabel">
-              <div class="input-wrap has-unit">
-                <input id="minBudget" type="text" inputmode="numeric" placeholder="최소" aria-label="최소 예산 (원)" maxlength="11">
-                <span class="unit">원</span>
-              </div>
-              <span class="range-sep" aria-hidden="true">~</span>
-              <div class="input-wrap has-unit">
-                <input id="maxBudget" type="text" inputmode="numeric" placeholder="최대" aria-label="최대 예산 (원)" maxlength="11">
-                <span class="unit">원</span>
-              </div>
-            </div>
-            <div class="chips" id="budgetChips" role="group" aria-label="예산 빠른 선택">
-              <button type="button" class="chip" data-min="" data-max="30000">3만원 이하</button>
-              <button type="button" class="chip" data-min="30000" data-max="70000">3~7만원</button>
-              <button type="button" class="chip" data-min="70000" data-max="150000">7~15만원</button>
-              <button type="button" class="chip" data-min="150000" data-max="">15만원 이상</button>
-            </div>
-          </div>
-
-          <div class="field">
             <div class="field-top">
               <div class="ft-text">
                 <label class="flabel" id="freeShipLabel" for="freeShip">무료배송 필수</label>
@@ -831,11 +807,6 @@
             </div>
           </div>
 
-          <div class="field">
-            <label class="flabel" for="exclude">제외 키워드 <span class="tag opt">선택</span></label>
-            <input id="exclude" name="exclude" type="text" placeholder="예: 해외직구, 중고, 리퍼" maxlength="80" aria-describedby="excludeHint">
-            <p class="fhint" id="excludeHint" style="margin-top:7px">AI 프롬프트에 함께 들어가요. 직링크에는 적용되지 않아요.</p>
-          </div>
         </form>
       </div>
 
@@ -857,7 +828,6 @@
 
 [조건]
 - 품목: 전기요
-- 예산: 제한 없음
 - 배송: 무료배송 필수 (상품가 + 배송비 총액 기준)
 - 도착 기한: 3일 내 도착
 - 정렬 우선: 가격 낮은순
@@ -1071,7 +1041,7 @@
         <li>
           <span class="step-num">1</span>
           <h3>조건만 찍기</h3>
-          <p>품목·예산·무료배송·도착 기한·정렬을 고르면 1초 만에 세팅 끝.</p>
+          <p>품목·무료배송·도착 기한·정렬을 고르면 1초 만에 세팅 끝.</p>
         </li>
         <li>
           <span class="step-num">2</span>
@@ -1104,7 +1074,7 @@
       </details>
       <details>
         <summary>무료배송·가격 필터가 모든 사이트에 적용되나요?</summary>
-        <p>네이버쇼핑·쿠팡은 무료배송과 가격 범위까지 링크에 반영되고, 11번가는 무료배송이 반영돼요. 다나와는 정렬만 반영되니 상품의 배송비를 한 번 더 확인해 주세요. 도착 기한은 사이트 필터로 고정되지 않아 AI 프롬프트에 함께 담아요.</p>
+        <p>네이버쇼핑·쿠팡·11번가는 무료배송이 링크에 반영돼요. 다나와는 정렬만 반영되니 상품의 배송비를 한 번 더 확인해 주세요. 도착 기한은 사이트 필터로 고정되지 않아 AI 프롬프트에 함께 담아요.</p>
       </details>
       <details>
         <summary>어떤 AI에 붙여넣으면 되나요?</summary>
@@ -1121,7 +1091,7 @@
     <div class="ok-info">
       <h3>이렇게 써요</h3>
       <ol>
-        <li>품목과 예산, 무료배송·도착 기한·정렬 조건을 고릅니다. 빼고 싶은 조건은 ‘제외’에 적어요.</li>
+        <li>품목과 무료배송·도착 기한·정렬 조건을 고릅니다.</li>
         <li>네이버쇼핑·쿠팡·다나와·11번가 직링크로 같은 조건의 상품을 한 번에 훑어봅니다.</li>
         <li>AI 프롬프트를 복사해 대화형 AI에 붙여넣으면 조건에 맞는 비교표를 받아볼 수 있어요.</li>
       </ol>
@@ -1179,8 +1149,8 @@
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   /* ── state ─────────────────────────────── */
-  var INITIAL = { q: "전기요", min: "", max: "", free: true, eta: "3d", sort: "price_asc", exclude: "" };
-  var CLEARED = { q: "", min: "", max: "", free: true, eta: "any", sort: "price_asc", exclude: "" };
+  var INITIAL = { q: "전기요", free: true, eta: "3d", sort: "price_asc" };
+  var CLEARED = { q: "", free: true, eta: "any", sort: "price_asc" };
   var KEY = "shopping_lighthouse_cond_v1";
   var state = Object.assign({}, INITIAL);
 
@@ -1197,20 +1167,6 @@
   var ST_LABEL = { price_asc: "낮은 가격순", price_desc: "높은 가격순", review: "누적 판매순", latest: "최신순" };
 
   /* ── helpers ───────────────────────────── */
-  function digits(v){ return String(v == null ? "" : v).replace(/\D/g, "").slice(0, 8); }
-  function fmt(n){ return Number(n).toLocaleString("ko-KR"); }
-  function budgetOf(){
-    var a = digits(state.min), b = digits(state.max);
-    var lo = a, hi = b;
-    if (a && b && Number(a) > Number(b)) { lo = b; hi = a; }
-    return { lo: lo, hi: hi };
-  }
-  function budgetText(lo, hi){
-    if (lo && hi) return fmt(lo) + "~" + fmt(hi) + "원";
-    if (lo) return fmt(lo) + "원 이상";
-    if (hi) return fmt(hi) + "원 이하";
-    return "";
-  }
   function qs(params){
     var sp = new URLSearchParams();
     Object.keys(params).forEach(function(k){ if (params[k] !== "" && params[k] != null) sp.set(k, params[k]); });
@@ -1220,31 +1176,27 @@
   /* ── deep link builders ────────────────── */
   var SITES = {
     naver: {
-      build: function(s, q, lo, hi){
+      build: function(s, q){
         return "https://search.shopping.naver.com/search/all?" + qs({
-          query: q, sort: NA_SORT[s.sort], freeDelivery: s.free ? "true" : "",
-          minPrice: lo, maxPrice: hi
+          query: q, sort: NA_SORT[s.sort], freeDelivery: s.free ? "true" : ""
         });
       },
-      chips: function(s, lo, hi){
+      chips: function(s){
         var c = [NA_LABEL[s.sort]];
         if (s.free) c.push("무료배송");
-        var b = budgetText(lo, hi); if (b) c.push(b);
         return c;
       }
     },
     coupang: {
-      build: function(s, q, lo, hi){
+      build: function(s, q){
         return "https://www.coupang.com/np/search?" + qs({
           q: q, sorter: CP_SORT[s.sort],
-          filterType: s.free ? "free" : "", filterSetByUser: s.free ? "true" : "",
-          isPriceRange: (lo || hi) ? "true" : "", minPrice: lo, maxPrice: hi
+          filterType: s.free ? "free" : "", filterSetByUser: s.free ? "true" : ""
         });
       },
-      chips: function(s, lo, hi){
+      chips: function(s){
         var c = [CP_LABEL[s.sort]];
         if (s.free) c.push("무료배송");
-        var b = budgetText(lo, hi); if (b) c.push(b);
         return c;
       }
     },
@@ -1269,7 +1221,7 @@
   };
 
   /* ── prompt builder ────────────────────── */
-  function buildPrompt(s, lo, hi){
+  function buildPrompt(s){
     var q = s.q.trim();
     if (!q) return "";
     var L = [];
@@ -1277,14 +1229,9 @@
     L.push("");
     L.push("[조건]");
     L.push("- 품목: " + q);
-    if (lo && hi) L.push("- 예산: " + fmt(lo) + "원 ~ " + fmt(hi) + "원");
-    else if (lo) L.push("- 예산: " + fmt(lo) + "원 이상");
-    else if (hi) L.push("- 예산: " + fmt(hi) + "원 이하");
-    else L.push("- 예산: 제한 없음");
     L.push("- 배송: " + (s.free ? "무료배송 필수 (상품가 + 배송비 총액 기준)" : "유료배송 허용 (배송비 포함 총액으로 비교)"));
     L.push("- 도착 기한: " + ETA_TEXT[s.eta]);
     L.push("- 정렬 우선: " + SORT_TEXT[s.sort]);
-    if (s.exclude.trim()) L.push("- 제외 키워드: " + s.exclude.trim().replace(/\s*,\s*/g, ", "));
     L.push("");
     L.push("조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.");
     L.push("1) 상품명 | 판매처 | 배송비 포함 가격 | 배송 예상일 | 평점·리뷰 수 | 장점 한 줄 | 주의점 한 줄 | 구매 링크");
@@ -1295,17 +1242,21 @@
 
   /* ── DOM refs ──────────────────────────── */
   var els = {
-    form: $("#condForm"), q: $("#q"), min: $("#minBudget"), max: $("#maxBudget"),
+    form: $("#condForm"), q: $("#q"),
     free: $("#freeShip"), etaGroup: $("#etaGroup"), sortGroup: $("#sortGroup"),
-    exclude: $("#exclude"), reset: $("#resetBtn"),
+    reset: $("#resetBtn"),
     promptBox: $("#promptBox"), promptOut: $("#promptOut"), promptCount: $("#promptCount"),
     copyBtn: $("#copyBtn"), copyLabel: $("#copyLabel"), copyStatus: $("#copyStatus"), copyIcon: $("#copyIcon"),
-    qChips: $("#qChips"), budgetChips: $("#budgetChips")
+    qChips: $("#qChips")
   };
   var currentPrompt = "";
 
+  /* null-safe event binding */
+  function on(el, ev, fn){ if (el) el.addEventListener(ev, fn); }
+
   /* ── sync controls from state ──────────── */
   function setRadio(group, attr, value){
+    if (!group) return;
     $$(".seg-btn", group).forEach(function(b){
       var on = b.getAttribute(attr) === value;
       b.setAttribute("aria-checked", on ? "true" : "false");
@@ -1313,31 +1264,23 @@
     });
   }
   function syncControls(){
-    els.q.value = state.q;
-    els.min.value = state.min ? fmt(state.min) : "";
-    els.max.value = state.max ? fmt(state.max) : "";
-    els.free.setAttribute("aria-checked", state.free ? "true" : "false");
+    if (els.q) els.q.value = state.q;
+    if (els.free) els.free.setAttribute("aria-checked", state.free ? "true" : "false");
     setRadio(els.etaGroup, "data-eta", state.eta);
     setRadio(els.sortGroup, "data-sort", state.sort);
-    els.exclude.value = state.exclude;
-    $$(".chip", els.qChips).forEach(function(c){
+    if (els.qChips) $$(".chip", els.qChips).forEach(function(c){
       c.setAttribute("aria-pressed", c.getAttribute("data-q") === state.q.trim() ? "true" : "false");
-    });
-    var lo = digits(state.min), hi = digits(state.max);
-    $$(".chip", els.budgetChips).forEach(function(c){
-      var on = c.getAttribute("data-min") === lo && c.getAttribute("data-max") === hi && (lo !== "" || hi !== "");
-      c.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
   /* ── render prompt + links ─────────────── */
   function renderPrompt(){
+    if (!els.promptOut) return;
     var q = state.q.trim();
-    var b = budgetOf();
-    currentPrompt = buildPrompt(state, b.lo, b.hi);
+    currentPrompt = buildPrompt(state);
     if (!q) {
       els.promptBox.classList.add("is-empty");
-      els.promptOut.textContent = "품목을 입력하면 AI가 바로 비교해 볼 수 있는 쇼핑 프롬프트가 여기에 만들어져요.\n\n예: 전기요 · 예산 3만 원 이하 · 무료배송 · 가격 낮은순";
+      els.promptOut.textContent = "품목을 입력하면 AI가 바로 비교해 볼 수 있는 쇼핑 프롬프트가 여기에 만들어져요.\n\n예: 전기요 · 무료배송 · 가격 낮은순";
       els.promptCount.textContent = "대기";
       els.copyBtn.disabled = true;
       els.copyBtn.setAttribute("aria-disabled", "true");
@@ -1352,7 +1295,6 @@
 
   function renderLinks(){
     var q = state.q.trim();
-    var b = budgetOf();
     $$(".link-card").forEach(function(a){
       var site = SITES[a.getAttribute("data-site")];
       if (!site) return;
@@ -1365,24 +1307,27 @@
         a.removeAttribute("href");
         a.setAttribute("aria-disabled", "true");
         a.removeAttribute("title");
-        meta.innerHTML = '<span class="lc-chip">품목을 입력하면 열려요</span>';
-        urlEl.textContent = "—";
+        if (meta) meta.innerHTML = '<span class="lc-chip">품목을 입력하면 열려요</span>';
+        if (urlEl) urlEl.textContent = "—";
         return;
       }
-      var url = site.build(state, q, b.lo, b.hi);
+      var url = site.build(state, q);
+      var chipTexts = site.chips(state);
       a.classList.remove("is-off");
       a.removeAttribute("aria-disabled");
       a.setAttribute("href", url);
       a.setAttribute("title", url);
-      a.setAttribute("aria-label", siteName + "에서 '" + q + "' " + site.chips(state, b.lo, b.hi).join(" · ") + " 검색 열기 (새 창)");
-      meta.innerHTML = "";
-      site.chips(state, b.lo, b.hi).forEach(function(t, i){
-        var sp = document.createElement("span");
-        sp.className = "lc-chip" + (i > 0 ? " hot" : "");
-        sp.textContent = t;
-        meta.appendChild(sp);
-      });
-      try { urlEl.textContent = new URL(url).host + new URL(url).pathname; } catch(e){ urlEl.textContent = url; }
+      a.setAttribute("aria-label", siteName + "에서 '" + q + "' " + chipTexts.join(" · ") + " 검색 열기 (새 창)");
+      if (meta) {
+        meta.innerHTML = "";
+        chipTexts.forEach(function(t, i){
+          var sp = document.createElement("span");
+          sp.className = "lc-chip" + (i > 0 ? " hot" : "");
+          sp.textContent = t;
+          meta.appendChild(sp);
+        });
+      }
+      if (urlEl) { try { urlEl.textContent = new URL(url).host + new URL(url).pathname; } catch(e){ urlEl.textContent = url; } }
     });
   }
 
@@ -1404,36 +1349,23 @@
       if (!s || typeof s !== "object") return;
       var next = Object.assign({}, INITIAL);
       if (typeof s.q === "string") next.q = s.q.slice(0, 60);
-      if (typeof s.min === "string" || typeof s.min === "number") next.min = digits(s.min);
-      if (typeof s.max === "string" || typeof s.max === "number") next.max = digits(s.max);
       if (typeof s.free === "boolean") next.free = s.free;
       if (ETA_TEXT[s.eta]) next.eta = s.eta;
       if (SORT_TEXT[s.sort]) next.sort = s.sort;
-      if (typeof s.exclude === "string") next.exclude = s.exclude.slice(0, 80);
       state = next;
     } catch(e){}
   }
 
   /* ── events ────────────────────────────── */
-  els.q.addEventListener("input", function(){ state.q = els.q.value.slice(0, 60); render(); });
+  on(els.q, "input", function(){ state.q = els.q.value.slice(0, 60); render(); });
 
-  function onBudgetInput(){ state.min = digits(els.min.value); state.max = digits(els.max.value); render(); }
-  els.min.addEventListener("input", function(){
-    var d = digits(els.min.value); els.min.value = d ? fmt(d) : ""; onBudgetInput();
-  });
-  els.max.addEventListener("input", function(){
-    var d = digits(els.max.value); els.max.value = d ? fmt(d) : ""; onBudgetInput();
-  });
-  [els.min, els.max].forEach(function(el){
-    el.addEventListener("blur", function(){ syncControls(); });
-  });
-
-  els.free.addEventListener("click", function(){
+  on(els.free, "click", function(){
     state.free = !state.free;
     syncControls(); render();
   });
 
   function bindSeg(group, attr, apply){
+    if (!group) return;
     $$(".seg-btn", group).forEach(function(btn){
       btn.addEventListener("click", function(){ apply(btn.getAttribute(attr)); });
       btn.addEventListener("keydown", function(e){
@@ -1455,33 +1387,23 @@
   bindSeg(els.etaGroup, "data-eta", function(v){ if (!ETA_TEXT[v]) return; state.eta = v; syncControls(); render(); });
   bindSeg(els.sortGroup, "data-sort", function(v){ if (!SORT_TEXT[v]) return; state.sort = v; syncControls(); render(); });
 
-  els.exclude.addEventListener("input", function(){ state.exclude = els.exclude.value.slice(0, 80); render(); });
-
-  els.q.addEventListener("keydown", function(e){
+  on(els.q, "keydown", function(e){
     if (e.key === "Enter") {
       e.preventDefault();
       if (state.q.trim()) { var first = $(".link-card[data-site='naver']"); if (first && first.href) window.open(first.href, "_blank", "noopener"); }
     }
   });
 
-  els.qChips.addEventListener("click", function(e){
+  on(els.qChips, "click", function(e){
     var chip = e.target.closest(".chip"); if (!chip) return;
     state.q = chip.getAttribute("data-q");
     syncControls(); render();
   });
-  els.budgetChips.addEventListener("click", function(e){
-    var chip = e.target.closest(".chip"); if (!chip) return;
-    var mn = chip.getAttribute("data-min"), mx = chip.getAttribute("data-max");
-    var isOn = chip.getAttribute("aria-pressed") === "true";
-    state.min = isOn ? "" : mn;
-    state.max = isOn ? "" : mx;
-    syncControls(); render();
-  });
 
-  els.reset.addEventListener("click", function(){
+  on(els.reset, "click", function(){
     state = Object.assign({}, CLEARED);
     syncControls(); render();
-    els.q.focus();
+    if (els.q) els.q.focus();
   });
 
   /* ── copy ──────────────────────────────── */
@@ -1536,7 +1458,7 @@
       copyTimer = setTimeout(function(){ setCopyState("idle"); }, 2600);
     }
   }
-  els.copyBtn.addEventListener("click", function(){
+  on(els.copyBtn, "click", function(){
     var text = currentPrompt;
     if (!text) {
       setCopyState("fail", "품목을 먼저 입력해 주세요.");
@@ -1557,7 +1479,6 @@
 
   /* small QA hook (read-only snapshot for automated checks) */
   window.__lighthouseState = function(){
-    var b = budgetOf();
     return {
       state: Object.assign({}, state),
       prompt: currentPrompt,
