@@ -287,7 +287,21 @@
       return true;
     }catch(e){ return false; }
   }
-  var busy = false;
+  var busy = false, navTimer = null;
+  function resetState(){
+    busy = false;
+    if(navTimer){ clearTimeout(navTimer); navTimer = null; }
+    document.querySelectorAll('a.app .app-ico').forEach(function(ico){
+      ico.style.transform = '';
+    });
+  }
+  window.addEventListener('pageshow', resetState);
+  window.addEventListener('pagehide', function(){
+    if(navTimer){ clearTimeout(navTimer); navTimer = null; }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') resetState();
+  });
   document.querySelectorAll('a.app').forEach(function(a){
     a.addEventListener('click', function(e){
       if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -297,7 +311,12 @@
       var href = a.getAttribute('href'), ico = a.querySelector('.app-ico');
       if(ico) ico.style.transform = 'translateY(-1px) scale(.94)';
       var ok = snap();
-      setTimeout(function(){ window.location.href = href; }, ok ? 100 : 0);
+      navTimer = setTimeout(function(){
+        busy = false;
+        navTimer = null;
+        if(ico) ico.style.transform = '';
+        window.location.href = href;
+      }, ok ? 100 : 0);
     }, {passive: false});
   });
 })();
