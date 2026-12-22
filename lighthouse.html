@@ -11,10 +11,10 @@
 <meta property="og:site_name" content="쇼핑등대">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교">
-<meta property="og:description" content="조건만 찍으면 최저가·배송은 등대가 비춰요. 4개 사이트 직링크 + AI 비교 프롬프트를 1초 만에.">
+<meta property="og:description" content="조건만 찍으면 가격·배송 비교, 등대가 도와줘요. 4개 사이트 직링크 + AI 비교 프롬프트를 1초 만에.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="쇼핑등대 — AI 쇼핑 조건 빌더 &amp; 최저가·배송 비교">
-<meta name="twitter:description" content="조건만 찍으면 최저가·배송은 등대가 비춰요.">
+<meta name="twitter:description" content="가격·배송 비교, 등대가 도와줘요.">
 <link rel="canonical" href="https://okpick.me/lighthouse.html">
 <meta property="og:url" content="https://okpick.me/lighthouse.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23DC2626'/%3E%3Cpath d='M20 15 8 10v10zM28 15 40 10v10z' fill='%23FDE047'/%3E%3Cpath d='M19.5 15.5 24 9.5l4.5 6z' fill='%23FACC15'/%3E%3Crect x='20' y='15' width='8' height='4.2' rx='1' fill='%23FACC15'/%3E%3Cpath d='M19.6 40.5 21.5 19.2h5l1.9 21.3z' fill='%23FFFFFF'/%3E%3Cpath d='M21.2 26.2h5.6M20.7 32.2h6.6' fill='none' stroke='%23DC2626' stroke-width='2.3'/%3E%3Crect x='15.5' y='39.5' width='17' height='3.2' rx='1.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
@@ -692,6 +692,32 @@
     .hero-inner{padding:10px 15px 18px}
   }
 
+  /* ── 동적 매칭 제휴 추천 (미니 카드) ── */
+  .match{margin-top:12px}
+  .match-head{margin:0 0 7px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.2px;color:#B45309}
+  .match-list{display:grid;gap:7px}
+  .match-item{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:13px;background:#FFFBEB;border:1px solid #FDE68A;text-decoration:none;color:inherit;transition:border-color .16s,background .16s,transform .16s}
+  .match-item:hover,.match-item:focus-visible{border-color:#DC2626;background:#FFFDF5;transform:translateY(-1px)}
+  .match-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+  .match-name{font-size:13px;font-weight:800;line-height:1.32;letter-spacing:-.35px;color:#111111;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .match-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;min-width:0}
+  .match-mall{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:9.5px;font-weight:800;letter-spacing:-.2px;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;white-space:nowrap}
+  .match-mall.cp{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+  .match-note{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:9.5px;font-weight:800;letter-spacing:-.2px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;white-space:nowrap}
+  .match-price{font-family:var(--mono);font-size:12px;font-weight:800;color:#111111;letter-spacing:-.3px;white-space:nowrap}
+  .match-rate{font-size:10.5px;font-weight:700;color:#8A5B06;white-space:nowrap}
+  .match-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .match-aff{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:5px;background:#FEE2E2;color:#B91C1C;font-size:9px;font-weight:800;letter-spacing:0;line-height:1}
+  .match-arrow{font-size:13px;font-weight:800;color:#B91C1C;line-height:1}
+  .match-more{display:inline-flex;align-items:center;gap:5px;margin-top:11px;padding:2px 0;font-size:12px;font-weight:800;color:#555555;text-decoration:none;border-bottom:1px solid #D4D4D4}
+  .match-more:hover{color:#B91C1C;border-bottom-color:#DC2626}
+  @media (max-width:520px){
+    .match-item{padding:9px 10px;gap:8px}
+    .match-name{font-size:12.5px}
+    .match-price{font-size:11.5px}
+    .match-rate{font-size:10px}
+  }
+
 </style>
 </head>
 <body>
@@ -736,7 +762,7 @@
   <div class="hero-inner">
     <div class="hero-copy">
       <p class="kicker">쇼핑등대 · AI CONDITION BUILDER</p>
-      <h1>원하는 조건만 찍으면,<br><span class="hl">최저가·배송</span>은 등대가 비춰요.</h1>
+      <h1>원하는 조건만 찍으면,<br><span class="hl">가격·배송 비교</span>, 등대가 도와줘요.</h1>
       <p class="lede">품목·무료배송·도착 기한만 고르면 <b>네이버·쿠팡·다나와·11번가</b> 직링크와 <b class="amber">AI 비교 프롬프트</b>가 1초 만에 완성돼요.</p>
     </div>
 
@@ -842,8 +868,8 @@
 
 <main class="wrap">
 
-  <!-- ═══ 1. 조건 빌더 + 2. 프롬프트 + 3. 직링크 ═══ -->
-  <section class="sec" id="builder" aria-label="쇼핑 조건 빌더와 AI 프롬프트">
+  <!-- ═══ 1. 조건 빌더 + 2. 직링크 + 3. AI 비교 프롬프트 ═══ -->
+  <section class="sec" id="builder" aria-label="쇼핑 조건 빌더, 최저가 검색 직링크, AI 비교 프롬프트">
     <div class="workspace">
 
       <div class="col">
@@ -869,6 +895,9 @@
               <button type="button" class="chip" data-q="전기히터">전기히터</button>
               <button type="button" class="chip" data-q="손난로">손난로</button>
               <button type="button" class="chip" data-q="차렵이불">차렵이불</button>
+              <button type="button" class="chip" data-q="빨래건조기">빨래건조기</button>
+              <button type="button" class="chip" data-q="진공포장기">진공포장기</button>
+              <button type="button" class="chip" data-q="프라이팬">프라이팬</button>
             </div>
           </div>
 
@@ -908,47 +937,10 @@
       </div>
 
       <div class="col">
-        <div class="card prompt-card" id="promptCard">
-          <div class="card-head">
-            <span class="step">02</span>
-            <h2>AI 쇼핑 프롬프트</h2>
-            <span class="head-right ai-badge">ChatGPT · Claude · Gemini · Pickle</span>
-          </div>
-
-          <div class="prompt-box" id="promptBox">
-            <div class="pb-bar">
-              <span class="pb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="pb-title">shopping-lighthouse.prompt</span>
-              <span class="pb-tag" id="promptCount">—</span>
-            </div>
-            <pre id="promptOut" tabindex="0" aria-label="AI 쇼핑 프롬프트">쇼핑등대 조건으로 실제 판매 중인 상품만 찾아 비교해 줘.
-
-[조건]
-- 품목: 전기요
-- 배송: 무료배송 필수 (상품가 + 배송비 총액 기준)
-- 도착 기한: 3일 내 도착
-- 정렬 우선: 가격 낮은순
-
-조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.
-1) 상품명 | 판매처 | 배송비 포함 가격 | 배송 예상일 | 평점·리뷰 수 | 장점 한 줄 | 주의점 한 줄 | 구매 링크
-마지막에 "최종 추천 1개"와 그 이유를 두 줄로 정리해 줘.
-확인할 수 없는 가격·배송·평점은 지어내지 말고 "확인 불가"라고 적어 줘.</pre>
-          </div>
-
-          <div class="prompt-actions">
-            <button type="button" class="btn btn-amber btn-copy" id="copyBtn">
-              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy" id="copyIcon"/></svg>
-              <span id="copyLabel">프롬프트 복사</span>
-            </button>
-            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-          </div>
-          <p class="prompt-hint">복사한 뒤 쓰시는 AI 대화창에 붙여넣으면 조건에 맞는 상품 3개를 비교표로 정리해 줘요. 확인할 수 없는 정보는 지어내지 않도록 프롬프트에 못 박아 두었어요.</p>
-        </div>
-
         <div class="card links-card" id="links">
           <div class="card-head">
-            <span class="step">03</span>
-            <h2>실시간 최저가 직링크</h2>
+            <span class="step">02</span>
+            <h2>최저가 검색 직링크</h2>
             <span class="live"><i></i>LIVE</span>
           </div>
           <p class="card-sub">조건을 바꾸면 아래 4개 검색 링크가 <b>실시간</b>으로 갱신돼요. 카드를 누르면 같은 조건·정렬로 바로 열립니다.</p>
@@ -994,7 +986,49 @@
               <div class="lc-url">search.11st.co.kr/pc/total-search</div>
             </a>
           </div>
+          <div class="match" id="matchBox" hidden>
+            <p class="match-head">같은 품목 검증 추천</p>
+            <div class="match-list" id="matchList"></div>
+          </div>
+          <a class="match-more" id="matchMore" href="#picks" hidden>인기 제휴 추천 보기 ↓</a>
           <p class="links-note">네이버쇼핑·쿠팡은 <b>무료배송·가격 범위</b>까지 링크에 반영되고, 11번가는 무료배송, 다나와는 정렬만 반영돼요. 도착 기한은 각 사이트의 배송 표기를 확인하고, AI 프롬프트에도 함께 담아 드려요.</p>
+        </div>
+
+        <div class="card prompt-card" id="promptCard">
+          <div class="card-head">
+            <span class="step">03</span>
+            <h2>AI 비교 프롬프트</h2>
+            <span class="head-right ai-badge">ChatGPT · Claude · Gemini · Pickle</span>
+          </div>
+
+          <div class="prompt-box" id="promptBox">
+            <div class="pb-bar">
+              <span class="pb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pb-title">shopping-lighthouse.prompt</span>
+              <span class="pb-tag" id="promptCount">—</span>
+            </div>
+            <pre id="promptOut" tabindex="0" aria-label="AI 비교 프롬프트">쇼핑등대 조건으로 실제 판매 중인 상품만 찾아 비교해 줘.
+
+[조건]
+- 품목: 전기요
+- 배송: 무료배송 필수 (상품가 + 배송비 총액 기준)
+- 도착 기한: 3일 내 도착
+- 정렬 우선: 가격 낮은순
+
+조건에 맞는 후보 딱 3개만 골라 아래 형식으로 정리해 줘.
+1) 상품명 | 판매처 | 배송비 포함 가격 | 배송 예상일 | 평점·리뷰 수 | 장점 한 줄 | 주의점 한 줄 | 구매 링크
+마지막에 "최종 추천 1개"와 그 이유를 두 줄로 정리해 줘.
+확인할 수 없는 가격·배송·평점은 지어내지 말고 "확인 불가"라고 적어 줘.</pre>
+          </div>
+
+          <div class="prompt-actions">
+            <button type="button" class="btn btn-amber btn-copy" id="copyBtn">
+              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy" id="copyIcon"/></svg>
+              <span id="copyLabel">프롬프트 복사</span>
+            </button>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+          <p class="prompt-hint">복사한 뒤 쓰시는 AI 대화창에 붙여넣으면 조건에 맞는 상품 3개를 비교표로 정리해 줘요. 확인할 수 없는 정보는 지어내지 않도록 프롬프트에 못 박아 두었어요.</p>
         </div>
       </div>
     </div>
@@ -1317,6 +1351,59 @@
     }
   };
 
+  /* ── dynamic match (검증 제휴 추천) ─────── */
+  var MATCH = [
+    { keys: ["전기요", "전기장판", "전기매트", "탄소매트", "온열매트"], items: [
+      { name: "꾸망 워셔블 카본 전기요 싱글", mall: "네이버", price: 64900, rating: 4.84, reviews: 9849, href: "https://naver.me/FHOaqss7" },
+      { name: "한일 전기장판 1인용 27년형", mall: "네이버", price: 119000, rating: 4.87, reviews: 439, href: "https://naver.me/5wrQVytO" }
+    ] },
+    { keys: ["제습기"], items: [
+      { name: "듀플렉스 D11 제습기", mall: "네이버", price: 118000, rating: 4.83, reviews: 6960, href: "https://naver.me/x1unjGGV" }
+    ] },
+    { keys: ["습기제거제", "습기제거", "제습제"], items: [
+      { name: "생활공식 습기제거제 본품 280g, 72개", mall: "쿠팡", price: 79200, rating: 5.0, reviews: 16357, href: "https://link.coupang.com/a/jyDr2VhB5o" }
+    ] },
+    { keys: ["전기히터", "욕실온풍기", "온풍기", "히터"], items: [
+      { name: "바툼 욕실 온풍기 4.0", note: "욕실용", mall: "네이버", price: 138000, rating: 4.81, reviews: 5233, href: "https://naver.me/F930iXe6" },
+      { name: "홈플래닛 전기히터 NDFKB2401 화이트", mall: "쿠팡", price: 29990, rating: 4.5, reviews: 6186, href: "https://link.coupang.com/a/jyD0iDnNkq" }
+    ] },
+    { keys: ["빨래건조기", "건조기"], items: [
+      { name: "엣지홈 옷장형 빨래건조기 10kg", mall: "네이버", price: 79900, rating: 4.9, reviews: 823, href: "https://naver.me/G2YOLuBN" }
+    ] },
+    { keys: ["진공포장기", "진공포장"], items: [
+      { name: "휴멜 무선 진공포장기 퓨어씰", mall: "네이버", price: 47900, rating: 4.74, reviews: 192, href: "https://naver.me/xRgY5pJ8" }
+    ] },
+    { keys: ["프라이팬", "후라이팬"], items: [
+      { name: "실바트 까리노 IH 인덕션 프라이팬 28cm", mall: "네이버", price: 39900, rating: 4.85, reviews: 7460, href: "https://naver.me/5qLFyYYa" },
+      { name: "실바트 까리노 IH 인덕션 프라이팬 20cm", mall: "네이버", price: 33900, rating: 4.85, reviews: 7460, href: "https://naver.me/5T0xuKKv" }
+    ] },
+    { keys: ["가습기"], items: [
+      { name: "듀플렉스 초음파 가습기 3.5L (무드등·무소음)", mall: "네이버", price: 36900, href: "https://naver.me/G2YkYBMr" },
+      { name: "주코 포그니 스텐 가열식 가습기 4L", mall: "네이버", price: 199000, href: "https://naver.me/FVFR1FH5" }
+    ] },
+    { keys: ["손난로", "핫팩"], items: [
+      { name: "티엘팩토리 충전식 손난로 RY-HW5000 실버", mall: "쿠팡", price: 14000, rating: 4.5, reviews: 4485, href: "https://link.coupang.com/a/jyD2PEHw5I" }
+    ] },
+    { keys: ["차렵이불"], items: [
+      { name: "먼지없는 차렵이불 SS (겨울·자취)", mall: "네이버", price: 98000, href: "https://naver.me/xm0Xvse1" }
+    ] },
+    { keys: ["전기방석"], items: [
+      { name: "전기방석 카본 온열 소파 전기요", mall: "쿠팡", price: 49800, rating: 4.5, reviews: 1578, href: "https://link.coupang.com/a/jyzXrlBmU0" }
+    ] }
+  ];
+
+  function findMatch(q){
+    var norm = q.replace(/\s+/g, "").toLowerCase();
+    if (!norm) return null;
+    for (var i = 0; i < MATCH.length; i++){
+      for (var j = 0; j < MATCH[i].keys.length; j++){
+        if (norm.indexOf(MATCH[i].keys[j]) !== -1) return MATCH[i].items.slice(0, 2);
+      }
+    }
+    return null;
+  }
+  function fmtPrice(n){ try { return n.toLocaleString("ko-KR") + "원"; } catch(e){ return n + "원"; } }
+
   /* ── prompt builder ────────────────────── */
   function buildPrompt(s){
     var q = s.q.trim();
@@ -1344,7 +1431,8 @@
     reset: $("#resetBtn"),
     promptBox: $("#promptBox"), promptOut: $("#promptOut"), promptCount: $("#promptCount"),
     copyBtn: $("#copyBtn"), copyLabel: $("#copyLabel"), copyStatus: $("#copyStatus"), copyIcon: $("#copyIcon"),
-    qChips: $("#qChips")
+    qChips: $("#qChips"),
+    matchBox: $("#matchBox"), matchList: $("#matchList"), matchMore: $("#matchMore")
   };
   var currentPrompt = "";
 
@@ -1431,9 +1519,75 @@
     });
   }
 
+  function renderMatch(){
+    if (!els.matchBox || !els.matchList) return;
+    var q = state.q.trim();
+    var items = findMatch(q);
+    els.matchList.innerHTML = "";
+    if (!items || !items.length) {
+      els.matchBox.hidden = true;
+      if (els.matchMore) els.matchMore.hidden = !q;
+      return;
+    }
+    if (els.matchMore) els.matchMore.hidden = true;
+    items.forEach(function(it){
+      var a = document.createElement("a");
+      a.className = "match-item";
+      a.href = it.href;
+      a.target = "_blank";
+      a.rel = "sponsored nofollow noopener noreferrer";
+      a.setAttribute("aria-label", it.name + (it.note ? " (" + it.note + ")" : "") + " " + fmtPrice(it.price) + " 제휴 추천 보러가기 (새 창)");
+      var body = document.createElement("span");
+      body.className = "match-body";
+      var nm = document.createElement("span");
+      nm.className = "match-name";
+      nm.textContent = it.name;
+      body.appendChild(nm);
+      var meta = document.createElement("span");
+      meta.className = "match-meta";
+      var mall = document.createElement("span");
+      mall.className = "match-mall" + (it.mall === "쿠팡" ? " cp" : "");
+      mall.textContent = it.mall;
+      meta.appendChild(mall);
+      if (it.note){
+        var note = document.createElement("span");
+        note.className = "match-note";
+        note.textContent = it.note;
+        meta.appendChild(note);
+      }
+      var pr = document.createElement("span");
+      pr.className = "match-price";
+      pr.textContent = fmtPrice(it.price);
+      meta.appendChild(pr);
+      if (it.rating){
+        var rt = document.createElement("span");
+        rt.className = "match-rate";
+        rt.textContent = "★ " + it.rating + (it.reviews ? " · 후기 " + it.reviews.toLocaleString("ko-KR") : "");
+        meta.appendChild(rt);
+      }
+      body.appendChild(meta);
+      a.appendChild(body);
+      var side = document.createElement("span");
+      side.className = "match-side";
+      var aff = document.createElement("span");
+      aff.className = "match-aff";
+      aff.textContent = "제휴";
+      side.appendChild(aff);
+      var arr = document.createElement("span");
+      arr.className = "match-arrow";
+      arr.setAttribute("aria-hidden", "true");
+      arr.textContent = "↗";
+      side.appendChild(arr);
+      a.appendChild(side);
+      els.matchList.appendChild(a);
+    });
+    els.matchBox.hidden = false;
+  }
+
   function render(){
     renderPrompt();
     renderLinks();
+    renderMatch();
     save();
   }
 
@@ -1454,6 +1608,26 @@
       if (SORT_TEXT[s.sort]) next.sort = s.sort;
       state = next;
     } catch(e){}
+  }
+
+  /* URL 쿼리스트링 (?q=프라이팬 등) — 저장값보다 우선 적용 */
+  function readQuery(){
+    var sp;
+    try { sp = new URLSearchParams(window.location.search); } catch(e){ return false; }
+    if (!sp) return false;
+    var used = false;
+    if (sp.has("q")) {
+      state.q = (sp.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      used = true;
+    }
+    var f = sp.get("free");
+    if (f === "1" || f === "true") { state.free = true; used = true; }
+    else if (f === "0" || f === "false") { state.free = false; used = true; }
+    var e = sp.get("eta");
+    if (e && ETA_TEXT[e]) { state.eta = e; used = true; }
+    var so = sp.get("sort");
+    if (so && SORT_TEXT[so]) { state.sort = so; used = true; }
+    return used;
   }
 
   /* ── events ────────────────────────────── */
@@ -1541,7 +1715,7 @@
       els.copyBtn.classList.add("is-done");
       els.copyLabel.textContent = "복사 완료!";
       els.copyIcon.setAttribute("href", "#i-check");
-      els.copyStatus.textContent = msg || "프롬프트를 복사했어요. 쓰시는 AI 대화창에 붙여넣어 보세요.";
+      els.copyStatus.textContent = msg || "복사 완료! 기다리는 동안 위 검증 추천도 함께 확인해 보세요 ↑";
     } else if (mode === "fail") {
       els.copyBtn.classList.add("is-fail");
       els.copyLabel.textContent = "직접 복사해 주세요";
@@ -1574,6 +1748,7 @@
 
   /* ── init ──────────────────────────────── */
   load();
+  readQuery();
   syncControls();
   render();
 
@@ -1584,7 +1759,19 @@
       prompt: currentPrompt,
       links: $$(".link-card").map(function(a){
         return { site: a.getAttribute("data-site"), href: a.getAttribute("href"), off: a.classList.contains("is-off") };
-      })
+      }),
+      match: $$(".match-item").map(function(a){
+        return {
+          name: (($(".match-name", a) || {}).textContent || ""),
+          mall: (($(".match-mall", a) || {}).textContent || ""),
+          note: (($(".match-note", a) || {}).textContent || ""),
+          price: (($(".match-price", a) || {}).textContent || ""),
+          href: a.getAttribute("href"), rel: a.getAttribute("rel"), target: a.getAttribute("target"),
+          label: (($(".match-aff", a) || {}).textContent || "")
+        };
+      }),
+      matchHidden: els.matchBox ? els.matchBox.hidden : true,
+      matchMoreHidden: els.matchMore ? els.matchMore.hidden : true
     };
   };
 })();
