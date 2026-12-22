@@ -27,21 +27,21 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
 <style>
   :root{
-    --desk:#EADFC8;
-    --paper:#FBF3E2;
-    --card:#FFFDF7;
-    --ink:#2A2830;
-    --ink2:#1B1A21;
-    --soft:#736E60;
-    --line:#2A2830;
-    --bezel:#2A2932;
-    --butter:#FFD35A;
-    --mint:#8FE3C0;
-    --coral:#FF7B5A;
-    --coral-ink:#B83818;
-    --lcd:#20232B;
+    --desk:#FFFFFF;
+    --paper:#FFFFFF;
+    --card:#FAFAFA;
+    --ink:#111111;
+    --ink2:#111111;
+    --soft:#666666;
+    --line:#E5E5E5;
+    --bezel:#FFFFFF;
+    --butter:#F3F4F6;
+    --mint:#F3F4F6;
+    --coral:#111111;
+    --coral-ink:#111111;
+    --lcd:#111111;
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none !important}
@@ -1135,6 +1135,256 @@
   .ok-info dt{font-weight:900;margin-top:5px}
   .ok-info dd{margin:0;color:var(--soft)}
 
+
+  /* ── 모노 미니멀 (2단계) ── */
+  body{background:#FFFFFF;font-size:15px;line-height:1.6}
+  h1,h2{font-weight:800}
+  .console{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:24px;box-shadow:none;padding:8px 9px 12px}
+  .bezel-top{color:#9A9A9A}
+  .bezel-top .dots i{background:#D4D4D4}
+  .screen{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:18px;box-shadow:none;padding:14px 12px 16px}
+  .kicker{color:#666666;letter-spacing:1.4px}
+  h1{font-size:21px;letter-spacing:-.8px}
+  .sub{color:#666666;font-weight:700}
+  .stat{background:#111111;color:#F3F4F6;border:1px solid #111111;box-shadow:none;border-radius:8px}
+  .stat i{color:rgba(255,255,255,.6)}
+  .stat b{color:#FFFFFF}
+  .stat.mint b,.stat.clear b{color:#FFFFFF}
+  .hud-note{color:#9A9A9A}
+  .kicker-row .kicker{line-height:22px}
+  .sfx-toggle{background:#FFFFFF;border:1px solid #E5E5E5;color:#666666}
+  .sfx-toggle[aria-pressed="true"]{background:#111111;color:#FFFFFF;border-color:#111111}
+  .sec-head{color:#666666}
+  .mini{color:#111111}
+  /* 재료 슬롯 */
+  .slot{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:12px;box-shadow:none}
+  .slot:active{transform:none;box-shadow:none}
+  .slot[aria-pressed="true"]{background:#111111;color:#FFFFFF;border-color:#111111;transform:none;box-shadow:none}
+  .slot[aria-pressed="true"] .nm{color:#FFFFFF}
+  .slot[aria-pressed="true"]::after{color:#FFFFFF}
+  .more-ing{background:#FAFAFA;border:1px dashed #D4D4D4;border-radius:10px;color:#111111}
+  .more-ing:active{transform:none}
+  .ing-filter{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .ing-filter:focus{border-color:#111111}
+  .filter-empty{border:1px dashed #D4D4D4;color:#666666}
+  /* boot */
+  .boot-lcd{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none;text-shadow:none}
+  .boot.is-error .boot-lcd{color:#FFFFFF}
+  .boot-retry{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none}
+  .boot-retry:active{transform:none;box-shadow:none}
+  .boot-sub{color:#666666}
+  /* 필터 탭 */
+  .tab{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111;border-radius:10px}
+  .tab:active{transform:none;box-shadow:none}
+  .tab[aria-selected="true"]{background:#111111;color:#FFFFFF;border-color:#111111;transform:none;box-shadow:none}
+  .hint{background:#F3F4F6;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .hint:active{transform:none;box-shadow:none}
+  .hint b{color:#111111}
+  /* START / 결과 */
+  .start{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none;border-radius:14px;letter-spacing:1.6px}
+  .start:active{transform:none;box-shadow:none}
+  .spot{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:16px;box-shadow:none}
+  .combo-pixel{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none;border-radius:6px}
+  .spot-lv{color:#666666}
+  .spot-name{color:#111111;font-weight:800}
+  .spot-line{color:#666666}
+  .spot-line b{color:#111111}
+  .spot.is-full .spot-line{color:#111111}
+  .combo{background:#F3F4F6;border:1px solid #E5E5E5;box-shadow:none;border-radius:8px}
+  .spot-lock{background:#F3F4F6;border:1px solid #E5E5E5;border-radius:8px;color:#333333}
+  .spot-lock.big{color:#111111}
+  .spot-buy{background:#111111;color:#FFFFFF;border:1px solid #111111;border-radius:12px;box-shadow:none}
+  .spot-buy:active{transform:none;box-shadow:none}
+  .spot-buy small{color:rgba(255,255,255,.75)}
+  .spot-start{background:#111111;color:#FFFFFF;border:1px solid #111111;border-radius:11px;box-shadow:none}
+  .spot-start:active{transform:none;box-shadow:none}
+  .spot-copy{background:#FFFFFF;color:#666666;border:1px solid #E5E5E5;border-radius:11px;box-shadow:none}
+  .spot-copy:active{transform:none;box-shadow:none}
+  /* 목록 카드 */
+  .count{color:#666666}
+  .random{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .random:active{transform:none;box-shadow:none}
+  .card{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:12px;box-shadow:none}
+  .card:active{transform:none;box-shadow:none}
+  .card-name{font-weight:800}
+  .card-time{background:#F3F4F6;border:1px solid #E5E5E5;color:#111111}
+  .card-go{color:#666666}
+  .card-match{color:#666666}
+  .card-match b{color:#111111}
+  .card.match-1 .card-match{color:#111111}
+  .card.is-full .card-match,.card.is-full .card-match b{color:#111111}
+  .card-tag{color:#9A9A9A}
+  .miss-badge{background:#F3F4F6;color:#111111;border:1px solid #D4D4D4}
+  .more{background:#FAFAFA;border:1px dashed #D4D4D4;border-radius:11px;color:#666666}
+  .empty{border:1px dashed #D4D4D4;border-radius:12px}
+  .empty-title{color:#111111}
+  .empty-sub{color:#666666}
+  /* 푸터 */
+  .foot{border-top:1px dashed #E5E5E5}
+  .hub a{border-bottom:1.5px solid #111111;color:#111111}
+  .hub a:hover{color:#111111}
+  .foot-links a{color:#666666;border-bottom:1px solid #D4D4D4}
+  .foot-links a:hover{color:#111111;border-color:#111111}
+  /* 기본양념·safety·reset */
+  .pantry-note{color:#666666}
+  .pantry-chip{background:#FAFAFA;border:1px dashed #D4D4D4;color:#666666}
+  .pantry-chip .ico{background:#F3F4F6}
+  .pantry-chip.is-off{background:#F3F4F6;border:1px solid #111111;color:#111111}
+  .pantry-chip.is-off .ico{background:#E5E5E5}
+  .pantry-chip .p-state{color:#666666}
+  .safety{background:#F3F4F6;border:1px solid #E5E5E5;color:#333333}
+  .safety b{color:#111111}
+  .reset-all{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none}
+  .reset-all:active{transform:none;box-shadow:none}
+  .noscript-box{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .noscript-box a{border-bottom:1.5px solid #111111}
+  /* 모달 */
+  .backdrop{background:rgba(17,17,17,.48)}
+  .sheet{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .m-tag{color:#666666}
+  .x{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .x:active{transform:none;box-shadow:none}
+  .pill{border:1px solid #E5E5E5;background:#FAFAFA;color:#111111}
+  .pill.butter,.pill.mint{background:#F3F4F6}
+  .m-sec{color:#666666}
+  .ing{background:#FFFFFF;border:1px solid #E5E5E5}
+  .ing .ico{background:#F3F4F6;color:#666666}
+  .ing.owned{color:#666666}
+  .ing.owned .ico{background:#111111;color:#FFFFFF}
+  .ing.missing{border:1px solid #111111;background:#F3F4F6;color:#111111}
+  .ing.missing .ico{background:#111111;color:#FFFFFF}
+  .ing.missing .nm{color:#111111}
+  .ing .state{color:#666666}
+  .fill{background:#F3F4F6;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .fill:active{transform:none;box-shadow:none}
+  .fill.add{background:#111111;border-color:#111111;color:#FFFFFF}
+  .fill.add.done{background:#E5E5E5;color:#666666;border-color:#D4D4D4}
+  .steps li::before{background:#111111;color:#FFFFFF}
+  .steps li.active{background:#F3F4F6;box-shadow:none}
+  .steps li.active::before{background:#111111;color:#FFFFFF}
+  .srv-toggle{background:#FAFAFA;border:1px solid #E5E5E5;box-shadow:none}
+  .srv-toggle button{color:#666666}
+  .srv-toggle button[aria-pressed="true"]{background:#111111;color:#FFFFFF}
+  .srv-note{background:#F3F4F6;border:1px dashed #D4D4D4;color:#666666}
+  .amt-card{background:#FFFFFF;border:1px solid #E5E5E5}
+  .amt-card.base{background:#FAFAFA;border-color:#E5E5E5}
+  .amt-card h4{color:#666666;background:#F3F4F6}
+  .amt-card.base h4{color:#111111;background:#F3F4F6}
+  .amt-card li .n{color:#111111}
+  .amt-card li .q,.amt-card.base li .q{color:#111111}
+  /* 타이머 */
+  .timer-box{background:#111111;border:1px solid #111111;box-shadow:none;border-radius:14px}
+  .lcd{color:#FFFFFF;text-shadow:none}
+  .timer-box.done .lcd{color:#FFFFFF;text-shadow:none}
+  .timer-label{color:rgba(255,255,255,.6)}
+  .timer-btns button{background:#FFFFFF;border:1px solid #FFFFFF;color:#111111;box-shadow:none}
+  .timer-btns button:active{transform:none;box-shadow:none}
+  .timer-btns button.ghost{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.38)}
+  .clear-msg{background:#111111;color:#FFFFFF;border:1px solid #111111}
+  .tip{border-left:3px solid #111111;background:#F3F4F6;color:#333333}
+  .tip b{color:#111111}
+  .tools-line a{border-bottom-color:#111111}
+  .yt{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .yt:active{transform:none;box-shadow:none}
+  .buy{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none}
+  .buy:active{transform:none;box-shadow:none}
+  .buy-sub{color:rgba(255,255,255,.72)}
+  .share{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .share:active{transform:none;box-shadow:none}
+  .toast{background:#111111;color:#FFFFFF;border:1px solid #111111}
+  .toast-act{background:#FFFFFF;color:#111111;border:1px solid #FFFFFF}
+  /* 요리 LCD 콘솔(바깥 프레임만 모노, 장면 색은 유지) */
+  .cook-lcd{background:#111111;border:1px solid #111111;box-shadow:none;border-radius:13px}
+  .lcd-inner{border-color:#111111}
+  .lcd-ctrl button{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .lcd-ctrl button:active{transform:none}
+  .lcd-ctrl .lcd-clear{background:#111111;color:#FFFFFF;border-color:#111111}
+  .lcd-ctrl .lcd-clear.on{background:#333333;color:#FFFFFF}
+  .lcd-ctrl .lcd-clear .ico-check{color:#FFFFFF}
+  .clear-stamp{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none}
+  .escape-btn{background:#FFFFFF;color:#111111;border:1px solid #111111;box-shadow:none}
+  .escape-btn:active{transform:none;box-shadow:none}
+  .instant-card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .instant-p{background:#F3F4F6;color:#666666}
+  .instant-links .ins-btn.primary{background:#111111;color:#FFFFFF;border-color:#111111}
+  .instant-links .ins-btn.primary small{color:rgba(255,255,255,.72)}
+  .instant-back{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .instant-back:active{transform:none;box-shadow:none}
+  /* 결과 그룹·장보기 */
+  .group-head{border:1px solid #E5E5E5;box-shadow:none;background:#F3F4F6;color:#111111}
+  .group-head small{color:inherit;opacity:.75}
+  .group-head.now{background:#111111;color:#FFFFFF;border-color:#111111}
+  .group-head.one{background:#F3F4F6;color:#111111}
+  .group-head.two{background:#FAFAFA;color:#111111}
+  .group-head.picked{background:#FAFAFA;color:#111111}
+  .group-note,.group-empty{border:1px dashed #D4D4D4;color:#666666}
+  .card.clear-bg{background:#FAFAFA}
+  .clear-badge{background:#111111;color:#FFFFFF;border:1px solid #111111}
+  .miss-chip{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none}
+  .miss-chip small{color:rgba(255,255,255,.72)}
+  .miss-chip:active{transform:none;box-shadow:none}
+  .miss-chip.added{background:#F3F4F6;border-color:#D4D4D4;color:#666666}
+  .miss-chip.added small{color:#666666}
+  .shop{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;border-radius:14px}
+  .shop-title b{color:#111111}
+  .shop-clear{background:#FFFFFF;border:1px solid #E5E5E5;color:#666666}
+  .shop-item{background:#FAFAFA;border:1px solid #E5E5E5}
+  .shop-chk{background:#111111;border:1px solid #111111;box-shadow:none;color:#FFFFFF}
+  .shop-chk:active{transform:none;box-shadow:none}
+  .shop-item.checked .shop-chk{background:#FFFFFF;color:#666666;border-color:#E5E5E5}
+  .shop-buy{background:#111111;border:1px solid #111111;box-shadow:none;color:#FFFFFF}
+  .shop-buy.store{background:#FFFFFF;color:#666666;border-color:#E5E5E5}
+  .shop-buy:active{transform:none;box-shadow:none}
+  .shop-copy{background:#F3F4F6;border:1px solid #E5E5E5;color:#111111}
+  .shop-copy:active{transform:none}
+  .shop-del{background:#FFFFFF;border:1px solid #E5E5E5;color:#666666}
+  .shop-del:active{transform:none}
+  .bulk-btn{background:#111111;color:#FFFFFF;border:1px solid #111111;box-shadow:none}
+  .bulk-btn:active{transform:none;box-shadow:none}
+  .bulk-btn.done{background:#E5E5E5;border-color:#D4D4D4;color:#666666}
+  .opt-chip{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .opt-chip .ico{background:#F3F4F6}
+  .opt-chip small{color:#666666}
+  .opt-chip.added{background:#111111;border-color:#111111;color:#FFFFFF}
+  .opt-chip.added small{color:rgba(255,255,255,.72)}
+  .opt-chip:active{transform:none;box-shadow:none}
+  /* 간편식 팝·보기 탭·목적 칩 */
+  .pop-back{background:rgba(17,17,17,.5)}
+  .pop-card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .pop-x{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .pop-x:active{transform:none;box-shadow:none}
+  .pop-kicker{color:#666666}
+  .pop-kicker b{color:#111111}
+  .pop-kicker .kt{color:#666666}
+  .pop-tab{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .pop-tab:active{transform:none;box-shadow:none}
+  .pop-tab[aria-selected="true"]{background:#111111;color:#FFFFFF;border-color:#111111;transform:none;box-shadow:none}
+  .ins-btn{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .ins-btn:active{transform:none;box-shadow:none}
+  .view-tab{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111;border-radius:11px}
+  .view-tab b{background:#F3F4F6;border:1px solid #E5E5E5;color:#111111}
+  .view-tab:active{transform:none;box-shadow:none}
+  .view-tab[aria-selected="true"]{background:#111111;color:#FFFFFF;border-color:#111111;transform:none;box-shadow:none}
+  .view-tab[aria-selected="true"] b{background:rgba(255,255,255,.16);color:#FFFFFF;border-color:transparent}
+  .browse-shop{background:#111111;border:1px solid #111111;box-shadow:none;color:#FFFFFF}
+  .browse-shop:active{transform:none;box-shadow:none}
+  .card-mode{background:#F3F4F6;border:1px solid #E5E5E5;color:#111111}
+  .card-diff{color:#666666}
+  .purpose-chip{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .purpose-chip:active{transform:none;box-shadow:none}
+  .purpose-chip[aria-selected="true"]{background:#111111;color:#FFFFFF;border-color:#111111;transform:none;box-shadow:none}
+  .p-badge{background:#F3F4F6;border:1px solid #E5E5E5;color:#666666}
+  .resume-bar{background:#F3F4F6;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .resume-bar:active{transform:none;box-shadow:none}
+  .recent-chip{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .recent-chip:active{transform:none;box-shadow:none}
+  .staple-line{background:#FAFAFA;border:1px dashed #D4D4D4;color:#666666}
+  .staple-a{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;color:#111111}
+  .staple-a:active{transform:none;box-shadow:none}
+  .aff-note{border:1px dashed #D4D4D4;background:#FAFAFA;color:#666666}
+  .ok-info{border-top:1px solid #E5E5E5}
+  .ok-info h2{font-weight:800}
+
 </style>
 </head>
 <body>
@@ -1337,7 +1587,7 @@
       <span class="pill mint" id="mMethod"></span>
     </div>
 
-    <div class="m-sec">재료 <small>빨간 칸은 없는 재료</small></div>
+    <div class="m-sec">재료 <small>진한 칸은 없는 재료</small></div>
     <ul class="ing-list" id="mIng"></ul>
 
     <!-- v9.7: 온 김에 단골 한 줄 — 부족 재료 바로 아래 고정 -->

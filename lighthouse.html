@@ -23,30 +23,30 @@
 </script>
 <style>
   :root{
-    --navy-950:#061628;
-    --navy-900:#081A30;
-    --navy:#0F2744;
-    --navy-700:#16365C;
-    --navy-600:#214A78;
-    --navy-soft:#E8EEF7;
-    --amber:#F59E0B;
-    --amber-400:#FBBF24;
-    --amber-300:#FCD34D;
-    --amber-soft:#FEF3C7;
-    --amber-ink:#92400E;
-    --surface:#F5F8FC;
+    --navy-950:#FFFFFF;
+    --navy-900:#FFFFFF;
+    --navy:#111111;
+    --navy-700:#333333;
+    --navy-600:#444444;
+    --navy-soft:#F3F4F6;
+    --amber:#111111;
+    --amber-400:#111111;
+    --amber-300:#111111;
+    --amber-soft:#F3F4F6;
+    --amber-ink:#111111;
+    --surface:#FFFFFF;
     --card:#FFFFFF;
-    --ink:#0F1B2D;
-    --ink-2:#44546B;
-    --ink-3:#73839B;
-    --line:#DCE5F0;
-    --line-2:#EAF0F7;
-    --mint:#10B981;
-    --red:#E11D48;
+    --ink:#111111;
+    --ink-2:#444444;
+    --ink-3:#666666;
+    --line:#E5E5E5;
+    --line-2:#EFEFEF;
+    --mint:#111111;
+    --red:#111111;
     --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK KR","Noto Sans KR",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     --radius:20px;
-    --shadow:0 10px 30px rgba(15,39,68,.08),0 2px 6px rgba(15,39,68,.04);
+    --shadow:0 1px 2px rgba(17,17,17,.04);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none !important}
@@ -440,6 +440,140 @@
   .ok-info dl{margin:0}
   .ok-info dt{font-size:12.5px;font-weight:800;color:var(--navy);margin-top:7px}
   .ok-info dd{margin:1px 0 0}
+
+
+  /* ── 모노 미니멀 (2단계) ── */
+  body{background:#FFFFFF;font-size:15px;line-height:1.6}
+  ::selection{background:#E5E5E5;color:#111111}
+  :focus-visible{outline:2px solid #111111;outline-offset:2px}
+  .site-head{background:rgba(255,255,255,.94);border-bottom:1px solid #E5E5E5}
+  .brand{color:#111111}
+  .brand svg{filter:grayscale(1)}
+  .brand-en{color:#9A9A9A}
+  .head-nav a{color:#666666}
+  .head-nav a:hover{background:#F3F4F6;color:#111111}
+  .hero{background:#FAFAFA;color:#111111;border-bottom:1px solid #E5E5E5;border-radius:0}
+  .hero::before{display:none}
+  .kicker{color:#666666}
+  .kicker::before{background:#111111}
+  .hero h1{color:#111111;font-weight:800}
+  .hero h1 .hl{color:#111111}
+  .hero h1 .hl::after{bottom:2px;height:8px;border-radius:2px;background:#E5E5E5}
+  .lede{color:#666666}
+  .lede b{color:#111111}
+  .lede .amber{color:#111111}
+  .hero-stat{background:#FFFFFF;border:1px solid #E5E5E5}
+  .hero-stat b{color:#111111}
+  .hero-stat span{color:#666666}
+  .btn{font-weight:700}
+  .btn-amber{background:#111111;color:#FFFFFF;box-shadow:none}
+  .btn-amber:hover{background:#333333;box-shadow:none}
+  .btn-ghost{background:#FFFFFF;color:#111111;border:1px solid #111111}
+  .btn-ghost:hover{background:#F3F4F6;color:#111111}
+  .hero-art svg.lh-svg{filter:grayscale(1) contrast(1.04)}
+  .float-pill{background:rgba(255,255,255,.92);border:1px solid #E5E5E5;color:#111111;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .float-pill::before{background:#111111;box-shadow:none}
+  .sec-kicker{color:#666666}
+  .sec-title{color:#111111;font-weight:800}
+  .sec-title em{color:#111111}
+  .sec-sub{color:#666666}
+  .card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .step{background:#111111;color:#FFFFFF}
+  .card-head h2{color:#111111;font-weight:800}
+  .text-btn{color:#666666}
+  .text-btn:hover{background:#F3F4F6;color:#111111}
+  .flabel{color:#111111}
+  .tag.req{background:#111111;color:#FFFFFF}
+  .tag.opt{background:#F3F4F6;color:#666666}
+  .fhint{color:#666666}
+  .input-wrap .in-ico{color:#9A9A9A}
+  input[type="text"],input[type="search"]{border:1px solid #E5E5E5;background:#FFFFFF;color:#111111}
+  input::placeholder{color:#9A9A9A}
+  input:hover{border-color:#BDBDBD}
+  input:focus{border-color:#111111;background:#FFFFFF;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
+  .chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#444444}
+  .chip:hover{border-color:#111111;background:#FFFFFF}
+  .chip[aria-pressed="true"]{background:#111111;border-color:#111111;color:#FFFFFF}
+  .switch{background:#D4D4D4;box-shadow:none}
+  .switch .knob{box-shadow:0 1px 3px rgba(17,17,17,.25)}
+  .switch[aria-checked="true"]{background:#111111}
+  .seg{background:#F3F4F6;border:1px solid #E5E5E5}
+  .seg-btn{color:#666666}
+  .seg-btn:hover{color:#111111}
+  .seg-btn[aria-checked="true"]{background:#111111;color:#FFFFFF;box-shadow:none}
+  .prompt-card{background:#FFFFFF;border-color:#E5E5E5}
+  .ai-badge{background:#F3F4F6;color:#111111}
+  .prompt-box{background:#111111;border:1px solid #111111;box-shadow:none}
+  .pb-bar{border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+  .pb-dots i{background:rgba(255,255,255,.24)}
+  .pb-dots i:first-child{background:#FFFFFF}
+  .pb-dots i:nth-child(2){background:#A0A0A0}
+  .pb-dots i:nth-child(3){background:#666666}
+  .pb-title{color:rgba(255,255,255,.55)}
+  .pb-tag{color:#FFFFFF}
+  #promptOut{color:#F3F4F6;scrollbar-color:rgba(255,255,255,.22) transparent}
+  #promptOut::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22)}
+  .prompt-box.is-empty #promptOut{color:#8A8A8A}
+  .prompt-box.is-empty .pb-tag{color:rgba(255,255,255,.4)}
+  .btn-copy.is-done{background:#333333;color:#FFFFFF;box-shadow:none}
+  .btn-copy.is-fail{background:#666666;color:#FFFFFF}
+  .copy-status{color:#111111}
+  .copy-status.is-warn{color:#111111}
+  .prompt-hint{color:#666666}
+  .live{color:#111111;background:#F3F4F6;border:1px solid #E5E5E5}
+  .live i{background:#111111}
+  .card-sub{color:#666666}
+  .card-sub b{color:#111111}
+  .link-card{background:#FAFAFA;border:1px solid #E5E5E5}
+  .link-card:hover,.link-card:focus-visible{border-color:#111111;background:#FFFFFF;box-shadow:none;transform:none}
+  .lc-name{color:#111111}
+  .lc-name small{color:#9A9A9A}
+  .lc-arrow{color:#9A9A9A}
+  .link-card:hover .lc-arrow{color:#111111}
+  .lc-chip{background:#F3F4F6;color:#444444}
+  .lc-chip.hot{background:#111111;color:#FFFFFF}
+  .lc-url{color:#9A9A9A}
+  .link-card.is-off:hover{border-color:#E5E5E5;background:#FAFAFA;box-shadow:none}
+  .links-note{color:#9A9A9A}
+  .disc-pill{background:#F3F4F6;border:1px solid #E5E5E5;color:#444444}
+  .pick-card{box-shadow:none;border:1px solid #E5E5E5}
+  .pick-card:hover{transform:none;box-shadow:none;border-color:#111111}
+  .mall.cp,.mall.nv{background:#F3F4F6;color:#111111;border:1px solid #E5E5E5}
+  .pick-tag{background:#F3F4F6;color:#444444}
+  .pick-ico{background:#F3F4F6;color:#111111;border:1px solid #E5E5E5}
+  .pick-name{color:#111111;font-weight:800}
+  .pick-desc{color:#666666}
+  .pick-price{color:#111111}
+  .pick-price small{color:#666666}
+  .pick-rate{color:#111111}
+  .pick-rate small{color:#9A9A9A}
+  .pick-link{background:#111111;color:#FFFFFF}
+  .pick-link:hover{background:#333333;color:#FFFFFF}
+  .picks-note{color:#9A9A9A}
+  .howto{background:#FAFAFA;border:1px solid #E5E5E5}
+  .steps li{background:#FFFFFF;border:1px solid #E5E5E5}
+  .step-num{background:#111111;color:#FFFFFF}
+  .steps h3{color:#111111;font-weight:800}
+  .steps p{color:#666666}
+  .faq details{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none}
+  .faq summary{color:#111111}
+  .faq summary::before{background:#111111;color:#FFFFFF}
+  .faq summary::after{color:#9A9A9A}
+  .faq details p{color:#666666}
+  .site-foot{background:#FAFAFA;color:#666666;border-radius:0;border-top:1px solid #E5E5E5}
+  .foot-brand{color:#111111}
+  .foot-brand svg{filter:grayscale(1)}
+  .foot-brand small{color:#9A9A9A}
+  .foot-disc{background:#FFFFFF;border:1px solid #E5E5E5;color:#444444}
+  .site-foot p{color:#666666}
+  .foot-copy{color:#9A9A9A !important}
+  .aff-note{background:#F3F4F6;border-bottom:1px solid #E5E5E5;color:#444444}
+  .ok-info{box-shadow:none;border:1px solid #E5E5E5}
+  .ok-info h3{color:#111111}
+  .ok-info dt{color:#111111}
+  @media (max-width:720px){
+    .ok-top-in,.ok-foot-in{padding-left:15px;padding-right:15px}
+  }
 
 </style>
 </head>

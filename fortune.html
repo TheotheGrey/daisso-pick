@@ -25,18 +25,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --night:#080F24;
-    --card-a:#16234E;
-    --card-b:#0C1530;
-    --gold:#F3C46A;
-    --gold-2:#E5AE55;
-    --gold-soft:#F9E2B0;
-    --cream:#F8F3E6;
-    --cream-2:#D9D3C3;
-    --dim:#A39E8D;
-    --faint:#8A877B;
-    --disp:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,"Apple SD Gothic Neo",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    --night:#FFFFFF;
+    --card-a:#FFFFFF;
+    --card-b:#FAFAFA;
+    --gold:#111111;
+    --gold-2:#666666;
+    --gold-soft:#111111;
+    --cream:#111111;
+    --cream-2:#666666;
+    --dim:#666666;
+    --faint:#999999;
+    --disp:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -368,6 +368,59 @@
   .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
 
   .ok-top-in,.ok-foot-in{max-width:480px}
+
+
+  /* ── 모노 미니멀 (2단계) ── */
+  body{background:#FFFFFF;background-attachment:scroll;color:#111111;font-size:15.5px;line-height:1.6}
+  body::before{display:none}
+  .app{padding:26px 20px calc(24px + env(safe-area-inset-bottom))}
+  .kicker{color:#666666;letter-spacing:1.8px}
+  h1{font-family:var(--sans);font-weight:800;font-size:32px;line-height:1.26;letter-spacing:-1.2px;color:#111111}
+  h1 em{color:#111111;background:linear-gradient(transparent 66%,#E5E5E5 66%)}
+  .sub{color:#666666}
+  .footer{color:#9A9A9A}
+  .battle-banner{border:1px solid #E5E5E5;background:#F3F4F6;color:#111111;box-shadow:none}
+  .nick{border:1px solid #E5E5E5;background:#FFFFFF;color:#111111}
+  .nick::placeholder{color:#9A9A9A}
+  .nick:focus{border-color:#111111;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
+  .btn-primary{background:#111111;color:#FFFFFF;border-radius:14px;box-shadow:none}
+  .btn-primary:hover{background:#333333}
+  .btn-primary:active{transform:none;filter:none}
+  .start-note{color:#9A9A9A}
+  .cookie-stage:focus-visible{outline:2px solid #111111}
+  .cookie-svg{filter:drop-shadow(0 14px 18px rgba(17,17,17,.16))}
+  .cookie-stage .sp{color:#111111;text-shadow:none}
+  .crack-hint{color:#111111}
+  .crack-loading{color:#666666}
+  .result-card{background:#FFFFFF;border:1px solid #E5E5E5;box-shadow:none;border-radius:20px}
+  .sparkle-burst span{color:#111111;text-shadow:none}
+  .cat-chip{background:#F3F4F6;border:1px solid #E5E5E5;color:#111111}
+  .fortune{font-family:var(--sans);font-weight:800;font-size:21px;line-height:1.5;letter-spacing:-.6px;color:#111111}
+  .blessing{background:#FAFAFA;border:1px solid #E5E5E5}
+  .blessing-label{color:#666666}
+  .blessing-text{color:#333333}
+  .bridge-lead{color:#666666}
+  .bridge-lead b{color:#111111}
+  .item-card{background:#FAFAFA;border:1px solid #E5E5E5}
+  .item-bridge{color:#333333}
+  .item-name{color:#111111;font-weight:800}
+  .item-price{color:#666666}
+  .stat{background:#FAFAFA;border:1px solid #E5E5E5}
+  .stat-label{color:#666666}
+  .stat-value{color:#111111}
+  .stat.score .stat-value b{font-family:var(--sans);font-weight:800;color:#111111;font-size:28px}
+  .unit{color:#666666}
+  .color-dot{box-shadow:0 0 0 1.5px rgba(17,17,17,.22)}
+  .battle-box{background:#F3F4F6;border:1px solid #E5E5E5}
+  .battle-line{color:#111111}
+  .battle-sub{color:#666666}
+  .btn-secondary{border:1px solid #111111;background:#FFFFFF;color:#111111;border-radius:14px}
+  .btn-secondary:active{background:#F3F4F6}
+  .item-link{color:#111111}
+  .disclosure{color:#9A9A9A}
+  .store-link{color:#666666}
+  .btn-text{color:#666666}
+  .toast{background:#111111;color:#FFFFFF;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 </style>
 </head>

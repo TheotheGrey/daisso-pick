@@ -13,14 +13,14 @@
 <link rel="canonical" href="https://okpick.me/">
 <style>
   :root{
-    --bg:#0B0D10;
-    --panel:#12151A;
-    --panel2:#171B21;
-    --line:#252A32;
-    --ink:#F2EFE9;
-    --muted:#98A1AD;
-    --accent:#F97316;
-    --accent-soft:rgba(249,115,22,.14);
+    --bg:#FFFFFF;
+    --panel:#FAFAFA;
+    --panel2:#FFFFFF;
+    --line:#E5E5E5;
+    --ink:#111111;
+    --muted:#666666;
+    --accent:#111111;
+    --accent-soft:#F3F4F6;
     --radius:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -192,6 +192,71 @@
   .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
 
   footer a{color:var(--accent);font-weight:700;text-decoration:none}
+
+
+  /* ── 모노 미니멀 (2단계) ── */
+  body{background:#FFFFFF;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15.5px;line-height:1.6}
+  body::before{display:none}
+  .wrap{padding:20px 18px 52px}
+  header{margin-bottom:18px}
+  .logo{background:#111111;color:#FFFFFF;border-radius:9px}
+  .brand-name{font-weight:800}
+  .brand-name span{color:#666666;font-weight:600}
+  h1{font-size:26px;line-height:1.28;letter-spacing:-.9px;font-weight:800;color:#111111}
+  h1 em{color:#111111;background:linear-gradient(transparent 66%,#E5E5E5 66%)}
+  .lede{color:#666666;font-size:14px;line-height:1.6}
+  .bar{background:rgba(255,255,255,.94);border-bottom:1px solid #E5E5E5}
+  .count{color:#666666}
+  .count b{color:#111111}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18);color:#111111}100%{transform:scale(1)}}
+  .reset{background:#FFFFFF;border:1px solid #E5E5E5;color:#666666}
+  .reset:hover{color:#111111;border-color:#111111}
+  .glabel{color:#666666;font-size:12px;letter-spacing:.2px}
+  .glabel small{color:#9A9A9A;font-weight:600}
+  .chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#333333}
+  .chip .n{color:#9A9A9A}
+  .chip:hover{border-color:#111111;color:#111111}
+  .chip.on{background:#111111;border-color:#111111;color:#FFFFFF}
+  .chip.on .n{color:rgba(255,255,255,.66)}
+  .chip.dim{color:#B5B5B5}
+  .chip.dim .n{color:#BDBDBD}
+  .chip.on.dim{opacity:1}
+  .hint{color:#9A9A9A}
+  .divider{border-top:1px solid #E5E5E5}
+  .rq{color:#666666}
+  .rh{color:#111111;font-weight:800}
+  .card{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:20px;box-shadow:none}
+  .tag{background:#F3F4F6;color:#666666}
+  .tag.acc{background:#111111;color:#FFFFFF}
+  .card h2{color:#111111;font-weight:800}
+  .price strong{color:#111111}
+  .price .was{color:#9A9A9A}
+  .price .off{color:#111111;background:#F3F4F6}
+  .price .pm{color:#666666}
+  .block h3{color:#666666}
+  .block p{color:#333333}
+  .block.warn h3{color:#666666}
+  .block.warn p{color:#444444}
+  .review{background:#FAFAFA;border:1px solid #E5E5E5;color:#666666}
+  .cta{background:#111111;color:#FFFFFF}
+  .cta:hover{background:#333333}
+  .cta:active{transform:none;filter:none}
+  .disc{color:#9A9A9A}
+  .alts{gap:8px}
+  .alt{background:#FAFAFA;border:1px solid #E5E5E5}
+  .alt:hover{border-color:#111111}
+  .alt .a1 b{color:#111111}
+  .alt .a1 small{color:#666666}
+  .alt .go{color:#111111}
+  .more{color:#9A9A9A}
+  .empty{background:#FAFAFA;border:1px dashed #D4D4D4}
+  .empty b{color:#111111}
+  .empty p{color:#666666}
+  .empty button{background:#111111;border:1px solid #111111;color:#FFFFFF}
+  footer{color:#666666;border-top:1px solid #E5E5E5}
+  footer b{color:#111111}
+  footer a{color:#111111;text-decoration:underline;text-underline-offset:2px}
+  .toast{background:#111111;color:#FFFFFF;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 </style>
 </head>
