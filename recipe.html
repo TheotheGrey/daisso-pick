@@ -1467,7 +1467,7 @@
         <div class="filter-empty" id="ingEmpty" hidden>검색 결과가 없어요</div>
       </div>
       <button type="button" class="more-ing" id="moreIngBtn" aria-expanded="false" aria-controls="extraSlots"></button>
-      <p class="pantry-note">🧂 소금·간장·고춧가루 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요. 기본양념 칩을 누르면 ‘없어요’로 바꿀 수 있어요.</p>
+      <p class="pantry-note">🧂 소금·간장·고춧가루 같은 기본양념은 ‘집에 있는 양념’으로 자동 계산돼요.</p>
     </section>
 
     <section class="spot" id="resultSpot" hidden aria-live="polite">
@@ -1498,8 +1498,6 @@
         </span>
       </div>
       <ul class="shop-list" id="shopList"></ul>
-      <div class="staple-line" id="shopStaples" aria-label="온 김에 단골 한 줄"></div>
-      <p class="shop-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <div class="list" id="listBottom"></div>
@@ -1588,12 +1586,7 @@
     <div class="m-sec">재료 <small>진한 칸은 없는 재료</small></div>
     <ul class="ing-list" id="mIng"></ul>
 
-    <!-- v9.7: 온 김에 단골 한 줄 — 부족 재료 바로 아래 고정 -->
-    <div class="staple-line" id="mStaples" aria-label="온 김에 단골 한 줄"></div>
     <p class="staple-aff">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-
-    <div class="m-sec" id="mPantrySec" hidden>집에 있는 기본양념 <small>탭하면 ‘없어요’로 바꿔요</small></div>
-    <div class="pantry-chips" id="mPantry" hidden></div>
 
     <div class="bulk-add" id="mBulkWrap" hidden>
       <button type="button" class="bulk-btn" id="mBulkAdd">없는 재료 한 번에 담기</button>
@@ -1812,9 +1805,7 @@
       if (!raw) return;
       var o = JSON.parse(raw);
       if (!o || typeof o !== "object") return;
-      if (o.baseOff && typeof o.baseOff === "object"){
-        Object.keys(o.baseOff).forEach(function(k){ if (o.baseOff[k] && ING_MAP[k]) v93.baseOff[k] = true; });
-      }
+      v93.baseOff = {};   // v10: 기본양념은 항상 ‘집에 있음’으로 계산 (예전 ‘없어요’ 저장값 무시)
       if (Array.isArray(o.shopping)){
         var seen = {};
         o.shopping.forEach(function(it){
@@ -1865,9 +1856,9 @@
       saveV93();
     }
   }
-  function baseIsOff(id){ return !!v93.baseOff[id]; }
+  function baseIsOff(id){ return false; }
   function setBaseOff(id, off){
-    if (off) v93.baseOff[id] = true; else delete v93.baseOff[id];
+    if (v93.baseOff) delete v93.baseOff[id];
     saveV93();
   }
   function inShopping(id){
@@ -2427,33 +2418,6 @@
     v93.recent = [id].concat((v93.recent || []).filter(function(x){ return x !== id; })).slice(0, 3);
     saveV93();
     renderRecentBar();
-  }
-
-  /* ── v9.7: 온 김에 단골 한 줄 — 우유·계란은 기존 myrecipe 링크 재사용, 과일·김은 partners.coupang.com에서 myrecipe로 신규 발급 ── */
-  var STAPLES = [
-    { label: "우유", ing: "milk" },
-    { label: "계란", ing: "egg" },
-    { label: "과일", url: "https://link.coupang.com/a/jFmzB6x4MK" },
-    { label: "김", url: "https://link.coupang.com/a/jFmAXnmXIW" }
-  ];
-  function renderStaples(){
-    ["mStaples", "shopStaples"].forEach(function(boxId){
-      var box = $(boxId);
-      if (!box) return;
-      box.textContent = "";
-      box.appendChild(el("span", "staple-k", "자주 사는 거:"));
-      STAPLES.forEach(function(it, idx){
-        var url = it.url || (it.ing && ING_MAP[it.ing] && ING_MAP[it.ing].u) || STORE;
-        if (idx) box.appendChild(el("span", "staple-dot", "·"));
-        var a = el("a", "staple-a", it.label);
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "sponsored nofollow noopener noreferrer";
-        a.dataset.staple = it.label;
-        a.setAttribute("aria-label", it.label + " 쿠팡에서 보기");
-        box.appendChild(a);
-      });
-    });
   }
 
   /* ── v9.4: 📖 레시피만 보기 — 냉장고 재료 없이 전체 레시피 검색·탐색 ── */
@@ -3232,33 +3196,12 @@
     });
   }
 
-  /* v9.3.1: 기본양념 칩 — 탭하면 ‘없어요’ 토글(localStorage). 양념당 칩은 항상 1개(중복 ＋ 장보기 칩 없음) */
+  /* v10: 기본양념 ‘없어요’ 칩 블록 제거 — 기본양념은 항상 집에 있는 양념으로 계산 */
   function buildPantry(r){
     var box = $("mPantry"), sec = $("mPantrySec");
+    if (!box || !sec) return;
     box.textContent = "";
-    var p = pantryNeed(r);
-    if (!p.length){ box.hidden = true; sec.hidden = true; return; }
-    box.hidden = false; sec.hidden = false;
-    p.forEach(function(id){
-      var ing = ING_MAP[id];
-      var off = baseIsOff(id);
-      var chip = el("button", "pantry-chip" + (off ? " is-off" : ""));
-      chip.type = "button";
-      chip.dataset.pantry = id;
-      chip.setAttribute("aria-pressed", off ? "true" : "false");
-      chip.setAttribute("aria-label", ing.nm + (off ? " 없어요 — 누르면 있음으로 되돌리기" : " 있음 — 누르면 없어요로 바꾸기"));
-      chip.appendChild(iconNode(ing, "ico"));
-      chip.appendChild(document.createTextNode(ing.nm));
-      if (off) chip.appendChild(el("span", "p-state", "없어요"));
-      chip.addEventListener("click", function(){
-        var next = !baseIsOff(id);
-        setBaseOff(id, next);
-        toast(next ? (ing.nm + " 없어요로 바꿨어요") : (ing.nm + " 있음으로 되돌렸어요"));
-        update();
-        refreshModalState();
-      });
-      box.appendChild(chip);
-    });
+    box.hidden = true; sec.hidden = true;
   }
 
   /* v9.3.1: 모달 ‘없는 재료 N개 한 번에 담기’ — 빠진 main 재료 + ‘없어요’ 기본양념 합산(optional 제외) */
@@ -3760,7 +3703,6 @@
     buildSlots();
     syncIngToggle();
     renderShop();
-    renderStaples();
     renderRecentBar();
     update();
     // v9.7: #레시피ID 해시 딥링크 (?r=레시피id도 유지)
