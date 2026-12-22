@@ -652,7 +652,7 @@
       reason:"노이즈 캔슬링에서 체감 차이가 가장 큰 제품군입니다. 비행기·지하철에서 귀를 막는 것과 소리를 지우는 것의 차이가 확실해요.",
       fit:"출퇴근·장거리 비행에서 소음을 줄이고 싶은 분",
       caution:"가격 변동이 큰 편입니다. 급하지 않으면 특가를 기다리는 게 낫습니다.",
-      sit:["휴대·외출","혼자 듣는 음악·영화"],
+      sit:["휴대·외출","혼자 듣는 음악·영화"], pref:["프리미엄·플래그십"],
       url:"https://link.coupang.com/a/joQddqKrgi", aff:"coupang", cta:"쿠팡에서 보기" },
 
     { cat:"it", pv:632110, prio:8,
@@ -823,8 +823,8 @@
       if (it.pv === null) return false;
       return vals.some(function(b){ return BUD_DEF[b](it.pv); });
     }
-    if (gid === "sit")  return vals.some(function(v){ return it.sit.indexOf(v) !== -1; });
-    if (gid === "pref") return vals.some(function(v){ return it.pref.indexOf(v) !== -1; });
+    if (gid === "sit")  return vals.some(function(v){ return (it.sit || []).indexOf(v) !== -1; });
+    if (gid === "pref") return vals.some(function(v){ return (it.pref || []).indexOf(v) !== -1; });
     return true;
   }
 
@@ -876,8 +876,8 @@
     var h = '<div class="card">';
     h += '<div class="tagrow">';
     h += '<span class="tag acc">' + CAT_LABEL[it.cat] + '</span>';
-    if (it.sit.length) h += '<span class="tag">' + esc(it.sit[0]) + '</span>';
-    it.pref.slice(0,2).forEach(function(p){ h += '<span class="tag">' + esc(p) + '</span>'; });
+    if ((it.sit || []).length) h += '<span class="tag">' + esc(it.sit[0]) + '</span>';
+    (it.pref || []).slice(0,2).forEach(function(p){ h += '<span class="tag">' + esc(p) + '</span>'; });
     h += '</div>';
     h += '<h2>' + esc(it.title) + '</h2>';
     h += '<div class="price"><strong>' + esc(it.price) + '</strong>';
