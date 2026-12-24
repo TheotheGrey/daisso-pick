@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>okpick — 생활 결정 10초 웹툴 허브</title>
-<meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대 2가지 무료 웹툴과 생활 가이드 10편을 한곳에. 무가입·광고 없이 바로 쓰는 okpick.me.">
+<meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대·여행비교 3가지 무료 웹툴과 생활 가이드 10편을 한곳에. 무가입·광고 없이 바로 쓰는 okpick.me.">
 <meta property="og:title" content="okpick — 생활 결정 10초 웹툴 허브">
-<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 오늘뭐먹지·쇼핑등대 2종과 생활 가이드 10편.">
+<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 오늘뭐먹지·쇼핑등대·여행비교 3종과 생활 가이드 10편.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okpick.me/">
 <meta property="og:site_name" content="okpick">
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://okpick.me/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://okpick.me/#website","name":"okpick","url":"https://okpick.me/","inLanguage":"ko","description":"생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브 — 오늘뭐먹지, 쇼핑등대, 여행비교."},{"@type":"WebPage","@id":"https://okpick.me/#webpage","url":"https://okpick.me/","name":"okpick — 생활 결정 10초 웹툴 허브","inLanguage":"ko","isPartOf":{"@id":"https://okpick.me/#website"},"mainEntity":{"@type":"ItemList","name":"okpick 무료 도구","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"오늘뭐먹지","url":"https://okpick.me/recipe.html"},{"@type":"ListItem","position":2,"name":"쇼핑등대","url":"https://okpick.me/lighthouse.html"},{"@type":"ListItem","position":3,"name":"여행비교","url":"https://okpick.me/travel.html"}]}}]}
+</script>
 <style>
   :root{
     --bg:#FFFFFF;
@@ -84,10 +87,10 @@
     background:linear-gradient(transparent 66%, #E5E5E5 66%);
     padding:0 2px;
   }
-  .apps{display:flex;justify-content:center;align-items:flex-start;gap:clamp(30px, 10vw, 46px);margin-top:clamp(40px, 9vh, 60px)}
+  .apps{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px, 6.5vw, 38px);margin-top:clamp(40px, 9vh, 60px)}
   .app{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
   .app-ico{
-    width:clamp(92px, 27vw, 108px);aspect-ratio:1/1;border-radius:26%;
+    width:clamp(84px, 24vw, 104px);aspect-ratio:1/1;border-radius:26%;
     display:grid;place-items:center;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 12px 28px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
     transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
@@ -95,6 +98,7 @@
   .app-ico svg{width:58%;height:58%;display:block}
   .app.recipe .app-ico{background:linear-gradient(155deg,#10B981 0%,#059669 48%,#047857 100%)}
   .app.lighthouse .app-ico{background:linear-gradient(155deg,#EF4444 0%,#DC2626 48%,#B91C1C 100%)}
+  .app.travel .app-ico{background:linear-gradient(155deg,#3B82F6 0%,#2563EB 48%,#1D4ED8 100%)}
   .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-4px) scale(1.03);filter:brightness(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 18px 32px rgba(0,0,0,.16), 0 3px 8px rgba(0,0,0,.07)}
   .app:focus-visible{outline:none}
   .app:focus-visible .app-ico{box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 3px #FFFFFF, 0 0 0 5px #111111, 0 12px 28px rgba(0,0,0,.12)}
@@ -125,6 +129,8 @@
   .g-t{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.35}
   .g-d{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.1px;word-break:keep-all}
   .g-go{flex:0 0 auto;font-size:14px;line-height:1;color:var(--mute)}
+  .xline{margin:12px 2px 0;font-size:12px;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
+  .xline a{font-weight:800;color:var(--ink);text-decoration:none;border-bottom:1px solid #D4D4D4}
 
   /* 신뢰 블록 */
   .trust{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
@@ -150,8 +156,8 @@
   .tnote{margin:11px 0 0;font-size:10.5px;line-height:1.55;color:var(--mute);text-align:center;word-break:keep-all}
 
   @media (max-width:359px){
-    .apps{gap:28px}
-    .app-ico{width:92px}
+    .apps{gap:16px}
+    .app-ico{width:82px}
   }
 </style>
 </head>
@@ -162,6 +168,7 @@
     <nav class="ok-nav" aria-label="주요 메뉴">
       <a href="./recipe.html">오늘뭐먹지</a>
       <a href="./lighthouse.html">쇼핑등대</a>
+      <a href="./travel.html">여행비교</a>
       <a href="./guides/fridge-storage.html">가이드</a>
     </nav>
   </div>
@@ -182,6 +189,12 @@
           <svg viewBox="0 0 48 48" focusable="false"><path d="M20 15 8 10v10z" fill="#FDE047"/><path d="M28 15 40 10v10z" fill="#FDE047"/><path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/><rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/><path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/><path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/><rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/></svg>
         </span>
         <span class="app-t">쇼핑등대</span>
+      </a>
+      <a class="app travel" href="./travel.html">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M41.5 6.5 6 21l13.2 5.6L24.6 40 41.5 6.5Z" fill="#FFFFFF"/><path d="M19.2 26.6 41.5 6.5" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="app-t">여행비교</span>
       </a>
     </div>
   </section>
@@ -244,6 +257,7 @@
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
     </ul>
+    <p class="xline">여행 준비물은 <a href="./lighthouse.html">쇼핑등대</a>, 도시별 eSIM·숙소는 <a href="./travel.html">여행비교</a>에서 한 번에 골라 보세요.</p>
   </section>
 
   <section class="trust" aria-labelledby="trust-h">

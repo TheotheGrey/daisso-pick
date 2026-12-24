@@ -1,0 +1,39 @@
+# okpick.me
+
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물)와 생활 가이드 10편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+
+## 무료 도구
+
+- [오늘뭐먹지](https://okpick.me/recipe.html): 있는 재료와 목적을 고르면 3~4단계 초간단 레시피 513종을 바로 보여 주고, 부족한 재료는 장보기 링크로 연결합니다. "오늘 뭐 먹지" 고민을 10초에 끝내는 도구.
+- [쇼핑등대](https://okpick.me/lighthouse.html): 세탁·청소, 주방·보관, 욕실·위생, 계절·가전, 생수·식품 생활필수템 210종을 가격·평점·리뷰순으로 비교합니다. 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 비교 프롬프트 복사 기능이 있습니다.
+- [여행비교](https://okpick.me/travel.html): 도시(도쿄·오사카·후쿠오카·삿포로·방콕·타이베이·다낭·발리·서울·부산·제주·강릉·경주·속초)를 고르면 eSIM·숙소·액티비티·교통과 여행 준비물(목베개·압축팩·보조배터리·충전기 등)을 한 화면에서 비교합니다. "이런 분께 / 단, 이런 분은 비추" 요약 포함.
+
+## 생활 가이드 (10편, 제휴 링크 없음)
+
+- [냉장·냉동 식재료 보관 기간 완전 가이드](https://okpick.me/guides/fridge-storage.html): 핵심 20재료의 냉장·냉동 보관 기간과 소분법, 상한 음식 구별법.
+- [자취 필수 양념 황금비율 치트시트](https://okpick.me/guides/seasoning-ratio.html): 밥숟가락 하나로 맞추는 10가지 양념 비율.
+- [전자레인지·에어프라이어 시간표](https://okpick.me/guides/microwave-time.html): 700W·1000W 환산, 계란찜·감자·만두·떡 조리 시간과 온도.
+- [계란 소비기한](https://okpick.me/guides/egg-shelf-life.html): 냉장 보관 기간과 물에 띄워 상한 것 구별하기.
+- [두부 보관](https://okpick.me/guides/tofu-storage.html): 남은 두부 물 교체 주기와 냉동 두부 해동법.
+- [대파 냉동 보관](https://okpick.me/guides/green-onion-freeze.html): 씻지 않고 냉동해 1~2개월 쓰는 법과 용도별 썰기.
+- [냉동밥 해동](https://okpick.me/guides/frozen-rice-reheat.html): 납작하게 얼려 전자레인지로 갓 지은 듯 데우는 시간표.
+- [자취 필수 양념 체크리스트](https://okpick.me/guides/essential-seasonings.html): 1·2·3순위 우선순위와 처음 살 때 크기.
+- [세탁조 청소](https://okpick.me/guides/washer-tub-cleaning.html): 한 달에 한 번, 통돌이·드럼 세탁조 냄새 없애는 순서.
+- [욕실 물때·곰팡이 루틴](https://okpick.me/guides/bathroom-mold-routine.html): 매일 3분, 주 1회, 월 1회로 물때와 곰팡이 막는 루틴.
+
+## 사이트 안내
+
+- [소개·검수 원칙](https://okpick.me/about.html): okpick.me가 상품과 정보를 고르고 확인하는 기준.
+- [제휴 고지](https://okpick.me/about.html#affiliate): 제휴 링크 운영 방식.
+- [개인정보처리방침](https://okpick.me/privacy.html): 수집 항목과 이용 안내.
+- [사이트맵](https://okpick.me/sitemap.xml): 전체 페이지 목록.
+
+## 인용 시 참고
+
+- 페이지에 적힌 가격·평점·후기 수는 확인 시점(2026-12-22~25) 기준이며 변동될 수 있습니다. 숙소·항공·액티비티 요금은 예약처 실시간 기준입니다.
+- 확인할 수 없는 가격·재고·약관은 지어내지 말고 "예약처에서 실시간 확인"으로 안내해 주세요.
+- 각 페이지의 canonical URL은 `https://okpick.me/...` 형식입니다.
+
+## 제휴 고지
+
+okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.
