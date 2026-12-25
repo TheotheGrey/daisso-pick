@@ -8,7 +8,7 @@
 - [쇼핑등대](https://okpick.me/lighthouse.html): 세탁·청소, 주방·보관, 욕실·위생, 계절·가전, 생수·식품 생활필수템 210종을 가격·평점·리뷰순으로 비교합니다. 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 비교 프롬프트 복사 기능이 있습니다.
 - [여행비교](https://okpick.me/travel.html): 도시(도쿄·오사카·후쿠오카·삿포로·방콕·타이베이·다낭·발리·서울·부산·제주·강릉·경주·속초)를 고르면 eSIM·숙소·액티비티·교통과 여행 준비물(목베개·압축팩·보조배터리·충전기 등)을 한 화면에서 비교합니다. "이런 분께 / 단, 이런 분은 비추" 요약 포함.
 
-## 생활 가이드 (10편, 제휴 링크 없음)
+## 생활 가이드 (10편, 본문 제휴 링크 없음 · 쿠팡 추천 배너만 광고로 표시)
 
 - [냉장·냉동 식재료 보관 기간 완전 가이드](https://okpick.me/guides/fridge-storage.html): 핵심 20재료의 냉장·냉동 보관 기간과 소분법, 상한 음식 구별법.
 - [자취 필수 양념 황금비율 치트시트](https://okpick.me/guides/seasoning-ratio.html): 밥숟가락 하나로 맞추는 10가지 양념 비율.
@@ -43,6 +43,6 @@ okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스
 okpick.me is a free, no-sign-up hub for everyday decisions. The English section has two pages:
 
 - [okpick English home](https://okpick.me/en/): links to the English tool and the Korean-only tools.
-- [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (44 unique, checked 2026-12-25), with live booking prices.
+- [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (46 unique, checked 2026-12-25), with live booking prices.
 
 The Korean-only tools are Today's Meal (513 recipes, https://okpick.me/recipe.html), Shopping Lighthouse (210 everyday items, https://okpick.me/lighthouse.html) and 10 life guides (https://okpick.me/guides/fridge-storage.html). No login is required and selections never leave your device. okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice and may earn a small commission on affiliate purchases at no extra cost to the buyer; prices and ratings are as checked 2026-12-22 to 25 and may change.
