@@ -314,6 +314,36 @@
   .fest-link:hover,.fest-link:focus-visible{background:#333333}
   .fest-note{margin:10px 2px 0;font-size:10.5px;line-height:1.55;color:var(--mute);word-break:keep-all}
 
+
+  /* ── 2026-12-25 v4: 상단 4탭 세그먼트 · 모바일 크레딧 겹침 수정 · 비교표 첫열 고정 ── */
+  :root{--tabh:52px}
+  .hero{padding:14px 2px 2px}
+  .tabbar{position:sticky;top:0;z-index:40;height:var(--tabh);display:flex;align-items:center;margin:12px -14px 0;padding:0 14px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabbar-in{display:flex;gap:4px;width:100%;max-width:560px;margin:0 auto;padding:3px;border-radius:12px;background:var(--card2)}
+  .tab-btn{appearance:none;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--soft);white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+  .tab-btn:hover{color:#111111}
+  .tab-btn[aria-selected="true"]{background:#111111;color:#FFFFFF;box-shadow:0 4px 12px rgba(17,17,17,.18)}
+  .tab-btn:focus-visible{outline:2px solid #111111;outline-offset:2px}
+  .tabpanel{display:block}
+  .tabpanel[hidden]{display:none !important}
+  .tabpanel > .sec:first-child,.tabpanel > .cmp-sec:first-child{margin-top:12px}
+  .qbar{top:var(--tabh);z-index:35;margin-top:0;border-top:0}
+  #cityPanel{scroll-margin-top:112px}
+  #compare{scroll-margin-top:112px}
+  #faq{scroll-margin-top:64px}
+
+  /* 모바일 ≤420px: 글래스 뱃지 ↔ 사진 크레딧 겹침 제거 (크레딧을 우하단으로) */
+  .city-cover-cap{padding-bottom:38px}
+  .cc-credit{top:auto;bottom:8px;right:8px}
+  .cc-badges{max-width:calc(100% - 20px)}
+  @media (max-width:420px){
+    .city-cover-cap{padding:12px 14px 36px}
+    .cc-badges{max-width:calc(100% - 20px)}
+    .cc-credit{bottom:7px;right:7px}
+  }
+  /* 비교표 가로 스크롤 시 첫 열("도시") 헤더 고정 */
+  .cmp thead th:first-child{position:sticky;left:0;z-index:2;background:var(--card);border-right:1px solid #F1F2F4}
+
 </style>
 </head>
 <body>
@@ -340,10 +370,18 @@
     <h1 id="hero-h">Travel Compare</h1>
     <p class="lead">Pick one city and compare <b>eSIM · stays · activities · transport</b> on a single screen. Verified affiliate links only — fares are always live from the booking site.</p>
     <p class="stats">Cities <b>14</b> · verified links <b>44</b> · checked 2026-12-25</p>
-    <div class="hero-tags" aria-label="On this page"><a href="#compare">Compare table</a><a href="#packing">Packing checklist</a><a href="#festivals">Korean festivals</a></div>
   </section>
 
-  <div class="qbar" role="group" aria-label="Quick city filter">
+  <nav class="tabbar" id="tabbar" aria-label="Travel Compare sections">
+    <div class="tabbar-in" role="tablist" aria-label="Travel Compare sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-cities" aria-controls="panel-cities" aria-selected="true" data-tab="cities">Cities</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare">Compare</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-packing" aria-controls="panel-packing" aria-selected="false" tabindex="-1" data-tab="packing">Packing</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-festivals" aria-controls="panel-festivals" aria-selected="false" tabindex="-1" data-tab="festivals">Festivals</button>
+    </div>
+  </nav>
+
+  <div class="qbar" id="qbar" role="group" aria-label="Quick city filter">
     <div class="qbar-in">
       <button type="button" class="fchip" data-f="all" aria-pressed="true">All<span class="cnt">14</span></button>
       <button type="button" class="fchip" data-f="intl" aria-pressed="false">Overseas<span class="cnt">8</span></button>
@@ -354,139 +392,7 @@
     </div>
   </div>
 
-<section class="cmp-sec" id="compare" aria-labelledby="cmp-h">
-    <div class="sec-head">
-      <h2 id="cmp-h">14 cities at a glance</h2>
-      <span class="idx">COMPARE · 14</span>
-    </div>
-    <p class="sec-sub">Tap a filter to narrow both the table rows and the city cards below · <b id="cmpCount">14</b> cities shown</p>
-    <div class="cmp-board">
-      <div class="cmp-scroll" tabindex="0" role="region" aria-label="City comparison table (scroll sideways)">
-        <table class="cmp">
-          <caption class="sr-only">Compare 14 cities by flight or transit, suggested nights, season, entry and budget</caption>
-          <thead><tr>
-            <th scope="col">City</th><th scope="col">Flight · transit</th><th scope="col">Suggested nights</th><th scope="col">Best season</th><th scope="col">Visa · entry</th><th scope="col">Budget feel</th>
-          </tr></thead>
-          <tbody>
-            <tr data-city="tokyo" data-tags="intl spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="tokyo"><span class="fl" aria-hidden="true">🇯🇵</span>Tokyo<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~2h20</b><span>ICN → Haneda · Narita</span></td>
-              <td class="t-n">3–4 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Cherry blossom · autumn leaves</span></td>
-              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
-              <td><span class="bud b-hi">Premium</span></td>
-            </tr>
-            <tr data-city="osaka" data-tags="intl spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="osaka"><span class="fl" aria-hidden="true">🇯🇵</span>Osaka<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~1h50</b><span>ICN → Kansai · Rapi:t to Namba 34 min</span></td>
-              <td class="t-n">3 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Cherry blossom · autumn leaves</span></td>
-              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
-              <td><span class="bud b-mid">Mid-range</span></td>
-            </tr>
-            <tr data-city="fukuoka" data-tags="intl spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="fukuoka"><span class="fl" aria-hidden="true">🇯🇵</span>Fukuoka<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~1h20</b><span>ICN · PUS → Fukuoka · airport → Hakata ~5 min</span></td>
-              <td class="t-n">2 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Mild all year</span></td>
-              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
-              <td><span class="bud b-mid">Mid-range</span></td>
-            </tr>
-            <tr data-city="sapporo" data-tags="intl winter">
-              <th scope="row"><button type="button" class="tcity" data-goto="sapporo"><span class="fl" aria-hidden="true">🇯🇵</span>Sapporo<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~2h40</b><span>ICN → New Chitose · JR to Sapporo ~40 min</span></td>
-              <td class="t-n">3 nights</td>
-              <td class="t-season"><b>Winter</b><span>Feb snow festival · mild summers</span></td>
-              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
-              <td><span class="bud b-mid">Mid-range</span></td>
-            </tr>
-            <tr data-city="bangkok" data-tags="intl winter value">
-              <th scope="row"><button type="button" class="tcity" data-goto="bangkok"><span class="fl" aria-hidden="true">🇹🇭</span>Bangkok<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~5h50</b><span>ICN → Suvarnabhumi</span></td>
-              <td class="t-n">4 nights</td>
-              <td class="t-season"><b>Winter</b><span>Dry season Nov–Feb</span></td>
-              <td class="t-entry"><b>Visa-free 90 days</b><span>TDAC arrival card (3 days ahead · free)</span></td>
-              <td><span class="bud b-low">Budget</span></td>
-            </tr>
-            <tr data-city="taipei" data-tags="intl spring value">
-              <th scope="row"><button type="button" class="tcity" data-goto="taipei"><span class="fl" aria-hidden="true">🇹🇼</span>Taipei<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~2h30</b><span>ICN → Taoyuan · airport MRT ~35–40 min</span></td>
-              <td class="t-n">3 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Mild winters too</span></td>
-              <td class="t-entry"><b>Visa-free 90 days</b><span>TWAC arrival card (7 days ahead · free)</span></td>
-              <td><span class="bud b-low">Budget</span></td>
-            </tr>
-            <tr data-city="danang" data-tags="intl spring value">
-              <th scope="row"><button type="button" class="tcity" data-goto="danang"><span class="fl" aria-hidden="true">🇻🇳</span>Da Nang<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~4h40</b><span>ICN → Da Nang</span></td>
-              <td class="t-n">4 nights</td>
-              <td class="t-season"><b>Spring</b><span>Dry season Feb–May</span></td>
-              <td class="t-entry"><b>Visa-free 45 days</b><span>Passport valid 6+ months</span></td>
-              <td><span class="bud b-low">Budget</span></td>
-            </tr>
-            <tr data-city="bali" data-tags="intl spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="bali"><span class="fl" aria-hidden="true">🇮🇩</span>Bali<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~7h</b><span>ICN → Denpasar</span></td>
-              <td class="t-n">5 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Dry season Apr–Oct</span></td>
-              <td class="t-entry"><b>Visa on arrival 30 days</b><span>e-VOA · tourist levy IDR 150k</span></td>
-              <td><span class="bud b-mid">Mid-range</span></td>
-            </tr>
-            <tr data-city="seoul" data-tags="dom spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="seoul"><span class="fl" aria-hidden="true">🇰🇷</span>Seoul<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>KTX/SRT ~2h</b><span>Nationwide rail links</span></td>
-              <td class="t-n">2–3 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>All four seasons</span></td>
-              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
-              <td><span class="bud b-hi">Premium</span></td>
-            </tr>
-            <tr data-city="busan" data-tags="dom spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="busan"><span class="fl" aria-hidden="true">🇰🇷</span>Busan<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>KTX/SRT 2–3h</b><span>Nationwide rail links</span></td>
-              <td class="t-n">2 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Beach season in summer</span></td>
-              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
-              <td><span class="bud b-mid">Mid-range</span></td>
-            </tr>
-            <tr data-city="jeju" data-tags="dom spring">
-              <th scope="row"><button type="button" class="tcity" data-goto="jeju"><span class="fl" aria-hidden="true">🇰🇷</span>Jeju<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Direct ~1h10</b><span>Gimpo · regional airports → Jeju</span></td>
-              <td class="t-n">3 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Canola flowers · silver grass</span></td>
-              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
-              <td><span class="bud b-mid">Mid-range</span></td>
-            </tr>
-            <tr data-city="gangneung" data-tags="dom winter value">
-              <th scope="row"><button type="button" class="tcity" data-goto="gangneung"><span class="fl" aria-hidden="true">🇰🇷</span>Gangneung<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>KTX ~2h</b><span>Seoul Cheongnyangni → Gangneung</span></td>
-              <td class="t-n">2 nights</td>
-              <td class="t-season"><b>Winter</b><span>Daegwallyeong snow · summer beach</span></td>
-              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
-              <td><span class="bud b-low">Budget</span></td>
-            </tr>
-            <tr data-city="gyeongju" data-tags="dom spring value">
-              <th scope="row"><button type="button" class="tcity" data-goto="gyeongju"><span class="fl" aria-hidden="true">🇰🇷</span>Gyeongju<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>KTX ~2h10</b><span>Seoul → Singyeongju</span></td>
-              <td class="t-n">1–2 nights</td>
-              <td class="t-season"><b>Spring · Fall</b><span>Cherry blossom · autumn leaves</span></td>
-              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
-              <td><span class="bud b-low">Budget</span></td>
-            </tr>
-            <tr data-city="sokcho" data-tags="dom winter value">
-              <th scope="row"><button type="button" class="tcity" data-goto="sokcho"><span class="fl" aria-hidden="true">🇰🇷</span>Sokcho<i aria-hidden="true">→</i></button></th>
-              <td class="t-move"><b>Bus ~2h30</b><span>Seoul → Sokcho</span></td>
-              <td class="t-n">2 nights</td>
-              <td class="t-season"><b>Winter</b><span>Seorak snow · summer beach</span></td>
-              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
-              <td><span class="bud b-low">Budget</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="cmp-note">Flight times are typical direct times from Korea (ICN / GMP) and vary by airline and season. Visa and entry rules are general guidance as of 2026-12 and can change — confirm on the official site before you fly. Budget pills (Budget · Mid-range · Premium) are relative levels, not quotes.</p>
-    </div>
-  </section>
-
+  <div class="tabpanel" id="panel-cities" role="tabpanel" aria-labelledby="tab-cities" data-panel="cities">
   <section class="pick" aria-labelledby="city-label">
     <h2 id="city-label" class="sr-only">Choose a city</h2>
     <div class="chipgroup" role="group" aria-label="International cities">
@@ -511,7 +417,6 @@
     </div>
     <p class="pick-note">Stay and ticket prices change by date, so cards show 'Check live price'. Every link was checked for a normal redirect (302/307) on 2026-12-25.</p>
   </section>
-
   <div id="cityPanel">
 <section class="city" id="city-tokyo" data-city="tokyo" data-tags="intl spring" aria-labelledby="h-tokyo" hidden>
   <figure class="city-cover">
@@ -906,20 +811,146 @@
   <p class="city-x">Travel essentials: <a href="#essentials">see the checklist below</a> · pick another city from the chips above.</p>
 </section>
   </div>
+  </div>
 
   <!-- ads-slot: en-travel-after-city-panel — after the city comparison, before travel essentials -->
 
-  <section class="sec" id="essentials" aria-labelledby="ess-h">
+  <div class="tabpanel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" data-panel="compare" hidden>
+<section class="cmp-sec" id="compare" aria-labelledby="cmp-h">
     <div class="sec-head">
-      <h2 id="ess-h">Travel essentials — verified only</h2>
-      <span class="idx">SHOPPING · 13</span>
+      <h2 id="cmp-h">14 cities at a glance</h2>
+      <span class="idx" id="cmpIdx">COMPARE · 14</span>
     </div>
-    <p class="sec-sub">Only Coupang and Naver links checked on the Korean Shopping Lighthouse. Items marked <span class="kr-badge">KR</span> ship within Korea and are priced in won — handy if you are based in or heading to Korea. All 210 everyday items are on <a href="../lighthouse.html">Shopping Lighthouse (Korean) →</a></p>
-<div class="ess-group"><h3>Flight & transit</h3><ul class="ess"><li><a href="https://link.coupang.com/a/jJ6KVA1lKe" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">PARKAI H-shape inflatable travel neck pillow</span><span class="en-desc">Inflatable air type for long flights and trains</span><span class="en-meta"><b>₩21,950 · rating 4.5 · 773 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jpdXQiaLM4" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">MORUI 65W 20,000mAh PD PPS MT-65</span><span class="en-desc">Carry-on safe · fast-charges a laptop or phone</span><span class="en-meta"><b>₩34,800 (was ₩48,000)</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jpdZrQaxO0" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Xiaomi 22.5W 10,000mAh P15ZM</span><span class="en-desc">Built-in cable · light power bank for a day out</span><span class="en-meta"><b>₩24,700 (was ₩60,800)</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jyDRINnrOe" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">SooPii PD PPS 7-port charger CS70</span><span class="en-desc">Charge phone, watch and power bank in the hotel room at once</span><span class="en-meta"><b>₩63,480 · rating 5.0 · 362 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jrgMHE94SG" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">KF94 masks, 100 pcs</span><span class="en-desc">Plenty for flights and transfers</span><span class="en-meta"><b>₩19,900</b> · Coupang Partners</span></a></li></ul></div>
-<div class="ess-group"><h3>Packing</h3><ul class="ess"><li><a href="https://link.coupang.com/a/jyDWkQcmLk" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Comet vacuum compression bags, 4-pack medium (70×100)</span><span class="en-desc">Shrink winter clothes and bedding</span><span class="en-meta"><b>₩5,960 · rating 4.5 · 21,505 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jyDXLVdQjY" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Comet clothing compression bags, 6-pack (50×60)</span><span class="en-desc">For the clothes half of your suitcase</span><span class="en-meta"><b>₩4,990 · rating 4.5 · 11,904 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/joQbVBcUbk" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Antre HA9130 expandable lightweight hard case, 20 in</span><span class="en-desc">Carry-on 20-inch · expandable</span><span class="en-meta"><b>₩55,520 (was ₩89,000)</b> · Coupang Partners</span></a></li><li><a href="https://naver.me/GO6vm1nV" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Travel passport bag (RFID blocking)</span><span class="en-desc">Passport, cards and cash in one place — anti-theft</span><span class="en-meta"><b>₩45,000</b> · Naver Connect</span></a></li><li><a href="https://naver.me/GhwO3xBf" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Egarden Traveller Wallet</span><span class="en-desc">Coin pocket for Japanese yen · RFID blocking</span><span class="en-meta"><b>₩36,000</b> · Naver Connect</span></a></li><li><a href="https://naver.me/xeFIPQ2B" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Pastel lightweight long umbrella</span><span class="en-desc">Light travel umbrella</span><span class="en-meta"><b>₩9,300</b> · Naver Connect</span></a></li></ul></div>
-<div class="ess-group"><h3>In destination</h3><ul class="ess"><li><a href="https://naver.me/FTdgZVsx" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Twingo Travel Pot 900ml collapsible electric kettle</span><span class="en-desc">110V compatible · heat noodles, rice or baby formula</span><span class="en-meta"><b>₩71,800</b> · Naver Connect</span></a></li><li><a href="https://link.coupang.com/a/jltoHNdTzg" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Bebesup Origin baby wipes, 100 × 10 packs</span><span class="en-desc">Essential for travelling with kids</span><span class="en-meta"><b>₩10,900</b> · Coupang Partners</span></a></li></ul></div>
+    <p class="sec-sub">Tap a filter to narrow both the table rows and the city cards in the Cities tab · <b id="cmpCount" aria-live="polite">14</b> cities shown</p>
+    <div class="cmp-board">
+      <div class="cmp-scroll" tabindex="0" role="region" aria-label="City comparison table (scroll sideways)">
+        <table class="cmp">
+          <caption class="sr-only">Compare 14 cities by flight or transit, suggested nights, season, entry and budget</caption>
+          <thead><tr>
+            <th scope="col">City</th><th scope="col">Flight · transit</th><th scope="col">Suggested nights</th><th scope="col">Best season</th><th scope="col">Visa · entry</th><th scope="col">Budget feel</th>
+          </tr></thead>
+          <tbody>
+            <tr data-city="tokyo" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="tokyo"><span class="fl" aria-hidden="true">🇯🇵</span>Tokyo<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~2h20</b><span>ICN → Haneda · Narita</span></td>
+              <td class="t-n">3–4 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Cherry blossom · autumn leaves</span></td>
+              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
+              <td><span class="bud b-hi">Premium</span></td>
+            </tr>
+            <tr data-city="osaka" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="osaka"><span class="fl" aria-hidden="true">🇯🇵</span>Osaka<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~1h50</b><span>ICN → Kansai · Rapi:t to Namba 34 min</span></td>
+              <td class="t-n">3 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Cherry blossom · autumn leaves</span></td>
+              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
+              <td><span class="bud b-mid">Mid-range</span></td>
+            </tr>
+            <tr data-city="fukuoka" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="fukuoka"><span class="fl" aria-hidden="true">🇯🇵</span>Fukuoka<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~1h20</b><span>ICN · PUS → Fukuoka · airport → Hakata ~5 min</span></td>
+              <td class="t-n">2 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Mild all year</span></td>
+              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
+              <td><span class="bud b-mid">Mid-range</span></td>
+            </tr>
+            <tr data-city="sapporo" data-tags="intl winter">
+              <th scope="row"><button type="button" class="tcity" data-goto="sapporo"><span class="fl" aria-hidden="true">🇯🇵</span>Sapporo<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~2h40</b><span>ICN → New Chitose · JR to Sapporo ~40 min</span></td>
+              <td class="t-n">3 nights</td>
+              <td class="t-season"><b>Winter</b><span>Feb snow festival · mild summers</span></td>
+              <td class="t-entry"><b>Visa-free 90 days</b><span>Visit Japan Web (optional)</span></td>
+              <td><span class="bud b-mid">Mid-range</span></td>
+            </tr>
+            <tr data-city="bangkok" data-tags="intl winter value">
+              <th scope="row"><button type="button" class="tcity" data-goto="bangkok"><span class="fl" aria-hidden="true">🇹🇭</span>Bangkok<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~5h50</b><span>ICN → Suvarnabhumi</span></td>
+              <td class="t-n">4 nights</td>
+              <td class="t-season"><b>Winter</b><span>Dry season Nov–Feb</span></td>
+              <td class="t-entry"><b>Visa-free 90 days</b><span>TDAC arrival card (3 days ahead · free)</span></td>
+              <td><span class="bud b-low">Budget</span></td>
+            </tr>
+            <tr data-city="taipei" data-tags="intl spring value">
+              <th scope="row"><button type="button" class="tcity" data-goto="taipei"><span class="fl" aria-hidden="true">🇹🇼</span>Taipei<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~2h30</b><span>ICN → Taoyuan · airport MRT ~35–40 min</span></td>
+              <td class="t-n">3 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Mild winters too</span></td>
+              <td class="t-entry"><b>Visa-free 90 days</b><span>TWAC arrival card (7 days ahead · free)</span></td>
+              <td><span class="bud b-low">Budget</span></td>
+            </tr>
+            <tr data-city="danang" data-tags="intl spring value">
+              <th scope="row"><button type="button" class="tcity" data-goto="danang"><span class="fl" aria-hidden="true">🇻🇳</span>Da Nang<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~4h40</b><span>ICN → Da Nang</span></td>
+              <td class="t-n">4 nights</td>
+              <td class="t-season"><b>Spring</b><span>Dry season Feb–May</span></td>
+              <td class="t-entry"><b>Visa-free 45 days</b><span>Passport valid 6+ months</span></td>
+              <td><span class="bud b-low">Budget</span></td>
+            </tr>
+            <tr data-city="bali" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="bali"><span class="fl" aria-hidden="true">🇮🇩</span>Bali<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~7h</b><span>ICN → Denpasar</span></td>
+              <td class="t-n">5 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Dry season Apr–Oct</span></td>
+              <td class="t-entry"><b>Visa on arrival 30 days</b><span>e-VOA · tourist levy IDR 150k</span></td>
+              <td><span class="bud b-mid">Mid-range</span></td>
+            </tr>
+            <tr data-city="seoul" data-tags="dom spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="seoul"><span class="fl" aria-hidden="true">🇰🇷</span>Seoul<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX/SRT ~2h</b><span>Nationwide rail links</span></td>
+              <td class="t-n">2–3 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>All four seasons</span></td>
+              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
+              <td><span class="bud b-hi">Premium</span></td>
+            </tr>
+            <tr data-city="busan" data-tags="dom spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="busan"><span class="fl" aria-hidden="true">🇰🇷</span>Busan<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX/SRT 2–3h</b><span>Nationwide rail links</span></td>
+              <td class="t-n">2 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Beach season in summer</span></td>
+              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
+              <td><span class="bud b-mid">Mid-range</span></td>
+            </tr>
+            <tr data-city="jeju" data-tags="dom spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="jeju"><span class="fl" aria-hidden="true">🇰🇷</span>Jeju<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Direct ~1h10</b><span>Gimpo · regional airports → Jeju</span></td>
+              <td class="t-n">3 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Canola flowers · silver grass</span></td>
+              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
+              <td><span class="bud b-mid">Mid-range</span></td>
+            </tr>
+            <tr data-city="gangneung" data-tags="dom winter value">
+              <th scope="row"><button type="button" class="tcity" data-goto="gangneung"><span class="fl" aria-hidden="true">🇰🇷</span>Gangneung<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX ~2h</b><span>Seoul Cheongnyangni → Gangneung</span></td>
+              <td class="t-n">2 nights</td>
+              <td class="t-season"><b>Winter</b><span>Daegwallyeong snow · summer beach</span></td>
+              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
+              <td><span class="bud b-low">Budget</span></td>
+            </tr>
+            <tr data-city="gyeongju" data-tags="dom spring value">
+              <th scope="row"><button type="button" class="tcity" data-goto="gyeongju"><span class="fl" aria-hidden="true">🇰🇷</span>Gyeongju<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX ~2h10</b><span>Seoul → Singyeongju</span></td>
+              <td class="t-n">1–2 nights</td>
+              <td class="t-season"><b>Spring · Fall</b><span>Cherry blossom · autumn leaves</span></td>
+              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
+              <td><span class="bud b-low">Budget</span></td>
+            </tr>
+            <tr data-city="sokcho" data-tags="dom winter value">
+              <th scope="row"><button type="button" class="tcity" data-goto="sokcho"><span class="fl" aria-hidden="true">🇰🇷</span>Sokcho<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>Bus ~2h30</b><span>Seoul → Sokcho</span></td>
+              <td class="t-n">2 nights</td>
+              <td class="t-season"><b>Winter</b><span>Seorak snow · summer beach</span></td>
+              <td class="t-entry"><b>Not applicable</b><span>Domestic · bring ID</span></td>
+              <td><span class="bud b-low">Budget</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Flight times are typical direct times from Korea (ICN / GMP) and vary by airline and season. Visa and entry rules are general guidance as of 2026-12 and can change — confirm on the official site before you fly. Budget pills (Budget · Mid-range · Premium) are relative levels, not quotes.</p>
+    </div>
   </section>
+  </div>
 
+  <div class="tabpanel" id="panel-packing" role="tabpanel" aria-labelledby="tab-packing" data-panel="packing" hidden>
   <section class="sec" id="packing" aria-labelledby="pack-h">
     <div class="sec-head">
       <h2 id="pack-h">Packing checklist</h2>
@@ -991,7 +1022,19 @@
       </div>
     </div>
   </section>
+  <section class="sec" id="essentials" aria-labelledby="ess-h">
+    <div class="sec-head">
+      <h2 id="ess-h">Travel essentials — verified only</h2>
+      <span class="idx">SHOPPING · 13</span>
+    </div>
+    <p class="sec-sub">Only Coupang and Naver links checked on the Korean Shopping Lighthouse. Items marked <span class="kr-badge">KR</span> ship within Korea and are priced in won — handy if you are based in or heading to Korea. All 210 everyday items are on <a href="../lighthouse.html">Shopping Lighthouse (Korean) →</a></p>
+<div class="ess-group"><h3>Flight & transit</h3><ul class="ess"><li><a href="https://link.coupang.com/a/jJ6KVA1lKe" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">PARKAI H-shape inflatable travel neck pillow</span><span class="en-desc">Inflatable air type for long flights and trains</span><span class="en-meta"><b>₩21,950 · rating 4.5 · 773 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jpdXQiaLM4" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">MORUI 65W 20,000mAh PD PPS MT-65</span><span class="en-desc">Carry-on safe · fast-charges a laptop or phone</span><span class="en-meta"><b>₩34,800 (was ₩48,000)</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jpdZrQaxO0" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Xiaomi 22.5W 10,000mAh P15ZM</span><span class="en-desc">Built-in cable · light power bank for a day out</span><span class="en-meta"><b>₩24,700 (was ₩60,800)</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jyDRINnrOe" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">SooPii PD PPS 7-port charger CS70</span><span class="en-desc">Charge phone, watch and power bank in the hotel room at once</span><span class="en-meta"><b>₩63,480 · rating 5.0 · 362 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jrgMHE94SG" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">KF94 masks, 100 pcs</span><span class="en-desc">Plenty for flights and transfers</span><span class="en-meta"><b>₩19,900</b> · Coupang Partners</span></a></li></ul></div>
+<div class="ess-group"><h3>Packing</h3><ul class="ess"><li><a href="https://link.coupang.com/a/jyDWkQcmLk" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Comet vacuum compression bags, 4-pack medium (70×100)</span><span class="en-desc">Shrink winter clothes and bedding</span><span class="en-meta"><b>₩5,960 · rating 4.5 · 21,505 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/jyDXLVdQjY" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Comet clothing compression bags, 6-pack (50×60)</span><span class="en-desc">For the clothes half of your suitcase</span><span class="en-meta"><b>₩4,990 · rating 4.5 · 11,904 reviews</b> · Coupang Partners</span></a></li><li><a href="https://link.coupang.com/a/joQbVBcUbk" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Antre HA9130 expandable lightweight hard case, 20 in</span><span class="en-desc">Carry-on 20-inch · expandable</span><span class="en-meta"><b>₩55,520 (was ₩89,000)</b> · Coupang Partners</span></a></li><li><a href="https://naver.me/GO6vm1nV" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Travel passport bag (RFID blocking)</span><span class="en-desc">Passport, cards and cash in one place — anti-theft</span><span class="en-meta"><b>₩45,000</b> · Naver Connect</span></a></li><li><a href="https://naver.me/GhwO3xBf" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Egarden Traveller Wallet</span><span class="en-desc">Coin pocket for Japanese yen · RFID blocking</span><span class="en-meta"><b>₩36,000</b> · Naver Connect</span></a></li><li><a href="https://naver.me/xeFIPQ2B" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Pastel lightweight long umbrella</span><span class="en-desc">Light travel umbrella</span><span class="en-meta"><b>₩9,300</b> · Naver Connect</span></a></li></ul></div>
+<div class="ess-group"><h3>In destination</h3><ul class="ess"><li><a href="https://naver.me/FTdgZVsx" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Twingo Travel Pot 900ml collapsible electric kettle</span><span class="en-desc">110V compatible · heat noodles, rice or baby formula</span><span class="en-meta"><b>₩71,800</b> · Naver Connect</span></a></li><li><a href="https://link.coupang.com/a/jltoHNdTzg" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="kr-badge" title="Ships within Korea">KR</span><span class="en-name">Bebesup Origin baby wipes, 100 × 10 packs</span><span class="en-desc">Essential for travelling with kids</span><span class="en-meta"><b>₩10,900</b> · Coupang Partners</span></a></li></ul></div>
+  </section>
+  </div>
 
+  <div class="tabpanel" id="panel-festivals" role="tabpanel" aria-labelledby="tab-festivals" data-panel="festivals" hidden>
   <section class="sec" id="festivals" aria-labelledby="fest-h">
     <div class="sec-head">
       <h2 id="fest-h">Korean festival calendar</h2>
@@ -1100,6 +1143,7 @@
     </div>
     <p class="fest-note">※ Festival dates change every year; the months shown are typical. Confirm exact dates on the organiser official page. Stay links jump to the city cards on this page.</p>
   </section>
+  </div>
 
   <section class="faq" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Travel Compare guide · FAQ</h2>
@@ -1140,10 +1184,19 @@
   var rows = Array.prototype.slice.call(document.querySelectorAll('tr[data-city]'));
   var fchips = Array.prototype.slice.call(document.querySelectorAll('.fchip[data-f]'));
   var gotoEls = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tabpanel[data-panel]'));
+  var tabbar = document.getElementById('tabbar');
+  var qbar = document.getElementById('qbar');
   var KEY = 'okpick_travel_city_v1';
   var FKEY = 'okpick_travel_filter_v1';
+  var TKEY = 'okpick_travel_tab_v1';
+  var TAB_ORDER = ['cities', 'compare', 'packing', 'festivals'];
+  var HASH_FOR = { cities: '#cities', compare: '#compare', packing: '#checklist', festivals: '#festivals' };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var ids = {};
   var selectedId = null;
+  var currentTab = null;
   cities.forEach(function(c){ ids[c.getAttribute('data-city')] = c; });
 
   function inFilter(id, f){
@@ -1155,6 +1208,23 @@
   function currentFilter(){
     var b = document.querySelector('.fchip[data-f][aria-pressed="true"]');
     return b ? b.getAttribute('data-f') : 'all';
+  }
+  function panelFor(name){
+    for (var i = 0; i < panels.length; i++){
+      if (panels[i].getAttribute('data-panel') === name) return panels[i];
+    }
+    return null;
+  }
+  function scrollBehavior(){ return reduceMotion ? 'auto' : 'smooth'; }
+  function scrollToEl(el){
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+  }
+  function scrollToPanelTop(name){
+    var panel = panelFor(name);
+    if (!panel) return;
+    var sticky = (tabbar ? tabbar.offsetHeight : 0) + ((qbar && !qbar.hidden) ? qbar.offsetHeight : 0);
+    var docTop = (window.pageYOffset || document.documentElement.scrollTop || 0) + panel.getBoundingClientRect().top;
+    window.scrollTo({ top: Math.max(0, docTop - sticky), behavior: scrollBehavior() });
   }
   function select(id){
     if (!ids[id]) return false;
@@ -1176,6 +1246,8 @@
     chips.forEach(function(b){ b.hidden = !inFilter(b.getAttribute('data-city'), f); });
     var cnt = document.getElementById('cmpCount');
     if (cnt) cnt.textContent = String(n);
+    var idx = document.getElementById('cmpIdx');
+    if (idx) idx.textContent = 'COMPARE \u00b7 ' + n;
     if (selectedId && !inFilter(selectedId, f)){
       for (var i = 0; i < rows.length; i++){
         if (!rows[i].hidden){ select(rows[i].getAttribute('data-city')); break; }
@@ -1183,15 +1255,76 @@
     }
     try{ localStorage.setItem(FKEY, f); }catch(e){}
   }
+  function tabHash(name){
+    if (name === 'cities') return selectedId ? ('#city-' + selectedId) : HASH_FOR.cities;
+    return HASH_FOR[name] || HASH_FOR.cities;
+  }
+  function activateTab(name, opts){
+    opts = opts || {};
+    if (TAB_ORDER.indexOf(name) < 0) name = 'cities';
+    currentTab = name;
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){ p.hidden = (p.getAttribute('data-panel') !== name); });
+    if (qbar) qbar.hidden = !(name === 'cities' || name === 'compare');
+    try{ sessionStorage.setItem(TKEY, name); }catch(e){}
+    if (opts.hash && history.replaceState) history.replaceState(null, '', tabHash(name));
+    if (opts.scroll) scrollToPanelTop(name);
+  }
   function goToCity(id, ev){
     if (!ids[id]) return;
     if (ev && ev.preventDefault) ev.preventDefault();
     if (!inFilter(id, currentFilter())) applyFilter('all');
+    activateTab('cities');
     if (select(id)){
       if (history.replaceState) history.replaceState(null, '', '#city-' + id);
-      var panel = document.getElementById('cityPanel') || ids[id];
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToEl(document.getElementById('cityPanel'));
     }
+  }
+  function handleHash(raw, opts){
+    opts = opts || {};
+    var h = String(raw || '').replace(/^#/, '');
+    if (!h) return false;
+    if (h.indexOf('city-') === 0){
+      var id = h.slice(5);
+      if (!ids[id]) return false;
+      goToCity(id);
+      return true;
+    }
+    if (h === 'cities' || h === 'city'){
+      activateTab('cities', { scroll: opts.scroll });
+      if (history.replaceState) history.replaceState(null, '', tabHash('cities'));
+      return true;
+    }
+    if (h === 'compare'){
+      activateTab('compare', { scroll: opts.scroll });
+      if (history.replaceState) history.replaceState(null, '', '#compare');
+      return true;
+    }
+    if (h === 'checklist' || h === 'packing'){
+      activateTab('packing', { scroll: opts.scroll });
+      if (history.replaceState) history.replaceState(null, '', '#checklist');
+      return true;
+    }
+    if (h === 'essentials'){
+      activateTab('packing');
+      if (history.replaceState) history.replaceState(null, '', '#essentials');
+      if (opts.scroll) scrollToEl(document.getElementById('essentials'));
+      return true;
+    }
+    if (h === 'festivals'){
+      activateTab('festivals', { scroll: opts.scroll });
+      if (history.replaceState) history.replaceState(null, '', '#festivals');
+      return true;
+    }
+    if (h === 'faq'){
+      if (opts.scroll) scrollToEl(document.getElementById('faq'));
+      return true;
+    }
+    return false;
   }
 
   chips.forEach(function(b){
@@ -1206,13 +1339,44 @@
   gotoEls.forEach(function(el){
     el.addEventListener('click', function(ev){ goToCity(el.getAttribute('data-goto'), ev); });
   });
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      activateTab(b.getAttribute('data-tab'), { scroll: true, hash: true });
+    });
+    b.addEventListener('keydown', function(ev){
+      var k = ev.key, i = TAB_ORDER.indexOf(currentTab), n = -1;
+      if (k === 'ArrowRight') n = (i + 1) % TAB_ORDER.length;
+      else if (k === 'ArrowLeft') n = (i - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+      else if (k === 'Home') n = 0;
+      else if (k === 'End') n = TAB_ORDER.length - 1;
+      if (n < 0) return;
+      if (ev.preventDefault) ev.preventDefault();
+      var name = TAB_ORDER[n];
+      activateTab(name, { scroll: true, hash: true });
+      var bt = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+      if (bt && bt.focus) bt.focus();
+    });
+  });
+  document.addEventListener('click', function(ev){
+    if (ev.defaultPrevented) return;
+    var t = ev.target;
+    while (t && t !== document){
+      if (t.tagName === 'A' && t.getAttribute && (t.getAttribute('href') || '').charAt(0) === '#'){
+        var href = t.getAttribute('href');
+        if (href.length > 1 && handleHash(href, { scroll: true })) ev.preventDefault();
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
 
-  var hash = (location.hash || '').replace('#city-', '').replace('#', '');
-  var saved = null, savedF = 'all';
+  var hashRaw = (location.hash || '').replace('#', '');
+  var saved = null, savedF = 'all', savedTab = null;
   try{ saved = localStorage.getItem(KEY); savedF = localStorage.getItem(FKEY) || 'all'; }catch(e){}
+  try{ savedTab = sessionStorage.getItem(TKEY); }catch(e){}
   if (!document.querySelector('.fchip[data-f="' + savedF + '"]')) savedF = 'all';
   applyFilter(savedF);
-  if (ids[hash] && inFilter(hash, savedF)) select(hash);
+  if (hashRaw.indexOf('city-') === 0 && ids[hashRaw.slice(5)] && inFilter(hashRaw.slice(5), savedF)) select(hashRaw.slice(5));
   else if (ids[saved] && inFilter(saved, savedF)) select(saved);
   else if (inFilter('osaka', savedF)) select('osaka');
   else {
@@ -1221,12 +1385,21 @@
     }
   }
   if (!selectedId) select('osaka');
+
+  var startTab = 'cities';
+  if (hashRaw){
+    if (hashRaw.indexOf('city-') === 0) startTab = 'cities';
+    else if (hashRaw === 'compare') startTab = 'compare';
+    else if (hashRaw === 'checklist' || hashRaw === 'packing' || hashRaw === 'essentials') startTab = 'packing';
+    else if (hashRaw === 'festivals') startTab = 'festivals';
+  } else if (savedTab && TAB_ORDER.indexOf(savedTab) > -1){
+    startTab = savedTab;
+  }
+  activateTab(startTab);
+  if (hashRaw) handleHash(hashRaw, { scroll: true });
   window.addEventListener('hashchange', function(){
-    var h = (location.hash || '').replace('#city-', '').replace('#', '');
-    if (ids[h]){
-      if (!inFilter(h, currentFilter())) applyFilter('all');
-      select(h);
-    }
+    var h = (location.hash || '').replace('#', '');
+    if (h) handleHash(h, { scroll: true });
   });
 })();
 </script>
@@ -1252,6 +1425,7 @@
     var note = document.getElementById('packModeNote');
     var saveMsg = document.getElementById('packSave');
     var groups = Array.prototype.slice.call(document.querySelectorAll('.pack-group'));
+    var SAVED = (document.documentElement.lang || 'ko').slice(0, 2) === 'en' ? '✓ Saved' : '✓ 저장됨';
     function visible(b){ var li = closestLi(b); return !li || !li.hidden; }
     function update(showSaved){
       var vis = boxes.filter(visible);
@@ -1266,7 +1440,7 @@
         var t = g.querySelector('.pg-n');
         if (t && gb.length) t.textContent = gd + '/' + gb.length;
       });
-      if (saveMsg && showSaved) saveMsg.textContent = '✓ 저장됨';
+      if (saveMsg) saveMsg.textContent = showSaved ? SAVED : '';
     }
     function setMode(m){
       modeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-trip-mode') === m ? 'true' : 'false'); });
@@ -1292,7 +1466,7 @@
     var reset = document.getElementById('packReset');
     if (reset) reset.addEventListener('click', function(){
       boxes.forEach(function(b){ b.checked = false; });
-      persist(); update(true);
+      persist(); update(false);
     });
     var mode = 'intl';
     try{ var m = localStorage.getItem(MKEY); if (m === 'dom' || m === 'intl') mode = m; }catch(e){}
