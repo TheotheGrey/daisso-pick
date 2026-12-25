@@ -1,6 +1,6 @@
 # okpick.me
 
-> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물)와 생활·여행 가이드 15편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물)와 생활·여행 가이드 19편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
 
 ## 무료 도구
 
@@ -8,7 +8,7 @@
 - [쇼핑등대](https://okpick.me/lighthouse.html): 세탁·청소, 주방·보관, 욕실·위생, 계절·가전, 생수·식품 생활필수템 210종을 가격·평점·리뷰순으로 비교합니다. 네이버쇼핑·쿠팡·다나와·11번가 검색 직링크와 AI 비교 프롬프트 복사 기능이 있습니다.
 - [여행비교](https://okpick.me/travel.html): 도시(도쿄·오사카·후쿠오카·삿포로·방콕·타이베이·다낭·발리·서울·부산·제주·강릉·경주·속초)를 고르면 eSIM·숙소·액티비티·교통과 여행 준비물(목베개·압축팩·보조배터리·충전기 등)을 한 화면에서 비교합니다. "이런 분께 / 단, 이런 분은 비추" 요약 포함.
 
-## 생활·여행 가이드 (15편, 본문 제휴 링크 없음 · 쿠팡 추천 배너만 광고로 표시)
+## 생활·여행 가이드 (19편, 본문 제휴 링크 없음 · 쿠팡 추천 배너만 광고로 표시)
 
 - [냉장·냉동 식재료 보관 기간 완전 가이드](https://okpick.me/guides/fridge-storage.html): 핵심 20재료의 냉장·냉동 보관 기간과 소분법, 상한 음식 구별법.
 - [자취 필수 양념 황금비율 치트시트](https://okpick.me/guides/seasoning-ratio.html): 밥숟가락 하나로 맞추는 10가지 양념 비율.
@@ -25,6 +25,10 @@
 - [도쿄 지하철 패스 비교](https://okpick.me/guides/tokyo-subway-pass-guide.html): Tokyo Subway Ticket 24·48·72시간권(1,000/1,500/2,000엔)과 Suica·PASMO·Welcome Suica 차이, 본전 타는 횟수 계산.
 - [2026 연말정산 12월 31일 전 마지막 체크 6가지](https://okpick.me/guides/yearend-tax-2026-final.html): 연금저축·IRP 900만원, 고향사랑기부 20만원, 카드 총급여 25%, 월세·기부금·의료비, 주택청약 300만원, 국가건강검진·문화누리카드.
 - [겨울 난방비·보일러 절약](https://okpick.me/guides/winter-heating-bill-saving.html): 실내 20℃·1℃ −7%, 짧은 외출 1~2℃·3일 이상 외출모드, 전기요·온수매트·전기히터 월 요금 비교, 건조기·제습기.
+- [2027년 자동차세 연납 기간·할인율·위택스 방법](https://okpick.me/guides/car-tax-prepay-2027.html): 1월 16일~2월 1일 신청, 법정 5% 공제율이 334일분에 적용돼 실효 약 4.58%, 차종별 공제액, 위택스 4단계, 자동이체 불가·매도 시 환급.
+- [고향사랑기부제 연말정산·답례품 총정리](https://okpick.me/guides/yearend-hometown-donation-2026.html): 12월 31일 23시 30분 마감, 10만 원 전액·10~20만 원 44%·20만 원 초과 16.5% 세액공제, 기부금 30% 답례품, 연간 한도 2,000만 원.
+- [전주 당일치기·1박2일 여행 코스](https://okpick.me/guides/jeonju-day-trip-course.html): 경기전(3,000원·입장마감 17:00)→전주향교→오목대→전동성당→남부시장 도보 2.5km 동선, 공영주차장 8곳 요금·무료 셔틀(10:00~18:30), 무료 해설투어.
+- [일본 여행 eSIM·유심·포켓와이파이 비교](https://okpick.me/guides/japan-esim-comparison-2027.html): 2026년 12월 가격 비교(eSIM 5일 1만~1.3만 원대, 포켓와이파이 하루 3,200~4,900원), 무제한 FUP 속도 제한, 아이폰·갤럭시 설정법, 듀얼심 인증문자.
 
 ## 사이트 안내
 
@@ -45,11 +49,12 @@ okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스
 
 ## English Summary
 
-okpick.me is a free, no-sign-up hub for everyday decisions. The English section has four pages:
+okpick.me is a free, no-sign-up hub for everyday decisions. The English section has five pages:
 
 - [okpick English home](https://okpick.me/en/): links to the English tool, English travel guides and the Korean-only tools.
 - [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (46 unique, checked 2026-12-25), with live booking prices.
 - [Korea Travel Packing Checklist](https://okpick.me/en/guides/korea-packing-checklist.html): Seoul weather by month, Type C/F 220V plugs, T-money vs the Climate Card short-term pass, e-Arrival card and K-ETA status, ₩15,000 tax refund, eSIM and Naver Map tips.
 - [Best Korean Seasonal Festivals](https://okpick.me/en/guides/korea-seasonal-festivals.html): 13 Korean festivals by season (spring cherry blossom, summer, autumn lanterns and fireworks, winter lights and ice fishing) with typical timing — dates vary each year, check official sites.
+- [3-Day Seoul Winter Itinerary (2027)](https://okpick.me/en/guides/seoul-winter-itinerary-3days.html): January weather (2.1°C high / –5.5°C low), Gyeongbokgung winter hours and closed days, warm indoor stops (museums, jjimjilbang, underground arcades), Seoul Plaza ice rink (₩1,000 until 9 Feb 2027), T-money vs the Climate Card short-term pass, cold-day swaps.
 
-The Korean-only tools are Today's Meal (513 recipes, https://okpick.me/recipe.html), Shopping Lighthouse (210 everyday items, https://okpick.me/lighthouse.html) and 15 life guides (https://okpick.me/guides/fridge-storage.html). No login is required and selections never leave your device. okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice and may earn a small commission on affiliate purchases at no extra cost to the buyer; prices and ratings are as checked 2026-12-22 to 25 and may change.
+The Korean-only tools are Today's Meal (513 recipes, https://okpick.me/recipe.html), Shopping Lighthouse (210 everyday items, https://okpick.me/lighthouse.html) and 19 life guides (https://okpick.me/guides/fridge-storage.html). No login is required and selections never leave your device. okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice and may earn a small commission on affiliate purchases at no extra cost to the buyer; prices and ratings are as checked 2026-12-22 to 25 and may change.
