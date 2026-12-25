@@ -212,6 +212,15 @@
   .xtools .xl{flex:0 0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;font-weight:800;letter-spacing:1.1px;color:var(--muted)}
   .xtools a{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-size:11.5px;font-weight:800;letter-spacing:-.2px;text-decoration:none;color:var(--ink)}
   .xtools a:hover,.xtools a:focus-visible{border-color:#111111;outline:none}
+
+  /* ── 상단 그래픽 배너 · 카드 깊이감 (inline SVG · 로드 0ms) ── */
+  .ed-banner{margin:14px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#FAFAFA;line-height:0}
+  .ed-banner svg{display:block;width:100%;height:auto}
+  .hero{padding-top:14px}
+  .hero-title h1{font-size:22px;letter-spacing:-.8px}
+  .search{box-shadow:0 8px 22px rgba(17,17,17,.06), 0 1px 2px rgba(17,17,17,.03)}
+  .item{border-radius:14px;box-shadow:0 2px 10px rgba(17,17,17,.03)}
+  .all{margin-top:26px}
 </style>
 </head>
 <body>
@@ -231,6 +240,26 @@
 <p class="aff-line" role="note">※ 제휴 링크 포함 · 구매 시 수수료 발생 가능 (가격 동일)</p>
 
 <main class="page">
+
+  <figure class="ed-banner" aria-hidden="true">
+    <svg viewBox="0 0 520 130" width="520" height="130" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <rect width="520" height="130" rx="18" fill="#FAFAFA"/>
+      <circle cx="472" cy="8" r="78" fill="#FEE2E2" opacity=".7"/>
+      <circle cx="48" cy="142" r="54" fill="#F3F4F6"/>
+      <path d="M414 48 336 24v46z" fill="#FDE68A" opacity=".55"/>
+      <path d="M464 48 540 24v46z" fill="#FDE68A" opacity=".55"/>
+      <path d="M424 118 430 60h24l6 58z" fill="#FFFFFF" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M430 74h24M428 92h28M426 108h32" stroke="#DC2626" stroke-width="3"/>
+      <rect x="430" y="50" width="24" height="12" rx="3" fill="#FACC15" stroke="#DC2626" stroke-width="3"/>
+      <path d="M431 50 442 33l11 17z" fill="#F59E0B" stroke="#DC2626" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M382 122c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" opacity=".35"/>
+      <path d="M24 24h22M24 30h12" stroke="#DC2626" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <text x="24" y="44" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#DC2626">OKPICK · SHOPPING LIGHTHOUSE</text>
+      <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">생활필수템 210종</text>
+      <path d="M24 96h44" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+      <text x="24" y="114" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" font-weight="700" letter-spacing="1.2" fill="#9A9A9A">PRICE · RATING · REVIEWS</text>
+    </svg>
+  </figure>
 
   <section class="hero" aria-labelledby="pageTitle">
     <div class="hero-title">

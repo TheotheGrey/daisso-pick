@@ -184,6 +184,10 @@
   .xtools .xl{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1px;color:var(--soft)}
   .xtools a{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-size:11.5px;font-weight:900;text-decoration:none;color:var(--ink)}
   .xtools a:hover,.xtools a:focus-visible{opacity:.85}
+
+  /* ── 에디토리얼 헤더 그래픽 (inline SVG · CLS 0) ── */
+  .ed-hero{margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F7F7F5;line-height:0}
+  .ed-hero svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -209,7 +213,26 @@
 
   <article class="sheet">
     <header>
-      <p class="kicker">🧺 okpick · 세탁조 청소 가이드</p>
+      <div class="ed-hero" aria-hidden="true">
+        <svg viewBox="0 0 520 140" width="520" height="140" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <rect width="520" height="140" fill="#F2F7FF"/>
+          <circle cx="476" cy="0" r="86" fill="#DBEAFE" opacity=".7"/>
+          <circle cx="46" cy="146" r="58" fill="#DBEAFE" opacity=".55"/>
+          <path d="M24 22h22M24 28h12" stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#2563EB">OKPICK GUIDE · WASHER TUB</text>
+          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">한 달에 한 번</text>
+          <path d="M24 96h44" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+          <rect x="408" y="14" width="76" height="110" rx="15" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+    <path d="M408 40h76" stroke="#2563EB" stroke-width="3"/>
+    <circle cx="446" cy="82" r="28" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>
+    <path d="M426 86c6-6 11-6 17 0s11 6 17 0 8-6 10-2" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="422" cy="27" r="3" fill="#2563EB"/><circle cx="470" cy="27" r="3" fill="#2563EB"/>
+    <circle cx="374" cy="42" r="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/>
+    <circle cx="352" cy="66" r="5" fill="#93C5FD"/>
+    <circle cx="388" cy="24" r="4" fill="#2563EB" opacity=".4"/>
+        </svg>
+      </div>
+            <p class="kicker">🧺 okpick · 세탁조 청소 가이드</p>
       <h1>세탁조 청소 주기와 방법: <br>통돌이·드럼 냄새 없애는 순서</h1>
       <p class="lead">세탁한 옷에서 꿉꿉한 냄새가 나거나 검은 부스러기가 묻어 나온다면 세탁조를 확인할 때입니다. 눈에 잘 보이지 않는 세탁조 안쪽과 뒷면의 찌꺼기, 정기 관리 기준을 순서대로 정리했습니다.</p>
       <p class="byline">작성·수정 2026-12-23</p>

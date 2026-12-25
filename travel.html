@@ -79,7 +79,20 @@
   .chip[aria-pressed="true"]{background:#111111;border-color:#111111;color:#FFFFFF}
   .pick-note{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--mute);word-break:keep-all}
 
-  .city{margin-top:18px}
+  .city{margin-top:20px}
+  /* ── 도시 커버 실사 (assets/img/cities, 960×540) ── */
+  .city-cover{position:relative;margin:0 0 12px;border-radius:16px;overflow:hidden;background:#111111;aspect-ratio:16/9;box-shadow:0 10px 26px rgba(17,17,17,.08)}
+  .city-cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .city-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(0,0,0,0) 36%, rgba(0,0,0,.24) 60%, rgba(0,0,0,.80) 100%)}
+  .city-cover-cap{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px 13px;color:#FFFFFF;pointer-events:none}
+  .city-cover .city-head{margin:0;gap:7px}
+  .city-cover .city-head .fl{font-size:20px;line-height:1}
+  .city-cover .city-head h2{color:#FFFFFF;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .city-cover .city-head .en{color:rgba(255,255,255,.78);margin-left:5px}
+  .city-cover .city-sub{margin:4px 0 0;color:rgba(255,255,255,.9);font-size:12.5px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .city-cover .cc-k{display:block;margin:0 0 4px;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:1.3px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .cc-credit{position:absolute;top:8px;right:8px;pointer-events:auto;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.9);font-size:8.5px;font-weight:600;line-height:1.5;letter-spacing:-.05px;text-decoration:none;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .cc-credit:hover,.cc-credit:focus-visible{background:rgba(0,0,0,.62);color:#FFFFFF;outline:none}
   .city-head{display:flex;align-items:center;gap:8px;margin:0 2px 0}
   .city-head .fl{font-size:22px;line-height:1}
   .city-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.6px;line-height:1.25}
@@ -206,11 +219,18 @@
 
   <div id="cityPanel">
 <section class="city" id="city-tokyo" data-city="tokyo" aria-labelledby="h-tokyo" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇯🇵</span>
-    <h2 id="h-tokyo">도쿄<span class="en">Tokyo</span></h2>
-  </div>
-  <p class="city-sub">신주쿠·시부야·아사쿠사 · 나리타·하네다 공항에서 바로</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/tokyo.jpg" alt="도쿄 신주쿠 스카이라인과 후지산" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">JAPAN · TOKYO</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇯🇵</span>
+        <h2 id="h-tokyo">도쿄<span class="en">Tokyo</span></h2>
+      </div>
+      <p class="city-sub">신주쿠·시부야·아사쿠사 · 나리타·하네다 공항에서 바로</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg" target="_blank" rel="noopener noreferrer">Photo · Morio · CC BY-SA 3.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/LEw2jKS73" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스</span></span><span class="it-name">유심사 일본 eSIM</span><span class="it-desc">소프트뱅크·KDDI 자동 연결 · 핫스팟 O · 전화·문자 X · 5일 완전무제한 16,100원대~</span><span class="it-go">상품 보기</span></a></li></ul><p class="fine">요금·옵션은 판매처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/LqD9rL213" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 도쿄 숙소 검색</span><span class="it-desc">신주쿠·시부야·아사쿠사·긴자 등 지역 필터로 바로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -221,11 +241,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-osaka" data-city="osaka" aria-labelledby="h-osaka">
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇯🇵</span>
-    <h2 id="h-osaka">오사카<span class="en">Osaka</span></h2>
-  </div>
-  <p class="city-sub">난바·신사이바시·우메다 · 간사이공항에서 난카이 라피트 34분</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/osaka.jpg" alt="오사카성과 오사카 비즈니스 지구" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">JAPAN · OSAKA</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇯🇵</span>
+        <h2 id="h-osaka">오사카<span class="en">Osaka</span></h2>
+      </div>
+      <p class="city-sub">난바·신사이바시·우메다 · 간사이공항에서 난카이 라피트 34분</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg" target="_blank" rel="noopener noreferrer">Photo · 663highland · CC BY 2.5</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/LEw2jKS73" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스</span></span><span class="it-name">유심사 일본 eSIM</span><span class="it-desc">소프트뱅크·KDDI 자동 연결 · 핫스팟 O · 전화·문자 X · 5일 완전무제한 16,100원대~</span><span class="it-go">상품 보기</span></a></li></ul><p class="fine">요금·옵션은 판매처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">3</span></h3><ul class="items"><li class="item"><a href="https://app.ac/XbGRAKl63" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">소테츠 프레사 인 오사카-난바</span><span class="it-desc">난바역 도보 1분 · 편의점 연결 · 평점 4.8 · 후기 1천+</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/bEw2EsS53" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">호텔 닛코 오사카</span><span class="it-desc">신사이바시역 도보 3분 · 평점 4.8 · 후기 3천+ · USJ 무료 셔틀</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/qAVRIe593" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 오사카 숙소 검색</span><span class="it-desc">난바·신사이바시·우메다·교토 근교까지 한 번에</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col act"><h3><span class="ci" aria-hidden="true">🎫</span>액티비티 · 교통<span class="n">2</span></h3><ul class="items"><li class="item"><a href="https://app.ac/y3CDElJ63" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">난카이 라피트 특급열차</span><span class="it-desc">간사이공항 → 난바 34분 · 평점 4.8 · 후기 8.2만</span><span class="it-go">예약 확인</span></a></li><li class="item"><a href="https://app.ac/LtnuHgM13" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">유니버설 스튜디오 재팬 입장권</span><span class="it-desc">클룩 USJ 입장권 · 날짜별 실시간 요금</span><span class="it-go">예약 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -236,11 +263,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-fukuoka" data-city="fukuoka" aria-labelledby="h-fukuoka" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇯🇵</span>
-    <h2 id="h-fukuoka">후쿠오카<span class="en">Fukuoka</span></h2>
-  </div>
-  <p class="city-sub">텐진·하카타 · 공항에서 차로 약 10분</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/fukuoka.jpg" alt="시사이드 모모치 해변과 후쿠오카 타워" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">JAPAN · FUKUOKA</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇯🇵</span>
+        <h2 id="h-fukuoka">후쿠오카<span class="en">Fukuoka</span></h2>
+      </div>
+      <p class="city-sub">텐진·하카타 · 공항에서 차로 약 10분</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Fukuoka_Skyline_of_Seaside_Momochi.jpg" target="_blank" rel="noopener noreferrer">Photo · Nryate · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/LEw2jKS73" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스</span></span><span class="it-name">유심사 일본 eSIM</span><span class="it-desc">소프트뱅크·KDDI 자동 연결 · 핫스팟 O · 전화·문자 X · 5일 완전무제한 16,100원대~</span><span class="it-go">상품 보기</span></a></li></ul><p class="fine">요금·옵션은 판매처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/PqD1oJ223" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">호텔 오리엔탈 익스프레스 후쿠오카 텐진</span><span class="it-desc">텐진역 도보 4분 · 공항 차 10분 · 2021년 오픈 · 평점 4.5 · 후기 1천+</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -251,11 +285,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-sapporo" data-city="sapporo" aria-labelledby="h-sapporo" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇯🇵</span>
-    <h2 id="h-sapporo">삿포로<span class="en">Sapporo</span></h2>
-  </div>
-  <p class="city-sub">스스키노·삿포로역 · 2월 눈축제 시즌</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/sapporo.jpg" alt="눈 덮인 오도리 공원과 삿포로 TV 타워" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">JAPAN · SAPPORO</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇯🇵</span>
+        <h2 id="h-sapporo">삿포로<span class="en">Sapporo</span></h2>
+      </div>
+      <p class="city-sub">스스키노·삿포로역 · 2월 눈축제 시즌</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Hokkaido_Sapporo_Odori_Park.jpg" target="_blank" rel="noopener noreferrer">Photo · Nkns · CC BY-SA 3.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/LEw2jKS73" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스</span></span><span class="it-name">유심사 일본 eSIM</span><span class="it-desc">소프트뱅크·KDDI 자동 연결 · 핫스팟 O · 전화·문자 X · 5일 완전무제한 16,100원대~</span><span class="it-go">상품 보기</span></a></li></ul><p class="fine">요금·옵션은 판매처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/pAVuL0563" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">삿포로 겨울 숙소 프로모션 (마이리얼트립)</span><span class="it-desc">삿포로 눈축제 시즌 숙소 특가 · 날짜별 실시간 요금</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -266,11 +307,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-bangkok" data-city="bangkok" aria-labelledby="h-bangkok" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇹🇭</span>
-    <h2 id="h-bangkok">방콕<span class="en">Bangkok</span></h2>
-  </div>
-  <p class="city-sub">수쿰빗·시암·실롬 · 태국 eSIM 검증 링크는 준비 중</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/bangkok.jpg" alt="방콕 마하나콘 타워 스카이라인" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">THAILAND · BANGKOK</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇹🇭</span>
+        <h2 id="h-bangkok">방콕<span class="en">Bangkok</span></h2>
+      </div>
+      <p class="city-sub">수쿰빗·시암·실롬 · 태국 eSIM 검증 링크는 준비 중</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:4Y1A1159_Bangkok_(33536795515).jpg" target="_blank" rel="noopener noreferrer">Photo · Ninara · CC BY 2.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/JtnkPfM33" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 방콕 숙소 검색</span><span class="it-desc">수쿰빗·시암·실롬·카오산 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -281,11 +329,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-taipei" data-city="taipei" aria-labelledby="h-taipei" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇹🇼</span>
-    <h2 id="h-taipei">타이베이<span class="en">Taipei</span></h2>
-  </div>
-  <p class="city-sub">타이베이역·시먼딩·중산 · 타이베이 MRT로 이동</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/taipei.jpg" alt="타이베이 101 스카이라인" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">TAIWAN · TAIPEI</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇹🇼</span>
+        <h2 id="h-taipei">타이베이<span class="en">Taipei</span></h2>
+      </div>
+      <p class="city-sub">타이베이역·시먼딩·중산 · 타이베이 MRT로 이동</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2022.06.29.jpg" target="_blank" rel="noopener noreferrer">Photo · 毛貓大少爺 · CC BY-SA 2.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/IAVRId543" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 타이베이 숙소 검색</span><span class="it-desc">타이베이역·시먼딩·중산 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -296,11 +351,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-danang" data-city="danang" aria-labelledby="h-danang" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇻🇳</span>
-    <h2 id="h-danang">다낭<span class="en">Da Nang</span></h2>
-  </div>
-  <p class="city-sub">베트남 데이터만 검증 링크 보유 · 숙소 링크는 준비 중</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/danang.jpg" alt="다낭 용다리와 한강" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">VIETNAM · DA NANG</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇻🇳</span>
+        <h2 id="h-danang">다낭<span class="en">Da Nang</span></h2>
+      </div>
+      <p class="city-sub">베트남 데이터만 검증 링크 보유 · 숙소 링크는 준비 중</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Dragon_Bridge,_Da_Nang_during_day_-_20230819_(cropped).jpg" target="_blank" rel="noopener noreferrer">Photo · Somerset999 · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://naver.me/5AubNxBN" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">네이버 커넥트</span></span><span class="it-name">베트남 eSIM — 나트랑·다낭 (비나폰)</span><span class="it-desc">매일 500MB 무제한 · 1일 200원~ (옵션·요금은 판매처 확인)</span><span class="it-go">상품 보기</span></a></li></ul><p class="fine">요금·옵션은 판매처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">0</span></h3><p class="empty">이 도시 숙소는 검증된 제휴 링크가 아직 없어요. 예약 전에 환불 조건부터 확인하세요.</p></article>
   </div>
@@ -311,11 +373,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-bali" data-city="bali" aria-labelledby="h-bali" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇮🇩</span>
-    <h2 id="h-bali">발리<span class="en">Bali</span></h2>
-  </div>
-  <p class="city-sub">짐바란 리조트 · 신혼여행·휴양 중심</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/bali.jpg" alt="발리 따나롯 사원" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">INDONESIA · BALI</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇮🇩</span>
+        <h2 id="h-bali">발리<span class="en">Bali</span></h2>
+      </div>
+      <p class="city-sub">짐바란 리조트 · 신혼여행·휴양 중심</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:TanahLot_2014.JPG" target="_blank" rel="noopener noreferrer">Photo · Grayswoodsurrey · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/qEwDQqS23" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">아야나 리조트 발리</span><span class="it-desc">짐바란 · 평점 4.7 · 후기 1K+ · 만 0~3세 무료 · Rock Bar·프라이빗 비치</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -326,11 +395,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-seoul" data-city="seoul" aria-labelledby="h-seoul" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇰🇷</span>
-    <h2 id="h-seoul">서울<span class="en">Seoul</span></h2>
-  </div>
-  <p class="city-sub">명동·홍대·강남·잠실 · 외국인 여행자는 LG U+ eSIM</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/seoul.jpg" alt="서울 경복궁 광화문" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">KOREA · SEOUL</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇰🇷</span>
+        <h2 id="h-seoul">서울<span class="en">Seoul</span></h2>
+      </div>
+      <p class="city-sub">명동·홍대·강남·잠실 · 외국인 여행자는 LG U+ eSIM</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81_%EA%B4%91%ED%99%94%EB%AC%B8_(cropped).jpg" target="_blank" rel="noopener noreferrer">Photo · Eunmi Park · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/bjpR6Ca23" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스</span></span><span class="it-name">LG U+ 한국 eSIM (외국인·한국 여행자용)</span><span class="it-desc">4G/LTE 무제한 · 핫스팟 O · QR 개통 · 1일 데이터전용 5,600원~</span><span class="it-go">상품 보기</span></a></li></ul><p class="fine">요금·옵션은 판매처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">7</span></h3><ul class="items"><li class="item"><a href="https://app.ac/w3C2PrJ43" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">Nine Tree by Parnas 서울 명동 1</span><span class="it-desc">명동역 근처 · 평점 4.7 · 후기 1천+ · 1박 14만 원대~(12/13 기준)</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/HEwurrS93" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">9 Brick Hotel (홍대)</span><span class="it-desc">홍대 · 평점 4.8 · 후기 1천+ · 1박 15만 원대~(12/13 기준)</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/8tnkjDM83" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">롯데호텔월드 (잠실)</span><span class="it-desc">잠실역 300m · 롯데월드몰 지하 연결 · 평점 4.9 · 무료 키즈클럽</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/1AVDUp503" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">소피텔 앰배서더 서울</span><span class="it-desc">석촌호수 · 호캉스 · 수영장·키즈라운지 무료</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/PqD9re243" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 서울 숙소 검색</span><span class="it-desc">명동·을지로·홍대·강남·잠실 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/iqDTKy263" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">그랜드 하얏트 서울</span><span class="it-desc">이태원·한강뷰 · 마이리얼트립 제휴 링크</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/Njp23Ra63" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">켄싱턴 호텔 여의도</span><span class="it-desc">여의도 한강뷰 · 조식 뷔페</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article><article class="col act"><h3><span class="ci" aria-hidden="true">🎫</span>액티비티 · 교통<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/Tjp2OFa23" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">서울스카이 입장권 (마이리얼트립)</span><span class="it-desc">롯데월드타워 117~123층 · 24,500원(정가 31,000원·후기 903)</span><span class="it-go">예약 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -341,11 +417,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-busan" data-city="busan" aria-labelledby="h-busan" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇰🇷</span>
-    <h2 id="h-busan">부산<span class="en">Busan</span></h2>
-  </div>
-  <p class="city-sub">서면·해운대·광안리 · KTX·SRT 서면역 중심</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/busan.jpg" alt="부산 해운대·센텀시티 항공뷰" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">KOREA · BUSAN</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇰🇷</span>
+        <h2 id="h-busan">부산<span class="en">Busan</span></h2>
+      </div>
+      <p class="city-sub">서면·해운대·광안리 · KTX·SRT 서면역 중심</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Busan_City_Haeundae_District_(01).jpg" target="_blank" rel="noopener noreferrer">Photo · 부산광역시 · KOGL Type 1</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">3</span></h3><ul class="items"><li class="item"><a href="https://app.ac/utnTJCM63" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">Toyoko Inn Busan Seo-myeon</span><span class="it-desc">부산 서면 · 평점 4.8 · 무료 조식 · 세금 포함 9만 원대(12/15 기준)</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/JtnTJwM93" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 클룩</span></span><span class="it-name">Best Western Haeundae Hotel</span><span class="it-desc">해운대 · 평점 4.7 · 세금 포함 7만 원대(12/15 기준)</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/OAVDwk573" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 부산 숙소 검색</span><span class="it-desc">해운대·광안리·서면·기장 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -356,11 +439,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-jeju" data-city="jeju" aria-labelledby="h-jeju" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇰🇷</span>
-    <h2 id="h-jeju">제주<span class="en">Jeju</span></h2>
-  </div>
-  <p class="city-sub">서귀포·중문·애월 · 아이·반려견 동반</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/jeju.jpg" alt="제주 성산일출봉 항공뷰" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">KOREA · JEJU</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇰🇷</span>
+        <h2 id="h-jeju">제주<span class="en">Jeju</span></h2>
+      </div>
+      <p class="city-sub">서귀포·중문·애월 · 아이·반려견 동반</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg" target="_blank" rel="noopener noreferrer">Photo · Korea.net / KOCIS · CC BY-SA 2.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">2</span></h3><ul class="items"><li class="item"><a href="https://app.ac/IbGTL0l33" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">제주 한동스테이 (독채·애견동반)</span><span class="it-desc">제주 구좌읍 · 140,455원~ · 무료취소 · 객실명에 반려동물 동반 표기</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/vtnuHwM73" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 제주 숙소 검색</span><span class="it-desc">반려동물 동반·자쿠지·취사/세탁기 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -371,11 +461,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-gangneung" data-city="gangneung" aria-labelledby="h-gangneung" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇰🇷</span>
-    <h2 id="h-gangneung">강릉<span class="en">Gangneung</span></h2>
-  </div>
-  <p class="city-sub">경포·강문·정동진 · 대관령 눈꽃 시즌</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/gangneung.jpg" alt="강릉 주문진 등대" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">KOREA · GANGNEUNG</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇰🇷</span>
+        <h2 id="h-gangneung">강릉<span class="en">Gangneung</span></h2>
+      </div>
+      <p class="city-sub">경포·강문·정동진 · 대관령 눈꽃 시즌</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Jumunjin_Lighthouse_20220501_026.jpg" target="_blank" rel="noopener noreferrer">Photo · Mobius6 · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">2</span></h3><ul class="items"><li class="item"><a href="https://app.ac/r3CG7tJ83" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 강릉 숙소 검색</span><span class="it-desc">경포·강문·정동진·사천 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li><li class="item"><a href="https://app.ac/7tnvcyM33" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 마이리얼트립</span></span><span class="it-name">강릉 Sea멍s 애견펜션</span><span class="it-desc">강릉 사천면 · 대형견 객실 · 방울이 56,455원~</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -386,11 +483,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-gyeongju" data-city="gyeongju" aria-labelledby="h-gyeongju" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇰🇷</span>
-    <h2 id="h-gyeongju">경주<span class="en">Gyeongju</span></h2>
-  </div>
-  <p class="city-sub">보문단지·황리단길 · 대구·포항 근교</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/gyeongju.jpg" alt="경주 동궁과 월지 야경" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">KOREA · GYEONGJU</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇰🇷</span>
+        <h2 id="h-gyeongju">경주<span class="en">Gyeongju</span></h2>
+      </div>
+      <p class="city-sub">보문단지·황리단길 · 대구·포항 근교</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg" target="_blank" rel="noopener noreferrer">Photo · Basile Morin · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/pjpnYqa63" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 경주 숙소 검색</span><span class="it-desc">보문단지·황리단길·시내 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>
@@ -401,11 +505,18 @@
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
 <section class="city" id="city-sokcho" data-city="sokcho" aria-labelledby="h-sokcho" hidden>
-  <div class="city-head">
-    <span class="fl" aria-hidden="true">🇰🇷</span>
-    <h2 id="h-sokcho">속초<span class="en">Sokcho</span></h2>
-  </div>
-  <p class="city-sub">대포항·설악·청초호 · 강릉과 함께</p>
+  <figure class="city-cover">
+    <img src="./assets/img/cities/sokcho.jpg" alt="속초 금강대교와 속초항" width="960" height="540" loading="lazy" decoding="async">
+    <figcaption class="city-cover-cap">
+      <span class="cc-k">KOREA · SOKCHO</span>
+      <div class="city-head">
+        <span class="fl" aria-hidden="true">🇰🇷</span>
+        <h2 id="h-sokcho">속초<span class="en">Sokcho</span></h2>
+      </div>
+      <p class="city-sub">대포항·설악·청초호 · 강릉과 함께</p>
+      <a class="cc-credit" href="https://commons.wikimedia.org/wiki/File:Geumgang_Bridge,_Sokcho_02.jpg" target="_blank" rel="noopener noreferrer">Photo · Bernard Gagnon · CC0</a>
+    </figcaption>
+  </figure>
   <div class="cols">
     <article class="col esim"><h3><span class="ci" aria-hidden="true">📶</span>eSIM · 데이터<span class="n">0</span></h3><p class="empty">이 도시는 검증된 eSIM 링크가 아직 없어요. 로밍·현지 유심을 쓰거나 다음 업데이트를 기다려 주세요.</p></article><article class="col stay"><h3><span class="ci" aria-hidden="true">🏨</span>숙소<span class="n">1</span></h3><ul class="items"><li class="item"><a href="https://app.ac/LEwVhAS13" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="it-top"><span class="it-badge">링크프라이스 · 아고다</span></span><span class="it-name">아고다 속초 숙소 검색</span><span class="it-desc">대포항·설악·청초호 지역 필터로 비교</span><span class="it-go">실시간 요금 확인</span></a></li></ul><p class="fine">가격·재고는 예약처 실시간 기준 · 링크 확인 2026-12-25</p></article>
   </div>

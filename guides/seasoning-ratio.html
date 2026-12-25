@@ -185,6 +185,10 @@
   .xtools .xl{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1px;color:var(--soft)}
   .xtools a{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-size:11.5px;font-weight:900;text-decoration:none;color:var(--ink)}
   .xtools a:hover,.xtools a:focus-visible{opacity:.85}
+
+  /* ── 에디토리얼 헤더 그래픽 (inline SVG · CLS 0) ── */
+  .ed-hero{margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F7F7F5;line-height:0}
+  .ed-hero svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -210,7 +214,27 @@
 
   <article class="sheet">
     <header>
-      <p class="kicker">🥄 오늘뭐먹지 · 양념 가이드</p>
+      <div class="ed-hero" aria-hidden="true">
+        <svg viewBox="0 0 520 140" width="520" height="140" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <rect width="520" height="140" fill="#FFF5F6"/>
+          <circle cx="476" cy="0" r="86" fill="#FFE4E6" opacity=".7"/>
+          <circle cx="46" cy="146" r="58" fill="#FFE4E6" opacity=".55"/>
+          <path d="M24 22h22M24 28h12" stroke="#E11D48" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#E11D48">OKPICK GUIDE · SEASONING</text>
+          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">밥숟가락 하나로</text>
+          <path d="M24 96h44" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(452 68) rotate(-40)">
+      <ellipse cx="0" cy="-22" rx="24" ry="30" fill="#FFFFFF" stroke="#E11D48" stroke-width="3"/>
+      <rect x="-6" y="4" width="12" height="70" rx="6" fill="#FFFFFF" stroke="#E11D48" stroke-width="3"/>
+      <path d="M-12 -34c4-6 10-10 16-12" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <circle cx="372" cy="100" r="15" fill="#FFE4E6"/>
+    <circle cx="404" cy="112" r="8" fill="#FDA4AF" opacity=".55"/>
+    <circle cx="352" cy="70" r="5" fill="#E11D48" opacity=".35"/>
+    <path d="M334 112l16-16M334 96l16 16" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+        </svg>
+      </div>
+            <p class="kicker">🥄 오늘뭐먹지 · 양념 가이드</p>
       <h1>자취 필수 양념<br>황금비율 치트시트</h1>
       <p class="lead">계량스푼 없이 밥숟가락 하나로 양념 맞추는 10가지 기본 비율. 그대로 따라 하면 짜거나 싱거울 일이 없어요.</p>
       <p class="byline">작성·수정 2026-12-22</p>

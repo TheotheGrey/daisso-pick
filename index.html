@@ -68,45 +68,59 @@
   .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
   .ok-top-in,.ok-foot-in{max-width:560px}
 
-  /* ── 첫 화면: 초미니멀 앱 런처 (아이콘 2개) ── */
+  /* ── 첫 화면: 에디토리얼 히어로 + 3도구 카드 ── */
   .kicker{margin:0;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--soft)}
-  .launch{
-    min-height:calc(100svh - 56px);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:10px 0 24px;text-align:center;
+  .hero{margin-top:14px}
+  .hero-in{
+    position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);
+    min-height:232px;padding:22px 18px 18px;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+    background:#F4F1EA url("./assets/img/hero.jpg") center / cover no-repeat;
   }
-  .launch h1{
-    margin:0;
-    font-size:clamp(20px, 5.6vw, 24px);
-    line-height:1.3;
-    font-weight:800;
-    letter-spacing:-.7px;
-    word-break:keep-all;
-    color:var(--ink);
+  .hero-in::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 30%, rgba(255,255,255,.62) 52%, rgba(255,255,255,.08) 80%, rgba(255,255,255,0) 100%);
   }
-  .launch h1 em{
-    font-style:normal;
-    background:linear-gradient(transparent 66%, #E5E5E5 66%);
-    padding:0 2px;
+  .hero-in>*{position:relative;z-index:1}
+  .hero-k{margin:0 0 6px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.5px;color:var(--soft)}
+  .hero h1{
+    margin:0;font-size:clamp(26px, 7.6vw, 33px);line-height:1.15;font-weight:800;
+    letter-spacing:-1px;word-break:keep-all;color:var(--ink);
   }
-  .apps{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px, 6.5vw, 38px);margin-top:clamp(40px, 9vh, 60px)}
-  .app{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 64%, #E7E7E1 64%);padding:0 2px}
+  .hero-lead{margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#444444;letter-spacing:-.2px;word-break:keep-all;max-width:250px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:5px 6px;margin:12px 0 0}
+  .hero-meta span{
+    display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:999px;
+    background:rgba(255,255,255,.9);border:1px solid var(--line);
+    font-size:10.5px;font-weight:700;color:#444444;letter-spacing:-.1px;white-space:nowrap;
+  }
+  .hero-meta b{font-weight:800;color:var(--ink);margin-left:3px}
+
+  .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+  .app{
+    display:flex;flex-direction:column;align-items:flex-start;
+    background:#FFFFFF;border:1px solid var(--line);border-radius:18px;
+    padding:13px 12px 12px;text-decoration:none;color:var(--ink);
+    transition:border-color .15s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .app:hover,.app:focus-visible{border-color:#111111;box-shadow:0 10px 24px rgba(0,0,0,.07);transform:translateY(-2px);outline:none}
+  .app:focus-visible{box-shadow:0 0 0 3px var(--line), 0 10px 24px rgba(0,0,0,.07)}
   .app-ico{
-    width:clamp(84px, 24vw, 104px);aspect-ratio:1/1;border-radius:26%;
+    width:52px;height:52px;aspect-ratio:1/1;border-radius:26%;
     display:grid;place-items:center;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 12px 28px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 8px 18px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.06);
     transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
   }
   .app-ico svg{width:58%;height:58%;display:block}
   .app.recipe .app-ico{background:linear-gradient(155deg,#10B981 0%,#059669 48%,#047857 100%)}
   .app.lighthouse .app-ico{background:linear-gradient(155deg,#EF4444 0%,#DC2626 48%,#B91C1C 100%)}
   .app.travel .app-ico{background:linear-gradient(155deg,#3B82F6 0%,#2563EB 48%,#1D4ED8 100%)}
-  .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-4px) scale(1.03);filter:brightness(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 18px 32px rgba(0,0,0,.16), 0 3px 8px rgba(0,0,0,.07)}
-  .app:focus-visible{outline:none}
-  .app:focus-visible .app-ico{box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 3px #FFFFFF, 0 0 0 5px #111111, 0 12px 28px rgba(0,0,0,.12)}
-  .app:active .app-ico{transform:translateY(-1px) scale(.97)}
-  .app-t{margin-top:11px;font-size:15px;font-weight:800;letter-spacing:-.4px;line-height:1.3;white-space:nowrap}
-  .app:focus-visible .app-t{text-decoration:underline;text-underline-offset:3px}
+  .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-2px) scale(1.04);filter:brightness(1.03)}
+  .app:active .app-ico{transform:translateY(0) scale(.96)}
+  .app-t{margin-top:11px;font-size:clamp(12.5px, 3.7vw, 14.5px);font-weight:800;letter-spacing:-.45px;line-height:1.3;white-space:nowrap}
+  .app-d{margin-top:3px;font-size:11px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.15px;word-break:keep-all}
+  .app-go{margin-top:auto;padding-top:10px;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-.1px;white-space:nowrap}
 
   .sec{margin-top:26px;scroll-margin-top:12px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
@@ -123,10 +137,10 @@
     padding:11px 12px;text-decoration:none;color:var(--ink);
     transition:border-color .15s ease,background .15s ease;
   }
-  .guide:hover,.guide:focus-visible{border-color:var(--ink);background:var(--card);outline:none}
+  .guide:hover,.guide:focus-visible{border-color:var(--ink);background:#FFFFFF;box-shadow:0 6px 18px rgba(0,0,0,.05);outline:none}
   .guide:focus-visible{box-shadow:0 0 0 3px var(--line)}
-  .g-ico{width:36px;height:36px;flex:0 0 auto;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;line-height:1}
-  .guide:hover .g-ico{background:#FFFFFF}
+  .g-ico{width:52px;height:52px;flex:0 0 auto;border-radius:14px;overflow:hidden;display:block;line-height:0;background:var(--card)}
+  .g-ico svg{display:block;width:100%;height:100%}
   .g-tx{flex:1;min-width:0}
   .g-t{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.35}
   .g-d{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.1px;word-break:keep-all}
@@ -158,8 +172,11 @@
   .tnote{margin:11px 0 0;font-size:10.5px;line-height:1.55;color:var(--mute);text-align:center;word-break:keep-all}
 
   @media (max-width:359px){
-    .apps{gap:16px}
-    .app-ico{width:82px}
+    .hero-in{min-height:208px;padding:18px 14px 14px}
+    .app{padding:11px 9px 10px;border-radius:16px}
+    .app-ico{width:44px;height:44px}
+    .app-go{padding-top:8px;font-size:9.5px}
+    .g-ico{width:46px;height:46px}
   }
 </style>
 </head>
@@ -177,26 +194,44 @@
 </header>
 
 <main class="wrap">
-  <section class="launch" aria-labelledby="hero-h">
-    <h1 id="hero-h">생활 결정, <em>10초면 끝.</em></h1>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-in">
+      <p class="hero-k">OKPICK · DAILY DECISION</p>
+      <h1 id="hero-h">생활 결정,<br><em>10초면 끝.</em></h1>
+      <p class="hero-lead">오늘 뭐 먹지 · 뭐 살지 · 어디 갈지 — 로그인 없이 바로.</p>
+      <p class="hero-meta"><span>무료 도구 <b>3</b></span><span>생활 가이드 <b>10</b></span><span>무가입 · 무료</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">바로 쓰는 무료 도구</h2>
+      <span class="idx">TOOLS · 03</span>
+    </div>
     <div class="apps">
       <a class="app recipe" href="./recipe.html">
         <span class="app-ico" aria-hidden="true">
           <svg viewBox="0 0 48 48" focusable="false"><path d="M12.2 10.8c-.7-1.4.9-2.3.2-3.7M24 10.8c-.7-1.4.9-2.3.2-3.7M35.8 10.8c-.7-1.4.9-2.3.2-3.7" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity=".85"/><path d="M10.5 8.6c2.5 0 4.1 1.9 4.1 4.2s-1.6 4.1-4.1 4.1-4.1-1.8-4.1-4.1 1.6-4.2 4.1-4.2Z" fill="#FFFFFF"/><path d="M10.5 16.9v5.4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M33 8.6l8.2 12.4M38.4 8.2l6.6 10" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/><rect x="5" y="21.5" width="38" height="4.2" rx="2.1" fill="#FFFFFF"/><path d="M7.5 24.5h33c0 9.3-7.4 16.5-16.5 16.5S7.5 33.8 7.5 24.5Z" fill="#FFFFFF"/><path d="M14.2 28.6c1.9 4.4 5.4 7.2 9.8 7.2s7.9-2.8 9.8-7.2" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/><rect x="17.5" y="39.6" width="13" height="3.4" rx="1.7" fill="#FFFFFF"/></svg>
         </span>
         <span class="app-t">오늘뭐먹지</span>
+        <span class="app-d">있는 재료로 513종 레시피, 부족한 건 장보기</span>
+        <span class="app-go" aria-hidden="true">바로 열기 →</span>
       </a>
       <a class="app lighthouse" href="./lighthouse.html">
         <span class="app-ico" aria-hidden="true">
           <svg viewBox="0 0 48 48" focusable="false"><path d="M20 15 8 10v10z" fill="#FDE047"/><path d="M28 15 40 10v10z" fill="#FDE047"/><path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/><rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/><path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/><path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/><rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/></svg>
         </span>
         <span class="app-t">쇼핑등대</span>
+        <span class="app-d">생활필수템 210종 가격·평점·리뷰 비교</span>
+        <span class="app-go" aria-hidden="true">바로 열기 →</span>
       </a>
       <a class="app travel" href="./travel.html">
         <span class="app-ico" aria-hidden="true">
           <svg viewBox="0 0 48 48" focusable="false"><path d="M41.5 6.5 6 21l13.2 5.6L24.6 40 41.5 6.5Z" fill="#FFFFFF"/><path d="M19.2 26.6 41.5 6.5" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/></svg>
         </span>
         <span class="app-t">여행비교</span>
+        <span class="app-d">14개 도시 eSIM·숙소·교통 한 화면</span>
+        <span class="app-go" aria-hidden="true">바로 열기 →</span>
       </a>
     </div>
   </section>
@@ -209,52 +244,52 @@
     <p class="sec-sub">표 하나로 바로 꺼내 보는 식재료·양념·조리 시간, 세탁조·욕실 청소 정리. 가이드에는 제휴 링크를 넣지 않습니다.</p>
     <ul class="guides">
       <li><a class="guide" href="./guides/washer-tub-cleaning.html">
-        <span class="g-ico" aria-hidden="true">🧺</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EFF6FF"/><rect x="14" y="9" width="28" height="38" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/><path d="M14 18h28" stroke="#2563EB" stroke-width="2.4"/><circle cx="32" cy="34" r="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/><path d="M25.5 35.5c2-2 3.4-2 5-.4s3 1.6 5-.4" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="14" r="1.6" fill="#2563EB"/><circle cx="37" cy="14" r="1.6" fill="#2563EB"/></svg></span>
         <span class="g-tx"><span class="g-t">세탁조 청소</span><span class="g-d">한 달에 한 번, 통돌이·드럼 세탁조 냄새 없애는 순서</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/bathroom-mold-routine.html">
-        <span class="g-ico" aria-hidden="true">🚿</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#ECFDF5"/><path d="M13 15h14a8 8 0 0 1 8 8v4" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/><path d="M26 27h20l-3.5 7h-13z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round"/><path d="M31 38.5v3M37 40.5v3M42.5 38.5v3" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.5" cy="34" r="2.2" fill="#0D9488"/><circle cx="23.5" cy="41" r="1.6" fill="#5EEAD4"/></svg></span>
         <span class="g-tx"><span class="g-t">욕실 물때·곰팡이</span><span class="g-d">매일 3분, 주 1회, 월 1회로 물때와 곰팡이 막는 루틴</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/egg-shelf-life.html">
-        <span class="g-ico" aria-hidden="true">🥚</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFFBEB"/><path d="M27 9c6.8 0 12 9.6 12 18.6C39 37.2 33.6 44 27 44S15 37.2 15 27.6C15 18.6 20.2 9 27 9Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2.4"/><path d="M21.5 22c.8-3.4 2.6-5.6 5-6.6" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" opacity=".55"/><circle cx="41" cy="13" r="2.4" fill="#F59E0B"/><circle cx="46" cy="19" r="1.4" fill="#FCD34D"/></svg></span>
         <span class="g-tx"><span class="g-t">계란 소비기한</span><span class="g-d">냉장 보관 기간과 물에 띄워 상한 것 구별하기</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/tofu-storage.html">
-        <span class="g-ico" aria-hidden="true">🧊</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#ECFDF5"/><path d="M13 23 20 14h23l-7 9z" fill="#D1FAE5" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="23" width="23" height="19" rx="3" fill="#FFFFFF" stroke="#059669" stroke-width="2.4"/><path d="M36 23l7-9v19l-7 9z" fill="#A7F3D0" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 30h4M19 35h7" stroke="#059669" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
         <span class="g-tx"><span class="g-t">두부 보관</span><span class="g-d">남은 두부 물 교체 주기와 며칠 가는지, 냉동 두부 해동법</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/green-onion-freeze.html">
-        <span class="g-ico" aria-hidden="true">🌱</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0FDF4"/><path d="M15 44V19a5 5 0 0 1 10 0v25" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 44V13a5 5 0 0 1 10 0v31" fill="#BBF7D0" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 25l10-6M25 21l10-6" stroke="#16A34A" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M14 44h28" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/></svg></span>
         <span class="g-tx"><span class="g-t">대파 냉동</span><span class="g-d">씻지 않고 냉동해 1~2개월 쓰는 법, 용도별 썰기</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/frozen-rice-reheat.html">
-        <span class="g-ico" aria-hidden="true">🍚</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFF7ED"/><path d="M13 28h30c0 8.8-6.7 15-15 15s-15-6.2-15-15Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 44h18" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/><path d="M20 21c-1.6-2.6 1.6-3.6 0-6.2M28 21c-1.6-2.6 1.6-3.6 0-6.2M36 21c-1.6-2.6 1.6-3.6 0-6.2" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg></span>
         <span class="g-tx"><span class="g-t">밥 냉동해동</span><span class="g-d">납작하게 얼려 전자레인지로 갓 지은 듯 데우는 시간표</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/essential-seasonings.html">
-        <span class="g-ico" aria-hidden="true">🧂</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FEF3C7"/><path d="M20 22h16l-2-9H22z" fill="#FDE68A" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round"/><rect x="17" y="22" width="22" height="24" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.4"/><circle cx="24" cy="15.5" r="1.3" fill="#B45309"/><circle cx="28" cy="15.5" r="1.3" fill="#B45309"/><circle cx="32" cy="15.5" r="1.3" fill="#B45309"/><path d="M23 31h10M23 37h6" stroke="#B45309" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
         <span class="g-tx"><span class="g-t">자취 필수 양념</span><span class="g-d">1·2·3순위 우선순위와 처음 살 때 크기, 소량 구매 체크리스트</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/fridge-storage.html">
-        <span class="g-ico" aria-hidden="true">❄️</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0F9FF"/><rect x="17" y="8" width="22" height="40" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/><path d="M17 24h22" stroke="#0284C7" stroke-width="2.4"/><path d="M22 15v5M22 29v7" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="17" r="1.6" fill="#38BDF8"/><circle cx="33" cy="33" r="1.6" fill="#38BDF8"/></svg></span>
         <span class="g-tx"><span class="g-t">냉장고 보관표</span><span class="g-d">핵심 20재료 냉장·냉동 보관 기간과 소분법</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/seasoning-ratio.html">
-        <span class="g-ico" aria-hidden="true">🥄</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFF1F2"/><ellipse cx="22" cy="19" rx="8" ry="10" transform="rotate(-35 22 19)" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.4"/><path d="M28.5 25.5 43 41" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round"/><path d="M17 16c1.4-2 3.2-3.3 5-4" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
         <span class="g-tx"><span class="g-t">양념 황금비율</span><span class="g-d">밥숟가락 하나로 맞추는 10가지 양념 비율</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>
       <li><a class="guide" href="./guides/microwave-time.html">
-        <span class="g-ico" aria-hidden="true">⚡</span>
+        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EEF2FF"/><rect x="8" y="16" width="40" height="26" rx="5" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.4"/><rect x="13" y="21" width="21" height="16" rx="2.5" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/><circle cx="40.5" cy="24" r="2" fill="#6366F1"/><circle cx="40.5" cy="31" r="2" fill="#6366F1"/><path d="M14 46h6M36 46h6" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round"/><path d="M18 29h4M25 29h4" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" opacity=".45"/></svg></span>
         <span class="g-tx"><span class="g-t">전자레인지 시간표</span><span class="g-d">700W·1000W 환산, 계란찜·감자·만두·떡 시간과 온도</span></span>
         <span class="g-go" aria-hidden="true">→</span>
       </a></li>

@@ -184,6 +184,10 @@
   .xtools .xl{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1px;color:var(--soft)}
   .xtools a{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-size:11.5px;font-weight:900;text-decoration:none;color:var(--ink)}
   .xtools a:hover,.xtools a:focus-visible{opacity:.85}
+
+  /* ── 에디토리얼 헤더 그래픽 (inline SVG · CLS 0) ── */
+  .ed-hero{margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F7F7F5;line-height:0}
+  .ed-hero svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -209,7 +213,23 @@
 
   <article class="sheet">
     <header>
-      <p class="kicker">🍚 오늘뭐먹지 · 냉동밥 가이드</p>
+      <div class="ed-hero" aria-hidden="true">
+        <svg viewBox="0 0 520 140" width="520" height="140" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <rect width="520" height="140" fill="#FFF8F1"/>
+          <circle cx="476" cy="0" r="86" fill="#FFEDD5" opacity=".7"/>
+          <circle cx="46" cy="146" r="58" fill="#FFEDD5" opacity=".55"/>
+          <path d="M24 22h22M24 28h12" stroke="#EA580C" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#EA580C">OKPICK GUIDE · FROZEN RICE</text>
+          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">납작하게 얼려 데우기</text>
+          <path d="M24 96h44" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M392 66h116c0 30-22 52-58 52s-58-22-58-52Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M404 118h92" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M424 54c-6-10 6-14 0-24M448 54c-6-10 6-14 0-24M472 54c-6-10 6-14 0-24" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+    <path d="M356 62c8-6 16-6 24 0s16 6 24 0M356 78c8-6 16-6 24 0s16 6 24 0" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" opacity=".4"/>
+    <circle cx="366" cy="34" r="9" fill="#FFEDD5"/>
+        </svg>
+      </div>
+            <p class="kicker">🍚 오늘뭐먹지 · 냉동밥 가이드</p>
       <h1>밥 냉동 보관과<br>맛있게 해동하는 법</h1>
       <p class="lead">밥은 한 번에 지어 1인분씩 얼려 두면 가장 빠른 한 끼가 됩니다. 냉동 보관 기간과 납작하게 얼리는 법, 전자레인지 출력별 해동 시간, 마르지 않게 데우는 팁을 정리했습니다.</p>
       <p class="byline">작성·수정 2026-12-22</p>
