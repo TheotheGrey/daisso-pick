@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>okpick — 생활 결정 10초 웹툴 허브</title>
-<meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대·여행비교 3가지 무료 웹툴과 생활·여행 가이드 19편을 한곳에. 무가입·무료로 바로 쓰는 okpick.me.">
+<meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대·여행비교·복리·절세 계산기·주식 계산기 5가지 무료 웹툴과 생활·여행 가이드 19편을 한곳에. 무가입·무료로 바로 쓰는 okpick.me.">
 <meta property="og:title" content="okpick — 생활 결정 10초 웹툴 허브">
-<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 오늘뭐먹지·쇼핑등대·여행비교 3종과 생활·여행 가이드 19편.">
+<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 오늘뭐먹지·쇼핑등대·여행비교·복리·절세 계산기·주식 계산기 5종과 생활·여행 가이드 19편.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okpick.me/">
 <meta property="og:site_name" content="okpick">
@@ -24,7 +24,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8822115853054666" crossorigin="anonymous"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://okpick.me/#website","name":"okpick","url":"https://okpick.me/","inLanguage":"ko","description":"생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브 — 오늘뭐먹지, 쇼핑등대, 여행비교."},{"@type":"WebPage","@id":"https://okpick.me/#webpage","url":"https://okpick.me/","name":"okpick — 생활 결정 10초 웹툴 허브","inLanguage":"ko","isPartOf":{"@id":"https://okpick.me/#website"},"mainEntity":{"@type":"ItemList","name":"okpick 무료 도구","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"오늘뭐먹지","url":"https://okpick.me/recipe.html"},{"@type":"ListItem","position":2,"name":"쇼핑등대","url":"https://okpick.me/lighthouse.html"},{"@type":"ListItem","position":3,"name":"여행비교","url":"https://okpick.me/travel.html"}]}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://okpick.me/#website","name":"okpick","url":"https://okpick.me/","inLanguage":"ko","description":"생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브 — 오늘뭐먹지, 쇼핑등대, 여행비교, 복리·배당·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기."},{"@type":"WebPage","@id":"https://okpick.me/#webpage","url":"https://okpick.me/","name":"okpick — 생활 결정 10초 웹툴 허브","inLanguage":"ko","isPartOf":{"@id":"https://okpick.me/#website"},"mainEntity":{"@type":"ItemList","name":"okpick 무료 도구","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"오늘뭐먹지","url":"https://okpick.me/recipe.html"},{"@type":"ListItem","position":2,"name":"쇼핑등대","url":"https://okpick.me/lighthouse.html"},{"@type":"ListItem","position":3,"name":"여행비교","url":"https://okpick.me/travel.html"},{"@type":"ListItem","position":4,"name":"복리·배당금·ISA 절세 계산기","url":"https://okpick.me/invest-calc.html"},{"@type":"ListItem","position":5,"name":"주식 물타기·수익률·양도세 계산기","url":"https://okpick.me/stock-calc.html"}]}}]}
 </script>
 <style>
   :root{
@@ -123,6 +123,8 @@
   .app.recipe .app-ico{background:linear-gradient(155deg,#10B981 0%,#059669 48%,#047857 100%)}
   .app.lighthouse .app-ico{background:linear-gradient(155deg,#EF4444 0%,#DC2626 48%,#B91C1C 100%)}
   .app.travel .app-ico{background:linear-gradient(155deg,#3B82F6 0%,#2563EB 48%,#1D4ED8 100%)}
+  .app.invest .app-ico{background:linear-gradient(155deg,#8B5CF6 0%,#7C3AED 48%,#5B21B6 100%)}
+  .app.stock .app-ico{background:linear-gradient(155deg,#F59E0B 0%,#D97706 48%,#B45309 100%)}
   .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-2px) scale(1.04);filter:brightness(1.03)}
   .app:active .app-ico{transform:translateY(0) scale(.96)}
   .app-t{margin-top:11px;font-size:clamp(12.5px, 3.7vw, 14.5px);font-weight:800;letter-spacing:-.45px;line-height:1.3;white-space:nowrap}
@@ -227,14 +229,14 @@
       <p class="hero-k">OKPICK · DAILY DECISION</p>
       <h1 id="hero-h">생활 결정,<br><em>10초면 끝.</em></h1>
       <p class="hero-lead">오늘 뭐 먹지 · 뭐 살지 · 어디 갈지 — 로그인 없이 바로.</p>
-      <p class="hero-meta"><span>무료 도구 <b>3</b></span><span>생활 가이드 <b>10</b></span><span>무가입 · 무료</span></p>
+      <p class="hero-meta"><span>무료 도구 <b>5</b></span><span>생활 가이드 <b>10</b></span><span>무가입 · 무료</span></p>
     </div>
   </section>
 
   <section class="sec" id="tools" aria-labelledby="tools-h">
     <div class="sec-head">
       <h2 id="tools-h">바로 쓰는 무료 도구</h2>
-      <span class="idx">TOOLS · 03</span>
+      <span class="idx">TOOLS · 05</span>
     </div>
     <div class="apps">
       <a class="app recipe" href="./recipe.html">
@@ -259,6 +261,22 @@
         </span>
         <span class="app-t">여행비교</span>
         <span class="app-d">14개 도시 비교표 · 체크리스트 · 한국 축제</span>
+        <span class="app-go" aria-hidden="true">바로 열기 →</span>
+      </a>
+      <a class="app invest" href="./invest-calc.html">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><rect x="8" y="28" width="7" height="12" rx="1.6" fill="#FFFFFF" opacity=".72"/><rect x="19" y="22" width="7" height="18" rx="1.6" fill="#FFFFFF" opacity=".86"/><rect x="30" y="14" width="7" height="26" rx="1.6" fill="#FFFFFF"/><path d="M9.5 22 20 15.5 27 17.5 38.5 8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8h6.5v6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="app-t">투자계산기</span>
+        <span class="app-d">복리 성장·배당 DRIP·ISA·연금저축 절세 비교</span>
+        <span class="app-go" aria-hidden="true">바로 열기 →</span>
+      </a>
+      <a class="app stock" href="./stock-calc.html">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M13 9v30M24 6v34M35 11v28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".82"/><rect x="9" y="18" width="8" height="11" rx="1.6" fill="#FFFFFF"/><rect x="20" y="12" width="8" height="15" rx="1.6" fill="#FFFFFF"/><rect x="31" y="21" width="8" height="10" rx="1.6" fill="#FFFFFF"/></svg>
+        </span>
+        <span class="app-t">주식계산기</span>
+        <span class="app-d">물타기 평단가·손익분기·해외주식 양도세</span>
         <span class="app-go" aria-hidden="true">바로 열기 →</span>
       </a>
     </div>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>주식 물타기·수익률·양도세 계산기 — 평단가·손익분기·해외주식 양도소득세 | okpick</title>
+<meta name="description" content="물타기 새 평단가(원화·달러), 수수료와 증권거래세(코스피·코스닥 0.20%, 미국 0%)를 뺀 실수령 수익률과 손익분기 매도가, 해외주식 양도소득세(기본공제 250만원·22%, 환율 직접 입력)를 계산합니다. 무료·로그인 없음·참고용 계산.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://okpick.me/stock-calc.html">
+<!-- verify-head: google-site-verification · naver-site-verification · google-adsense-account meta 삽입 자리 (이 줄 바로 아래) -->
+<meta name="naver-site-verification" content="61767f82f88ab6e76fec1858abd3ae24619e3dbf" />
+<meta name="google-adsense-account" content="ca-pub-8822115853054666">
+<meta name="google-site-verification" content="R1PFzaPrUlmMsxpNUIUr7syRjocA6FFJEJlbBUa1BCQ">
+<!-- ads-head: AdSense ca-pub 스크립트 삽입 자리 (승인 코드 받으면 이 줄 바로 아래에 script 1줄) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8822115853054666" crossorigin="anonymous"></script>
+<meta property="og:title" content="주식 물타기·수익률·양도세 계산기 — 평단가·손익분기·해외주식 양도세 | okpick">
+<meta property="og:description" content="물타기 새 평단가(원화·달러), 수수료·증권거래세 뺀 실수령 수익률과 손익분기, 해외주식 양도소득세(250만원 공제·22%) 계산기.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="okpick">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://okpick.me/stock-calc.html">
+<meta property="og:image" content="https://okpick.me/og-recipe-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="okpick — 주식 물타기·수익률·양도세 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주식 물타기·수익률·양도세 계산기 | okpick">
+<meta name="twitter:description" content="물타기 평단가 · 손익분기 · 해외주식 양도소득세(250만원 공제·22%) 무료 계산기.">
+<meta name="twitter:image" content="https://okpick.me/og-recipe-1200x630.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💹</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"주식 물타기·수익률·양도세 계산기","url":"https://okpick.me/stock-calc.html","description":"물타기 새 평단가(원화·달러), 수수료·증권거래세를 뺀 실수령 수익률과 손익분기 매도가, 해외주식 양도소득세(기본공제 250만원·22%)를 계산하는 무료 계산기. 참고용.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"다이쏘 픽"},"isPartOf":{"@type":"WebSite","name":"okpick","url":"https://okpick.me/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"물타기 평단가는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"새 평단가 = (기존 평단가 × 보유 수량 + 추가 매수가 × 추가 매수 수량) ÷ (보유 수량 + 추가 매수 수량)입니다. 예를 들어 평단 50,000원 100주에 40,000원으로 100주를 더 사면 총 매수금 900만원, 200주의 새 평단은 45,000원입니다. 수수료·세금은 반영하지 않았습니다."}},{"@type":"Question","name":"주식을 팔 때 손익분기 가격은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"매수 금액과 매수 수수료를 합친 원가를, 매도 수수료율과 증권거래세율을 뺀 순매도 단가로 회수하는 가격입니다. 계산식은 (매수 금액 + 매수 수수료) ÷ (수량 × (1 − 수수료율 − 증권거래세율))입니다. 증권거래세는 이익·손실과 관계없이 매도 금액에 부과됩니다."}},{"@type":"Question","name":"2026년 증권거래세율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 1월 1일 양도분(2025년 12월 29일 체결분)부터 코스피는 거래세 0.05%와 농어촌특별세 0.15%를 합쳐 0.20%, 코스닥·K-OTC는 0.20%, 코넥스는 0.10%, 비상장·장외는 0.35%입니다. 미국 주식에는 국내 증권거래세가 없습니다."}},{"@type":"Question","name":"해외주식 양도소득세는 얼마나 내나요?","acceptedAnswer":{"@type":"Answer","text":"같은 해 해외주식 매매차익을 손익통산한 뒤 기본공제 250만원을 뺀 과세표준에 22%(소득세 20% + 지방소득세 2%)를 곱합니다. 예를 들어 연간 차익이 1,000만원이면 과세표준 750만원, 세금은 165만원입니다. 과세표준이 250만원 이하면 세금은 0원이지만, 양도차익이 있으면 다음 해 5월 확정신고 대상입니다. 해외상장 중소기업 주식은 11%입니다."}},{"@type":"Question","name":"해외주식 양도세 신고 기간과 환율 기준은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 귀속 양도분은 2027년 5월 1일부터 31일까지 홈택스·손택스에서 확정신고하고, 개인지방소득세는 통상 그로부터 2개월 이내 관할 지자체에 따로 신고·납부합니다. 과세 연도는 매도 주문일이 아니라 대금 결제일 기준입니다. 세금은 양도가액과 취득가액을 각각 대금을 받거나 지출한 날의 기준환율(재정환율)로 원화 환산해 계산하므로 환차익도 포함됩니다. 기한 내 미신고 시 무신고납부세액의 20% 가산세가 붙습니다."}}]}
+</script>
+<style>
+  :root{
+    --bg:#FFFFFF; --card:#FAFAFA; --card2:#F3F4F6;
+    --ink:#111111; --soft:#666666; --mute:#9A9A9A; --line:#E5E5E5;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
+  .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
+  .ok-top-in{max-width:560px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+  .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
+  .ok-mark{width:18px;height:18px;flex:0 0 auto;color:#111111;display:block}
+  .ok-name{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#111111;line-height:1}
+  .ok-nav{display:flex;align-items:center;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .ok-nav::-webkit-scrollbar{display:none}
+  .ok-nav a{display:inline-flex;align-items:center;min-height:30px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#666666;text-decoration:none;white-space:nowrap}
+  .ok-nav a:hover,.ok-nav a:focus-visible{color:#111111;background:#F3F4F6}
+  .ok-nav a[aria-current="page"]{color:#FFFFFF;background:#111111}
+  .ok-foot{background:#FFFFFF;color:#666666;border-top:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;line-height:1.7;letter-spacing:-.1px;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+  .ok-foot-in{max-width:560px;margin:0 auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
+  .ok-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:0 0 8px;font-size:11.5px;font-weight:700}
+  .ok-foot-nav a{color:#111111;text-decoration:none;border-bottom:1px solid #D4D4D4;padding:2px 1px}
+  .ok-foot-nav a:hover{color:#111111;border-bottom-color:#111111}
+  .ok-foot-nav .dot{color:#BDBDBD}
+  .ok-foot p{margin:0 0 5px}
+  .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
+  .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
+
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+  .crumb{margin:10px 0 0}
+  .crumb a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:var(--soft);text-decoration:none}
+  .crumb a:hover{border-color:#111;color:#111}
+  .hero{padding:12px 2px 0}
+  .hero-k{margin:0 0 4px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--mute)}
+  .hero h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.9px;line-height:1.2;word-break:keep-all}
+  .hero .lead{margin:0;font-size:13px;color:var(--soft);line-height:1.6;word-break:keep-all}
+  .hero .lead b{color:var(--ink);font-weight:800}
+  .disc{margin:12px 0 0;padding:9px 12px;border:1px solid var(--line);border-left:3px solid #111;border-radius:10px;background:var(--card);font-size:12px;line-height:1.6;color:#444;word-break:keep-all}
+  .tabbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;margin:12px -14px 0;padding:8px 14px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabbar-in{display:flex;gap:4px;width:100%;max-width:532px;margin:0 auto;padding:3px;border-radius:12px;background:var(--card2)}
+  .tab-btn{appearance:none;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--soft);white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease}
+  .tab-btn:hover{color:#111}
+  .tab-btn[aria-selected="true"]{background:#111;color:#fff}
+  .tab-btn:focus-visible{outline:2px solid #111;outline-offset:2px}
+  .tabpanel{display:block}
+  .tabpanel > *:first-child{margin-top:14px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .field{display:flex;flex-direction:column;gap:5px;margin:0 0 10px;min-width:0}
+  .field .fl{font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.1px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .field .fl em{font-style:normal;font-weight:600;color:var(--mute);font-size:10.5px}
+  .igroup{display:flex;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+  .igroup:focus-within{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.08)}
+  .igroup input{flex:1 1 auto;width:100%;min-width:0;border:0;outline:0;background:transparent;padding:10px 12px;font-family:var(--mono);font-size:16px;font-weight:700;color:var(--ink);text-align:right;-moz-appearance:textfield;appearance:textfield}
+  .igroup input::-webkit-outer-spin-button,.igroup input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .igroup .unit{flex:0 0 auto;padding:0 11px 0 2px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+  select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/11px 8px;padding:10px 34px 10px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;outline:0;text-overflow:ellipsis}
+  select:focus-visible{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.08)}
+  .seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--card2);margin:0 0 12px}
+  .seg button{appearance:none;flex:1;min-height:36px;border:0;border-radius:9px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--soft);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#111;color:#fff}
+  .seg button:focus-visible{outline:2px solid #111;outline-offset:1px}
+
+  .result{margin-top:12px}
+  .big{background:#111;color:#fff;border-radius:16px;padding:16px 16px 14px}
+  .big-l{margin:0 0 2px;font-size:12px;font-weight:700;color:#BDBDBD;letter-spacing:-.1px}
+  .big-v{margin:0;font-family:var(--mono);font-size:27px;font-weight:800;letter-spacing:-1px;line-height:1.2;word-break:break-all}
+  .big-s{margin:5px 0 0;font-size:12px;font-weight:600;color:#BDBDBD;word-break:keep-all}
+  .mid{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px 14px}
+  .mid-l{margin:0 0 1px;font-size:12px;font-weight:700;color:var(--soft)}
+  .mid-v{margin:0;font-family:var(--mono);font-size:23px;font-weight:800;letter-spacing:-.8px;line-height:1.25;word-break:break-all}
+  .mid-s{margin:4px 0 0;font-size:11.5px;font-weight:600;color:var(--soft);word-break:keep-all}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+  .stat .s-l{display:block;font-size:11px;font-weight:600;color:var(--soft);letter-spacing:-.1px}
+  .stat .s-v{display:block;margin-top:1px;font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:-.3px;word-break:break-all}
+  .hint{margin:0 0 10px;font-size:11.5px;line-height:1.55;color:var(--soft);word-break:keep-all}
+  .warn{margin:10px 0 0;padding:9px 12px;border:1px solid #E5C4C4;border-left:3px solid #B91C1C;border-radius:10px;background:#FDF5F5;font-size:12px;font-weight:600;line-height:1.55;color:#7F1D1D;word-break:keep-all}
+  .fine{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:var(--soft);word-break:keep-all}
+  .doc-note{margin:12px 0 0;padding:12px 13px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .doc-note h3{margin:0 0 6px;font-size:13px;font-weight:800}
+  .doc-note ul{margin:0;padding-left:16px}
+  .doc-note li{font-size:11.8px;line-height:1.6;color:#444;margin-bottom:5px;word-break:keep-all}
+
+  .faq-sec{margin:26px 0 0}
+  .faq-sec h2{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.5px}
+  .faq{display:grid;gap:8px}
+  .qa{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+  .qa .q{margin:0 0 4px;font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+  .qa .q::before{content:"Q ";font-family:var(--mono);font-weight:800;color:#111}
+  .qa .a{margin:0;font-size:12.8px;line-height:1.65;color:#333;word-break:keep-all}
+
+  /* ── 쿠팡 파트너스 다이나믹 배너 (id=1072100 · subId=okpickme · 한국어 페이지 전용) ── */
+  .cp-banner{margin:16px 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;font-family:var(--sans,sans-serif)}
+  .cp-banner .cp-disc{margin:0 0 8px;padding:7px 10px;border-radius:9px;background:#111111;color:#FFFFFF;font-size:11.5px;font-weight:800;line-height:1.5;letter-spacing:-.1px;text-align:center;word-break:keep-all}
+  .cp-banner .cp-widget{min-height:120px;border-radius:9px;overflow:hidden;background:#FAFAFA}
+  .cp-banner iframe{display:block;width:100%;height:120px;border:0}
+
+  .related{margin:24px 0 0;display:grid;gap:8px}
+  .rel{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s ease}
+  .rel:hover,.rel:focus-visible{border-color:#111;outline:none}
+  .rel b{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+  .rel span{font-size:11.5px;color:var(--soft);line-height:1.5;word-break:keep-all}
+  .trust-foot{margin:16px 2px 0;font-size:11px;line-height:1.6;color:var(--soft);word-break:keep-all}
+
+  @media (max-width:380px){
+    .igroup input{font-size:14.5px;padding:10px 9px}
+    .big-v{font-size:24px}
+    .mid-v{font-size:20px}
+    .stat .s-v{font-size:13px}
+  }
+  @media (max-width:349px){
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+<script src="/assets/pv.js" defer></script>
+</head>
+<body>
+<header class="ok-top" role="banner">
+  <div class="ok-top-in">
+    <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
+    <nav class="ok-nav" aria-label="주요 메뉴">
+      <a href="./recipe.html">오늘뭐먹지</a>
+      <a href="./lighthouse.html">쇼핑등대</a>
+      <a href="./travel.html">여행비교</a>
+      <a href="./stock-calc.html" aria-current="page">투자계산</a>
+      <a href="./guides/fridge-storage.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="상단 이동"><a href="./index.html">← okpick 홈으로</a></nav>
+
+  <section class="hero" aria-labelledby="h1">
+    <p class="hero-k">OKPICK INVEST · 무료 계산기</p>
+    <h1 id="h1">주식 물타기·수익률·양도세 계산기</h1>
+    <p class="lead">물타기 새 평단가(원화·달러), 수수료·증권거래세를 뺀 <b>실수령 수익률과 손익분기</b>, 해외주식 양도소득세(<b>250만원 공제·22%</b>)를 계산합니다. 입력한 값은 서버로 보내지 않아요.</p>
+  </section>
+
+  <p class="disc" role="note"><b>참고용 계산 · 투자 권유 아님.</b> 세율은 2026년 12월 현행 기준이며 수수료·환율·결제일 등 실제 조건에 따라 달라질 수 있습니다.</p>
+
+  <nav class="tabbar" id="tabbar" aria-label="계산기 구역">
+    <div class="tabbar-in" role="tablist" aria-label="계산기 구역">
+      <button type="button" class="tab-btn" role="tab" id="tab-avg" aria-controls="panel-avg" aria-selected="true" data-tab="avg">물타기·평단</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-pnl" aria-controls="panel-pnl" aria-selected="false" tabindex="-1" data-tab="pnl">수익률·손익분기</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1" data-tab="tax">양도소득세</button>
+    </div>
+  </nav>
+
+  <!-- ───────────────────────── PANEL 1 · 물타기·평단가 ───────────────────────── -->
+  <div class="tabpanel" id="panel-avg" role="tabpanel" aria-labelledby="tab-avg" data-panel="avg">
+    <section class="card" aria-label="물타기 계산 입력">
+      <div class="seg" role="group" aria-label="통화 선택" id="ad-cur-seg">
+        <button type="button" data-cur="krw" aria-pressed="true">원화 ₩</button>
+        <button type="button" data-cur="usd" aria-pressed="false">달러 $</button>
+      </div>
+      <div class="grid2">
+        <label class="field">
+          <span class="fl">현재 평단가</span>
+          <span class="igroup"><input id="ad-avg" type="number" inputmode="decimal" min="0" step="100" value="50000" aria-label="현재 평단가"><span class="unit" data-ad-unit="price">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">보유 수량</span>
+          <span class="igroup"><input id="ad-qty" type="number" inputmode="decimal" min="0" step="1" value="100" aria-label="보유 수량"><span class="unit">주</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">추가 매수가</span>
+          <span class="igroup"><input id="ad-price" type="number" inputmode="decimal" min="0" step="100" value="40000" aria-label="추가 매수가"><span class="unit" data-ad-unit="price">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">추가 매수 수량</span>
+          <span class="igroup"><input id="ad-addqty" type="number" inputmode="decimal" min="0" step="1" value="100" aria-label="추가 매수 수량"><span class="unit">주</span></span>
+        </label>
+      </div>
+      <label class="field">
+        <span class="fl">목표가 <em>선택 · 도달 시 손익률 계산</em></span>
+        <span class="igroup"><input id="ad-target" type="number" inputmode="decimal" min="0" step="100" value="50000" aria-label="목표가"><span class="unit" data-ad-unit="price">원</span></span>
+      </label>
+    </section>
+
+    <section class="result" aria-label="물타기 계산 결과">
+      <div class="big" aria-live="polite">
+        <p class="big-l">물타기 후 새 평단가</p>
+        <p class="big-v" id="ad-new">0원</p>
+        <p class="big-s" id="ad-sub">기존 평단 → 변화</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="s-l">총 보유 수량</span><span class="s-v" id="ad-total-qty">—</span></div>
+        <div class="stat"><span class="s-l">총 매수금 (원가)</span><span class="s-v" id="ad-total-cost">—</span></div>
+        <div class="stat"><span class="s-l">추가 매수금</span><span class="s-v" id="ad-add-cost">—</span></div>
+        <div class="stat"><span class="s-l">추가 매수가 대비 평단까지</span><span class="s-v" id="ad-rise">—</span></div>
+      </div>
+      <div class="mid">
+        <p class="mid-l">목표가 도달 시</p>
+        <p class="mid-v" id="ad-t-return">—</p>
+        <p class="mid-s" id="ad-t-sub">목표가를 입력하면 평가손익과 원금 대비 수익률을 계산합니다.</p>
+        <div class="stats">
+          <div class="stat"><span class="s-l">평가손익</span><span class="s-v" id="ad-t-pnl">—</span></div>
+          <div class="stat"><span class="s-l">원금 대비 수익률</span><span class="s-v" id="ad-t-total">—</span></div>
+        </div>
+      </div>
+      <p class="fine">새 평단가 = (기존 평단가 × 보유 수량 + 추가 매수가 × 추가 매수 수량) ÷ 총 보유 수량. 수수료·세금은 반영하지 않았습니다.</p>
+    </section>
+  </div>
+
+  <!-- ───────────────────────── PANEL 2 · 수익률·손익분기 ───────────────────────── -->
+  <div class="tabpanel" id="panel-pnl" role="tabpanel" aria-labelledby="tab-pnl" data-panel="pnl" hidden>
+    <section class="card" aria-label="수익률 계산 입력">
+      <div class="grid2">
+        <label class="field">
+          <span class="fl">매수가</span>
+          <span class="igroup"><input id="pl-buy" type="number" inputmode="decimal" min="0" step="10" value="10000" aria-label="매수가"><span class="unit" id="pl-buy-unit">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">매도가</span>
+          <span class="igroup"><input id="pl-sell" type="number" inputmode="decimal" min="0" step="10" value="11000" aria-label="매도가"><span class="unit" id="pl-sell-unit">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">수량</span>
+          <span class="igroup"><input id="pl-qty" type="number" inputmode="decimal" min="0" step="1" value="100" aria-label="수량"><span class="unit">주</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">수수료율 <em>매수·매도 각각</em></span>
+          <span class="igroup"><input id="pl-fee" type="number" inputmode="decimal" min="0" max="10" step="0.005" value="0.015" aria-label="수수료율 (%)"><span class="unit">%</span></span>
+        </label>
+      </div>
+      <label class="field">
+        <span class="fl">시장 · 증권거래세</span>
+        <select id="pl-market" aria-label="시장과 증권거래세율">
+          <option value="kospi" selected>국내 코스피 — 0.05% + 농특세 0.15% = 0.20%</option>
+          <option value="kosdaq">국내 코스닥·K-OTC — 0.20%</option>
+          <option value="konex">국내 코넥스 — 0.10%</option>
+          <option value="us">미국 주식 — 국내 거래세 없음</option>
+        </select>
+      </label>
+      <p class="hint" id="pl-tax-hint">적용 증권거래세 0.20% (코스피 거래세 0.05% + 농어촌특별세 0.15%). 2026년 1월 1일 양도분부터 적용.</p>
+    </section>
+
+    <section class="result" aria-label="수익률 계산 결과">
+      <div class="big" aria-live="polite">
+        <p class="big-l">실수령 순익 (수수료·세금 차감 후)</p>
+        <p class="big-v" id="pl-net">0원</p>
+        <p class="big-s" id="pl-sub">수익률 · 세전 차익</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="s-l">매수 원가 (수수료 포함)</span><span class="s-v" id="pl-cost">—</span></div>
+        <div class="stat"><span class="s-l">매도 순수령 (수수료·세금 차감)</span><span class="s-v" id="pl-proceeds">—</span></div>
+        <div class="stat"><span class="s-l">수수료 합계 (매수+매도)</span><span class="s-v" id="pl-fees">—</span></div>
+        <div class="stat"><span class="s-l">증권거래세</span><span class="s-v" id="pl-tax">—</span></div>
+      </div>
+      <div class="mid">
+        <p class="mid-l">손익분기 매도가 (본전 가격)</p>
+        <p class="mid-v" id="pl-breakeven">—</p>
+        <p class="mid-s" id="pl-be-sub">이 가격 이상에 팔아야 수수료·증권거래세를 빼고 본전입니다.</p>
+        <div class="stats">
+          <div class="stat"><span class="s-l">세전 차익 (매도−매수)</span><span class="s-v" id="pl-gross">—</span></div>
+          <div class="stat"><span class="s-l">총 비용 (수수료+거래세)</span><span class="s-v" id="pl-totalcost">—</span></div>
+        </div>
+      </div>
+      <p class="fine">수수료는 매수 금액·매도 금액에 각각 같은 요율로 부과하고, 증권거래세는 이익·손실과 관계없이 매도 금액에만 부과합니다. 환전 스프레드·유관기관 수수료·최소수수료는 반영하지 않았습니다.</p>
+    </section>
+  </div>
+
+  <!-- ───────────────────────── PANEL 3 · 해외주식 양도소득세 ───────────────────────── -->
+  <div class="tabpanel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" data-panel="tax" hidden>
+    <section class="card" aria-label="양도소득세 계산 입력">
+      <div class="seg" role="group" aria-label="차익 입력 통화" id="ts-cur-seg">
+        <button type="button" data-cur="krw" aria-pressed="true">원화 ₩</button>
+        <button type="button" data-cur="usd" aria-pressed="false">달러 $ · 환율 직접 입력</button>
+      </div>
+      <div class="grid2">
+        <label class="field">
+          <span class="fl">연간 매매차익 <em>손익통산 후 · 환차익 포함</em></span>
+          <span class="igroup"><input id="ts-gain" type="number" inputmode="decimal" step="100000" value="10000000" aria-label="연간 매매차익"><span class="unit" id="ts-gain-unit">원</span></span>
+        </label>
+        <label class="field" id="ts-fx-field" hidden>
+          <span class="fl">환율 <em>원/달러</em></span>
+          <span class="igroup"><input id="ts-fx" type="number" inputmode="decimal" min="0" step="0.1" value="1335" aria-label="환율 (원/달러)"><span class="unit">원</span></span>
+        </label>
+      </div>
+      <label class="field">
+        <span class="fl">세율 구분</span>
+        <select id="ts-rate" aria-label="세율 구분">
+          <option value="0.22" selected>일반 해외주식 — 22% (소득세 20% + 지방세 2%)</option>
+          <option value="0.11">해외상장 중소기업 주식 — 11% (10% + 1%)</option>
+        </select>
+      </label>
+      <p class="hint" id="ts-fx-note">기본공제 250만원은 연 1회, 국내 과세대상 주식과 합산해 적용합니다. 환율은 2026-12-24 매매기준율(1,338.2원) 부근을 기본값으로 두었으니 직접 수정하세요.</p>
+    </section>
+
+    <section class="result" aria-label="양도소득세 계산 결과">
+      <div class="big" aria-live="polite">
+        <p class="big-l">예상 납부 세액 (참고용 계산)</p>
+        <p class="big-v" id="ts-total">0원</p>
+        <p class="big-s" id="ts-sub">과세표준 × 세율</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="s-l">양도차익 (원화 환산)</span><span class="s-v" id="ts-gain-krw">—</span></div>
+        <div class="stat"><span class="s-l">기본공제</span><span class="s-v" id="ts-deduction">—</span></div>
+        <div class="stat"><span class="s-l">과세표준</span><span class="s-v" id="ts-taxable">—</span></div>
+        <div class="stat"><span class="s-l">세후 차익</span><span class="s-v" id="ts-after">—</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="s-l">소득세 20%</span><span class="s-v" id="ts-income">—</span></div>
+        <div class="stat"><span class="s-l">지방소득세 2%</span><span class="s-v" id="ts-local">—</span></div>
+        <div class="stat"><span class="s-l">실효세율 (차익 대비)</span><span class="s-v" id="ts-eff">—</span></div>
+        <div class="stat"><span class="s-l">남은 기본공제 한도</span><span class="s-v" id="ts-left">—</span></div>
+      </div>
+      <p class="warn" id="ts-warn" hidden></p>
+      <div class="doc-note">
+        <h3>2026년 12월 현행 기준 · 꼭 확인하세요</h3>
+        <ul>
+          <li><b>계산식</b>: (연간 양도차익 − 기본공제 250만원) × 22%. 22%는 소득세 20% + 지방소득세 2%이며, 해외상장 중소기업 주식은 11%입니다.</li>
+          <li><b>손익통산</b>: 같은 해 해외주식 이익·손실을 합산하고, 국내 과세대상 주식(대주주 등)과도 통산됩니다. 기본공제 250만원은 국내·국외 합산해 연 1회만 적용합니다.</li>
+          <li><b>과세 대상</b>: 해외주식은 대주주 여부와 관계없이 양도차익에 과세됩니다. 과세 연도는 매도 주문일이 아니라 <b>결제일(대금 청산일)</b> 기준이라 연말 매도는 결제일을 확인하세요.</li>
+          <li><b>신고·납부</b>: 다음 해 5월 1~31일 홈택스·손택스에서 확정신고(2026년 귀속 → 2027년 5월). 개인지방소득세는 통상 그로부터 2개월 이내 관할 지자체에 따로 신고·납부합니다. 기한 내 미신고 시 무신고납부세액의 20% 가산세, 납부지연가산세 1일 0.022%.</li>
+          <li><b>환율</b>: 실제로는 양도가액과 취득가액을 각각 대금을 받거나 지출한 날의 기준환율(재정환율)로 원화 환산하므로 환율 변동에 따른 환차익도 포함됩니다. 이 계산기는 입력한 환율 하나로 단순 환산한 참고용 계산입니다.</li>
+          <li><b>손실</b>: 손실이 난 해에는 세금이 0원이지만 확정신고 의무가 있고, 양도차손은 다음 해로 이월되지 않습니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ───────────────────────── FAQ ───────────────────────── -->
+  <section class="faq-sec" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <div class="faq">
+      <div class="qa">
+        <p class="q">물타기 평단가는 어떻게 계산되나요?</p>
+        <p class="a">새 평단가 = (기존 평단가 × 보유 수량 + 추가 매수가 × 추가 매수 수량) ÷ (보유 수량 + 추가 매수 수량)입니다. 예를 들어 평단 50,000원 100주에 40,000원으로 100주를 더 사면 총 매수금 900만원, 200주의 새 평단은 45,000원입니다. 수수료·세금은 반영하지 않았습니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">주식을 팔 때 손익분기 가격은 어떻게 계산하나요?</p>
+        <p class="a">매수 금액과 매수 수수료를 합친 원가를, 매도 수수료율과 증권거래세율을 뺀 순매도 단가로 회수하는 가격입니다. 계산식은 (매수 금액 + 매수 수수료) ÷ (수량 × (1 − 수수료율 − 증권거래세율))입니다. 증권거래세는 이익·손실과 관계없이 매도 금액에 부과됩니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">2026년 증권거래세율은 얼마인가요?</p>
+        <p class="a">2026년 1월 1일 양도분(2025년 12월 29일 체결분)부터 코스피는 거래세 0.05%와 농어촌특별세 0.15%를 합쳐 0.20%, 코스닥·K-OTC는 0.20%, 코넥스는 0.10%, 비상장·장외는 0.35%입니다. 미국 주식에는 국내 증권거래세가 없습니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">해외주식 양도소득세는 얼마나 내나요?</p>
+        <p class="a">같은 해 해외주식 매매차익을 손익통산한 뒤 기본공제 250만원을 뺀 과세표준에 22%(소득세 20% + 지방소득세 2%)를 곱합니다. 예를 들어 연간 차익이 1,000만원이면 과세표준 750만원, 세금은 165만원입니다. 과세표준이 250만원 이하면 세금은 0원이지만, 양도차익이 있으면 다음 해 5월 확정신고 대상입니다. 해외상장 중소기업 주식은 11%입니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">해외주식 양도세 신고 기간과 환율 기준은 어떻게 되나요?</p>
+        <p class="a">2026년 귀속 양도분은 2027년 5월 1일부터 31일까지 홈택스·손택스에서 확정신고하고, 개인지방소득세는 통상 그로부터 2개월 이내 관할 지자체에 따로 신고·납부합니다. 과세 연도는 매도 주문일이 아니라 대금 결제일 기준입니다. 세금은 양도가액과 취득가액을 각각 대금을 받거나 지출한 날의 기준환율(재정환율)로 원화 환산해 계산하므로 환차익도 포함됩니다. 기한 내 미신고 시 무신고납부세액의 20% 가산세가 붙습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 쿠팡 파트너스 다이나믹 배너 · 생활용품 베스트 (id=1072100 · subId=okpickme) — 한국어 페이지 전용, /en/ 금지 -->
+  <div class="cp-banner" role="complementary" aria-label="쿠팡 파트너스 추천 상품">
+    <p class="cp-disc">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="cp-widget"><iframe src="https://ads-partners.coupang.com/widgets.html?id=1072100&template=carousel&trackingCode=AF0693269&subId=okpickme&width=100%&height=120&tsource=" width="100%" height="120" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe></div>
+  </div>
+
+  <nav class="related" aria-label="관련 계산기·가이드">
+    <a class="rel" href="./invest-calc.html"><b>복리·배당금·ISA 절세 계산기 →</b><span>복리 성장 그래프 · 배당 세후 연·월 수령액과 DRIP · 일반계좌 vs ISA vs 연금저축</span></a>
+    <a class="rel" href="./guides/yearend-tax-2026-final.html"><b>2026 연말정산 12월 31일 전 마지막 체크 6가지 →</b><span>연금저축·IRP 900만원, ISA 만기 전환, 고향사랑기부 등</span></a>
+  </nav>
+
+  <p class="trust-foot">이 페이지는 투자 권유가 아닌 참고용 계산기입니다. 종목 추천이나 수익 보장을 하지 않으며, 세율·수수료·환율은 바뀔 수 있으니 실제 매매·신고 전 증권사·국세청·법령 원문에서 확인하세요. 입력값은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+</main>
+
+<footer class="ok-foot" aria-label="okpick.me 사이트 정보">
+  <div class="ok-foot-in">
+    <nav class="ok-foot-nav" aria-label="사이트 안내">
+      <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./about.html#affiliate">제휴 고지</a>
+    </nav>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-copy">© 2026 okpick.me</p>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.OkCalc;
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var el = $(id); var x = parseFloat(String(el.value).replace(/,/g, '')); return isFinite(x) ? x : 0; }
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function round(n) { return Math.round(n || 0); }
+  function won(n) { var x = round(n); return (x < 0 ? '-' : '') + Math.abs(x).toLocaleString('ko-KR') + '원'; }
+  function signedWon(n) { var x = round(n); return (x > 0 ? '+' : x < 0 ? '-' : '') + Math.abs(x).toLocaleString('ko-KR') + '원'; }
+  function money(v, c) {
+    if (c === 'krw') return won(v);
+    var x = Math.round((v || 0) * 100) / 100;
+    return (x < 0 ? '-' : '') + '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function signedMoney(v, c) {
+    if (c === 'krw') return signedWon(v);
+    var x = Math.round((v || 0) * 100) / 100;
+    return (x > 0 ? '+' : x < 0 ? '-' : '') + '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function pct(v, d) { d = d == null ? 2 : d; return (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(d) + '%'; }
+  function intStr(n) { return round(n).toLocaleString('ko-KR'); }
+
+  /* ── 탭 ── */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tabpanel[data-panel]'));
+  function selectTab(name, focus) {
+    var found = false;
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      if (on) found = true;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      if (on && focus) b.focus();
+    });
+    if (!found) return;
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  tabBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { selectTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, next = null;
+      if (k === 'ArrowRight') next = (i + 1) % tabBtns.length;
+      else if (k === 'ArrowLeft') next = (i - 1 + tabBtns.length) % tabBtns.length;
+      else if (k === 'Home') next = 0;
+      else if (k === 'End') next = tabBtns.length - 1;
+      if (next !== null) { e.preventDefault(); selectTab(tabBtns[next].getAttribute('data-tab'), true); }
+    });
+  });
+  var initial = (location.hash || '').replace('#', '');
+  if (initial && document.querySelector('.tab-btn[data-tab="' + initial + '"]')) selectTab(initial);
+
+  /* ── 1. 물타기·평단가 ── */
+  var adCur = 'krw';
+  var AD_PRESET = {
+    krw: { avg: 50000, qty: 100, price: 40000, addqty: 100, target: 50000 },
+    usd: { avg: 180.5, qty: 10, price: 150.25, addqty: 6, target: 200 }
+  };
+  function adMatchesPreset(c) {
+    var p = AD_PRESET[c];
+    return val('ad-avg') === p.avg && val('ad-qty') === p.qty && val('ad-price') === p.price && val('ad-addqty') === p.addqty && val('ad-target') === p.target;
+  }
+  function applyAdCurrency(c, swapPreset) {
+    var prev = adCur;
+    adCur = c;
+    Array.prototype.forEach.call($('ad-cur-seg').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cur') === c ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ad-unit="price"]'), function (u) { u.textContent = c === 'krw' ? '원' : 'USD'; });
+    if (swapPreset) {
+      var sameAsOld = adMatchesPreset(prev) || (val('ad-avg') === 0 && val('ad-qty') === 0);
+      if (sameAsOld) {
+        var p = AD_PRESET[c];
+        $('ad-avg').value = p.avg; $('ad-qty').value = p.qty; $('ad-price').value = p.price; $('ad-addqty').value = p.addqty; $('ad-target').value = p.target;
+      }
+    }
+    recalcAvg();
+  }
+  Array.prototype.forEach.call($('ad-cur-seg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { applyAdCurrency(b.getAttribute('data-cur'), true); });
+  });
+
+  function recalcAvg() {
+    var c = adCur;
+    var avg = Math.max(0, val('ad-avg'));
+    var qty = Math.max(0, val('ad-qty'));
+    var addP = Math.max(0, val('ad-price'));
+    var addQ = Math.max(0, val('ad-addqty'));
+    var target = Math.max(0, val('ad-target'));
+    var r = C.avgDown({ avgPrice: avg, quantity: qty, addPrice: addP, addQuantity: addQ, targetPrice: target });
+
+    setText('ad-new', money(r.newAvg, c));
+    if (r.newAvg > 0) {
+      setText('ad-sub', '기존 평단 ' + money(avg, c) + ' → ' + signedMoney(r.avgDelta, c) + ' (' + pct(r.avgChangePct, 1) + ')');
+    } else {
+      setText('ad-sub', '평단가와 수량을 입력하세요');
+    }
+    setText('ad-total-qty', intStr(r.totalQty) + '주');
+    setText('ad-total-cost', money(r.totalCost, c));
+    setText('ad-add-cost', money(r.addCost, c));
+    setText('ad-rise', (addP > 0 && r.newAvg > 0) ? pct(r.riseFromAddPct, 1) : '—');
+
+    if (r.target) {
+      setText('ad-t-return', pct(r.target.returnPct, 2));
+      setText('ad-t-sub', '목표가 ' + money(target, c) + ' 도달 시 · 새 평단 ' + money(r.newAvg, c) + ' 대비');
+      setText('ad-t-pnl', signedMoney(r.target.pnl, c));
+      setText('ad-t-total', pct(r.target.totalReturnPct, 2));
+    } else {
+      setText('ad-t-return', '—');
+      setText('ad-t-sub', '목표가를 입력하면 평가손익과 원금 대비 수익률을 계산합니다.');
+      setText('ad-t-pnl', '—');
+      setText('ad-t-total', '—');
+    }
+  }
+  ['ad-avg', 'ad-qty', 'ad-price', 'ad-addqty', 'ad-target'].forEach(function (id) {
+    $(id).addEventListener('input', recalcAvg);
+  });
+
+  /* ── 2. 수익률·손익분기 ── */
+  var MARKETS = {
+    kospi: { rate: 0.20, desc: '코스피 거래세 0.05% + 농어촌특별세 0.15% = 0.20%' },
+    kosdaq: { rate: 0.20, desc: '코스닥·K-OTC 증권거래세 0.20%' },
+    konex: { rate: 0.10, desc: '코넥스 증권거래세 0.10%' },
+    us: { rate: 0, desc: '미국 주식은 국내 증권거래세 없음 (미국 거래 수수료·SEC fee 등은 별도)' }
+  };
+  var PL_PRESET = { krw: { buy: 10000, sell: 11000 }, usd: { buy: 100, sell: 110 } };
+  function onMarketChange() {
+    var isUsd = $('pl-market').value === 'us';
+    var c = isUsd ? 'usd' : 'krw';
+    var buy = val('pl-buy'), sell = val('pl-sell');
+    var wasUsdPreset = buy === PL_PRESET.usd.buy && sell === PL_PRESET.usd.sell;
+    var wasKrwPreset = buy === PL_PRESET.krw.buy && sell === PL_PRESET.krw.sell;
+    if ((isUsd && wasKrwPreset) || (!isUsd && wasUsdPreset)) {
+      $('pl-buy').value = PL_PRESET[c].buy;
+      $('pl-sell').value = PL_PRESET[c].sell;
+    }
+    recalcPnl();
+  }
+  function recalcPnl() {
+    var buy = Math.max(0, val('pl-buy'));
+    var sell = Math.max(0, val('pl-sell'));
+    var qty = Math.max(0, val('pl-qty'));
+    var fee = Math.min(10, Math.max(0, val('pl-fee')));
+    var mkKey = $('pl-market').value;
+    var mk = MARKETS[mkKey] || MARKETS.kospi;
+    var c = mkKey === 'us' ? 'usd' : 'krw';
+    var r = C.tradePnl({ buyPrice: buy, sellPrice: sell, quantity: qty, feePct: fee, taxPct: mk.rate });
+
+    setText('pl-buy-unit', c === 'krw' ? '원' : 'USD');
+    setText('pl-sell-unit', c === 'krw' ? '원' : 'USD');
+    setText('pl-tax-hint', '적용 증권거래세 ' + mk.rate.toFixed(2) + '% — ' + mk.desc + '. 2026년 1월 1일 양도분부터 적용.');
+    setText('pl-net', signedMoney(r.netPnl, c));
+    setText('pl-sub', '수익률 ' + pct(r.returnPct, 2) + ' · 세전 차익 ' + signedMoney(r.grossPnl, c));
+    setText('pl-cost', money(r.cost, c));
+    setText('pl-proceeds', money(r.proceeds, c));
+    setText('pl-fees', money(r.buyFee + r.sellFee, c));
+    setText('pl-tax', money(r.tax, c));
+    setText('pl-gross', signedMoney(r.grossPnl, c));
+    setText('pl-totalcost', money(r.buyFee + r.sellFee + r.tax, c));
+    if (isFinite(r.breakEvenPrice) && qty > 0 && buy > 0) {
+      setText('pl-breakeven', money(r.breakEvenPrice, c));
+      setText('pl-be-sub', '매수가 ' + money(buy, c) + ' 대비 ' + pct((r.breakEvenPrice / buy - 1) * 100, 2) + ' — 이 가격 이상에 팔아야 수수료·거래세를 빼고 본전입니다.');
+    } else {
+      setText('pl-breakeven', '—');
+      setText('pl-be-sub', '매수가와 수량을 입력하세요.');
+    }
+  }
+  ['pl-buy', 'pl-sell', 'pl-qty', 'pl-fee'].forEach(function (id) {
+    $(id).addEventListener('input', recalcPnl);
+  });
+  $('pl-market').addEventListener('change', onMarketChange);
+
+  /* ── 3. 해외주식 양도소득세 ── */
+  var tsCur = 'krw';
+  function applyTsCurrency(c, swapPreset) {
+    var prev = tsCur;
+    tsCur = c;
+    Array.prototype.forEach.call($('ts-cur-seg').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cur') === c ? 'true' : 'false');
+    });
+    setText('ts-gain-unit', c === 'krw' ? '원' : 'USD');
+    $('ts-fx-field').hidden = c !== 'usd';
+    if (swapPreset && prev !== c) {
+      /* 기본값이면 통화에 맞는 예시 값으로 교체 */
+      if (prev === 'krw' && val('ts-gain') === 10000000) $('ts-gain').value = 10000;
+      else if (prev === 'usd' && val('ts-gain') === 10000) $('ts-gain').value = 10000000;
+    }
+    recalcCap();
+  }
+  Array.prototype.forEach.call($('ts-cur-seg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { applyTsCurrency(b.getAttribute('data-cur'), true); });
+  });
+  function recalcCap() {
+    var gainIn = val('ts-gain');
+    var fx = val('ts-fx');
+    var gainKrw = tsCur === 'usd' ? gainIn * fx : gainIn;
+    var rate = Number($('ts-rate').value) || 0.22;
+    var r = C.capitalGainsTax({ gain: gainKrw, rate: rate });
+
+    setText('ts-total', won(r.totalTax));
+    setText('ts-sub', '과세표준 ' + won(r.taxable) + ' × ' + (rate * 100).toFixed(0) + '% · 참고용 계산 · 투자 권유 아님');
+    setText('ts-gain-krw', won(gainKrw));
+    setText('ts-deduction', (r.deduction > 0 ? '-' : '') + won(r.deduction));
+    setText('ts-taxable', won(r.taxable));
+    setText('ts-after', won(r.afterTax));
+    setText('ts-income', won(r.incomeTax));
+    setText('ts-local', won(r.localTax));
+    setText('ts-eff', r.effectiveRatePct.toFixed(1) + '%');
+    setText('ts-left', won(r.deductionLeft));
+
+    if (tsCur === 'usd') {
+      setText('ts-fx-note', '환율 적용: $' + Number(gainIn).toLocaleString('en-US') + ' × ' + fx.toLocaleString('ko-KR') + '원 = ' + won(gainKrw) + '. 실제 신고는 양도·취득 시점 각각의 기준환율을 씁니다.');
+    } else {
+      setText('ts-fx-note', '기본공제 250만원은 연 1회, 국내 과세대상 주식과 합산해 적용합니다. 달러로 입력하려면 위에서 달러를 선택하세요(환율 직접 입력).');
+    }
+    var w = $('ts-warn');
+    if (r.gain > 0 && r.taxable === 0) {
+      w.textContent = '기본공제 250만원 이하라 세금은 0원입니다. 다만 해외주식 양도차익이 있으면 이익이 250만원 이하여도 다음 해 5월 확정신고 대상입니다.';
+      w.hidden = false;
+    } else if (r.gain < 0) {
+      w.textContent = '손실이 난 해입니다. 세금은 0원이며, 양도차손은 다음 해로 이월되지 않습니다.';
+      w.hidden = false;
+    } else {
+      w.hidden = true; w.textContent = '';
+    }
+  }
+  ['ts-gain', 'ts-fx', 'ts-rate'].forEach(function (id) {
+    $(id).addEventListener('input', recalcCap);
+    $(id).addEventListener('change', recalcCap);
+  });
+
+  applyAdCurrency('krw', false);
+  recalcPnl();
+  applyTsCurrency('krw', false);
+})();
+</script>
+</body>
+</html>

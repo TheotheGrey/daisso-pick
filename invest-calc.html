@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>복리·배당금·ISA 절세 계산기 — 복리 이자·배당 재투자(DRIP)·연금저축 비교 | okpick</title>
+<meta name="description" content="초기금·월 적립금·연 수익률로 복리 최종액과 연도별 성장 그래프를 계산하고, 배당금 세후 연·월 수령액과 DRIP 재투자, 일반계좌·ISA·연금저축(IRP) 절세 효과를 2026년 12월 현행 세법 기준으로 비교합니다. 무료·로그인 없음·투자 권유 아님.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://okpick.me/invest-calc.html">
+<!-- verify-head: google-site-verification · naver-site-verification · google-adsense-account meta 삽입 자리 (이 줄 바로 아래) -->
+<meta name="naver-site-verification" content="61767f82f88ab6e76fec1858abd3ae24619e3dbf" />
+<meta name="google-adsense-account" content="ca-pub-8822115853054666">
+<meta name="google-site-verification" content="R1PFzaPrUlmMsxpNUIUr7syRjocA6FFJEJlbBUa1BCQ">
+<!-- ads-head: AdSense ca-pub 스크립트 삽입 자리 (승인 코드 받으면 이 줄 바로 아래에 script 1줄) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8822115853054666" crossorigin="anonymous"></script>
+<meta property="og:title" content="복리·배당금·ISA 절세 계산기 — 복리·DRIP·연금저축 비교 | okpick">
+<meta property="og:description" content="복리 성장 그래프, 배당금 세후 연·월 수령액과 DRIP 재투자, 일반계좌 vs ISA vs 연금저축 절세 비교를 한 화면에서. 2026년 12월 현행 세법 기준.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="okpick">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://okpick.me/invest-calc.html">
+<meta property="og:image" content="https://okpick.me/og-recipe-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="okpick — 복리·배당금·ISA 절세 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="복리·배당금·ISA 절세 계산기 | okpick">
+<meta name="twitter:description" content="복리 성장, 배당 DRIP, 일반계좌 vs ISA vs 연금저축 절세 비교 — 무료 계산기.">
+<meta name="twitter:image" content="https://okpick.me/og-recipe-1200x630.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"복리·배당금·ISA 절세 계산기","url":"https://okpick.me/invest-calc.html","description":"복리 이자, 배당금·DRIP 재투자, 일반계좌·ISA·연금저축(IRP) 절세 효과를 비교하는 무료 계산기. 2026년 12월 현행 세법 기준, 투자 권유 아님.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"다이쏘 픽"},"isPartOf":{"@type":"WebSite","name":"okpick","url":"https://okpick.me/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"복리 계산기는 어떤 방식으로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"초기 투자금은 매월 복리로, 월 적립금은 매월 말에 넣는다고 가정해 계산합니다. 연 수익률은 월 수익률 (1+r)^(1/12)−1로 환산합니다. 세금·수수료·물가 상승은 반영하지 않은 단순 계산이며, 실제 수익률을 보장하지 않습니다."}},{"@type":"Question","name":"배당금에 붙는 세금은 국내·해외·ISA·연금저축이 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"국내 상장주식 배당은 소득세 14%와 지방소득세 1.4%를 합쳐 15.4%를 원천징수합니다. 미국 주식 배당은 한미 조세조약에 따라 현지에서 15%를 떼고 국내 추가 원천징수는 없습니다. ISA는 일반형 200만원·서민형 400만원까지 비과세이고 초과분은 9.9% 분리과세, 연금저축·IRP는 운용 중 과세가 이연되고 인출할 때 과세됩니다. 이자와 배당을 합친 금융소득이 연 2,000만원을 넘으면 금융소득종합과세 대상이 될 수 있습니다."}},{"@type":"Question","name":"DRIP(배당 재투자) 계산에서 세금은 어떻게 처리되나요?","acceptedAnswer":{"@type":"Answer","text":"배당을 받을 때마다 세금을 뗀 세후 배당금으로 다시 주식을 사는 것으로 계산합니다. 국내 배당이면 매년 15.4%를 뗀 나머지가 재투자되고, ISA는 비과세 한도 안에서, 연금저축·IRP는 과세이연으로 세금 없이 재투자된다고 봅니다. ISA 비과세 한도는 연간이 아니라 의무가입기간(3년) 전체 순이익에 적용되므로 이 화면의 연간 계산은 참고용입니다."}},{"@type":"Question","name":"ISA 한도가 연 4,000만원, 비과세 500만원이라던데 맞나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 2026년 12월 현행 ISA는 연 납입한도 2,000만원(총 1억원), 비과세 한도 일반형 200만원·서민형·농어민형 400만원, 초과분 9.9% 분리과세입니다. 연 4,000만원·500만원은 2024년 정부안으로 국회를 통과하지 않아 시행되지 않았습니다. 2027년 1월 1일 시행 예정인 생산적금융 ISA는 국내 자산 전용 별도 계좌로 이자·배당 전액 비과세, 연 2,000만원·총 2억원 구조이며 세부 내용은 시행령과 금융회사 안내를 확인해야 합니다."}},{"@type":"Question","name":"연금저축·IRP 세액공제는 얼마나 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 귀속 기준으로 연금저축은 연 600만원, 연금저축과 IRP를 합하면 연 900만원까지 세액공제됩니다. 총급여 5,500만원 이하(종합소득 4,500만원 이하)는 16.5%로 최대 148만 5,000원, 초과하면 13.2%로 최대 118만 8,000원입니다. 세액공제는 결정세액 한도 내에서만 받을 수 있고, 중도해지하면 기타소득세 16.5%가 부과됩니다. ISA 만기 자금을 60일 이내 연금계좌로 옮기면 전환금의 10%(최대 300만원)가 세액공제 한도에 추가됩니다. 2027년 1월 1일 이후 IRP 납입분부터는 청년(연령 등은 시행령 확정 전)에게 소득과 관계없이 16.5%가 적용됩니다."}}]}
+</script>
+<style>
+  :root{
+    --bg:#FFFFFF; --card:#FAFAFA; --card2:#F3F4F6;
+    --ink:#111111; --soft:#666666; --mute:#9A9A9A; --line:#E5E5E5;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
+  .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
+  .ok-top-in{max-width:560px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+  .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
+  .ok-mark{width:18px;height:18px;flex:0 0 auto;color:#111111;display:block}
+  .ok-name{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#111111;line-height:1}
+  .ok-nav{display:flex;align-items:center;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .ok-nav::-webkit-scrollbar{display:none}
+  .ok-nav a{display:inline-flex;align-items:center;min-height:30px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#666666;text-decoration:none;white-space:nowrap}
+  .ok-nav a:hover,.ok-nav a:focus-visible{color:#111111;background:#F3F4F6}
+  .ok-nav a[aria-current="page"]{color:#FFFFFF;background:#111111}
+  .ok-foot{background:#FFFFFF;color:#666666;border-top:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;line-height:1.7;letter-spacing:-.1px;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+  .ok-foot-in{max-width:560px;margin:0 auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
+  .ok-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:0 0 8px;font-size:11.5px;font-weight:700}
+  .ok-foot-nav a{color:#111111;text-decoration:none;border-bottom:1px solid #D4D4D4;padding:2px 1px}
+  .ok-foot-nav a:hover{color:#111111;border-bottom-color:#111111}
+  .ok-foot-nav .dot{color:#BDBDBD}
+  .ok-foot p{margin:0 0 5px}
+  .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
+  .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
+
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+  .crumb{margin:10px 0 0}
+  .crumb a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:var(--soft);text-decoration:none}
+  .crumb a:hover{border-color:#111;color:#111}
+  .hero{padding:12px 2px 0}
+  .hero-k{margin:0 0 4px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--mute)}
+  .hero h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.9px;line-height:1.2;word-break:keep-all}
+  .hero .lead{margin:0;font-size:13px;color:var(--soft);line-height:1.6;word-break:keep-all}
+  .hero .lead b{color:var(--ink);font-weight:800}
+  .disc{margin:12px 0 0;padding:9px 12px;border:1px solid var(--line);border-left:3px solid #111;border-radius:10px;background:var(--card);font-size:12px;line-height:1.6;color:#444;word-break:keep-all}
+  .tabbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;margin:12px -14px 0;padding:8px 14px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabbar-in{display:flex;gap:4px;width:100%;max-width:532px;margin:0 auto;padding:3px;border-radius:12px;background:var(--card2)}
+  .tab-btn{appearance:none;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 6px;border:0;border-radius:9px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--soft);white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease}
+  .tab-btn:hover{color:#111}
+  .tab-btn[aria-selected="true"]{background:#111;color:#fff}
+  .tab-btn:focus-visible{outline:2px solid #111;outline-offset:2px}
+  .tabpanel{display:block}
+  .tabpanel > *:first-child{margin-top:14px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .field{display:flex;flex-direction:column;gap:5px;margin:0 0 10px;min-width:0}
+  .field .fl{font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.1px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .field .fl em{font-style:normal;font-weight:600;color:var(--mute);font-size:10.5px}
+  .igroup{display:flex;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+  .igroup:focus-within{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.08)}
+  .igroup input{flex:1 1 auto;width:100%;min-width:0;border:0;outline:0;background:transparent;padding:10px 12px;font-family:var(--mono);font-size:16px;font-weight:700;color:var(--ink);text-align:right;-moz-appearance:textfield;appearance:textfield}
+  .igroup input::-webkit-outer-spin-button,.igroup input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .igroup .unit{flex:0 0 auto;padding:0 11px 0 2px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+  select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/11px 8px;padding:10px 34px 10px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;outline:0;text-overflow:ellipsis}
+  select:focus-visible{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.08)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .chip{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:32px;padding:0 12px;font-family:inherit;font-size:12px;font-weight:700;color:#333;cursor:pointer}
+  .chip:hover,.chip:focus-visible{border-color:#111;color:#111;outline:none}
+  .chip[aria-pressed="true"]{border-color:#111;background:#111;color:#fff}
+
+  .result{margin-top:12px}
+  .big{background:#111;color:#fff;border-radius:16px;padding:16px 16px 14px}
+  .big-l{margin:0 0 2px;font-size:12px;font-weight:700;color:#BDBDBD;letter-spacing:-.1px}
+  .big-v{margin:0;font-family:var(--mono);font-size:27px;font-weight:800;letter-spacing:-1px;line-height:1.2;word-break:break-all}
+  .big-s{margin:5px 0 0;font-size:12px;font-weight:600;color:#BDBDBD;word-break:keep-all}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+  .stat .s-l{display:block;font-size:11px;font-weight:600;color:var(--soft);letter-spacing:-.1px}
+  .stat .s-v{display:block;margin-top:1px;font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:-.3px;word-break:break-all}
+  .chart{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px}
+  .chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:800}
+  .legend{display:flex;gap:10px;font-size:11px;font-weight:600;color:var(--soft)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .lg-p{background:#111}
+  .lg-g{background:#CFCFCF}
+  .chart svg{display:block;width:100%;height:auto}
+  .drip-card{margin-top:8px;padding:13px 14px 4px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .sub-h{display:flex;align-items:center;gap:7px;margin:0 0 2px;font-size:14.5px;font-weight:800;letter-spacing:-.4px}
+  .sub-h::before{content:"";width:4px;height:14px;border-radius:2px;background:#111}
+  .sub-h small{font-size:11px;font-weight:600;color:var(--soft)}
+  .hbar{display:grid;grid-template-columns:66px 1fr auto;gap:8px;align-items:center;margin:8px 0 0;font-size:11px;font-weight:700}
+  .hbar .hb-track{height:10px;border-radius:999px;background:var(--card2);overflow:hidden}
+  .hbar .hb-fill{height:100%;border-radius:999px;background:#111;width:0;transition:width .25s ease}
+  .hbar .hb-fill.alt{background:#C7C7C7}
+  .hbar b{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+  .drip-card .legend{padding:10px 0 2px}
+  .hint{margin:0 0 10px;font-size:11.5px;line-height:1.55;color:var(--soft);word-break:keep-all}
+  .warn{margin:10px 0 0;padding:9px 12px;border:1px solid #E5C4C4;border-left:3px solid #B91C1C;border-radius:10px;background:#FDF5F5;font-size:12px;font-weight:600;line-height:1.55;color:#7F1D1D;word-break:keep-all}
+  .fine{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:var(--soft);word-break:keep-all}
+
+  .cmp{display:grid;gap:8px}
+  .cmp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .cmp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+  .cmp-head h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .cmp-tag{font-size:10.5px;font-weight:700;color:var(--soft);background:var(--card2);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .cmp-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:4px 0;border-top:1px dashed #ECECEC;font-size:12.5px;color:var(--soft);font-weight:600}
+  .cmp-row b{font-family:var(--mono);font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .cmp-row.total{border-top:1px solid var(--line);margin-top:2px;padding-top:7px;color:var(--ink);font-weight:800}
+  .cmp-row.total b{font-size:15.5px}
+  .cmp-save{margin:7px 0 0;font-size:12px;font-weight:800;color:#111;word-break:keep-all}
+  .cmp-note{margin:4px 0 0;font-size:11px;color:var(--soft);line-height:1.5;word-break:keep-all}
+  .best-line{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#111;color:#fff;font-size:12.5px;font-weight:700;line-height:1.55;word-break:keep-all}
+  .doc-note{margin:12px 0 0;padding:12px 13px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .doc-note h3{margin:0 0 6px;font-size:13px;font-weight:800}
+  .doc-note ul{margin:0;padding-left:16px}
+  .doc-note li{font-size:11.8px;line-height:1.6;color:#444;margin-bottom:5px;word-break:keep-all}
+
+  .faq-sec{margin:26px 0 0}
+  .faq-sec h2{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.5px}
+  .faq{display:grid;gap:8px}
+  .qa{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+  .qa .q{margin:0 0 4px;font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+  .qa .q::before{content:"Q ";font-family:var(--mono);font-weight:800;color:#111}
+  .qa .a{margin:0;font-size:12.8px;line-height:1.65;color:#333;word-break:keep-all}
+
+  /* ── 쿠팡 파트너스 다이나믹 배너 (id=1072100 · subId=okpickme · 한국어 페이지 전용) ── */
+  .cp-banner{margin:16px 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;font-family:var(--sans,sans-serif)}
+  .cp-banner .cp-disc{margin:0 0 8px;padding:7px 10px;border-radius:9px;background:#111111;color:#FFFFFF;font-size:11.5px;font-weight:800;line-height:1.5;letter-spacing:-.1px;text-align:center;word-break:keep-all}
+  .cp-banner .cp-widget{min-height:120px;border-radius:9px;overflow:hidden;background:#FAFAFA}
+  .cp-banner iframe{display:block;width:100%;height:120px;border:0}
+
+  .related{margin:24px 0 0;display:grid;gap:8px}
+  .rel{display:flex;flex-direction:column;gap:2px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s ease}
+  .rel:hover,.rel:focus-visible{border-color:#111;outline:none}
+  .rel b{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+  .rel span{font-size:11.5px;color:var(--soft);line-height:1.5;word-break:keep-all}
+  .trust-foot{margin:16px 2px 0;font-size:11px;line-height:1.6;color:var(--soft);word-break:keep-all}
+
+  @media (max-width:380px){
+    .igroup input{font-size:14.5px;padding:10px 9px}
+    .big-v{font-size:24px}
+    .stat .s-v{font-size:13px}
+  }
+  @media (max-width:349px){
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+<script src="/assets/pv.js" defer></script>
+</head>
+<body>
+<header class="ok-top" role="banner">
+  <div class="ok-top-in">
+    <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
+    <nav class="ok-nav" aria-label="주요 메뉴">
+      <a href="./recipe.html">오늘뭐먹지</a>
+      <a href="./lighthouse.html">쇼핑등대</a>
+      <a href="./travel.html">여행비교</a>
+      <a href="./invest-calc.html" aria-current="page">투자계산</a>
+      <a href="./guides/fridge-storage.html">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="상단 이동"><a href="./index.html">← okpick 홈으로</a></nav>
+
+  <section class="hero" aria-labelledby="h1">
+    <p class="hero-k">OKPICK INVEST · 무료 계산기</p>
+    <h1 id="h1">복리·배당금·ISA 절세 계산기</h1>
+    <p class="lead">복리 성장, 배당 재투자(DRIP), <b>일반계좌 vs ISA vs 연금저축</b> 절세 효과를 한 화면에서 계산합니다. 입력한 값은 서버로 보내지 않아요.</p>
+  </section>
+
+  <p class="disc" role="note"><b>참고용 계산기 · 투자 권유 아님.</b> 세율·한도는 2026년 12월 현행 세법 기준이며, 실제 세금·수익은 기관과 개인 상황에 따라 달라질 수 있습니다.</p>
+
+  <nav class="tabbar" id="tabbar" aria-label="계산기 구역">
+    <div class="tabbar-in" role="tablist" aria-label="계산기 구역">
+      <button type="button" class="tab-btn" role="tab" id="tab-compound" aria-controls="panel-compound" aria-selected="true" data-tab="compound">복리</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-dividend" aria-controls="panel-dividend" aria-selected="false" tabindex="-1" data-tab="dividend">배당·DRIP</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1" data-tab="tax">ISA·연금 절세</button>
+    </div>
+  </nav>
+
+  <!-- ───────────────────────── PANEL 1 · 복리 ───────────────────────── -->
+  <div class="tabpanel" id="panel-compound" role="tabpanel" aria-labelledby="tab-compound" data-panel="compound">
+    <section class="card" aria-label="복리 계산 입력">
+      <div class="grid2">
+        <label class="field">
+          <span class="fl">초기 투자금</span>
+          <span class="igroup"><input id="cp-principal" type="number" inputmode="decimal" min="0" step="10000" value="10000000" aria-label="초기 투자금 (원)"><span class="unit">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">월 적립금</span>
+          <span class="igroup"><input id="cp-monthly" type="number" inputmode="decimal" min="0" step="10000" value="500000" aria-label="월 적립금 (원)"><span class="unit">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">연 수익률</span>
+          <span class="igroup"><input id="cp-rate" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="7" aria-label="연 수익률 (%)"><span class="unit">%</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">기간</span>
+          <span class="igroup"><input id="cp-years" type="number" inputmode="numeric" min="1" max="50" step="1" value="10" aria-label="기간 (년)"><span class="unit">년</span></span>
+        </label>
+      </div>
+      <div class="chips" role="group" aria-label="연 수익률 빠른 선택">
+        <button type="button" class="chip" data-rate="5">연 5%</button>
+        <button type="button" class="chip" data-rate="7" aria-pressed="true">연 7%</button>
+        <button type="button" class="chip" data-rate="10">연 10%</button>
+      </div>
+    </section>
+
+    <section class="result" aria-label="복리 계산 결과">
+      <div class="big" aria-live="polite">
+        <p class="big-l" id="cp-big-label">10년 후 최종 금액</p>
+        <p class="big-v" id="cp-final">0원</p>
+        <p class="big-s" id="cp-sub">총 납입 원금 · 투자 수익</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="s-l">총 납입 원금</span><span class="s-v" id="cp-principal-total">—</span></div>
+        <div class="stat"><span class="s-l">투자 수익</span><span class="s-v" id="cp-gain">—</span></div>
+        <div class="stat"><span class="s-l">원금 대비 수익률</span><span class="s-v" id="cp-return">—</span></div>
+        <div class="stat"><span class="s-l">최종액 중 수익 비중</span><span class="s-v" id="cp-ratio">—</span></div>
+      </div>
+      <div class="chart">
+        <div class="chart-head"><b>연도별 성장</b><div class="legend"><span><i class="lg-p"></i>원금</span><span><i class="lg-g"></i>수익</span></div></div>
+        <div id="cp-chart" role="img" aria-label="연도별 원금과 수익 막대 그래프"></div>
+      </div>
+      <p class="fine">매월 말 적립·연 수익률을 월 복리로 환산((1+r)<sup>1/12</sup>−1)해 계산합니다. 세금·수수료·물가 상승은 반영하지 않았습니다.</p>
+    </section>
+  </div>
+
+  <!-- ───────────────────────── PANEL 2 · 배당·DRIP ───────────────────────── -->
+  <div class="tabpanel" id="panel-dividend" role="tabpanel" aria-labelledby="tab-dividend" data-panel="dividend" hidden>
+    <section class="card" aria-label="배당금 계산 입력">
+      <div class="grid2">
+        <label class="field">
+          <span class="fl">투자금</span>
+          <span class="igroup"><input id="dv-amount" type="number" inputmode="decimal" min="0" step="100000" value="10000000" aria-label="투자금 (원)"><span class="unit">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">배당수익률 <em>연</em></span>
+          <span class="igroup"><input id="dv-yield" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="3.5" aria-label="배당수익률 (연 %)"><span class="unit">%</span></span>
+        </label>
+      </div>
+      <label class="field">
+        <span class="fl">세금 유형</span>
+        <select id="dv-tax" aria-label="세금 유형">
+          <option value="kr" selected>국내 배당 — 원천징수 15.4%</option>
+          <option value="us">해외(미국) 배당 — 현지 15%</option>
+          <option value="isaGeneral">ISA 일반형 — 비과세 200만원, 초과 9.9%</option>
+          <option value="isaLow">ISA 서민형·농어민형 — 비과세 400만원, 초과 9.9%</option>
+          <option value="pension">연금저축·IRP — 과세이연(운용 중 0원)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="fl">배당 재투자(DRIP) 기간</span>
+        <span class="igroup"><input id="dv-years" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" aria-label="배당 재투자 기간 (년)"><span class="unit">년</span></span>
+      </label>
+      <p class="hint" id="dv-tax-hint">국내 상장주식 배당은 소득세 14% + 지방소득세 1.4% = 15.4%를 원천징수합니다.</p>
+    </section>
+
+    <section class="result" aria-label="배당금 계산 결과">
+      <div class="big" aria-live="polite">
+        <p class="big-l">세후 연 배당금</p>
+        <p class="big-v" id="dv-net-year">0원</p>
+        <p class="big-s" id="dv-net-month">월 약 0원</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="s-l">세전 연 배당</span><span class="s-v" id="dv-gross-year">—</span></div>
+        <div class="stat"><span class="s-l">세전 월 배당</span><span class="s-v" id="dv-gross-month">—</span></div>
+        <div class="stat"><span class="s-l">연 세금</span><span class="s-v" id="dv-tax-year">—</span></div>
+        <div class="stat"><span class="s-l">실효세율</span><span class="s-v" id="dv-eff">—</span></div>
+      </div>
+      <div class="drip-card">
+        <h2 class="sub-h">배당 재투자(DRIP) <small id="dv-drip-years-lbl">10년</small></h2>
+        <div class="stats">
+          <div class="stat"><span class="s-l">재투자 후 평가액</span><span class="s-v" id="dv-drip-final">—</span></div>
+          <div class="stat"><span class="s-l">누적 세후 배당</span><span class="s-v" id="dv-drip-net">—</span></div>
+          <div class="stat"><span class="s-l">재투자 안 하면</span><span class="s-v" id="dv-drip-no">—</span></div>
+          <div class="stat"><span class="s-l">복리 효과</span><span class="s-v" id="dv-drip-bonus">—</span></div>
+        </div>
+        <div class="hbar"><span>재투자</span><div class="hb-track"><div class="hb-fill" id="dv-bar-re"></div></div><b id="dv-bar-re-v">—</b></div>
+        <div class="hbar"><span>현금 보유</span><div class="hb-track"><div class="hb-fill alt" id="dv-bar-no"></div></div><b id="dv-bar-no-v">—</b></div>
+      </div>
+      <p class="warn" id="dv-warn" hidden></p>
+      <p class="fine" id="dv-fine">DRIP은 매년 세후 배당금으로 같은 수익률의 주식을 다시 산다고 가정합니다. 배당수익률과 주가는 변할 수 있습니다.</p>
+    </section>
+  </div>
+
+  <!-- ───────────────────────── PANEL 3 · ISA·연금 절세 ───────────────────────── -->
+  <div class="tabpanel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" data-panel="tax" hidden>
+    <section class="card" aria-label="절세 비교 입력">
+      <div class="grid2">
+        <label class="field">
+          <span class="fl">연 납입액</span>
+          <span class="igroup"><input id="tx-deposit" type="number" inputmode="decimal" min="0" step="1000000" value="10000000" aria-label="연 납입액 (원)"><span class="unit">원</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">연 수익률 <em>이자·배당 등</em></span>
+          <span class="igroup"><input id="tx-rate" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="5" aria-label="연 수익률 (%)"><span class="unit">%</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">운용 기간</span>
+          <span class="igroup"><input id="tx-years" type="number" inputmode="numeric" min="1" max="30" step="1" value="3" aria-label="운용 기간 (년)"><span class="unit">년</span></span>
+        </label>
+        <label class="field">
+          <span class="fl">ISA 유형</span>
+          <select id="tx-isa" aria-label="ISA 유형">
+            <option value="general" selected>일반형 — 비과세 200만원</option>
+            <option value="low">서민형·농어민형 — 400만원</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="fl">총급여</span>
+          <select id="tx-salary" aria-label="총급여 구간">
+            <option value="low" selected>5,500만원 이하 — 16.5%</option>
+            <option value="high">5,500만원 초과 — 13.2%</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span class="fl">연금계좌</span>
+        <select id="tx-pension" aria-label="연금계좌 유형">
+          <option value="both" selected>연금저축 + IRP — 세액공제 한도 900만원</option>
+          <option value="pension">연금저축만 — 세액공제 한도 600만원</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="result" aria-label="절세 비교 결과">
+      <div class="cmp" aria-live="polite">
+        <article class="cmp-card" id="tx-card-general">
+          <div class="cmp-head"><h3>일반계좌</h3><span class="cmp-tag">과세 15.4%</span></div>
+          <p class="cmp-row"><span>납입 원금</span><b id="tx-g-principal">—</b></p>
+          <p class="cmp-row"><span>운용 수익</span><b id="tx-g-gain">—</b></p>
+          <p class="cmp-row"><span>세금</span><b id="tx-g-tax">—</b></p>
+          <p class="cmp-row total"><span>세후 최종</span><b id="tx-g-final">—</b></p>
+        </article>
+        <article class="cmp-card" id="tx-card-isa">
+          <div class="cmp-head"><h3>ISA</h3><span class="cmp-tag" id="tx-i-tag">비과세 200만원</span></div>
+          <p class="cmp-row"><span>납입 원금</span><b id="tx-i-principal">—</b></p>
+          <p class="cmp-row"><span>운용 수익</span><b id="tx-i-gain">—</b></p>
+          <p class="cmp-row"><span>세금</span><b id="tx-i-tax">—</b></p>
+          <p class="cmp-row total"><span>세후 최종</span><b id="tx-i-final">—</b></p>
+          <p class="cmp-save" id="tx-i-save">—</p>
+          <p class="cmp-note" id="tx-i-note" hidden>연 납입한도(2,000만원)·총한도(1억원)를 넘는 금액은 ISA에 넣을 수 없어 한도 내 금액만 계산했습니다.</p>
+        </article>
+        <article class="cmp-card" id="tx-card-pension">
+          <div class="cmp-head"><h3>연금저축·IRP</h3><span class="cmp-tag">과세이연 + 세액공제</span></div>
+          <p class="cmp-row"><span>납입 원금</span><b id="tx-p-principal">—</b></p>
+          <p class="cmp-row"><span>운용 수익 <em style="font-style:normal;color:var(--mute);font-weight:600">(과세이연)</em></span><b id="tx-p-gain">—</b></p>
+          <p class="cmp-row"><span>세액공제 환급 <span id="tx-p-credit-rate" style="color:var(--mute)"></span></span><b id="tx-p-credit">—</b></p>
+          <p class="cmp-row total"><span>환급 포함 최종</span><b id="tx-p-final">—</b></p>
+          <p class="cmp-save" id="tx-p-save">—</p>
+        </article>
+      </div>
+      <p class="best-line" id="tx-best">—</p>
+      <div class="doc-note">
+        <h3>2026년 12월 현행 기준 · 꼭 확인하세요</h3>
+        <ul>
+          <li><b>일반계좌</b> 세금은 이자·배당 등 과세대상 금융소득 15.4% 기준이며, 운용 기간 전체 수익에 일괄 적용한 단순 계산입니다. 국내 상장주식 매매차익은 일반계좌에서도 비과세이며, 금융소득이 연 2,000만원을 넘으면 종합과세될 수 있습니다.</li>
+          <li><b>ISA(현행)</b>: 1인 1계좌, 의무가입 3년, 연 2,000만원·총 1억원. 비과세 한도(일반 200만원, 서민형·농어민형 400만원)는 연간이 아니라 <b>의무가입기간 전체 순이익</b>에 적용되고, 초과분은 9.9% 분리과세입니다. 서민형은 직전 연도 총급여 5,000만원(종합소득 3,800만원) 이하.</li>
+          <li><b>'연 4,000만원·비과세 500만원'은 시행되지 않았습니다.</b> 2024년 정부안으로 국회를 통과하지 않았습니다.</li>
+          <li><b>2027년 1월 1일 시행 예정 — 생산적금융 ISA</b>: 국내 상장주식·국내 주식형 펀드 등 국내 자산 전용 별도 계좌. 이자·배당 전액 비과세(한도 없음), 연 2,000만원·총 2억원. 2026년 12월 국회 통과, 세부 투자 범위·청년 요건은 시행령 확정 전이라 금융회사 안내를 확인하세요.</li>
+          <li><b>연금저축·IRP</b>: 세액공제 한도는 연금저축 600만원, 합산 900만원. 총급여 5,500만원 이하 16.5%(최대 148만 5,000원), 초과 13.2%(최대 118만 8,000원). 세액공제는 결정세액 한도 내에서만 받을 수 있고, 55세 이후 연금 수령 시 연금소득세(3.3~5.5%), 중도해지 시 기타소득세 16.5%가 부과됩니다.</li>
+          <li><b>2027년 1월 1일 이후 IRP 납입분부터</b> 청년(15~34세 등, 시행령 확정 전)은 소득과 관계없이 16.5%가 적용됩니다. ISA 만기 자금을 60일 이내 연금계좌로 옮기면 전환금의 10%(최대 300만원)가 세액공제 한도에 추가됩니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ───────────────────────── FAQ ───────────────────────── -->
+  <section class="faq-sec" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <div class="faq">
+      <div class="qa">
+        <p class="q">복리 계산기는 어떤 방식으로 계산하나요?</p>
+        <p class="a">초기 투자금은 매월 복리로, 월 적립금은 매월 말에 넣는다고 가정해 계산합니다. 연 수익률은 월 수익률 (1+r)^(1/12)−1로 환산합니다. 세금·수수료·물가 상승은 반영하지 않은 단순 계산이며, 실제 수익률을 보장하지 않습니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">배당금에 붙는 세금은 국내·해외·ISA·연금저축이 어떻게 다른가요?</p>
+        <p class="a">국내 상장주식 배당은 소득세 14%와 지방소득세 1.4%를 합쳐 15.4%를 원천징수합니다. 미국 주식 배당은 한미 조세조약에 따라 현지에서 15%를 떼고 국내 추가 원천징수는 없습니다. ISA는 일반형 200만원·서민형 400만원까지 비과세이고 초과분은 9.9% 분리과세, 연금저축·IRP는 운용 중 과세가 이연되고 인출할 때 과세됩니다. 이자와 배당을 합친 금융소득이 연 2,000만원을 넘으면 금융소득종합과세 대상이 될 수 있습니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">DRIP(배당 재투자) 계산에서 세금은 어떻게 처리되나요?</p>
+        <p class="a">배당을 받을 때마다 세금을 뗀 세후 배당금으로 다시 주식을 사는 것으로 계산합니다. 국내 배당이면 매년 15.4%를 뗀 나머지가 재투자되고, ISA는 비과세 한도 안에서, 연금저축·IRP는 과세이연으로 세금 없이 재투자된다고 봅니다. ISA 비과세 한도는 연간이 아니라 의무가입기간(3년) 전체 순이익에 적용되므로 이 화면의 연간 계산은 참고용입니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">ISA 한도가 연 4,000만원, 비과세 500만원이라던데 맞나요?</p>
+        <p class="a">아닙니다. 2026년 12월 현행 ISA는 연 납입한도 2,000만원(총 1억원), 비과세 한도 일반형 200만원·서민형·농어민형 400만원, 초과분 9.9% 분리과세입니다. 연 4,000만원·500만원은 2024년 정부안으로 국회를 통과하지 않아 시행되지 않았습니다. 2027년 1월 1일 시행 예정인 생산적금융 ISA는 국내 자산 전용 별도 계좌로 이자·배당 전액 비과세, 연 2,000만원·총 2억원 구조이며 세부 내용은 시행령과 금융회사 안내를 확인해야 합니다.</p>
+      </div>
+      <div class="qa">
+        <p class="q">연금저축·IRP 세액공제는 얼마나 돌려받나요?</p>
+        <p class="a">2026년 귀속 기준으로 연금저축은 연 600만원, 연금저축과 IRP를 합하면 연 900만원까지 세액공제됩니다. 총급여 5,500만원 이하(종합소득 4,500만원 이하)는 16.5%로 최대 148만 5,000원, 초과하면 13.2%로 최대 118만 8,000원입니다. 세액공제는 결정세액 한도 내에서만 받을 수 있고, 중도해지하면 기타소득세 16.5%가 부과됩니다. ISA 만기 자금을 60일 이내 연금계좌로 옮기면 전환금의 10%(최대 300만원)가 세액공제 한도에 추가됩니다. 2027년 1월 1일 이후 IRP 납입분부터는 청년(연령 등은 시행령 확정 전)에게 소득과 관계없이 16.5%가 적용됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 쿠팡 파트너스 다이나믹 배너 · 생활용품 베스트 (id=1072100 · subId=okpickme) — 한국어 페이지 전용, /en/ 금지 -->
+  <div class="cp-banner" role="complementary" aria-label="쿠팡 파트너스 추천 상품">
+    <p class="cp-disc">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="cp-widget"><iframe src="https://ads-partners.coupang.com/widgets.html?id=1072100&template=carousel&trackingCode=AF0693269&subId=okpickme&width=100%&height=120&tsource=" width="100%" height="120" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe></div>
+  </div>
+
+  <nav class="related" aria-label="관련 계산기·가이드">
+    <a class="rel" href="./stock-calc.html"><b>주식 물타기·수익률·양도세 계산기 →</b><span>물타기 평단가 · 수수료·거래세 뺀 손익분기 · 해외주식 양도소득세(250만원 공제·22%)</span></a>
+    <a class="rel" href="./guides/yearend-tax-2026-final.html"><b>2026 연말정산 12월 31일 전 마지막 체크 6가지 →</b><span>연금저축·IRP 900만원, ISA 만기 전환, 고향사랑기부 등</span></a>
+  </nav>
+
+  <p class="trust-foot">이 페이지는 투자 권유가 아닌 참고용 계산기입니다. 종목 추천이나 수익 보장을 하지 않으며, 세율·한도·상품 조건은 바뀔 수 있으니 실제 가입·신고 전 금융회사·국세청·법령 원문에서 확인하세요. 입력값은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+</main>
+
+<footer class="ok-foot" aria-label="okpick.me 사이트 정보">
+  <div class="ok-foot-in">
+    <nav class="ok-foot-nav" aria-label="사이트 안내">
+      <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./about.html#affiliate">제휴 고지</a>
+    </nav>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-copy">© 2026 okpick.me</p>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.OkCalc;
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var el = $(id); var x = parseFloat(String(el.value).replace(/,/g, '')); return isFinite(x) ? x : 0; }
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function num(v, d) { var x = Number(v); return isFinite(x) ? x : d; }
+  function round(n) { return Math.round(n || 0); }
+  function won(n) { var x = round(n); return (x < 0 ? '-' : '') + Math.abs(x).toLocaleString('ko-KR') + '원'; }
+  function pct(v) { return (v >= 0 ? '' : '-') + Math.abs(v).toFixed(1) + '%'; }
+  function shortWon(v) {
+    var a = Math.abs(v);
+    if (a >= 1e8) return (v / 1e8).toFixed(a >= 1e9 ? 0 : 1).replace(/\.0$/, '') + '억';
+    if (a >= 1e4) return Math.round(v / 1e4).toLocaleString('ko-KR') + '만';
+    return round(v).toLocaleString('ko-KR');
+  }
+
+  /* ── 탭 ── */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tabpanel[data-panel]'));
+  function selectTab(name, focus) {
+    var found = false;
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      if (on) found = true;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      if (on && focus) b.focus();
+    });
+    if (!found) return;
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  tabBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { selectTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, next = null;
+      if (k === 'ArrowRight') next = (i + 1) % tabBtns.length;
+      else if (k === 'ArrowLeft') next = (i - 1 + tabBtns.length) % tabBtns.length;
+      else if (k === 'Home') next = 0;
+      else if (k === 'End') next = tabBtns.length - 1;
+      if (next !== null) { e.preventDefault(); selectTab(tabBtns[next].getAttribute('data-tab'), true); }
+    });
+  });
+  var initial = (location.hash || '').replace('#', '');
+  if (initial && document.querySelector('.tab-btn[data-tab="' + initial + '"]')) selectTab(initial);
+
+  /* ── 1. 복리 ── */
+  function renderCompoundChart(schedule, years) {
+    var W = 340, H = 190, L = 6, R = 6, T = 20, B = 22;
+    var pw = W - L - R, ph = H - T - B;
+    var max = 0, i;
+    for (i = 0; i < schedule.length; i++) if (schedule[i].balance > max) max = schedule[i].balance;
+    if (!(max > 0)) max = 1;
+    var n = schedule.length;
+    var step = pw / n;
+    var bw = Math.max(1.6, Math.min(18, step * 0.62));
+    var s = [];
+    s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">');
+    for (var g = 0; g <= 4; g++) {
+      var gy = T + ph - ph * g / 4;
+      s.push('<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="' + (g === 0 ? '#D4D4D4' : '#EFEFEF') + '" stroke-width="1"/>');
+    }
+    s.push('<text x="' + L + '" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#9A9A9A">' + shortWon(max) + '원</text>');
+    s.push('<text x="' + (W - R) + '" y="12" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#666666">최종 ' + shortWon(schedule[schedule.length - 1].balance) + '원</text>');
+    for (i = 0; i < n; i++) {
+      var d = schedule[i];
+      var cx = L + step * (i + 0.5);
+      var x = cx - bw / 2;
+      var hP = d.principal > 0 ? Math.max(0, d.principal / max * ph) : 0;
+      var hG = d.gain > 0 ? Math.max(0, d.gain / max * ph) : 0;
+      var yP = T + ph - hP;
+      var yG = yP - hG;
+      s.push('<g><title>' + d.year + '년 · 원금 ' + won(d.principal) + ' · 수익 ' + won(d.gain) + '</title>');
+      if (hP > 0.2) s.push('<rect x="' + x.toFixed(1) + '" y="' + yP.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hP.toFixed(1) + '" fill="#111111" rx="0.8"/>');
+      if (hG > 0.2) s.push('<rect x="' + x.toFixed(1) + '" y="' + yG.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hG.toFixed(1) + '" fill="#CFCFCF" rx="0.8"/>');
+      s.push('</g>');
+    }
+    var labels = [];
+    if (years <= 5) { for (i = 0; i <= years; i++) labels.push(i); }
+    else { labels = [0, Math.round(years / 2), years]; }
+    labels.forEach(function (yi) {
+      var lx = L + step * (yi + 0.5);
+      s.push('<text x="' + lx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#666666">' + (yi === 0 ? '0' : yi + '년') + '</text>');
+    });
+    s.push('</svg>');
+    $('cp-chart').innerHTML = s.join('');
+  }
+
+  function recalcCompound() {
+    var principal = Math.max(0, val('cp-principal'));
+    var monthly = Math.max(0, val('cp-monthly'));
+    var rate = Math.min(50, Math.max(0, val('cp-rate')));
+    var years = Math.min(50, Math.max(1, Math.round(val('cp-years') || 1)));
+    var r = C.compound({ principal: principal, monthly: monthly, ratePct: rate, years: years });
+    setText('cp-big-label', years + '년 후 최종 금액');
+    setText('cp-final', won(r.final));
+    setText('cp-sub', '총 납입 ' + won(r.principalTotal) + ' · 수익 ' + won(r.gain));
+    setText('cp-principal-total', won(r.principalTotal));
+    setText('cp-gain', (r.gain >= 0 ? '+' : '') + won(r.gain));
+    setText('cp-return', pct(r.returnPct));
+    setText('cp-ratio', r.final > 0 ? (Math.max(0, r.gain) / r.final * 100).toFixed(1) + '%' : '0%');
+    renderCompoundChart(r.schedule, years);
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-rate]'), function (c) {
+      c.setAttribute('aria-pressed', Number(c.getAttribute('data-rate')) === Math.round(rate * 10) / 10 ? 'true' : 'false');
+    });
+  }
+  ['cp-principal', 'cp-monthly', 'cp-rate', 'cp-years'].forEach(function (id) {
+    $(id).addEventListener('input', recalcCompound);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-rate]'), function (c) {
+    c.addEventListener('click', function () { $('cp-rate').value = c.getAttribute('data-rate'); recalcCompound(); });
+  });
+
+  /* ── 2. 배당·DRIP ── */
+  var TAX_HINTS = {
+    kr: '국내 상장주식 배당은 소득세 14% + 지방소득세 1.4% = 15.4%를 원천징수합니다.',
+    us: '미국 주식 배당은 현지에서 15%를 원천징수합니다(한미 조세조약). 국내 세율 14%보다 커서 국내 추가 원천징수는 없습니다.',
+    isaGeneral: 'ISA 일반형: 의무가입 3년 전체 순이익 200만원까지 비과세, 초과분 9.9% 분리과세. 비과세 한도는 연간이 아니라 3년 전체 기준이라 이 화면의 연간 계산은 참고용입니다.',
+    isaLow: '서민형·농어민형 ISA: 의무가입 3년 전체 순이익 400만원까지 비과세, 초과분 9.9% 분리과세. 대상은 직전 연도 총급여 5,000만원(종합소득 3,800만원) 이하.',
+    pension: '연금저축·IRP는 운용 중 세금이 이연됩니다. 55세 이후 연금 수령 시 연금소득세(3.3~5.5%), 중도해지 시 기타소득세 16.5%가 과세됩니다.'
+  };
+  function recalcDividend() {
+    var amount = Math.max(0, val('dv-amount'));
+    var yieldPct = Math.min(30, Math.max(0, val('dv-yield')));
+    var mode = $('dv-tax').value;
+    var years = Math.min(40, Math.max(1, Math.round(val('dv-years') || 1)));
+    var d = C.dividend({ amount: amount, yieldPct: yieldPct, taxMode: mode, years: years });
+
+    setText('dv-net-year', won(d.netAnnual));
+    setText('dv-net-month', '월 약 ' + won(d.netMonthly));
+    setText('dv-gross-year', won(d.grossAnnual));
+    setText('dv-gross-month', won(d.grossMonthly));
+    setText('dv-tax-year', (d.taxAnnual > 0 ? '-' : '') + won(d.taxAnnual));
+    setText('dv-eff', pct(d.effectiveTaxPct));
+    setText('dv-tax-hint', TAX_HINTS[mode] || '');
+
+    setText('dv-drip-years-lbl', years + '년');
+    setText('dv-drip-final', won(d.drip.finalValue));
+    setText('dv-drip-net', won(d.drip.totalNet));
+    setText('dv-drip-no', won(d.drip.noReinvestValue));
+    setText('dv-drip-bonus', (d.drip.compoundBonus >= 0 ? '+' : '') + won(d.drip.compoundBonus));
+    var maxV = Math.max(d.drip.finalValue, d.drip.noReinvestValue, 1);
+    $('dv-bar-re').style.width = Math.max(2, d.drip.finalValue / maxV * 100).toFixed(1) + '%';
+    $('dv-bar-no').style.width = Math.max(2, d.drip.noReinvestValue / maxV * 100).toFixed(1) + '%';
+    setText('dv-bar-re-v', shortWon(d.drip.finalValue) + '원');
+    setText('dv-bar-no-v', shortWon(d.drip.noReinvestValue) + '원');
+
+    var warns = [];
+    if ((mode === 'kr' || mode === 'us') && d.grossAnnual > 20000000) {
+      warns.push('연 배당이 2,000만원을 넘습니다. 이자·배당을 합친 금융소득이 연 2,000만원을 초과하면 금융소득종합과세 대상이 될 수 있어 실제 세금이 달라집니다.');
+    }
+    if ((mode === 'isaGeneral' || mode === 'isaLow') && amount > 20000000) {
+      warns.push('ISA 연 납입한도는 2,000만원(총 1억원)입니다. 한도를 넘는 투자금은 ISA에 넣을 수 없습니다.');
+    }
+    if (mode === 'pension' && d.grossAnnual > 0) {
+      warns.push('연금저축·IRP는 운용 중 세금이 0이지만, 인출할 때 과세됩니다. 세액공제는 연금저축 600만원·IRP 합산 900만원 한도이며 이 화면의 배당 계산에는 반영하지 않았습니다.');
+    }
+    var w = $('dv-warn');
+    if (warns.length) { w.textContent = warns.join(' '); w.hidden = false; } else { w.hidden = true; w.textContent = ''; }
+  }
+  ['dv-amount', 'dv-yield', 'dv-tax', 'dv-years'].forEach(function (id) {
+    $(id).addEventListener('input', recalcDividend);
+    $(id).addEventListener('change', recalcDividend);
+  });
+
+  /* ── 3. ISA·연금 절세 ── */
+  function recalcTax() {
+    var t = C.taxCompare({
+      annualDeposit: Math.max(0, val('tx-deposit')),
+      ratePct: Math.min(50, Math.max(0, val('tx-rate'))),
+      years: Math.min(30, Math.max(1, Math.round(val('tx-years') || 1))),
+      isaType: $('tx-isa').value,
+      salaryBand: $('tx-salary').value,
+      pensionType: $('tx-pension').value
+    });
+    /* 일반계좌 */
+    setText('tx-g-principal', won(t.general.principal));
+    setText('tx-g-gain', won(t.general.gain));
+    setText('tx-g-tax', (t.general.tax > 0 ? '-' : '') + won(t.general.tax));
+    setText('tx-g-final', won(t.general.final));
+    /* ISA */
+    setText('tx-i-tag', t.isa.exempt === 4000000 ? '비과세 400만원' : '비과세 200만원');
+    setText('tx-i-principal', won(t.isa.principal));
+    setText('tx-i-gain', won(t.isa.gain));
+    setText('tx-i-tax', (t.isa.tax > 0 ? '-' : '') + won(t.isa.tax));
+    setText('tx-i-final', won(t.isa.final));
+    var iSave = t.isa.saving;
+    setText('tx-i-save', iSave > 0.5 ? '일반계좌보다 세금 ' + won(iSave) + ' 절약' : (iSave < -0.5 ? '일반계좌보다 세금 ' + won(-iSave) + ' 더 냄' : '일반계좌와 세금 차이 없음'));
+    $('tx-i-note').hidden = !t.isa.capped;
+    /* 연금저축·IRP */
+    setText('tx-p-principal', won(t.pension.principal));
+    setText('tx-p-gain', won(t.pension.gain));
+    setText('tx-p-credit', won(t.pension.credit));
+    setText('tx-p-credit-rate', '(' + (t.pension.creditRate * 100).toFixed(1) + '% · 대상 ' + shortWon(t.pension.creditBase) + '원)');
+    setText('tx-p-final', won(t.pension.final));
+    setText('tx-p-save', '일반계좌 대비 절세 효과 +' + won(t.pension.saving) + ' (세금 0 + 환급 ' + won(t.pension.credit) + ')');
+    /* 베스트 요약 */
+    var bestKey = 'isa', bestVal = t.isa.saving;
+    if (t.pension.saving > bestVal) { bestKey = 'pension'; bestVal = t.pension.saving; }
+    if (t.isa.capped) {
+      setText('tx-best', '절세 효과 1위: ' + (bestKey === 'pension' ? '연금저축·IRP' : 'ISA') + ' (+' + won(bestVal) + '). ISA는 납입한도(연 2,000만원·총 1억원) 적용으로 한도 내 금액만 계산했습니다.');
+    } else if (bestKey === 'pension') {
+      setText('tx-best', '절세 효과 1위: 연금저축·IRP — 일반계좌 대비 +' + won(bestVal) + '. 단, 55세 전 중도 인출이 어렵고 인출 시 과세됩니다.');
+    } else {
+      setText('tx-best', '절세 효과 1위: ISA — 일반계좌 대비 +' + won(bestVal) + '. 3년 의무가입을 채워야 비과세·분리과세 혜택을 받습니다.');
+    }
+  }
+  ['tx-deposit', 'tx-rate', 'tx-years', 'tx-isa', 'tx-salary', 'tx-pension'].forEach(function (id) {
+    $(id).addEventListener('input', recalcTax);
+    $(id).addEventListener('change', recalcTax);
+  });
+
+  recalcCompound();
+  recalcDividend();
+  recalcTax();
+})();
+</script>
+</body>
+</html>
