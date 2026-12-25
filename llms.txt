@@ -37,3 +37,12 @@
 ## 제휴 고지
 
 okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.
+
+## English Summary
+
+okpick.me is a free, no-sign-up hub for everyday decisions. The English section has two pages:
+
+- [okpick English home](https://okpick.me/en/): links to the English tool and the Korean-only tools.
+- [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (44 unique, checked 2026-12-25), with live booking prices.
+
+The Korean-only tools are Today's Meal (513 recipes, https://okpick.me/recipe.html), Shopping Lighthouse (210 everyday items, https://okpick.me/lighthouse.html) and 10 life guides (https://okpick.me/guides/fridge-storage.html). No login is required and selections never leave your device. okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice and may earn a small commission on affiliate purchases at no extra cost to the buyer; prices and ratings are as checked 2026-12-22 to 25 and may change.

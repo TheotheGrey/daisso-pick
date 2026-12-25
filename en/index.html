@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>okpick — everyday decisions in 10 seconds</title>
+<meta name="description" content="okpick — free, no-sign-up web tools for everyday decisions. Travel Compare (14 cities: eSIM, stays, tickets, transport) in English, plus Korean tools: Today's Meal (513 recipes) and Shopping Lighthouse (210 everyday items).">
+<meta property="og:title" content="okpick — everyday decisions in 10 seconds">
+<meta property="og:description" content="Free · no sign-up · Travel Compare in English (14 cities), plus Korean tools for recipes and shopping.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://okpick.me/en/">
+<meta property="og:site_name" content="okpick">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<link rel="canonical" href="https://okpick.me/en/">
+<link rel="alternate" hreflang="ko" href="https://okpick.me/">
+<link rel="alternate" hreflang="en" href="https://okpick.me/en/">
+<link rel="alternate" hreflang="x-default" href="https://okpick.me/en/">
+<!-- verify-head: google-site-verification · naver-site-verification · google-adsense-account meta 삽입 자리 (이 줄 바로 아래) -->
+<meta name="google-adsense-account" content="ca-pub-8822115853054666">
+<meta name="google-site-verification" content="R1PFzaPrUlmMsxpNUIUr7syRjocA6FFJEJlbBUa1BCQ">
+<!-- ads-head: AdSense ca-pub 스크립트 삽입 자리 (승인 코드 받으면 이 줄 바로 아래에 script 1줄) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8822115853054666" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://okpick.me/#website","name":"okpick","url":"https://okpick.me/en/","inLanguage":["ko","en"],"description":"Free web tools that end everyday decisions in 10 seconds — Travel Compare, Today's Meal, Shopping Lighthouse."},{"@type":"WebPage","@id":"https://okpick.me/en/#webpage","url":"https://okpick.me/en/","name":"okpick — everyday decisions in 10 seconds","inLanguage":"en","isPartOf":{"@id":"https://okpick.me/#website"},"mainEntity":{"@type":"ItemList","name":"okpick free tools","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Travel Compare","url":"https://okpick.me/en/travel.html"},{"@type":"ListItem","position":2,"name":"Today's Meal (Korean)","url":"https://okpick.me/recipe.html"},{"@type":"ListItem","position":3,"name":"Shopping Lighthouse (Korean)","url":"https://okpick.me/lighthouse.html"}]}}]}
+</script>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --card:#FAFAFA;
+    --card2:#F3F4F6;
+    --ink:#111111;
+    --soft:#666666;
+    --mute:#9A9A9A;
+    --line:#E5E5E5;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.55;
+    letter-spacing:-.2px;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .wrap{position:relative;max-width:560px;margin:0 auto;padding:0 14px 40px}
+
+  /* ── okpick common top bar · footer (v2 · mono minimal) ── */
+  .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
+  .ok-top-in{max-width:560px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+  .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
+  .ok-mark{width:18px;height:18px;flex:0 0 auto;color:#111111;display:block}
+  .ok-name{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#111111;line-height:1}
+  .ok-right{display:flex;align-items:center;gap:4px;max-width:100%;min-width:0}
+  .ok-nav{display:flex;align-items:center;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .ok-nav::-webkit-scrollbar{display:none}
+  .ok-nav a{display:inline-flex;align-items:center;min-height:30px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#666666;text-decoration:none;white-space:nowrap}
+  .ok-nav a:hover,.ok-nav a:focus-visible{color:#111111;background:#F3F4F6}
+  .ok-nav a[aria-current="page"]{color:#FFFFFF;background:#111111}
+  .ok-lang{display:inline-flex;align-items:center;gap:1px;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.4px}
+  .ok-lang a{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 7px;border-radius:999px;color:#666666;text-decoration:none}
+  .ok-lang a:hover,.ok-lang a:focus-visible{color:#111111;background:#F3F4F6}
+  .ok-lang a[aria-current="true"]{color:#FFFFFF;background:#111111}
+  .ok-lang .sep{color:#BDBDBD}
+  .ok-foot{background:#FFFFFF;color:#666666;border-top:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;line-height:1.7;letter-spacing:-.1px;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+  .ok-foot-in{max-width:560px;margin:0 auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
+  .ok-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:0 0 8px;font-size:11.5px;font-weight:700}
+  .ok-foot-nav a{color:#111111;text-decoration:none;border-bottom:1px solid #D4D4D4;padding:2px 1px}
+  .ok-foot-nav a:hover{color:#111111;border-bottom-color:#111111}
+  .ok-foot-nav .dot{color:#BDBDBD}
+  .ok-foot p{margin:0 0 5px}
+  .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
+  .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
+
+  /* ── hero + tool cards ── */
+  .kicker{margin:0;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--soft)}
+  .hero{margin-top:14px}
+  .hero-in{
+    position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);
+    min-height:232px;padding:22px 18px 18px;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+    background:#F4F1EA url("../assets/img/hero.jpg") center / cover no-repeat;
+  }
+  .hero-in::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 30%, rgba(255,255,255,.62) 52%, rgba(255,255,255,.08) 80%, rgba(255,255,255,0) 100%);
+  }
+  .hero-in>*{position:relative;z-index:1}
+  .hero-k{margin:0 0 6px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.5px;color:var(--soft)}
+  .hero h1{
+    margin:0;font-size:clamp(26px, 7.6vw, 33px);line-height:1.15;font-weight:800;
+    letter-spacing:-1px;word-break:keep-all;color:var(--ink);
+  }
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 64%, #E7E7E1 64%);padding:0 2px}
+  .hero-lead{margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#444444;letter-spacing:-.2px;word-break:keep-all;max-width:250px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:5px 6px;margin:12px 0 0}
+  .hero-meta span{
+    display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:999px;
+    background:rgba(255,255,255,.9);border:1px solid var(--line);
+    font-size:10.5px;font-weight:700;color:#444444;letter-spacing:-.1px;white-space:nowrap;
+  }
+  .hero-meta b{font-weight:800;color:var(--ink);margin-left:3px}
+
+  .sec{margin-top:26px;scroll-margin-top:12px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+  .sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .sec-head .idx{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute)}
+  .sec-sub{margin:-4px 2px 11px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
+
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+  .app{
+    display:flex;flex-direction:column;align-items:flex-start;
+    background:#FFFFFF;border:1px solid var(--line);border-radius:18px;
+    padding:13px 12px 12px;text-decoration:none;color:var(--ink);
+    transition:border-color .15s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .app:hover,.app:focus-visible{border-color:#111111;box-shadow:0 10px 24px rgba(0,0,0,.07);transform:translateY(-2px);outline:none}
+  .app:focus-visible{box-shadow:0 0 0 3px var(--line), 0 10px 24px rgba(0,0,0,.07)}
+  .app-ico{
+    width:52px;height:52px;aspect-ratio:1/1;border-radius:26%;
+    display:grid;place-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 8px 18px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.06);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .app-ico svg{width:58%;height:58%;display:block}
+  .app.recipe .app-ico{background:linear-gradient(155deg,#10B981 0%,#059669 48%,#047857 100%)}
+  .app.lighthouse .app-ico{background:linear-gradient(155deg,#EF4444 0%,#DC2626 48%,#B91C1C 100%)}
+  .app.travel .app-ico{background:linear-gradient(155deg,#3B82F6 0%,#2563EB 48%,#1D4ED8 100%)}
+  .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-2px) scale(1.04);filter:brightness(1.03)}
+  .app:active .app-ico{transform:translateY(0) scale(.96)}
+  .app-t{margin-top:11px;font-size:clamp(13px, 3.7vw, 14.5px);font-weight:800;letter-spacing:-.35px;line-height:1.3;white-space:nowrap}
+  .app-d{margin-top:3px;font-size:11px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.15px;word-break:keep-all}
+  .app-go{margin-top:auto;padding-top:10px;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-.1px;white-space:nowrap}
+
+  /* featured tool: Travel Compare */
+  .app.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:13px;padding:15px 14px;border-radius:20px}
+  .app.wide .app-ico{width:56px;height:56px;flex:0 0 auto}
+  .app.wide .app-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+  .app.wide .app-t{margin-top:0;font-size:17px;letter-spacing:-.45px;white-space:normal}
+  .app.wide .app-d{margin-top:3px;font-size:11.5px}
+  .app.wide .app-go{margin-top:0;padding-top:0;flex:0 0 auto;font-size:11.5px}
+  .app-flag{margin-top:5px;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;background:#EFF6FF;border:1px solid #BFDBFE;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#1D4ED8;white-space:nowrap}
+  .ko-badge{display:inline-flex;align-items:center;align-self:flex-start;margin-top:9px;height:19px;padding:0 7px;border-radius:999px;border:1px solid var(--line);background:#F3F4F6;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.2px;color:var(--soft);white-space:nowrap}
+  .ko-badge + .app-t{margin-top:5px}
+
+  .xline{margin:12px 2px 0;font-size:12px;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
+  .xline a{font-weight:800;color:var(--ink);text-decoration:none;border-bottom:1px solid #D4D4D4}
+
+  /* trust block */
+  .trust{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+  .trust h2{margin:7px 0 12px;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .trust ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .trust li{position:relative;padding-left:27px;font-size:12.8px;line-height:1.6;letter-spacing:-.2px;color:#333333;word-break:keep-all}
+  .trust li .n{
+    position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.3px;color:var(--ink);
+    background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:1px 4px;line-height:1.55;
+  }
+  .tlinks{display:flex;gap:8px;margin-top:15px}
+  .tbtn{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 10px;border-radius:11px;
+    border:1px solid var(--line);background:#FFFFFF;color:var(--ink);
+    font-size:13px;font-weight:800;letter-spacing:-.25px;text-decoration:none;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .tbtn:hover,.tbtn:focus-visible{border-color:var(--ink);outline:none}
+  .tbtn.primary{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+  .tbtn.primary:hover{background:#333333}
+  .tnote{margin:11px 0 0;font-size:10.5px;line-height:1.55;color:var(--mute);text-align:center;word-break:keep-all}
+
+  @media (max-width:359px){
+    .hero-in{min-height:208px;padding:18px 14px 14px}
+    .app{padding:11px 9px 10px;border-radius:16px}
+    .app-ico{width:44px;height:44px}
+    .app.wide .app-ico{width:46px;height:46px}
+    .app-go{padding-top:8px;font-size:9.5px}
+    .ok-top-in{gap:2px 6px}
+    .ok-nav a{padding:0 7px;font-size:12px}
+    .ok-lang a{padding:0 5px}
+  }
+</style>
+</head>
+<body>
+<header class="ok-top" role="banner">
+  <div class="ok-top-in">
+    <a class="ok-brand" href="./index.html" aria-label="okpick home"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
+    <div class="ok-right">
+      <nav class="ok-nav" aria-label="Main menu">
+        <a href="./travel.html">Travel Compare</a>
+        <a href="../recipe.html">Recipes</a>
+        <a href="../lighthouse.html">Shopping</a>
+      </nav>
+      <span class="ok-lang" aria-label="Language"><a href="../index.html" hreflang="ko" lang="ko">KO</a><span class="sep" aria-hidden="true">|</span><a href="./index.html" aria-current="true" lang="en">EN</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-in">
+      <p class="hero-k">OKPICK · DAILY DECISION</p>
+      <h1 id="hero-h">Everyday decisions,<br><em>done in 10 seconds.</em></h1>
+      <p class="hero-lead">What to eat · what to buy · where to go — no sign-up, just answers.</p>
+      <p class="hero-meta"><span>English tool <b>1</b></span><span>Korean tools <b>2</b></span><span>No sign-up · Free</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">Free tools</h2>
+      <span class="idx">TOOLS · 03</span>
+    </div>
+    <p class="sec-sub">One English tool and two Korean-only tools. All free, no login.</p>
+    <div class="apps">
+      <a class="app travel wide" href="./travel.html">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M41.5 6.5 6 21l13.2 5.6L24.6 40 41.5 6.5Z" fill="#FFFFFF"/><path d="M19.2 26.6 41.5 6.5" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="app-tx">
+          <span class="app-t">Travel Compare</span>
+          <span class="app-d">eSIM, stays, tickets and transport for 14 cities — 8 overseas and 6 in Korea — on one screen, with verified links only.</span>
+          <span class="app-flag">ENGLISH · 14 CITIES</span>
+        </span>
+        <span class="app-go" aria-hidden="true">Open →</span>
+      </a>
+      <a class="app recipe" href="../recipe.html" hreflang="ko">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M12.2 10.8c-.7-1.4.9-2.3.2-3.7M24 10.8c-.7-1.4.9-2.3.2-3.7M35.8 10.8c-.7-1.4.9-2.3.2-3.7" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity=".85"/><path d="M10.5 8.6c2.5 0 4.1 1.9 4.1 4.2s-1.6 4.1-4.1 4.1-4.1-1.8-4.1-4.1 1.6-4.2 4.1-4.2Z" fill="#FFFFFF"/><path d="M10.5 16.9v5.4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M33 8.6l8.2 12.4M38.4 8.2l6.6 10" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/><rect x="5" y="21.5" width="38" height="4.2" rx="2.1" fill="#FFFFFF"/><path d="M7.5 24.5h33c0 9.3-7.4 16.5-16.5 16.5S7.5 33.8 7.5 24.5Z" fill="#FFFFFF"/><path d="M14.2 28.6c1.9 4.4 5.4 7.2 9.8 7.2s7.9-2.8 9.8-7.2" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/><rect x="17.5" y="39.6" width="13" height="3.4" rx="1.7" fill="#FFFFFF"/></svg>
+        </span>
+        <span class="ko-badge">Korean only</span>
+        <span class="app-t">Today's Meal</span>
+        <span class="app-d">513 recipes from what's in your fridge, plus a shopping list for what's missing</span>
+        <span class="app-go" aria-hidden="true">Open →</span>
+      </a>
+      <a class="app lighthouse" href="../lighthouse.html" hreflang="ko">
+        <span class="app-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M20 15 8 10v10z" fill="#FDE047"/><path d="M28 15 40 10v10z" fill="#FDE047"/><path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/><rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/><path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/><path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/><rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/></svg>
+        </span>
+        <span class="ko-badge">Korean only</span>
+        <span class="app-t">Shopping Lighthouse</span>
+        <span class="app-d">210 everyday items compared by price, rating and reviews</span>
+        <span class="app-go" aria-hidden="true">Open →</span>
+      </a>
+    </div>
+    <p class="xline">Korean-only tools open in Korean. 10 more Korean life guides (no affiliate links) are on the <a href="../index.html" hreflang="ko" lang="ko">한국어 홈</a>.</p>
+  </section>
+
+  <!-- ads-slot: en-index-after-tools — below the tool launcher · before the trust block -->
+
+  <section class="trust" aria-labelledby="trust-h">
+    <p class="kicker">HOW WE MAKE · our rules</p>
+    <h2 id="trust-h">How okpick is made</h2>
+    <ol>
+      <li><span class="n">01</span>We check official sources and public seller information, and never state what we cannot verify.</li>
+      <li><span class="n">02</span>Every tool works without login or sign-up, and nothing you pick on screen is sent to a server.</li>
+      <li><span class="n">03</span>Recommendations include the downsides, and our life guides contain no affiliate links.</li>
+    </ol>
+    <div class="tlinks">
+      <a class="tbtn primary" href="./travel.html">Travel Compare</a>
+      <a class="tbtn" href="../about.html">About okpick</a>
+    </div>
+    <p class="tnote">This home page has no affiliate links.</p>
+  </section>
+</main>
+
+<footer class="ok-foot" aria-label="okpick.me site information">
+  <div class="ok-foot-in">
+    <nav class="ok-foot-nav" aria-label="Site information">
+      <a href="../about.html">About</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·</span>
+      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+    <p class="ok-foot-disc">okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice. We may earn a small commission when you buy through an affiliate link — the price stays the same.</p>
+    <p class="ok-foot-copy">© 2026 okpick.me</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null;
+  function snap(){
+    try{
+      if(!AC) return false;
+      if(!ctx) ctx = new AC();
+      if(ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      var t = ctx.currentTime;
+      var len = Math.floor(ctx.sampleRate * 0.035);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for(var i = 0; i < len; i++){ d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2); }
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2200; hp.Q.value = 0.7;
+      var ng = ctx.createGain(); ng.gain.value = 0.32;
+      src.connect(hp); hp.connect(ng); ng.connect(ctx.destination); src.start(t);
+      var o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.03);
+      og.gain.setValueAtTime(0.16, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + 0.045);
+      return true;
+    }catch(e){ return false; }
+  }
+  var busy = false, navTimer = null;
+  function resetState(){
+    busy = false;
+    if(navTimer){ clearTimeout(navTimer); navTimer = null; }
+    document.querySelectorAll('a.app .app-ico').forEach(function(ico){
+      ico.style.transform = '';
+    });
+  }
+  window.addEventListener('pageshow', resetState);
+  window.addEventListener('pagehide', function(){
+    if(navTimer){ clearTimeout(navTimer); navTimer = null; }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') resetState();
+  });
+  document.querySelectorAll('a.app').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if(busy) return;
+      busy = true;
+      var href = a.getAttribute('href'), ico = a.querySelector('.app-ico');
+      if(ico) ico.style.transform = 'translateY(-1px) scale(.94)';
+      var ok = snap();
+      navTimer = setTimeout(function(){
+        busy = false;
+        navTimer = null;
+        if(ico) ico.style.transform = '';
+        window.location.href = href;
+      }, ok ? 100 : 0);
+    }, {passive: false});
+  });
+})();
+</script>
+</body>
+</html>
