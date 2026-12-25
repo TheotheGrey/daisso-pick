@@ -180,6 +180,131 @@
     .chip{padding:0 9px;font-size:12px}
     .cols{gap:8px}
   }
+  /* ── 2026-12 여행 페이지 업그레이드 (v3): 스티키 필터 · 비교 보드 · 글래스 뱃지 · 3줄 팁 · 체크리스트 · 한국 축제 ── */
+  :root{--shadow-sm:0 1px 2px rgba(17,17,17,.04), 0 8px 20px rgba(17,17,17,.06); --shadow-md:0 12px 32px rgba(17,17,17,.10);}
+  @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+  #compare,#packing,#festivals,#essentials{scroll-margin-top:62px}
+  #cityPanel{scroll-margin-top:58px}
+
+  .hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hero-tags a{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-size:11.5px;font-weight:700;letter-spacing:-.2px;color:#333333;text-decoration:none;box-shadow:0 1px 2px rgba(17,17,17,.04);transition:border-color .15s ease,color .15s ease}
+  .hero-tags a:hover,.hero-tags a:focus-visible{border-color:#111111;color:#111111;outline:none}
+
+  /* ── sticky 빠른 필터 바 ── */
+  .qbar{position:sticky;top:0;z-index:30;margin:14px -14px 0;padding:8px 14px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .qbar-in{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0}
+  .qbar-in::-webkit-scrollbar{display:none}
+  .fchip{appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.2px;color:#444444;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(17,17,17,.04);transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .1s ease}
+  .fchip:hover{border-color:#111111;color:#111111}
+  .fchip:active{transform:scale(.97)}
+  .fchip[aria-pressed="true"]{background:#111111;border-color:#111111;color:#FFFFFF;box-shadow:0 6px 16px rgba(17,17,17,.18)}
+  .fchip .cnt{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:0;opacity:.55}
+  .fchip[aria-pressed="true"] .cnt{opacity:.7}
+
+  /* ── 모던 미니멀 비교 보드 ── */
+  .cmp-sec{margin-top:22px}
+  .cmp-board{border:1px solid var(--line);border-radius:20px;background:#FFFFFF;box-shadow:var(--shadow-md);overflow:hidden}
+  .cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .cmp-scroll:focus-visible{outline:2px solid #111111;outline-offset:-2px}
+  .cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:12px;line-height:1.45}
+  .cmp thead th{padding:10px 10px 9px;text-align:left;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.8px;color:var(--mute);background:var(--card);border-bottom:1px solid var(--line);white-space:nowrap}
+  .cmp thead th:first-child{padding-left:14px}
+  .cmp tbody th,.cmp tbody td{padding:11px 10px;border-bottom:1px solid #F1F2F4;vertical-align:middle;text-align:left;font-weight:500;color:#222222}
+  .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+  .cmp tbody th{position:sticky;left:0;z-index:1;background:#FFFFFF;padding-left:10px;white-space:nowrap;border-right:1px solid #F1F2F4}
+  .cmp tbody th .fl{margin-right:4px;font-size:13px;line-height:1}
+  .cmp tbody tr.is-on th{background:var(--card)}
+  .cmp tbody tr:hover td{background:#FCFCFC}
+  .cmp tbody tr[hidden]{display:none !important}
+  .tcity{appearance:none;display:inline-flex;align-items:center;gap:2px;min-height:32px;padding:0 8px 0 2px;border:0;border-radius:10px;background:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .tcity i{font-style:normal;font-size:11px;color:var(--mute);margin-left:3px}
+  .tcity:hover i,.tcity:focus-visible i{color:#111111}
+  .tcity:hover,.tcity:focus-visible{background:var(--card2)}
+  .t-move b,.t-season b,.t-entry b{display:block;font-size:12px;font-weight:800;letter-spacing:-.2px;color:var(--ink);white-space:nowrap}
+  .t-move span,.t-season span,.t-entry span{display:block;margin-top:1px;font-size:10.5px;color:var(--soft);white-space:nowrap}
+  .cmp .t-n{white-space:nowrap;font-weight:700;color:var(--ink)}
+  .bud{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap}
+  .b-low{background:#E7F6EE;color:#0B6B43}
+  .b-mid{background:#F1F2F4;color:#333333}
+  .b-hi{background:#111111;color:#FFFFFF}
+  .cmp-note{margin:0;padding:10px 14px 12px;border-top:1px solid var(--line);background:var(--card);font-size:10px;line-height:1.55;color:var(--soft);word-break:keep-all}
+
+  /* ── 포토-퍼스트 커버 + 글래스 뱃지 ── */
+  .city-cover{border-radius:20px;box-shadow:0 14px 34px rgba(17,17,17,.12);transition:transform .25s ease,box-shadow .25s ease}
+  .city-cover:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(17,17,17,.16)}
+  .cc-badges{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 150px);pointer-events:none}
+  .cc-badge{display:inline-flex;align-items:center;min-height:23px;padding:0 8px;border-radius:999px;background:rgba(17,17,17,.44);border:1px solid rgba(255,255,255,.22);color:#FFFFFF;font-size:10px;font-weight:700;letter-spacing:-.1px;line-height:1;white-space:nowrap;-webkit-backdrop-filter:blur(8px) saturate(150%);backdrop-filter:blur(8px) saturate(150%)}
+  .cc-badge.hot{background:rgba(255,255,255,.92);color:#111111;border-color:rgba(255,255,255,.65)}
+  @media (max-width:420px){.cc-badges{max-width:calc(100% - 132px)} .cc-badge{font-size:9.5px;padding:0 7px;min-height:21px}}
+  .col{border-radius:16px}
+  .verdict .vgood,.verdict .vno{border-radius:16px}
+
+  /* ── 도시 3줄 팁 ── */
+  .ctips{margin-top:9px;border:1px solid var(--line);border-radius:16px;background:#FFFFFF;box-shadow:var(--shadow-sm);padding:3px 13px}
+  .ctip{display:flex;gap:9px;padding:9px 0;border-top:1px solid #F1F2F4;font-size:12px;line-height:1.55;color:#222222;word-break:keep-all}
+  .ctip:first-child{border-top:0}
+  .ct-n{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:800;color:var(--ink)}
+  .ctip b{display:block;margin-bottom:1px;font-size:10px;font-weight:800;letter-spacing:.1px;color:var(--soft)}
+
+  /* ── 짐 싸기 체크리스트 ── */
+  .pack-card{border:1px solid var(--line);border-radius:20px;background:#FFFFFF;box-shadow:var(--shadow-md);padding:14px 14px 12px}
+  .pack-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card2)}
+  .seg-btn{appearance:none;min-height:34px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:var(--soft);cursor:pointer;transition:background .15s ease,color .15s ease}
+  .seg-btn[aria-pressed="true"]{background:#111111;color:#FFFFFF;box-shadow:0 4px 12px rgba(17,17,17,.2)}
+  .pack-count{font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.2px;color:var(--ink)}
+  .pack-bar{height:6px;margin:11px 0 2px;border-radius:999px;background:var(--card2);overflow:hidden}
+  .pack-bar span{display:block;width:0;height:100%;border-radius:999px;background:#111111;transition:width .3s ease}
+  .pack-mode-note{margin:7px 1px 0;font-size:10.5px;line-height:1.5;color:var(--soft);word-break:keep-all}
+  .pack-groups{margin-top:10px;display:grid;gap:12px}
+  .pack-group h3{display:flex;align-items:center;gap:6px;margin:0 1px 6px;font-size:12px;font-weight:800;letter-spacing:-.1px}
+  .pack-group h3 .ci{font-size:13px;line-height:1}
+  .pg-n{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.3px;color:var(--mute)}
+  .pack-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  @media (min-width:480px){.pack-list{grid-template-columns:1fr 1fr}}
+  .pack-list li[hidden]{display:none !important}
+  .pack-list label{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:13px;background:#FFFFFF;cursor:pointer;font-size:12.5px;font-weight:700;letter-spacing:-.2px;color:#222222;transition:background .15s ease,border-color .15s ease}
+  .pack-list label:hover{border-color:#BBBBBB}
+  .pack-list label:has(input:checked){background:var(--card);border-color:#D4D4D4;color:#555555}
+  .pack-list input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+  .pbox{flex:0 0 auto;width:22px;height:22px;border-radius:8px;border:1.5px solid #C6C6C6;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease,border-color .15s ease}
+  .pbox::after{content:"";width:10px;height:5px;border-left:2px solid #FFFFFF;border-bottom:2px solid #FFFFFF;transform:rotate(-45deg) translateY(-1px);opacity:0}
+  .pack-list input:checked + .pbox{background:#111111;border-color:#111111}
+  .pack-list input:checked + .pbox::after{opacity:1}
+  .pack-list input:focus-visible + .pbox{outline:2px solid #111111;outline-offset:2px}
+  .ptxt{display:block;line-height:1.4}
+  .ptxt em{display:block;font-style:normal;font-size:10.5px;font-weight:500;color:var(--mute);line-height:1.4}
+  .pack-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #F1F2F4}
+  .pack-reset{appearance:none;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-family:inherit;font-size:12px;font-weight:800;color:#333333;cursor:pointer}
+  .pack-reset:hover{border-color:#111111;color:#111111}
+  .pack-save{font-size:10.5px;font-weight:700;color:#0B6B43}
+
+  /* ── 한국 축제 캘린더 ── */
+  .fest-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}
+  .fest-chip{appearance:none;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.2px;color:#444444;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .fest-chip:hover{border-color:#111111;color:#111111}
+  .fest-chip[aria-pressed="true"]{background:#111111;border-color:#111111;color:#FFFFFF}
+  .fest-grid{display:grid;gap:10px}
+  @media (min-width:520px){.fest-grid{grid-template-columns:1fr 1fr}}
+  .fest-card{display:flex;flex-direction:column;padding:13px 13px 11px;border:1px solid var(--line);border-radius:18px;background:#FFFFFF;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .fest-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:#D4D4D4}
+  .fest-card[hidden]{display:none !important}
+  .fest-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .fest-season{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:-.1px}
+  .s-spring{background:#FDE8EE;color:#B4234A}
+  .s-summer{background:#E4F1FF;color:#1D5FA8}
+  .s-autumn{background:#FFF0DC;color:#9A5B00}
+  .s-winter{background:#E8EEF7;color:#3B5B85}
+  .fest-when{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1px;color:var(--soft)}
+  .fest-card h3{margin:0 0 2px;font-size:15px;font-weight:800;letter-spacing:-.4px;line-height:1.35}
+  .fest-loc{margin:0 0 6px;font-size:11px;font-weight:700;color:var(--soft)}
+  .fest-desc{flex:1 1 auto;margin:0 0 10px;font-size:12px;line-height:1.55;color:#333333;word-break:keep-all}
+  .fest-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid #F1F2F4}
+  .fest-check{font-size:9.5px;line-height:1.4;color:var(--mute);word-break:keep-all}
+  .fest-link{flex:0 0 auto;display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:999px;background:#111111;color:#FFFFFF;font-size:11.5px;font-weight:800;letter-spacing:-.2px;text-decoration:none;white-space:nowrap}
+  .fest-link:hover,.fest-link:focus-visible{background:#333333}
+  .fest-note{margin:10px 2px 0;font-size:10.5px;line-height:1.55;color:var(--mute);word-break:keep-all}
+
 </style>
 </head>
 <body>
@@ -209,6 +334,151 @@
     <h1 id="hero-h">여행비교</h1>
     <p class="lead">도시 하나 고르면 <b>eSIM · 숙소 · 액티비티·교통</b>을 한 화면에서 비교합니다. 검증된 제휴 링크만 넣었고, 요금은 예약처 실시간 기준입니다.</p>
     <p class="stats">도시 <b>14</b>곳 · 검증 링크 <b>44</b>개 · 확인 2026-12-25</p>
+    <div class="hero-tags" aria-label="이 페이지 바로가기"><a href="#compare">비교표</a><a href="#packing">짐 체크리스트</a><a href="#festivals">한국 축제</a></div>
+  </section>
+
+  <div class="qbar" role="group" aria-label="도시 빠른 필터">
+    <div class="qbar-in">
+      <button type="button" class="fchip" data-f="all" aria-pressed="true">전체<span class="cnt">14</span></button>
+      <button type="button" class="fchip" data-f="intl" aria-pressed="false">해외<span class="cnt">8</span></button>
+      <button type="button" class="fchip" data-f="dom" aria-pressed="false">국내<span class="cnt">6</span></button>
+      <button type="button" class="fchip" data-f="spring" aria-pressed="false">봄·가을<span class="cnt">10</span></button>
+      <button type="button" class="fchip" data-f="winter" aria-pressed="false">겨울<span class="cnt">4</span></button>
+      <button type="button" class="fchip" data-f="value" aria-pressed="false">가성비<span class="cnt">6</span></button>
+    </div>
+  </div>
+
+<section class="cmp-sec" id="compare" aria-labelledby="cmp-h">
+    <div class="sec-head">
+      <h2 id="cmp-h">14개 도시 한눈에 비교</h2>
+      <span class="idx">COMPARE · 14</span>
+    </div>
+    <p class="sec-sub">필터를 누르면 비교표 줄과 아래 도시 카드가 함께 걸러집니다 · 현재 <b id="cmpCount">14</b>곳</p>
+    <div class="cmp-board">
+      <div class="cmp-scroll" tabindex="0" role="region" aria-label="도시 비교표 (가로 스크롤)">
+        <table class="cmp">
+          <caption class="sr-only">14개 도시 이동·추천 박수·계절·입국·예산감 비교</caption>
+          <thead><tr>
+            <th scope="col">도시</th><th scope="col">이동</th><th scope="col">추천 박수</th><th scope="col">추천 계절</th><th scope="col">무비자·입국</th><th scope="col">예산감</th>
+          </tr></thead>
+          <tbody>
+            <tr data-city="tokyo" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="tokyo"><span class="fl" aria-hidden="true">🇯🇵</span>도쿄<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~2시간 20분</b><span>인천 → 하네다·나리타</span></td>
+              <td class="t-n">3~4박</td>
+              <td class="t-season"><b>봄·가을</b><span>3~5월 벚꽃 · 10~11월 단풍</span></td>
+              <td class="t-entry"><b>무비자 90일</b><span>Visit Japan Web(선택)</span></td>
+              <td><span class="bud b-hi">여유</span></td>
+            </tr>
+            <tr data-city="osaka" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="osaka"><span class="fl" aria-hidden="true">🇯🇵</span>오사카<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~1시간 50분</b><span>인천 → 간사이 · 난바까지 라피트 34분</span></td>
+              <td class="t-n">3박</td>
+              <td class="t-season"><b>봄·가을</b><span>3~5월 벚꽃 · 10~11월 단풍</span></td>
+              <td class="t-entry"><b>무비자 90일</b><span>Visit Japan Web(선택)</span></td>
+              <td><span class="bud b-mid">보통</span></td>
+            </tr>
+            <tr data-city="fukuoka" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="fukuoka"><span class="fl" aria-hidden="true">🇯🇵</span>후쿠오카<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~1시간 20분</b><span>인천·부산 → 후쿠오카 · 공항→하카타 지하철 약 5분</span></td>
+              <td class="t-n">2박</td>
+              <td class="t-season"><b>봄·가을</b><span>온화한 4계절</span></td>
+              <td class="t-entry"><b>무비자 90일</b><span>Visit Japan Web(선택)</span></td>
+              <td><span class="bud b-mid">보통</span></td>
+            </tr>
+            <tr data-city="sapporo" data-tags="intl winter">
+              <th scope="row"><button type="button" class="tcity" data-goto="sapporo"><span class="fl" aria-hidden="true">🇯🇵</span>삿포로<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~2시간 40분</b><span>인천 → 신치토세 · 삿포로 JR 약 40분</span></td>
+              <td class="t-n">3박</td>
+              <td class="t-season"><b>겨울</b><span>2월 눈축제 · 여름도 쾌적</span></td>
+              <td class="t-entry"><b>무비자 90일</b><span>Visit Japan Web(선택)</span></td>
+              <td><span class="bud b-mid">보통</span></td>
+            </tr>
+            <tr data-city="bangkok" data-tags="intl winter value">
+              <th scope="row"><button type="button" class="tcity" data-goto="bangkok"><span class="fl" aria-hidden="true">🇹🇭</span>방콕<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~5시간 50분</b><span>인천 → 수완나품</span></td>
+              <td class="t-n">4박</td>
+              <td class="t-season"><b>겨울</b><span>11~2월 건기</span></td>
+              <td class="t-entry"><b>무비자 90일</b><span>TDAC 입국신고 (3일 전·무료)</span></td>
+              <td><span class="bud b-low">절약</span></td>
+            </tr>
+            <tr data-city="taipei" data-tags="intl spring value">
+              <th scope="row"><button type="button" class="tcity" data-goto="taipei"><span class="fl" aria-hidden="true">🇹🇼</span>타이베이<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~2시간 30분</b><span>인천 → 타오위안 · 공항 MRT 약 35~40분</span></td>
+              <td class="t-n">3박</td>
+              <td class="t-season"><b>봄·가을</b><span>겨울도 온화</span></td>
+              <td class="t-entry"><b>무비자 90일</b><span>TWAC 신고 (7일 전·무료)</span></td>
+              <td><span class="bud b-low">절약</span></td>
+            </tr>
+            <tr data-city="danang" data-tags="intl spring value">
+              <th scope="row"><button type="button" class="tcity" data-goto="danang"><span class="fl" aria-hidden="true">🇻🇳</span>다낭<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~4시간 40분</b><span>인천 → 다낭</span></td>
+              <td class="t-n">4박</td>
+              <td class="t-season"><b>봄</b><span>2~5월 건기</span></td>
+              <td class="t-entry"><b>무비자 45일</b><span>여권 6개월+</span></td>
+              <td><span class="bud b-low">절약</span></td>
+            </tr>
+            <tr data-city="bali" data-tags="intl spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="bali"><span class="fl" aria-hidden="true">🇮🇩</span>발리<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~7시간</b><span>인천 → 덴파사르</span></td>
+              <td class="t-n">5박</td>
+              <td class="t-season"><b>봄·가을</b><span>4~10월 건기</span></td>
+              <td class="t-entry"><b>도착비자 30일</b><span>e-VOA · 관광세 IDR 15만</span></td>
+              <td><span class="bud b-mid">보통</span></td>
+            </tr>
+            <tr data-city="seoul" data-tags="dom spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="seoul"><span class="fl" aria-hidden="true">🇰🇷</span>서울<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX·SRT 2시간 안팎</b><span>전국 연결</span></td>
+              <td class="t-n">2~3박</td>
+              <td class="t-season"><b>봄·가을</b><span>사계절</span></td>
+              <td class="t-entry"><b>해당 없음</b><span>국내 · 신분증 지참</span></td>
+              <td><span class="bud b-hi">여유</span></td>
+            </tr>
+            <tr data-city="busan" data-tags="dom spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="busan"><span class="fl" aria-hidden="true">🇰🇷</span>부산<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX·SRT 2~3시간</b><span>전국 연결</span></td>
+              <td class="t-n">2박</td>
+              <td class="t-season"><b>봄·가을</b><span>여름 해수욕</span></td>
+              <td class="t-entry"><b>해당 없음</b><span>국내 · 신분증 지참</span></td>
+              <td><span class="bud b-mid">보통</span></td>
+            </tr>
+            <tr data-city="jeju" data-tags="dom spring">
+              <th scope="row"><button type="button" class="tcity" data-goto="jeju"><span class="fl" aria-hidden="true">🇰🇷</span>제주<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>직항 ~1시간 10분</b><span>김포·지방공항 → 제주</span></td>
+              <td class="t-n">3박</td>
+              <td class="t-season"><b>봄·가을</b><span>유채꽃·억새</span></td>
+              <td class="t-entry"><b>해당 없음</b><span>국내 · 신분증 지참</span></td>
+              <td><span class="bud b-mid">보통</span></td>
+            </tr>
+            <tr data-city="gangneung" data-tags="dom winter value">
+              <th scope="row"><button type="button" class="tcity" data-goto="gangneung"><span class="fl" aria-hidden="true">🇰🇷</span>강릉<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX ~2시간</b><span>서울 청량리 → 강릉</span></td>
+              <td class="t-n">2박</td>
+              <td class="t-season"><b>겨울</b><span>대관령 눈꽃 · 여름 바다</span></td>
+              <td class="t-entry"><b>해당 없음</b><span>국내 · 신분증 지참</span></td>
+              <td><span class="bud b-low">절약</span></td>
+            </tr>
+            <tr data-city="gyeongju" data-tags="dom spring value">
+              <th scope="row"><button type="button" class="tcity" data-goto="gyeongju"><span class="fl" aria-hidden="true">🇰🇷</span>경주<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>KTX ~2시간 10분</b><span>서울 → 신경주</span></td>
+              <td class="t-n">1~2박</td>
+              <td class="t-season"><b>봄·가을</b><span>벚꽃·단풍</span></td>
+              <td class="t-entry"><b>해당 없음</b><span>국내 · 신분증 지참</span></td>
+              <td><span class="bud b-low">절약</span></td>
+            </tr>
+            <tr data-city="sokcho" data-tags="dom winter value">
+              <th scope="row"><button type="button" class="tcity" data-goto="sokcho"><span class="fl" aria-hidden="true">🇰🇷</span>속초<i aria-hidden="true">→</i></button></th>
+              <td class="t-move"><b>버스 ~2시간 30분</b><span>서울 → 속초</span></td>
+              <td class="t-n">2박</td>
+              <td class="t-season"><b>겨울</b><span>설악 눈 · 여름 바다</span></td>
+              <td class="t-entry"><b>해당 없음</b><span>국내 · 신분증 지참</span></td>
+              <td><span class="bud b-low">절약</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">비행·이동 시간은 한국(인천·김포) 출발 직항 기준의 일반 소요 시간으로 항공사·계절에 따라 달라집니다. 무비자·입국 정보는 2026-12 기준 일반 안내이니 출발 전 공식 사이트에서 확인하세요. 예산감(절약·보통·여유)은 확정 금액이 아닌 상대 수준입니다.</p>
+    </div>
   </section>
 
   <section class="pick" aria-labelledby="city-label">
@@ -237,10 +507,11 @@
   </section>
 
   <div id="cityPanel">
-<section class="city" id="city-tokyo" data-city="tokyo" aria-labelledby="h-tokyo" hidden>
+<section class="city" id="city-tokyo" data-city="tokyo" data-tags="intl spring" aria-labelledby="h-tokyo" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/tokyo.jpg" alt="도쿄 신주쿠 스카이라인과 후지산" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~2시간 20분</span><span class="cc-badge">무비자 90일</span><span class="cc-badge hot">봄·가을 추천</span></div>
       <span class="cc-k">JAPAN · TOKYO</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇯🇵</span>
@@ -257,12 +528,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>밤 늦게까지 돌아다닐 거면 → 신주쿠·시부야 숙소</li><li>나리타 공항 도착이 늦으면 → 아사쿠사·우에노 숙소</li><li>데이터는 유심사 일본 eSIM 하나로 해결</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>하루에 디즈니·시부야·아사쿠사를 다 넣는 일정.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>신주쿠·시부야(늦은 밤까지) 또는 아사쿠사·우에노(나리타 늦은 도착)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>Suica·PASMO IC카드로 JR·지하철 환승, 나리타는 스카이라이너·하네다는 모노레일</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 아사쿠사·스카이트리 → 2일차 시부야·신주쿠 → 3일차 긴자·도쿄역</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-osaka" data-city="osaka" aria-labelledby="h-osaka">
+<section class="city" id="city-osaka" data-city="osaka" data-tags="intl spring" aria-labelledby="h-osaka">
   <figure class="city-cover">
     <img src="./assets/img/cities/osaka.jpg" alt="오사카성과 오사카 비즈니스 지구" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~1시간 50분</span><span class="cc-badge">무비자 90일</span><span class="cc-badge hot">봄·가을 추천</span></div>
       <span class="cc-k">JAPAN · OSAKA</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇯🇵</span>
@@ -279,12 +556,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>공항에서 바로 난바로 → 난카이 라피트 특급열차</li><li>가성비·난바 중심 → 소테츠 프레사 인 오사카-난바</li><li>5인 가족·구로몬·USJ → 호텔 닛코 오사카</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>하루에 교토·나라·USJ를 다 넣는 일정.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>난바·신사이바시(먹거리·쇼핑) 또는 우메다(교토·고베 이동 편함)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>간사이공항 → 난바 난카이 라피트 34분, 시내는 오사카 메트로 1일 패스</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 난바·도톤보리 → 2일차 오사카성·우메다 → 3일차 USJ 또는 교토 당일치기</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-fukuoka" data-city="fukuoka" aria-labelledby="h-fukuoka" hidden>
+<section class="city" id="city-fukuoka" data-city="fukuoka" data-tags="intl spring" aria-labelledby="h-fukuoka" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/fukuoka.jpg" alt="시사이드 모모치 해변과 후쿠오카 타워" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~1시간 20분</span><span class="cc-badge hot">무비자 90일</span></div>
       <span class="cc-k">JAPAN · FUKUOKA</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇯🇵</span>
@@ -301,12 +584,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>텐진·하카타 먹거리 중심 → 호텔 오리엔탈 익스프레스 후쿠오카 텐진</li><li>3대 가족여행이면 큰 방·연결 객실 여부를 예약 전에 확인</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>2박 3일에 유후인·벳부 온천까지 넣으면 이동만 하다 끝나요.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>텐진(쇼핑·지하철 편함) 또는 하카타역(공항·신칸센 환승)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>공항 → 하카타 지하철 2정거장 약 5분, 시내는 지하철 1일 패스 또는 니시테츠 버스</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 하카타·캐널시티 → 2일차 텐진·오호리 공원 → 3일차 다자이후 또는 유후인 당일치기</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-sapporo" data-city="sapporo" aria-labelledby="h-sapporo" hidden>
+<section class="city" id="city-sapporo" data-city="sapporo" data-tags="intl winter" aria-labelledby="h-sapporo" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/sapporo.jpg" alt="눈 덮인 오도리 공원과 삿포로 TV 타워" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~2시간 40분</span><span class="cc-badge">무비자 90일</span><span class="cc-badge hot">겨울 추천</span></div>
       <span class="cc-k">JAPAN · SAPPORO</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇯🇵</span>
@@ -323,12 +612,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>2월 눈축제 시즌이면 → 삿포로 숙소 프로모션 먼저 확인</li><li>스스키노·삿포로역 주변으로 동선을 좁히기</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>눈축제 한 달 전까지 숙소를 안 잡고 미루는 분.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>삿포로역(JR·공항 환승 편함) 또는 스스키노(먹거리·야시장)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>신치토세공항 → 삿포로 JR 쾌속 에어포트 약 40분, 시내는 지하철 1일권</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 오도리 공원·TV타워 → 2일차 오타루 당일치기 → 3일차 시로이코이비토·스스키노</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-bangkok" data-city="bangkok" aria-labelledby="h-bangkok" hidden>
+<section class="city" id="city-bangkok" data-city="bangkok" data-tags="intl winter value" aria-labelledby="h-bangkok" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/bangkok.jpg" alt="방콕 마하나콘 타워 스카이라인" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~5시간 50분</span><span class="cc-badge">무비자 90일</span><span class="cc-badge hot">가성비</span></div>
       <span class="cc-k">THAILAND · BANGKOK</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇹🇭</span>
@@ -345,12 +640,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>쇼핑·호텔 휴양 중심 → 아고다 방콕에서 수쿰빗·시암 지역 필터</li><li>태국 데이터는 아직 검증된 eSIM 링크가 없어 로밍·현지 유심으로</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>수쿰빗·실롬·카오산을 다 섞어 잡으면 하루 이동이 길어져요.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>수쿰빗(BTS 인접·호텔 다양) 또는 시암(쇼핑)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>공항은 에어포트 레일링크, 시내는 BTS·MRT와 강 보트</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 왓아룬·왕궁 → 2일차 시암 쇼핑 → 3일차 짜뚜짝(주말) 또는 아이콘시암</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-taipei" data-city="taipei" aria-labelledby="h-taipei" hidden>
+<section class="city" id="city-taipei" data-city="taipei" data-tags="intl spring value" aria-labelledby="h-taipei" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/taipei.jpg" alt="타이베이 101 스카이라인" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~2시간 30분</span><span class="cc-badge">무비자 90일</span><span class="cc-badge hot">가성비</span></div>
       <span class="cc-k">TAIWAN · TAIPEI</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇹🇼</span>
@@ -367,12 +668,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>타이베이역 도보 5~10분 숙소 → 공항 MRT·지하철 이동이 편함</li><li>시먼딩·중산 야시장·먹거리 중심으로 잡기</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>타오위안 공항 근처에 잡고 시내를 매일 오가는 일정.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>타이베이역(공항 MRT·환승 허브) 또는 시먼딩(먹거리·야시장)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>공항 MRT → 타이베이역 약 35~40분, 시내는 MRT·유유카(悠遊卡)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 시먼딩·중정기념관 → 2일차 지우펀·스펀 당일치기 → 3일차 타이베이101·스린야시장</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-danang" data-city="danang" aria-labelledby="h-danang" hidden>
+<section class="city" id="city-danang" data-city="danang" data-tags="intl spring value" aria-labelledby="h-danang" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/danang.jpg" alt="다낭 용다리와 한강" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~4시간 40분</span><span class="cc-badge">무비자 45일</span><span class="cc-badge hot">가성비</span></div>
       <span class="cc-k">VIETNAM · DA NANG</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇻🇳</span>
@@ -389,12 +696,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>베트남 데이터가 먼저면 → 비나폰 eSIM 1일 상품부터 확인</li><li>숙소는 아직 검증된 제휴 링크가 없어 아고다 앱에서 직접 비교</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>숙소까지 한 화면에서 비교하길 기대하셨다면 — 다낭 숙소는 준비 중.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>미케 비치 앞(리조트·해변) 또는 한강 동쪽 시내(먹거리·야시장)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>그랩(택시앱) 위주, 미케비치 ↔ 호이안 차로 약 30~40분</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 미케비치 → 2일차 바나힐 → 3일차 호이안 구시가지(저녁) → 4일차 한시장·시내</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-bali" data-city="bali" aria-labelledby="h-bali" hidden>
+<section class="city" id="city-bali" data-city="bali" data-tags="intl spring" aria-labelledby="h-bali" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/bali.jpg" alt="발리 따나롯 사원" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~7시간</span><span class="cc-badge">도착비자 30일</span><span class="cc-badge hot">봄·가을 추천</span></div>
       <span class="cc-k">INDONESIA · BALI</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇮🇩</span>
@@ -411,12 +724,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>신혼여행·리조트 휴양 → 아야나 리조트 발리</li><li>짐바란에서 Rock Bar·프라이빗 비치 중심으로 머물기</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>우붓·스미냑 투어로 매일 시내를 나갈 계획이면 짐바란은 이동이 길어요.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>짐바란·누사두아(리조트 휴양), 우붓(문화·녹지), 스미냑(카페·해변)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>그랩·고젝 또는 하루 기사 대절, 지역 간 이동은 차로 30분~1시간 이상</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1~2일차 짐바란·울루와투 → 3일차 우붓 → 4일차 스미냑·해변 → 5일차 체크아웃</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-seoul" data-city="seoul" aria-labelledby="h-seoul" hidden>
+<section class="city" id="city-seoul" data-city="seoul" data-tags="dom spring" aria-labelledby="h-seoul" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/seoul.jpg" alt="서울 경복궁 광화문" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">KTX·SRT 2시간 안팎</span><span class="cc-badge">국내</span><span class="cc-badge hot">봄·가을 추천</span></div>
       <span class="cc-k">KOREA · SEOUL</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇰🇷</span>
@@ -433,12 +752,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>명동·을지로 도보 여행 → Nine Tree by Parnas 서울 명동 1</li><li>홍대·야간 → 9 Brick Hotel / 아이·롯데월드 → 롯데호텔월드</li><li>호캉스 → 소피텔 앰배서더 서울 / 한강뷰 → 그랜드 하얏트·켄싱턴 여의도</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>연말(12/24~31)에 &#x27;가성비&#x27; 숙소를 기대하는 분 — 30~50만 원대까지 올라요.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>명동·종로(관광지 도보권), 강남·잠실(쇼핑·야경), 홍대(먹거리·밤문화)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>지하철·버스 + 기후동행카드, 공항은 공항철도·리무진버스</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 명동·남산 → 2일차 경복궁·북촌 → 3일차 성수·강남</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-busan" data-city="busan" aria-labelledby="h-busan" hidden>
+<section class="city" id="city-busan" data-city="busan" data-tags="dom spring" aria-labelledby="h-busan" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/busan.jpg" alt="부산 해운대·센텀시티 항공뷰" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">KTX·SRT 2~3시간</span><span class="cc-badge hot">국내</span></div>
       <span class="cc-k">KOREA · BUSAN</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇰🇷</span>
@@ -455,12 +780,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>KTX·지하철 이동 중심 → Toyoko Inn Busan Seo-myeon(무료 조식)</li><li>해운대·일출 → Best Western Haeundae / 광안리·기장 → 아고다 부산</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>연말 해운대를 10만 원대로 기대하는 분 — 12/24~26은 예약 불가·급등.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>서면(KTX·SRT·지하철 환승) 또는 해운대·광안리(해변·야경)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>KTX·SRT 서면역 또는 해운대역, 시내는 도시철도 1·2호선</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 해운대·블루라인파크 → 2일차 감천문화마을·자갈치 → 3일차 광안리 야경</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-jeju" data-city="jeju" aria-labelledby="h-jeju" hidden>
+<section class="city" id="city-jeju" data-city="jeju" data-tags="dom spring" aria-labelledby="h-jeju" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/jeju.jpg" alt="제주 성산일출봉 항공뷰" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">직항 ~1시간 10분</span><span class="cc-badge hot">국내</span></div>
       <span class="cc-k">KOREA · JEJU</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇰🇷</span>
@@ -477,12 +808,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>반려견 동반 → 한동스테이 독채(애견동반)</li><li>아이·부모님 3대면 → 아고다 제주에서 호텔·조식 필터</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>연말 서귀포·중문을 저렴하게 기대하는 분 — 이맘때가 제일 비싸요.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>중문(리조트·아이 동반), 서귀포(올레시장), 애월·제주시(공항 가까움)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>렌터카 권장 — 대중교통만으론 이동이 오래 걸림</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 제주공항·애월 → 2일차 한라산 또는 중문 → 3일차 성산일출봉·서귀포</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-gangneung" data-city="gangneung" aria-labelledby="h-gangneung" hidden>
+<section class="city" id="city-gangneung" data-city="gangneung" data-tags="dom winter value" aria-labelledby="h-gangneung" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/gangneung.jpg" alt="강릉 주문진 등대" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">KTX ~2시간</span><span class="cc-badge">국내</span><span class="cc-badge hot">겨울 추천</span></div>
       <span class="cc-k">KOREA · GANGNEUNG</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇰🇷</span>
@@ -499,12 +836,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>아이·실내수영장 → 세인트존스·경포</li><li>대형견 동반 → 강릉 Sea멍s 애견펜션</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>대관령 눈길을 렌터카 없이 하루에 돌려는 일정.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>경포·강문(해변·가족), 강릉역 주변(교통 편함), 정동진(일출)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>서울 청량리 → 강릉 KTX 약 2시간, 시내·해변은 버스·택시</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 경포호·강문 → 2일차 오죽헌·정동진 → 3일차 대관령(겨울 눈꽃)</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-gyeongju" data-city="gyeongju" aria-labelledby="h-gyeongju" hidden>
+<section class="city" id="city-gyeongju" data-city="gyeongju" data-tags="dom spring value" aria-labelledby="h-gyeongju" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/gyeongju.jpg" alt="경주 동궁과 월지 야경" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">KTX ~2시간 10분</span><span class="cc-badge">국내</span><span class="cc-badge hot">가성비</span></div>
       <span class="cc-k">KOREA · GYEONGJU</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇰🇷</span>
@@ -521,12 +864,18 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>리조트·실내수영장 → 아고다 경주에서 보문단지 필터</li><li>황리단길 도보 여행 → 시내 숙소</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>자차 없이 보문단지와 시내를 매일 오가는 일정.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>보문단지(리조트·호텔) 또는 시내(황리단길·첨성대 도보권)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>KTX 신경주역 또는 경주역, 시내 관광지는 자전거·버스·택시</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 대릉원·첨성대·동궁과 월지 → 2일차 불국사·석굴암 → 3일차 황리단길</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
-<section class="city" id="city-sokcho" data-city="sokcho" aria-labelledby="h-sokcho" hidden>
+<section class="city" id="city-sokcho" data-city="sokcho" data-tags="dom winter value" aria-labelledby="h-sokcho" hidden>
   <figure class="city-cover">
     <img src="./assets/img/cities/sokcho.jpg" alt="속초 금강대교와 속초항" width="960" height="540" loading="lazy" decoding="async">
     <figcaption class="city-cover-cap">
+      <div class="cc-badges" aria-hidden="true"><span class="cc-badge">버스 ~2시간 30분</span><span class="cc-badge">국내</span><span class="cc-badge hot">겨울 추천</span></div>
       <span class="cc-k">KOREA · SOKCHO</span>
       <div class="city-head">
         <span class="fl" aria-hidden="true">🇰🇷</span>
@@ -543,6 +892,11 @@
     <div class="vgood"><h3>이런 분께</h3><ul><li>대포항 먹거리·설악 동선 → 아고다 속초에서 지역 필터</li><li>아이·온수풀 → 설악 쏘라노·라마다 속초 대안</li></ul></div>
     <div class="vno"><h3>단, 이런 분은 비추</h3><p>성수기 주말 바다 오션뷰를 당일 예약으로 잡으려는 분.</p></div>
   </div>
+  <div class="ctips" aria-label="숙소·교통·동선 3줄 팁">
+    <div class="ctip"><span class="ct-n" aria-hidden="true">1</span><div><b>숙소 구역</b>대포항(맛집·바다), 청초호(시내 접근), 설악(온천·설악산)</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">2</span><div><b>이동·패스</b>서울 → 속초 고속버스 약 2시간 30분, 시내는 버스·택시</div></div>
+    <div class="ctip"><span class="ct-n" aria-hidden="true">3</span><div><b>추천 동선</b>1일차 대포항·아바이마을 → 2일차 청초호·영금정 → 3일차 설악산(케이블카)</div></div>
+  </div>
   <p class="city-x">여행 준비물은 <a href="#essentials">쇼핑등대 여행 준비물</a>에서 · 다른 도시는 위 칩에서 고르세요.</p>
 </section>
   </div>
@@ -558,6 +912,187 @@
 <div class="ess-group"><h3>비행·이동</h3><ul class="ess"><li><a href="https://link.coupang.com/a/jJ6KVA1lKe" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">파카이 H형 여행용 에어 목베개</span><span class="en-desc">장거리 비행·기차, 바람 넣고 빼는 에어형</span><span class="en-meta"><b>21,950원 · 평점 4.5 · 후기 773</b> · 쿠팡 파트너스</span></a></li><li><a href="https://link.coupang.com/a/jpdXQiaLM4" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">모루이 65W 20,000mAh PD PPS MT-65</span><span class="en-desc">기내 반입 가능 · 노트북·폰 고속충전</span><span class="en-meta"><b>34,800원(정가 48,000원)</b> · 쿠팡 파트너스</span></a></li><li><a href="https://link.coupang.com/a/jpdZrQaxO0" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">샤오미 22.5W 10,000mAh P15ZM</span><span class="en-desc">케이블 일체형 · 하루 외출용 가벼운 보조배터리</span><span class="en-meta"><b>24,700원(정가 60,800원)</b> · 쿠팡 파트너스</span></a></li><li><a href="https://link.coupang.com/a/jyDRINnrOe" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">SooPii PD PPS 7포트 충전기 CS70</span><span class="en-desc">호텔 방에서 폰·워치·보조배터리 동시 충전</span><span class="en-meta"><b>63,480원 · 평점 5.0 · 후기 362</b> · 쿠팡 파트너스</span></a></li><li><a href="https://link.coupang.com/a/jrgMHE94SG" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">KF94 마스크 100매</span><span class="en-desc">비행기·환승 대비 넉넉하게</span><span class="en-meta"><b>19,900원</b> · 쿠팡 파트너스</span></a></li></ul></div>
 <div class="ess-group"><h3>짐 싸기</h3><ul class="ess"><li><a href="https://link.coupang.com/a/jyDWkQcmLk" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">코멧 이불 압축팩 4개입 중형 (70×100)</span><span class="en-desc">겨울 옷·이불 부피 줄이기</span><span class="en-meta"><b>5,960원 · 평점 4.5 · 후기 21,505</b> · 쿠팡 파트너스</span></a></li><li><a href="https://link.coupang.com/a/jyDXLVdQjY" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">코멧 의류용 압축팩 6개입 (50×60)</span><span class="en-desc">캐리어 의류 칸 압축용</span><span class="en-meta"><b>4,990원 · 평점 4.5 · 후기 11,904</b> · 쿠팡 파트너스</span></a></li><li><a href="https://link.coupang.com/a/joQbVBcUbk" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">앙뜨레 HA9130 확장형 경량 하드캐리어 20인치</span><span class="en-desc">기내 반입 20인치 · 확장형</span><span class="en-meta"><b>55,520원(정가 89,000원)</b> · 쿠팡 파트너스</span></a></li><li><a href="https://naver.me/GO6vm1nV" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">해외여행 여권가방 (RFID 차단)</span><span class="en-desc">여권·카드·현금 한 번에, 도난 방지</span><span class="en-meta"><b>45,000원</b> · 네이버 커넥트</span></a></li><li><a href="https://naver.me/GhwO3xBf" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">에가든 트래블러 월렛</span><span class="en-desc">일본 엔화 동전 지갑 · RFID 차단</span><span class="en-meta"><b>36,000원</b> · 네이버 커넥트</span></a></li><li><a href="https://naver.me/xeFIPQ2B" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">파스텔 경량 장우산</span><span class="en-desc">가볍게 챙기는 여행용 우산</span><span class="en-meta"><b>9,300원</b> · 네이버 커넥트</span></a></li></ul></div>
 <div class="ess-group"><h3>현지에서</h3><ul class="ess"><li><a href="https://naver.me/FTdgZVsx" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">트윙고 트래블팟 900ml 접이식 전기포트</span><span class="en-desc">110V 겸용 · 라면·햇반·분유 데우기</span><span class="en-meta"><b>71,800원</b> · 네이버 커넥트</span></a></li><li><a href="https://link.coupang.com/a/jltoHNdTzg" target="_blank" rel="nofollow sponsored noopener noreferrer" data-aff="1"><span class="en-name">베베숲 오리진 유아물티슈 100매 × 10팩</span><span class="en-desc">아이 동반 여행·기내 필수</span><span class="en-meta"><b>10,900원</b> · 쿠팡 파트너스</span></a></li></ul></div>
+  </section>
+
+  <section class="sec" id="packing" aria-labelledby="pack-h">
+    <div class="sec-head">
+      <h2 id="pack-h">짐 싸기 체크리스트</h2>
+      <span class="idx">CHECKLIST</span>
+    </div>
+    <p class="sec-sub">체크하면 이 기기에 자동 저장됩니다. 해외·국내를 바꾸면 여권·eSIM·어댑터 항목이 자동으로 숨겨져요.</p>
+    <div class="pack-card">
+      <div class="pack-top">
+        <div class="seg" role="group" aria-label="여행 유형">
+          <button type="button" class="seg-btn" data-trip-mode="intl" aria-pressed="true">해외</button>
+          <button type="button" class="seg-btn" data-trip-mode="dom" aria-pressed="false">국내</button>
+        </div>
+        <span class="pack-count" id="packCount" aria-live="polite">0 / 27</span>
+      </div>
+      <div class="pack-bar" id="packBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="짐 싸기 진행률"><span id="packFill"></span></div>
+      <p class="pack-mode-note" id="packModeNote" hidden>국내 여행 모드 — 여권·eSIM·어댑터 등 해외 전용 항목은 숨겼습니다.</p>
+      <div class="pack-groups">
+        <div class="pack-group">
+          <h3><span class="ci" aria-hidden="true">🛂</span>필수 서류<span class="pg-n">0/7</span></h3>
+          <ul class="pack-list">
+            <li data-trip="intl"><label><input type="checkbox" data-pack="passport"><span class="pbox" aria-hidden="true"></span><span class="ptxt">여권<em>유효기간 6개월 이상</em></span></label></li>
+            <li data-trip="intl"><label><input type="checkbox" data-pack="booking"><span class="pbox" aria-hidden="true"></span><span class="ptxt">항공권·숙소 예약 확인서<em>오프라인 저장</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="insurance"><span class="pbox" aria-hidden="true"></span><span class="ptxt">여행자보험 증서</span></label></li>
+            <li><label><input type="checkbox" data-pack="id"><span class="pbox" aria-hidden="true"></span><span class="ptxt">신분증·운전면허증<em>국내선 탑승 · 렌터카</em></span></label></li>
+            <li data-trip="intl"><label><input type="checkbox" data-pack="money"><span class="pbox" aria-hidden="true"></span><span class="ptxt">현지 통화·해외 결제 카드</span></label></li>
+            <li data-trip="intl"><label><input type="checkbox" data-pack="esim"><span class="pbox" aria-hidden="true"></span><span class="ptxt">eSIM·로밍<em>출발 전 신청</em></span></label></li>
+            <li data-trip="intl"><label><input type="checkbox" data-pack="entry"><span class="pbox" aria-hidden="true"></span><span class="ptxt">입국 서류<em>Visit Japan Web · TDAC · TWAC · VOA</em></span></label></li>
+          </ul>
+        </div>
+        <div class="pack-group">
+          <h3><span class="ci" aria-hidden="true">🔌</span>전자·충전<span class="pg-n">0/6</span></h3>
+          <ul class="pack-list">
+            <li><label><input type="checkbox" data-pack="charger"><span class="pbox" aria-hidden="true"></span><span class="ptxt">휴대폰 충전기·케이블</span></label></li>
+            <li><label><input type="checkbox" data-pack="powerbank"><span class="pbox" aria-hidden="true"></span><span class="ptxt">보조배터리<em>기내 반입 · 본체는 몸에</em></span></label></li>
+            <li data-trip="intl"><label><input type="checkbox" data-pack="adapter"><span class="pbox" aria-hidden="true"></span><span class="ptxt">변환 플러그<em>일본·대만 110V · 동남아 220V</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="headphone"><span class="pbox" aria-hidden="true"></span><span class="ptxt">이어폰·헤드폰</span></label></li>
+            <li><label><input type="checkbox" data-pack="camera"><span class="pbox" aria-hidden="true"></span><span class="ptxt">카메라·메모리카드<em>선택</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="watch"><span class="pbox" aria-hidden="true"></span><span class="ptxt">스마트워치 충전기</span></label></li>
+          </ul>
+        </div>
+        <div class="pack-group">
+          <h3><span class="ci" aria-hidden="true">🧴</span>기내·세면<span class="pg-n">0/7</span></h3>
+          <ul class="pack-list">
+            <li><label><input type="checkbox" data-pack="liquids"><span class="pbox" aria-hidden="true"></span><span class="ptxt">100ml 이하 액체<em>투명 지퍼백</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="toiletries"><span class="pbox" aria-hidden="true"></span><span class="ptxt">칫솔·치약·세면도구</span></label></li>
+            <li><label><input type="checkbox" data-pack="suncare"><span class="pbox" aria-hidden="true"></span><span class="ptxt">선크림·립밤</span></label></li>
+            <li><label><input type="checkbox" data-pack="meds"><span class="pbox" aria-hidden="true"></span><span class="ptxt">상비약<em>진통제·소화제·밴드</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="mask"><span class="pbox" aria-hidden="true"></span><span class="ptxt">마스크·물티슈</span></label></li>
+            <li data-trip="intl"><label><input type="checkbox" data-pack="neckpillow"><span class="pbox" aria-hidden="true"></span><span class="ptxt">목베개·눈가리개<em>장거리 비행</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="umbrella"><span class="pbox" aria-hidden="true"></span><span class="ptxt">접이식 우산·우비</span></label></li>
+          </ul>
+        </div>
+        <div class="pack-group">
+          <h3><span class="ci" aria-hidden="true">👕</span>계절·의류<span class="pg-n">0/7</span></h3>
+          <ul class="pack-list">
+            <li><label><input type="checkbox" data-pack="underwear"><span class="pbox" aria-hidden="true"></span><span class="ptxt">속옷·양말<em>박수+1일분</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="layers"><span class="pbox" aria-hidden="true"></span><span class="ptxt">겉옷·얇은 레이어<em>일교차 대비</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="shoes"><span class="pbox" aria-hidden="true"></span><span class="ptxt">오래 걸어도 편한 신발</span></label></li>
+            <li><label><input type="checkbox" data-pack="summer"><span class="pbox" aria-hidden="true"></span><span class="ptxt">반팔·수영복<em>여름 여행</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="winter"><span class="pbox" aria-hidden="true"></span><span class="ptxt">장갑·목도리·핫팩<em>겨울 여행</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="compress"><span class="pbox" aria-hidden="true"></span><span class="ptxt">압축팩<em>의류 부피 줄이기</em></span></label></li>
+            <li><label><input type="checkbox" data-pack="laundry"><span class="pbox" aria-hidden="true"></span><span class="ptxt">세탁망·빨래집게<em>장기 체류</em></span></label></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pack-foot">
+        <button type="button" class="pack-reset" id="packReset">초기화</button>
+        <span class="pack-save" id="packSave" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="festivals" aria-labelledby="fest-h">
+    <div class="sec-head">
+      <h2 id="fest-h">한국 대표 축제 캘린더</h2>
+      <span class="idx">KOREA · 13</span>
+    </div>
+    <p class="sec-sub">계절별로 골라 보세요 — 축제 날짜는 해마다 조금씩 달라지니 방문 전 공식 일정을 확인하세요.</p>
+    <div class="fest-filter" role="group" aria-label="계절 필터">
+      <button type="button" class="fest-chip" data-season="all" aria-pressed="true">전체</button>
+      <button type="button" class="fest-chip" data-season="spring" aria-pressed="false">봄</button>
+      <button type="button" class="fest-chip" data-season="summer" aria-pressed="false">여름</button>
+      <button type="button" class="fest-chip" data-season="autumn" aria-pressed="false">가을</button>
+      <button type="button" class="fest-chip" data-season="winter" aria-pressed="false">겨울</button>
+    </div>
+    <div class="fest-grid">
+      <article class="fest-card" data-season="spring">
+        <div class="fest-top"><span class="fest-season s-spring">봄</span><span class="fest-when">매년 3월 말~4월 초경</span></div>
+        <h3>진해 군항제</h3>
+        <p class="fest-loc">경남 창원 진해</p>
+        <p class="fest-desc">여좌천·경화역 벚꽃 터널로 유명한 봄 대표 벚꽃 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-busan" data-goto="busan">부산 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="spring">
+        <div class="fest-top"><span class="fest-season s-spring">봄</span><span class="fest-when">매년 4월경</span></div>
+        <h3>여의도 봄꽃축제</h3>
+        <p class="fest-loc">서울 여의도</p>
+        <p class="fest-desc">한강 여의서로를 따라 벚꽃·개나리·진달래가 만개하는 도심 꽃 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-seoul" data-goto="seoul">서울 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="spring">
+        <div class="fest-top"><span class="fest-season s-spring">봄</span><span class="fest-when">매년 3~4월경</span></div>
+        <h3>제주 유채꽃 축제</h3>
+        <p class="fest-loc">제주</p>
+        <p class="fest-desc">노란 유채꽃밭과 제주 봄 풍경을 한 번에 보는 꽃 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-jeju" data-goto="jeju">제주 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="summer">
+        <div class="fest-top"><span class="fest-season s-summer">여름</span><span class="fest-when">매년 7~8월경</span></div>
+        <h3>보령 머드축제</h3>
+        <p class="fest-loc">충남 보령 대천해수욕장</p>
+        <p class="fest-desc">대천해수욕장 머드 체험과 공연·콘서트가 함께하는 여름 대표 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-seoul" data-goto="seoul">서울 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="summer">
+        <div class="fest-top"><span class="fest-season s-summer">여름</span><span class="fest-when">매년 7월경</span></div>
+        <h3>대구 치맥페스티벌</h3>
+        <p class="fest-loc">대구</p>
+        <p class="fest-desc">치킨과 맥주를 주제로 공연·체험 행사가 열리는 대구 여름 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-gyeongju" data-goto="gyeongju">경주 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="summer">
+        <div class="fest-top"><span class="fest-season s-summer">여름</span><span class="fest-when">매년 8월경</span></div>
+        <h3>부산 바다축제</h3>
+        <p class="fest-loc">부산 해운대·광안리 일대</p>
+        <p class="fest-desc">해수욕장 무대 공연과 해양 체험이 열리는 부산 여름 대표 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-busan" data-goto="busan">부산 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="autumn">
+        <div class="fest-top"><span class="fest-season s-autumn">가을</span><span class="fest-when">매년 10월경</span></div>
+        <h3>진주 남강유등축제</h3>
+        <p class="fest-loc">경남 진주</p>
+        <p class="fest-desc">남강에 수만 개의 등불이 떠오르는 10월 대표 야간 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-busan" data-goto="busan">부산 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="autumn">
+        <div class="fest-top"><span class="fest-season s-autumn">가을</span><span class="fest-when">매년 9~10월경</span></div>
+        <h3>안동 국제탈춤페스티벌</h3>
+        <p class="fest-loc">경북 안동</p>
+        <p class="fest-desc">한국 전통 탈춤과 해외 공연팀이 어우러지는 탈춤 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-gyeongju" data-goto="gyeongju">경주 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="autumn">
+        <div class="fest-top"><span class="fest-season s-autumn">가을</span><span class="fest-when">매년 10월경</span></div>
+        <h3>강릉 커피축제</h3>
+        <p class="fest-loc">강원 강릉</p>
+        <p class="fest-desc">강릉 커피 거리·안목해변을 무대로 바리스타 대회와 시음이 열리는 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-gangneung" data-goto="gangneung">강릉 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="autumn">
+        <div class="fest-top"><span class="fest-season s-autumn">가을</span><span class="fest-when">매년 10~11월경</span></div>
+        <h3>부산 불꽃축제</h3>
+        <p class="fest-loc">부산 광안리 해수욕장</p>
+        <p class="fest-desc">광안대교를 배경으로 대형 불꽃쇼가 펼쳐지는 부산 가을 야간 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-busan" data-goto="busan">부산 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="winter">
+        <div class="fest-top"><span class="fest-season s-winter">겨울</span><span class="fest-when">매년 12~1월경</span></div>
+        <h3>서울 빛초롱축제 · 광화문 마켓</h3>
+        <p class="fest-loc">서울</p>
+        <p class="fest-desc">겨울밤 도심을 채우는 빛 조형물과 광화문 광장 마켓.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-seoul" data-goto="seoul">서울 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="winter">
+        <div class="fest-top"><span class="fest-season s-winter">겨울</span><span class="fest-when">매년 1~2월경</span></div>
+        <h3>화천 산천어축제</h3>
+        <p class="fest-loc">강원 화천</p>
+        <p class="fest-desc">얼음 위 얼음낚시와 겨울 체험 프로그램이 열리는 대표 겨울 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-sokcho" data-goto="sokcho">속초 숙소 보기 →</a></div>
+      </article>
+      <article class="fest-card" data-season="winter">
+        <div class="fest-top"><span class="fest-season s-winter">겨울</span><span class="fest-when">매년 1~2월경</span></div>
+        <h3>태백산 눈축제</h3>
+        <p class="fest-loc">강원 태백</p>
+        <p class="fest-desc">태백산 눈 조각과 눈썰매·산행 체험이 어우러진 겨울 축제.</p>
+        <div class="fest-foot"><span class="fest-check">방문 전 공식 일정 확인</span><a class="fest-link" href="#city-gangneung" data-goto="gangneung">강릉 숙소 보기 →</a></div>
+      </article>
+    </div>
+    <p class="fest-note">※ 축제 일정은 해마다 바뀝니다. 카드의 시기는 일반적인 기준이며, 확정 일정은 주최 측 공식 발표를 확인하세요. 숙소 링크는 okpick 여행비교의 도시 카드로 연결됩니다.</p>
   </section>
 
   <section class="faq" id="faq" aria-labelledby="faq-h">
@@ -595,30 +1130,180 @@
   "use strict";
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-city]'));
   var cities = Array.prototype.slice.call(document.querySelectorAll('.city[data-city]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tr[data-city]'));
+  var fchips = Array.prototype.slice.call(document.querySelectorAll('.fchip[data-f]'));
+  var gotoEls = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
   var KEY = 'okpick_travel_city_v1';
+  var FKEY = 'okpick_travel_filter_v1';
   var ids = {};
+  var selectedId = null;
   cities.forEach(function(c){ ids[c.getAttribute('data-city')] = c; });
+
+  function inFilter(id, f){
+    if (f === 'all') return true;
+    var c = ids[id];
+    if (!c) return false;
+    return (' ' + (c.getAttribute('data-tags') || '') + ' ').indexOf(' ' + f + ' ') > -1;
+  }
+  function currentFilter(){
+    var b = document.querySelector('.fchip[data-f][aria-pressed="true"]');
+    return b ? b.getAttribute('data-f') : 'all';
+  }
   function select(id){
-    if(!ids[id]) return false;
+    if (!ids[id]) return false;
+    selectedId = id;
     cities.forEach(function(c){ c.hidden = (c.getAttribute('data-city') !== id); });
     chips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-city') === id ? 'true' : 'false'); });
+    rows.forEach(function(r){ r.classList.toggle('is-on', r.getAttribute('data-city') === id); });
     try{ localStorage.setItem(KEY, id); }catch(e){}
     return true;
   }
+  function applyFilter(f){
+    fchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+    var n = 0;
+    rows.forEach(function(r){
+      var ok = inFilter(r.getAttribute('data-city'), f);
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    chips.forEach(function(b){ b.hidden = !inFilter(b.getAttribute('data-city'), f); });
+    var cnt = document.getElementById('cmpCount');
+    if (cnt) cnt.textContent = String(n);
+    if (selectedId && !inFilter(selectedId, f)){
+      for (var i = 0; i < rows.length; i++){
+        if (!rows[i].hidden){ select(rows[i].getAttribute('data-city')); break; }
+      }
+    }
+    try{ localStorage.setItem(FKEY, f); }catch(e){}
+  }
+  function goToCity(id, ev){
+    if (!ids[id]) return;
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!inFilter(id, currentFilter())) applyFilter('all');
+    if (select(id)){
+      if (history.replaceState) history.replaceState(null, '', '#city-' + id);
+      var panel = document.getElementById('cityPanel') || ids[id];
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   chips.forEach(function(b){
     b.addEventListener('click', function(){
       var id = b.getAttribute('data-city');
-      if(select(id) && history.replaceState){ history.replaceState(null, '', '#city-' + id); }
+      if (select(id) && history.replaceState){ history.replaceState(null, '', '#city-' + id); }
     });
   });
+  fchips.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-f')); });
+  });
+  gotoEls.forEach(function(el){
+    el.addEventListener('click', function(ev){ goToCity(el.getAttribute('data-goto'), ev); });
+  });
+
   var hash = (location.hash || '').replace('#city-', '').replace('#', '');
-  var saved = null;
-  try{ saved = localStorage.getItem(KEY); }catch(e){}
-  if(!select(hash) && !select(saved)) select('osaka');
+  var saved = null, savedF = 'all';
+  try{ saved = localStorage.getItem(KEY); savedF = localStorage.getItem(FKEY) || 'all'; }catch(e){}
+  if (!document.querySelector('.fchip[data-f="' + savedF + '"]')) savedF = 'all';
+  applyFilter(savedF);
+  if (ids[hash] && inFilter(hash, savedF)) select(hash);
+  else if (ids[saved] && inFilter(saved, savedF)) select(saved);
+  else if (inFilter('osaka', savedF)) select('osaka');
+  else {
+    for (var j = 0; j < rows.length; j++){
+      if (!rows[j].hidden){ select(rows[j].getAttribute('data-city')); break; }
+    }
+  }
+  if (!selectedId) select('osaka');
   window.addEventListener('hashchange', function(){
     var h = (location.hash || '').replace('#city-', '').replace('#', '');
-    if(ids[h]) select(h);
+    if (ids[h]){
+      if (!inFilter(h, currentFilter())) applyFilter('all');
+      select(h);
+    }
   });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function closestLi(el){
+    var n = el.parentNode;
+    while (n && n.tagName !== 'LI') n = n.parentNode;
+    return n || null;
+  }
+  /* ── 짐 싸기 체크리스트 ── */
+  var PKEY = 'okpick_travel_pack_v1', MKEY = 'okpick_travel_pack_mode_v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-pack]'));
+  if (boxes.length){
+    var saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; }catch(e){}
+    boxes.forEach(function(b){ if (saved[b.getAttribute('data-pack')]) b.checked = true; });
+    var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-trip-mode]'));
+    var fill = document.getElementById('packFill');
+    var bar = document.getElementById('packBar');
+    var count = document.getElementById('packCount');
+    var note = document.getElementById('packModeNote');
+    var saveMsg = document.getElementById('packSave');
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.pack-group'));
+    function visible(b){ var li = closestLi(b); return !li || !li.hidden; }
+    function update(showSaved){
+      var vis = boxes.filter(visible);
+      var done = vis.filter(function(b){ return b.checked; }).length;
+      var pct = vis.length ? Math.round(done * 100 / vis.length) : 0;
+      if (fill) fill.style.width = pct + '%';
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+      if (count) count.textContent = done + ' / ' + vis.length;
+      groups.forEach(function(g){
+        var gb = Array.prototype.slice.call(g.querySelectorAll('input[data-pack]')).filter(visible);
+        var gd = gb.filter(function(b){ return b.checked; }).length;
+        var t = g.querySelector('.pg-n');
+        if (t && gb.length) t.textContent = gd + '/' + gb.length;
+      });
+      if (saveMsg && showSaved) saveMsg.textContent = '✓ 저장됨';
+    }
+    function setMode(m){
+      modeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-trip-mode') === m ? 'true' : 'false'); });
+      boxes.forEach(function(b){
+        var li = closestLi(b);
+        if (li) li.hidden = (m === 'dom' && li.getAttribute('data-trip') === 'intl');
+      });
+      if (note) note.hidden = (m !== 'dom');
+      try{ localStorage.setItem(MKEY, m); }catch(e){}
+      update(false);
+    }
+    function persist(){
+      var o = {};
+      boxes.forEach(function(b){ if (b.checked) o[b.getAttribute('data-pack')] = 1; });
+      try{ localStorage.setItem(PKEY, JSON.stringify(o)); }catch(e){}
+    }
+    boxes.forEach(function(b){
+      b.addEventListener('change', function(){ persist(); update(true); });
+    });
+    modeBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){ setMode(btn.getAttribute('data-trip-mode')); });
+    });
+    var reset = document.getElementById('packReset');
+    if (reset) reset.addEventListener('click', function(){
+      boxes.forEach(function(b){ b.checked = false; });
+      persist(); update(true);
+    });
+    var mode = 'intl';
+    try{ var m = localStorage.getItem(MKEY); if (m === 'dom' || m === 'intl') mode = m; }catch(e){}
+    setMode(mode);
+  }
+
+  /* ── 한국 축제 계절 필터 ── */
+  var schips = Array.prototype.slice.call(document.querySelectorAll('.fest-chip[data-season]'));
+  var fcards = Array.prototype.slice.call(document.querySelectorAll('.fest-card[data-season]'));
+  if (schips.length && fcards.length){
+    schips.forEach(function(b){
+      b.addEventListener('click', function(){
+        var s = b.getAttribute('data-season');
+        schips.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-season') === s ? 'true' : 'false'); });
+        fcards.forEach(function(c){ c.hidden = (s !== 'all' && c.getAttribute('data-season') !== s); });
+      });
+    });
+  }
 })();
 </script>
 <script>
