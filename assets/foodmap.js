@@ -1,12 +1,12 @@
 (function(){
   "use strict";
-  var DATA_URL = './data/foodmap.json?v=81722ed777';
+  var DATA_URL = './data/foodmap.json?v=a19a356075';
   var CLUSTER_ZOOM = 7;
   var CHUNK = 30;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var DATA = null, ITEM_BY = {}, CAT_BY = {}, REG_BY = {};
   var map = null, mapReady = false, layers = {};
-  var state = { region: 'all', cat: 'all', q: '', sel: null, food: true, cafe: true };
+  var state = { region: 'all', cat: 'all', q: '', sel: null, heritage: true, lx: true, cafe: true };
   var chunkLimit = CHUNK;
   var fsOn = false, scrollY0 = 0;
   var LODGING = {
@@ -31,13 +31,19 @@
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkFood','chkCafe','ktogFood','ktogCafe'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
   }
 
-  /* ── 필터: 맛집(라임) · 카페·빵집(bakery, 웜 앰버) 체크박스 + 권역 + 메뉴 + 검색 ── */
-  function typeOk(it){ return it.category === 'bakery' ? state.cafe : state.food; }
+  /* ── 필터: 노포·백년(라임) · LX추천(스카이 민트) · 카페·빵집(bakery, 웜 앰버) 체크박스 + 권역 + 메뉴 + 검색 ── */
+  function isLX(it){ return String(it.basis || '').indexOf('LX 한국국토정보공사') > -1; }
+  function itemSrc(it){ return it.category === 'bakery' ? 'cafe' : (isLX(it) ? 'lx' : 'heritage'); }
+  function typeOk(it){
+    var s = itemSrc(it);
+    return s === 'cafe' ? state.cafe : (s === 'lx' ? state.lx : state.heritage);
+  }
+  function allTypes(){ return state.heritage && state.lx && state.cafe; }
   function hay(it){
     return (it.name + ' ' + it.area + ' ' + it.address + ' ' + it.menus.map(function(m){ return m.name; }).join(' ') + ' ' + catName(it.category) + ' ' + regName(it.region)).toLowerCase();
   }
@@ -53,7 +59,7 @@
     return qOk(it);
   }
   function visibleItems(){ return DATA.items.filter(matches); }
-  function noType(){ return !state.food && !state.cafe; }
+  function noType(){ return !state.heritage && !state.lx && !state.cafe; }
 
   function scrollBehavior(){ return reduceMotion ? 'auto' : 'smooth'; }
   function scrollToMap(){
@@ -67,10 +73,12 @@
     els.kchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false'); });
   }
   function syncToggles(){
-    if (!els.chkFood || !els.chkCafe) return;
-    els.chkFood.checked = state.food;
+    if (!els.chkHeritage || !els.chkLx || !els.chkCafe) return;
+    els.chkHeritage.checked = state.heritage;
+    els.chkLx.checked = state.lx;
     els.chkCafe.checked = state.cafe;
-    els.ktogFood.classList.toggle('on', state.food);
+    els.ktogHeritage.classList.toggle('on', state.heritage);
+    els.ktogLx.classList.toggle('on', state.lx);
     els.ktogCafe.classList.toggle('on', state.cafe);
   }
   function updateChipCounts(){
@@ -104,9 +112,11 @@
   function syncHash(){
     if (state.sel) return;
     var h;
-    if (state.region === 'all' && state.cat === 'all' && state.food && state.cafe) h = '#map';
-    else if (state.cat === 'all' && !state.food && state.cafe) h = '#' + state.region + '-bakery';
-    else if (state.cat === 'all' && state.food && !state.cafe) h = '#' + state.region + '-food';
+    if (state.region === 'all' && state.cat === 'all' && allTypes()) h = '#map';
+    else if (state.cat === 'all' && !state.heritage && !state.lx && state.cafe) h = '#' + state.region + '-bakery';
+    else if (state.cat === 'all' && state.heritage && state.lx && !state.cafe) h = '#' + state.region + '-food';
+    else if (state.cat === 'all' && !state.heritage && state.lx && !state.cafe) h = '#' + state.region + '-lx';
+    else if (state.cat === 'all' && state.heritage && !state.lx && !state.cafe) h = '#' + state.region + '-heritage';
     else h = '#' + state.region + '-' + state.cat;
     try{ history.replaceState(null, '', h); }catch(e){}
   }
@@ -114,8 +124,9 @@
   /* ── 목록 지연 렌더링: 초기 30곳 + [더 보기] (권역 선택·검색 시 해당 결과 전체) ── */
   function cardHtml(it){
     var menus = it.menus.map(function(m){ return m.name; }).join(' · ');
-    return '<button type="button" class="fcard' + (state.sel === it.id ? ' on' : '') + '" data-id="' + esc(it.id) + '" data-region="' + esc(it.region) + '" data-cat="' + esc(it.category) + '" aria-label="' + esc(it.name + ' — ' + it.area + ', ' + menus) + '">' +
-      '<span class="fc-top"><span class="fc-cat">' + catGlyphSvg(it.category) + esc(catName(it.category)) + '</span><span class="fc-area">' + esc(it.area) + '</span></span>' +
+    var lxBadge = isLX(it) ? '<span class="fc-lx">LX추천</span>' : '';
+    return '<button type="button" class="fcard' + (state.sel === it.id ? ' on' : '') + '" data-id="' + esc(it.id) + '" data-region="' + esc(it.region) + '" data-cat="' + esc(it.category) + '" data-src="' + itemSrc(it) + '" aria-label="' + esc(it.name + ' — ' + it.area + ', ' + menus) + '">' +
+      '<span class="fc-top"><span class="fc-cat">' + catGlyphSvg(it.category) + esc(catName(it.category)) + '</span>' + lxBadge + '<span class="fc-area">' + esc(it.area) + '</span></span>' +
       '<span class="fc-name">' + esc(it.name) + '</span>' +
       '<span class="fc-menu">' + esc(menus) + '</span>' +
       '<span class="fc-go">지도에서 보기 →</span></button>';
@@ -143,7 +154,7 @@
     els.foodBarN.textContent = vis.length + '곳';
     els.foodListIdx.textContent = 'PLACES · ' + vis.length;
     els.emptyMsg.hidden = vis.length !== 0;
-    els.emptyMsg.textContent = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 맛집·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
+    els.emptyMsg.textContent = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 노포·백년·LX추천·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
     updateChipCounts();
   }
   function updateList(){
@@ -157,7 +168,7 @@
   function pinIcon(it){
     return L.divIcon({
       className: 'tm-ic',
-      html: '<div class="pin" data-id="' + esc(it.id) + '" data-cat="' + esc(it.category) + '">' +
+      html: '<div class="pin" data-id="' + esc(it.id) + '" data-cat="' + esc(it.category) + '" data-src="' + itemSrc(it) + '">' +
         '<span class="pin-pulse" aria-hidden="true"></span>' +
         '<span class="pin-hit" aria-hidden="true"></span>' +
         '<svg class="pin-svg" width="36" height="44" viewBox="0 0 36 44" aria-hidden="true" focusable="false">' +
@@ -222,7 +233,7 @@
     if (!mapReady) return;
     var z = map.getZoom();
     var vis = visibleItems();
-    var useClusters = (state.region === 'all' && state.cat === 'all' && state.food && !state.q && z < CLUSTER_ZOOM);
+    var useClusters = (state.region === 'all' && state.cat === 'all' && state.heritage && !state.q && z < CLUSTER_ZOOM);
     var want = {};
     if (useClusters){
       DATA.regions.forEach(function(r){
@@ -371,7 +382,7 @@
   function syncRoute(){
     if (!mapReady) return;
     var vis = visibleItems();
-    var clusterView = (state.region === 'all' && state.cat === 'all' && state.food && !state.q && map.getZoom() < CLUSTER_ZOOM);
+    var clusterView = (state.region === 'all' && state.cat === 'all' && state.heritage && !state.q && map.getZoom() < CLUSTER_ZOOM);
     var key = (clusterView ? 'c|' : 'p|') + vis.map(function(it){ return it.id; }).join('|');
     if (key === routeKeys) return;
     routeKeys = key;
@@ -402,7 +413,7 @@
     els.fsTitle.innerHTML = esc(it.name) + ' <span class="area">' + esc(it.area) + '</span>';
     els.fsSub.textContent = it.menus.map(function(m){ return m.name; }).join(' · ');
     var checkSvg = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 6.2 4.6 9l5.6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var badges = '<span class="fsb stamp">노포</span>' +
+    var badges = (isLX(it) ? '<span class="fsb lx">LX추천</span>' : '<span class="fsb stamp">노포</span>') +
       '<span class="fsb lime">' + checkSvg + '현지인 검증</span>' +
       '<span class="fsb">' + esc(regName(it.region)) + '</span>' +
       '<span class="fsb' + (it.category === 'bakery' ? ' amber' : '') + '">' + esc(catName(it.category)) + '</span>' +
@@ -438,7 +449,7 @@
     return '<div class="pp-in" data-id="' + esc(it.id) + '">' +
       '<button type="button" class="pp-x" aria-label="' + esc(it.name) + ' 요약 닫기"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2 12 12 M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>' +
       '<b class="pp-name">' + esc(it.name) + '</b>' +
-      '<span class="pp-sub">' + esc(sub) + '</span>' +
+      '<span class="pp-sub">' + (isLX(it) ? '<span class="pp-tag">LX추천</span>' : '') + esc(sub) + '</span>' +
       '<button type="button" class="pp-go" aria-label="' + esc(it.name) + ' 자세히 보기">자세히 보기</button>' +
       '</div>';
   }
@@ -516,7 +527,8 @@
     opts = opts || {};
     if (!matches(it)){
       state.region = 'all'; state.cat = 'all'; state.q = '';
-      if (it.category === 'bakery') state.cafe = true; else state.food = true;
+      var src = itemSrc(it);
+      if (src === 'cafe') state.cafe = true; else if (src === 'lx') state.lx = true; else state.heritage = true;
       if (els.foodSearch) els.foodSearch.value = '';
       if (els.foodSearchClear) els.foodSearchClear.classList.remove('on');
       syncChips(); syncToggles(); updateLodging();
@@ -572,7 +584,7 @@
     if (state.sel) closeItem(true);
     state.cat = c;
     if (c === 'bakery') state.cafe = true;
-    else if (c !== 'all') state.food = true;
+    else if (c !== 'all' && !state.heritage && !state.lx){ state.heritage = true; state.lx = true; }
     resetChunk();
     syncChips(); syncToggles();
     updateList();
@@ -583,7 +595,7 @@
   function setType(which, on){
     state[which] = !!on;
     if (!state.cafe && state.cat === 'bakery') state.cat = 'all';
-    if (!state.food && state.cat !== 'all' && state.cat !== 'bakery') state.cat = 'all';
+    if (!state.heritage && !state.lx && state.cat !== 'all' && state.cat !== 'bakery') state.cat = 'all';
     if (state.sel && !matches(ITEM_BY[state.sel])) closeItem(true);
     resetChunk();
     syncChips(); syncToggles();
@@ -620,10 +632,13 @@
       return true;
     }
     var m = h.match(/^([a-z]+)-([a-z]+)$/);
-    if (m && (m[1] === 'all' || REG_BY[m[1]]) && (m[2] === 'all' || m[2] === 'food' || CAT_BY[m[2]])){
+    if (m && (m[1] === 'all' || REG_BY[m[1]]) && (m[2] === 'all' || m[2] === 'food' || m[2] === 'lx' || m[2] === 'heritage' || m[2] === 'bakery' || CAT_BY[m[2]])){
       state.region = m[1];
-      if (m[2] === 'food'){ state.cat = 'all'; state.food = true; state.cafe = false; }
-      else { state.cat = m[2]; if (m[2] === 'bakery') state.cafe = true; }
+      if (m[2] === 'food'){ state.cat = 'all'; state.heritage = true; state.lx = true; state.cafe = false; }
+      else if (m[2] === 'lx'){ state.cat = 'all'; state.heritage = false; state.lx = true; state.cafe = false; }
+      else if (m[2] === 'heritage'){ state.cat = 'all'; state.heritage = true; state.lx = false; state.cafe = false; }
+      else if (m[2] === 'bakery'){ state.cat = 'bakery'; state.cafe = true; }
+      else { state.cat = m[2]; if (m[2] !== 'all' && !state.heritage && !state.lx){ state.heritage = true; state.lx = true; } }
       resetChunk();
       syncChips(); syncToggles();
       updateList();
@@ -641,7 +656,8 @@
     els.kchips.forEach(function(b){
       b.addEventListener('click', function(){ selectCat(b.getAttribute('data-cat')); });
     });
-    if (els.chkFood) els.chkFood.addEventListener('change', function(){ setType('food', els.chkFood.checked); });
+    if (els.chkHeritage) els.chkHeritage.addEventListener('change', function(){ setType('heritage', els.chkHeritage.checked); });
+    if (els.chkLx) els.chkLx.addEventListener('change', function(){ setType('lx', els.chkLx.checked); });
     if (els.chkCafe) els.chkCafe.addEventListener('change', function(){ setType('cafe', els.chkCafe.checked); });
     if (els.moreWrap) els.moreWrap.addEventListener('click', function(ev){
       if (!ev.target.closest || !ev.target.closest('#moreBtn')) return;
