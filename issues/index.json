@@ -1692,5 +1692,71 @@
       "한파"
     ],
     "url": "https://okpick.me/issues/water-pipe-freeze-prevent-2027.html"
+  },
+  {
+    "no": "78",
+    "slug": "ai-plan-discount-guide-2027",
+    "category": "ai",
+    "categoryLabel": "AI 활용",
+    "date": "2026-12-27",
+    "title": "ChatGPT·클로드·제미나이, 공짜로 더 쓰는 공식 방법 — 2026년 12월 요금제·할인 총정리",
+    "hookTitle": "ChatGPT·클로드·제미나이, 공짜로 더 쓰는 공식 방법",
+    "hook": "ChatGPT Plus·Business는 한국 시간 1월 3일까지 Skydive 무료 체험, 클로드는 1월 4일까지 사용량 2배, 구글은 대학생 AI Plus 1년 무료(12월 31일 신청 마감)입니다. 불법 우회 없이 지금 열려 있는 공식 혜택만 모았습니다.",
+    "summary": [
+      "2026년 12월 기준 ChatGPT는 Free·Go(월 13,000원)·Plus(월 29,000원)·Pro(월 159,000원부터), 클로드는 Free·Pro(월 $20, 연 $200)·Max($100)·Ultra($200), 제미나이는 무료·Google AI Plus(월 7,500원)·Pro(월 29,000원)·Ultra(월 119,000원·300,000원)입니다.",
+      "지금 열려 있는 공식 혜택은 ChatGPT Plus·Business 스탠다드 Skydive 무료 체험(한국 시간 1월 3일 오전 3시까지, 주 60분), 클로드 유료 요금제 사용량 2배(1월 4일 오전 9시까지), 구글 AI Plus 학생 1년 무료(12월 31일 신청 마감)와 AI Pro 학생 월 7,300원(최대 4년)입니다.",
+      "연간 결제 할인은 클로드 Pro(연 $200, 월 $17꼴), Google AI Plus·Pro(최대 16% 절약), ChatGPT Business(연 $20/시트)에 있습니다. ChatGPT 개인 요금제(Go·Plus·Pro)는 월간 결제만 되고 한국 학생 할인은 없습니다."
+    ],
+    "tags": [
+      "ChatGPT 요금",
+      "클로드 할인",
+      "제미나이 무료",
+      "AI 구독료 절약"
+    ],
+    "url": "https://okpick.me/issues/ai-plan-discount-guide-2027.html"
+  },
+  {
+    "no": "79",
+    "slug": "ai-choose-tool-guide-2027",
+    "category": "ai",
+    "categoryLabel": "AI 활용",
+    "date": "2026-12-27",
+    "title": "ChatGPT vs 클로드 vs 제미나이 — 직장인·일상 상황별 딱 고르는 법",
+    "hookTitle": "ChatGPT vs 클로드 vs 제미나이, 내 상황에 맞는 하나만 고르는 법",
+    "hook": "글쓰기·요약·엑셀·코딩·이미지·구글 연동까지, 상황별로 “이럴 땐 이거” 한 줄 판단표와 무료로 2배 잘 쓰는 질문 공식 3가지를 정리했습니다.",
+    "summary": [
+      "2026년 12월 현재 ChatGPT는 GPT-6.3·에이전트·Codex·Skydive, 클로드는 소넷 5.6·오퍼스 5.6·Claude Code·Microsoft 365 연동, 제미나이는 무료 제미나이 에이전트(한국 포함)·Google 앱 내 Gemini·나노 바나나 이미지가 강점입니다.",
+      "짧은 글·조사는 ChatGPT, 긴 문서·코드·엑셀 수식·문서 다듬기는 클로드, Gmail·Docs·Sheets·Drive를 매일 쓰고 이미지·영상까지 만들면 제미나이가 편합니다.",
+      "무료로 2배 잘 쓰는 질문 공식은 역할·목표·맥락·출력·경계를 적는 다섯 칸입니다. 한 번에 결과물 하나만 맡기고, 초안 → 지적 → 수정 3턴으로 다듬으면 됩니다."
+    ],
+    "tags": [
+      "ChatGPT 비교",
+      "클로드 vs 제미나이",
+      "직장인 AI",
+      "AI 프롬프트"
+    ],
+    "url": "https://okpick.me/issues/ai-choose-tool-guide-2027.html"
+  },
+  {
+    "no": "80",
+    "slug": "ai-work-prompts-privacy-2027",
+    "category": "ai",
+    "categoryLabel": "AI 활용",
+    "date": "2026-12-27",
+    "title": "직장인 보고서·엑셀 10분 줄이는 AI 프롬프트 5개 — 개인정보·저작권·AI 표시 체크리스트",
+    "hookTitle": "직장인 보고서·엑셀 10분 줄이는 AI 프롬프트 5개 + 개인정보 체크리스트",
+    "hook": "바로 복붙하는 프롬프트 5개와 AI에 넣으면 안 되는 정보, AI 기본법 표시 의무(2027년 1월 22일 계도기간 시한), 저작권 기준을 한 장에 정리했습니다.",
+    "summary": [
+      "프롬프트는 역할·상황·원하는 결과물·형식·지킬 선 다섯 칸으로 적으면 됩니다. 주간보고, 회의록→할 일, 엑셀 수식, 메일 답장, 보고서 3줄 요약 다섯 가지 템플릿을 [ ] 부분만 바꿔 그대로 복사해 쓰세요.",
+      "AI에 넣으면 안 되는 것은 주민등록번호·계좌번호·비밀번호·고객 개인정보·회사 미공개 정보입니다. 개인 요금제는 입력 내용이 모델 학습에 쓰일 수 있어 설정에서 끌 수 있고, 회사 자료는 ChatGPT Business·Enterprise·Edu, 클로드 Team·Enterprise, Google Workspace의 Gemini처럼 기본적으로 학습에 쓰지 않는 환경에서 다루세요.",
+      "AI가 만든 결과물은 그대로는 저작권 등록이 안 되고, 사람이 수정·편집·배열한 부분만 ‘AI 활용 저작물’로 등록할 수 있습니다. 생성형 AI 결과물 표시와 딥페이크 고지는 AI 기본법 제31조가 정하며, 정부가 밝힌 최소 1년 계도기간의 시한은 2027년 1월 22일입니다."
+    ],
+    "tags": [
+      "AI 프롬프트",
+      "직장인 AI",
+      "개인정보",
+      "AI 기본법 표시"
+    ],
+    "url": "https://okpick.me/issues/ai-work-prompts-privacy-2027.html"
   }
 ]
