@@ -426,7 +426,7 @@ main.sheet > .aff-line{margin:0 -14px;border-bottom:1px solid var(--line);paddin
 /* ── 지도 섹션 (풀블리드) ── */
 .mapsec{margin:8px -14px 0}
 .mapsec .pick-note{margin:8px 16px 0}
-.mapwrap{position:relative;height:min(52svh,520px);min-height:400px;background:#0F1115;overflow:hidden;isolation:isolate}
+.mapwrap{position:relative;height:clamp(320px,42svh,360px);min-height:0;background:#0F1115;overflow:hidden;isolation:isolate}
 .tmap{position:absolute;inset:0;z-index:0;background:#0F1115}
 .map-shade{position:absolute;left:0;right:0;top:0;height:92px;z-index:800;pointer-events:none;
   background:linear-gradient(180deg, rgba(15,17,21,.96) 0%, rgba(15,17,21,.74) 46%, rgba(15,17,21,0) 100%)}
@@ -503,14 +503,13 @@ main.sheet > .aff-line{margin:0 -14px;border-bottom:1px solid var(--line);paddin
   .pin-pulse,.clu-pulse{animation:none;display:none}
 }
 
-/* ── 하단 도시 카드 시트 (지도 안에 겹침) ── */
-.citysheet{position:absolute;left:0;right:0;bottom:0;z-index:1200;display:flex;flex-direction:column;max-height:62%;
-  background:#FFFFFF;color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -18px 46px rgba(0,0,0,.55);
-  transform:translateY(112%);visibility:hidden;
-  transition:transform .34s cubic-bezier(.2,.86,.24,1),visibility 0s linear .34s}
-.citysheet.open{transform:translateY(0);visibility:visible;transition:transform .34s cubic-bezier(.2,.86,.24,1),visibility 0s linear 0s}
-.cs-grab{flex:0 0 auto;width:40px;height:4px;border-radius:999px;background:#D5D8DE;margin:7px auto 2px}
-.cs-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:4px 14px 8px}
+/* ── 선택 도시 카드 (지도 아래 · 도시 바로가기 바로 밑 in-flow 패널 — 지도를 덮지 않음) ── */
+.citysheet{display:none;margin:10px 14px 0;background:#FFFFFF;color:var(--ink);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.citysheet.open{display:flex;flex-direction:column;animation:csIn .26s cubic-bezier(.2,.86,.24,1) both}
+@keyframes csIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.citysheet.open{animation:none}}
+.cs-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
 .cs-fl{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#0F1115;display:grid;place-items:center;
   font-family:var(--num);font-weight:900;font-size:14px;letter-spacing:.02em;color:var(--lime);line-height:1}
 .cs-ht{flex:1 1 auto;min-width:0}
@@ -524,8 +523,7 @@ main.sheet > .aff-line{margin:0 -14px;border-bottom:1px solid var(--line);paddin
 .cs-badges{flex:0 0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:0 14px 8px}
 .csb{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:5px;background:#0F1115;color:#FFFFFF;font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .csb:first-child{background:var(--lime);color:#0F1115}
-.cs-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  padding:0 12px 14px;border-top:1px solid var(--line)}
+.cs-body{padding:0 12px 14px;border-top:1px solid var(--line)}
 .cs-body .cols{margin-top:10px}
 .cs-body .verdict{margin-top:8px}
 .cs-body .ctips{margin-top:8px}
@@ -648,20 +646,6 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
         <button type="button" class="rchip" data-region="etc" aria-pressed="false">대만 <span class="n">1</span></button>
       </div>
       <p class="map-fallback" id="mapFallback" hidden>지도를 불러오지 못했어요 — 아래 <b>도시 바로가기</b>나 도시별 상세에서 도시를 고르세요.</p>
-
-      <section class="citysheet" id="citySheet" aria-label="도시 카드" aria-hidden="true">
-        <span class="cs-grab" aria-hidden="true"></span>
-        <div class="cs-head">
-          <span class="cs-fl" id="csCode" aria-hidden="true">—</span>
-          <div class="cs-ht">
-            <h2 class="cs-title" id="csTitle">도시 카드</h2>
-            <p class="cs-sub" id="csSub">지도 핀을 누르면 여기에 열립니다</p>
-          </div>
-          <button type="button" class="cs-close" id="csClose" aria-label="도시 카드 닫기"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2 12 12 M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
-        </div>
-        <div class="cs-badges" id="csBadges" aria-hidden="true"></div>
-        <div class="cs-body" id="csBody"></div>
-      </section>
     </div>
 
     <div class="citybar-head">
@@ -684,6 +668,20 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
         <button type="button" class="cchip" data-city="gyeongju" aria-pressed="false">경주</button>
         <button type="button" class="cchip" data-city="sokcho" aria-pressed="false">속초</button>
     </div>
+
+    <section class="citysheet" id="citySheet" aria-label="도시 카드" aria-hidden="true">
+      <div class="cs-head">
+        <span class="cs-fl" id="csCode" aria-hidden="true">—</span>
+        <div class="cs-ht">
+          <h2 class="cs-title" id="csTitle">도시 카드</h2>
+          <p class="cs-sub" id="csSub">지도 핀을 누르면 여기에 열립니다</p>
+        </div>
+        <button type="button" class="cs-close" id="csClose" aria-label="도시 카드 닫기"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2 12 12 M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+      </div>
+      <div class="cs-badges" id="csBadges" aria-hidden="true"></div>
+      <div class="cs-body" id="csBody"></div>
+    </section>
+
     <p class="pick-note">지도를 움직이거나 두 손가락으로 확대·축소할 수 있어요. 핀(또는 도시 칩)을 누르면 그 도시의 숙소·티켓·eSIM 카드가 열립니다. 숙소·티켓 가격은 날짜마다 달라 카드에 ‘실시간 요금 확인’으로 표시했고, 모든 링크는 2026-12-25에 정상 리다이렉트(302/307)를 확인했습니다.</p>
   </section>
 
@@ -1781,7 +1779,7 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
         if (n) csBody.appendChild(cloneClean(n));
       });
       var more = document.createElement('button');
-      more.type = 'button'; more.className = 'cs-more'; more.setAttribute('data-openmap', id);
+      more.type = 'button'; more.className = 'cs-more'; more.setAttribute('data-opendetail', id);
       more.textContent = '도시 상세 정보 펼쳐 보기 ↓';
       csBody.appendChild(more);
     }
@@ -1980,7 +1978,7 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
     var want = {};
     function wantPins(ids){ ids.forEach(function(id){ want['pin:' + id] = true; }); }
     if (state.region === 'all'){
-      if (z < 3){
+      if (z < 2.5){
         if (visIds.length) want.world = true;
       } else {
         REGION_ORDER.forEach(function(r){
@@ -1993,10 +1991,8 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
     } else {
       var r = state.region;
       var ids = visIds.filter(function(id){ return CITIES[id].region === r; });
-      if (ids.length){
-        if (ids.length === 1 || z >= REGION_MIN_ZOOM[r]) wantPins(ids);
-        else want['clu:' + r] = true;
-      }
+      /* 지역 필터가 켜져 있으면 그 지역 도시 핀을 바로 펼침 — 짧은 지도에서 fit 축소가 임계값보다 낮아도 클러스터에 갇히지 않게 */
+      if (ids.length) wantPins(ids);
     }
     Object.keys(layers).forEach(function(k){
       var m = layers[k], on = !!want[k], has = map.hasLayer(m);
@@ -2025,9 +2021,8 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
     var c = CITIES[id];
     var ll = L.latLng(c.lat, c.lng);
     var size = map.getSize();
-    var sheetH = (sheet && sheet.classList.contains('open')) ? sheet.offsetHeight : 0;
-    var topPad = 52;
-    var visH = Math.max(70, size.y - sheetH - topPad);
+    var topPad = 58, bottomPad = 26;   /* 상단 필터 칩·하단 출처 여백을 뺀 지도 영역의 가운데에 핀 */
+    var visH = Math.max(70, size.y - topPad - bottomPad);
     var y = topPad + visH / 2;
     var dy = size.y / 2 - y;
     var pt = map.project(ll, z).add(L.point(0, dy));
@@ -2078,6 +2073,15 @@ details.city[open] summary.city-sum{border-bottom:1px solid var(--line)}
     if (ev.defaultPrevented) return;
     var t = ev.target;
     while (t && t !== document){
+      if (t.getAttribute && t.hasAttribute('data-opendetail')){
+        ev.preventDefault();
+        var did = t.getAttribute('data-opendetail');
+        var dd = detailsByCity[did];
+        if (dd) dd.open = true;
+        activateTab('cities');
+        if (dd) scrollToEl(dd);
+        return;
+      }
       if (t.getAttribute && t.hasAttribute('data-openmap')){
         ev.preventDefault();
         var id = t.getAttribute('data-openmap');
