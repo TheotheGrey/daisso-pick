@@ -116,6 +116,44 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
   background:radial-gradient(70% 70% at 50% 40%, #1A1E26, #0F1115)}
 .map-fallback[hidden]{display:none !important}
 
+/* ── 야경 도로망: 무료 Esri 다크 타일을 B안 라임 야경 톤으로 보정 (추가 타일·API 키 없음) ── */
+.mapwrap .tile-base{filter:sepia(.62) hue-rotate(38deg) saturate(2.2) brightness(.98) contrast(1.28)}
+.mapwrap .tile-ref{filter:brightness(1.45) contrast(1.2)}
+.map-night{position:absolute;inset:0;z-index:300;pointer-events:none;
+  background:
+    radial-gradient(72% 58% at 50% 50%, rgba(200,255,62,.07) 0%, rgba(200,255,62,0) 70%),
+    radial-gradient(125% 105% at 50% 48%, rgba(8,10,14,0) 56%, rgba(8,10,14,.5) 100%)}
+.cityglow{position:absolute;left:0;top:0;pointer-events:none}
+.cityglow i{position:absolute;left:-66px;top:-66px;width:132px;height:132px;border-radius:50%;display:block;
+  background:radial-gradient(circle, rgba(200,255,62,.2) 0%, rgba(200,255,62,.07) 42%, rgba(200,255,62,0) 70%)}
+
+/* ── 점선 먹방 루트 + 라임 미니카 ── */
+.route-glow{pointer-events:none}
+.route-dash{pointer-events:none;filter:drop-shadow(0 0 2.5px rgba(200,255,62,.8));animation:routeflow 1.5s linear infinite}
+@keyframes routeflow{from{stroke-dashoffset:0}to{stroke-dashoffset:-9.6}}
+.car{position:absolute;left:0;top:0}
+.car-hit{position:absolute;left:-24px;top:-24px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.car-hit:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.car-rot{position:absolute;left:2px;top:2px;width:44px;height:44px;display:block;transform-origin:50% 50%;pointer-events:none;will-change:transform}
+.car-svg{display:block;width:44px;height:44px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.car-beam{filter:blur(1.2px)}
+.car-halo{opacity:.55;animation:carhalo 2.4s ease-in-out infinite}
+@keyframes carhalo{0%,100%{opacity:.32}50%{opacity:.8}}
+@media (prefers-reduced-motion: reduce){.route-dash{animation:none}.car-halo{animation:none;opacity:.5}}
+
+/* ── 미니카 주행/정지 토글 (지도 좌하단) ── */
+.cartoggle{position:absolute;left:10px;bottom:10px;z-index:860;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px;border-radius:999px;
+  border:1px solid rgba(200,255,62,.62);background:rgba(15,17,21,.84);color:var(--lime);
+  font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.5);
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
+.cartoggle .ct-ic{width:10px;height:10px;display:block;flex:0 0 auto}
+.cartoggle .ct-play{display:none}
+.cartoggle:hover,.cartoggle:focus-visible{border-color:var(--lime);outline:none}
+.cartoggle[aria-pressed="false"]{background:var(--lime);border-color:var(--lime);color:#0F1115}
+.cartoggle[aria-pressed="false"] .ct-pause{display:none}
+.cartoggle[aria-pressed="false"] .ct-play{display:block}
+
 /* Leaflet 다크 컨트롤 */
 .mapwrap .leaflet-container{background:#0F1115;font-family:var(--sans)}
 .mapwrap .leaflet-top.leaflet-right{top:44px;right:0}
@@ -363,6 +401,8 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
       <button type="button" class="rchip" data-region="busan" aria-pressed="false">부산·울산 <span class="n">7</span></button>
       <button type="button" class="rchip" data-region="jeju" aria-pressed="false">제주 <span class="n">7</span></button>
     </div>
+    <div class="map-night" aria-hidden="true"></div>
+    <button type="button" class="cartoggle" id="carToggle" aria-pressed="true" aria-label="미니카 주행 멈추기"><svg class="ct-ic ct-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.4" y="1.6" width="2.7" height="8.8" rx="1" fill="currentColor"/><rect x="6.9" y="1.6" width="2.7" height="8.8" rx="1" fill="currentColor"/></svg><svg class="ct-ic ct-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 1.8 10 6 3.2 10.2Z" fill="currentColor"/></svg><span id="carToggleTx">정지</span></button>
     <p class="map-fallback" id="mapFallback" hidden>지도를 불러오지 못했어요 — 아래 <b>권역별 전체 목록</b>에서 가게를 눌러도 같은 카드가 열립니다.</p>
   </div>
 
@@ -402,7 +442,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
     <div class="fs-body" id="fsBody"></div>
   </section>
 
-  <p class="pick-note">지도를 움직이거나 두 손가락으로 확대·축소할 수 있어요. 전국 보기에서는 권역별 숫자 핀(클러스터)으로 묶여 있고, 권역 칩을 누르거나 확대하면 가게 핀(물방울 핀)이 펼쳐집니다. 핀·목록을 누르면 이 아래에 가게 카드가 열립니다. 영업시간·좌표는 2026-12-27 지도 기준이며, 가격·휴무·주차는 바뀔 수 있어 방문 전 전화로 확인하세요.</p>
+  <p class="pick-note">지도를 움직이거나 두 손가락으로 확대·축소할 수 있어요. 전국 보기에서는 권역별 숫자 핀(클러스터)으로 묶여 있고, 권역 칩을 누르거나 확대하면 가게 핀(물방울 핀)이 펼쳐집니다. 핀·목록을 누르면 이 아래에 가게 카드가 열립니다. 지도 위 <b>라임 미니카</b>는 전국 보기에서는 8권역을 한 바퀴 도는 점선 루트를, 권역을 고르면 그 권역 노포들 사이를 달립니다. 미니카를 누르면 도착한 가게 카드가 열리고 미니카가 그 가게 앞에 서며, 전국 보기에서는 그 권역이 열립니다. 왼쪽 아래 <b>정지/주행</b> 버튼으로 주행을 멈추거나 다시 시작할 수 있어요. 영업시간·좌표는 2026-12-27 지도 기준이며, 가격·휴무·주차는 바뀔 수 있어 방문 전 전화로 확인하세요.</p>
 </section>
 
 <section class="sec foodlist" id="foodList" aria-labelledby="foodlist-h">
@@ -867,7 +907,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote','carToggle','carToggleTx'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
     els.cards = qsa('.fcard[data-id]');
@@ -992,7 +1032,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
     });
   }
   function initMap(){
-    if (typeof L === 'undefined' || !L.map){ var fb = els.mapFallback; if (fb) fb.hidden = false; return; }
+    if (typeof L === 'undefined' || !L.map){ var fb = els.mapFallback; if (fb) fb.hidden = false; if (els.carToggle) els.carToggle.hidden = true; return; }
     map = L.map(els.foodMap, {
       zoomControl: false,
       minZoom: 5, maxZoom: 16,
@@ -1006,18 +1046,22 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
     if (map.attributionControl) map.attributionControl.setPrefix(false);
     var TILE_ATTR = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
     L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16, minZoom: 5, attribution: TILE_ATTR
+      maxZoom: 16, minZoom: 5, attribution: TILE_ATTR, className: 'tile-base'
     }).addTo(map);
     L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16, minZoom: 5
+      maxZoom: 16, minZoom: 5, className: 'tile-ref'
     }).addTo(map);
     L.control.zoom({ position: 'topright' }).addTo(map);
     buildMarkers();
+    buildNight();
+    buildCar();
     map.on('zoomend', renderMarkers);
     map.on('click', function(){ if (state.sel) closeItem(false); });
     mapReady = true;
+    car.running = !reduceMotion;
     flyKorea(false);
     renderMarkers();
+    syncCarToggle();
   }
 
   function renderMarkers(){
@@ -1054,6 +1098,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
       var p = el.querySelector('.pin'); if (p) p.classList.toggle('on', state.sel === it.id);
       m.setZIndexOffset(state.sel === it.id ? 650 : 300);
     });
+    syncRoute();
   }
 
   function flyKorea(animate){
@@ -1079,6 +1124,192 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
     var dy = size.y / 2 - y;
     var pt = map.project(ll, z).add(L.point(0, dy));
     return map.unproject(pt, z);
+  }
+
+  /* ── 야경 도시 불빛 · 점선 먹방 루트 · 라임 미니카 ── */
+  var CAR_DWELL = 500;
+  var car = { marker:null, rot:null, stops:[], keys:'', seg:0, t:0, at:0, ang:0, phase:'dwell', dwellUntil:0, geo:null, running:false, raf:0, lastTs:0, onMap:false };
+  var routeLayers = [];
+  var CAR_SVG = '<svg class="car-svg" viewBox="0 0 44 44" aria-hidden="true" focusable="false">' +
+    '<defs>' +
+      '<linearGradient id="carBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C8FF3E" stop-opacity=".8"/><stop offset=".55" stop-color="#C8FF3E" stop-opacity=".22"/><stop offset="1" stop-color="#C8FF3E" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="carHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C8FF3E" stop-opacity=".4"/><stop offset="1" stop-color="#C8FF3E" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    '<circle class="car-halo" cx="22" cy="22" r="21" fill="url(#carHalo)"/>' +
+    '<path class="car-beam" d="M15 13 L22 -2 L29 13 Z" fill="url(#carBeam)"/>' +
+    '<rect x="9" y="15" width="4" height="6.5" rx="2" fill="#0F1115" stroke="#C8FF3E" stroke-width="1.3"/>' +
+    '<rect x="31" y="15" width="4" height="6.5" rx="2" fill="#0F1115" stroke="#C8FF3E" stroke-width="1.3"/>' +
+    '<rect x="9" y="22.5" width="4" height="6.5" rx="2" fill="#0F1115" stroke="#C8FF3E" stroke-width="1.3"/>' +
+    '<rect x="31" y="22.5" width="4" height="6.5" rx="2" fill="#0F1115" stroke="#C8FF3E" stroke-width="1.3"/>' +
+    '<rect x="12" y="11" width="20" height="22" rx="7" fill="#FFFFFF" stroke="#C8FF3E" stroke-width="1.6"/>' +
+    '<path d="M15.6 15.6 Q22 13.2 28.4 15.6 L27.5 19 Q22 17.6 16.5 19 Z" fill="#0F1115"/>' +
+    '<rect x="17" y="20.4" width="10" height="5.2" rx="2" fill="#C8FF3E"/>' +
+    '<path d="M16.5 27.5 Q22 29 27.5 27.5 L28.1 24.8 Q22 26.2 15.9 24.8 Z" fill="#0F1115" opacity=".9"/>' +
+    '<circle cx="15.6" cy="12.6" r="1.5" fill="#FFFFFF"/><circle cx="28.4" cy="12.6" r="1.5" fill="#FFFFFF"/>' +
+    '<rect x="15.6" y="31.2" width="3" height="1.4" rx=".7" fill="#FF7A59"/><rect x="25.4" y="31.2" width="3" height="1.4" rx=".7" fill="#FF7A59"/>' +
+  '</svg>';
+
+  function buildNight(){
+    DATA.regions.forEach(function(r){
+      var cp = r.cluster || [r.lat, r.lng];
+      L.marker(cp, { icon: L.divIcon({ className: 'tm-ic', html: '<div class="cityglow"><i></i></div>', iconSize: [0, 0], iconAnchor: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: -100 }).addTo(map);
+    });
+  }
+  function buildCar(){
+    car.marker = L.marker([DATA.korea_bounds[0][0], DATA.korea_bounds[0][1]], {
+      icon: L.divIcon({ className: 'tm-ic', html: '<div class="car"><button type="button" class="car-hit" aria-label="달리는 미니카 — 도착한 맛집 카드 열기"><span class="car-rot">' + CAR_SVG + '</span></button></div>', iconSize: [0, 0], iconAnchor: [0, 0] }),
+      zIndexOffset: 1200, interactive: true, keyboard: false, title: '달리는 미니카 — 도착한 맛집 카드 열기'
+    });
+    car.marker.on('click', function(ev){ if (ev && ev.originalEvent) L.DomEvent.stopPropagation(ev.originalEvent); onCarClick(); });
+  }
+  function kmDist(a, b){
+    var R = 6371, r = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function buildStops(vis){
+    var groups = {};
+    vis.forEach(function(it){ (groups[it.region] = groups[it.region] || []).push(it); });
+    var stops = [];
+    DATA.regions.forEach(function(r){
+      var g = groups[r.id]; if (!g || !g.length) return;
+      var rest = g.slice();
+      if (stops.length){
+        var prev = stops[stops.length - 1];
+        rest.sort(function(a, b){ return kmDist(prev, a) - kmDist(prev, b); });
+      }
+      var cur = rest.shift(); stops.push(cur);
+      while (rest.length){
+        rest.sort(function(a, b){ return kmDist(cur, a) - kmDist(cur, b); });
+        cur = rest.shift(); stops.push(cur);
+      }
+    });
+    return stops;
+  }
+  function buildClusterStops(vis){
+    var has = {}; vis.forEach(function(it){ has[it.region] = true; });
+    var stops = [];
+    ['seoul','gyeonggi','chungcheong','jeolla','jeju','busan','gyeongsang','gangwon'].forEach(function(rid){
+      var r = REG_BY[rid]; if (!r || !has[rid]) return;
+      var cp = r.cluster || [r.lat, r.lng];
+      stops.push({ id: 'clu:' + rid, clu: rid, name: r.name, lat: cp[0], lng: cp[1] });
+    });
+    return stops.length >= 2 ? stops : [];
+  }
+  function mercXY(lat, lng){ var p = L.CRS.EPSG3857.project(L.latLng(lat, lng)); return { x: p.x, y: p.y }; }
+  function unmercXY(x, y){ var ll = L.CRS.EPSG3857.unproject(L.point(x, y)); return [ll.lat, ll.lng]; }
+  function segInfo(i){
+    var n = car.stops.length;
+    var a = car.stops[i], b = car.stops[(i + 1) % n];
+    var pa = mercXY(a.lat, a.lng), pb = mercXY(b.lat, b.lng);
+    var dx = pb.x - pa.x, dy = pb.y - pa.y;
+    var ang = (dx === 0 && dy === 0) ? car.ang : Math.atan2(dx, dy) * 180 / Math.PI;
+    var km = kmDist(a, b);
+    var dur = a.clu ? Math.max(1600, Math.min(5200, km * 12 + 1500)) : Math.max(750, Math.min(3600, km * 28 + 450));
+    return { a: a, b: b, ax: pa.x, ay: pa.y, bx: pb.x, by: pb.y, ang: ang, dur: dur };
+  }
+  function setCarPose(lat, lng, ang){
+    if (!car.marker) return;
+    car.marker.setLatLng([lat, lng]);
+    if (typeof ang === 'number' && isFinite(ang)) car.ang = ang;
+    if (car.rot) car.rot.style.transform = 'rotate(' + car.ang.toFixed(1) + 'deg)';
+  }
+  function carStopIndex(){
+    var n = car.stops.length; if (!n) return -1;
+    if (car.phase === 'run') return car.t < 0.5 ? (car.seg % n) : ((car.seg + 1) % n);
+    return car.at % n;
+  }
+  function carTick(ts){
+    if (!car.running) return;
+    car.raf = window.requestAnimationFrame(carTick);
+    if (!car.stops || car.stops.length < 2) return;
+    if (!car.lastTs) car.lastTs = ts;
+    var dt = Math.min(120, Math.max(0, ts - car.lastTs));
+    car.lastTs = ts;
+    var n = car.stops.length;
+    if (car.phase === 'dwell'){
+      if (ts < car.dwellUntil) return;
+      car.phase = 'run'; car.t = 0; car.seg = car.at % n; car.geo = segInfo(car.seg);
+      setCarPose(car.stops[car.seg].lat, car.stops[car.seg].lng, car.geo.ang);
+      return;
+    }
+    var s = car.geo || (car.geo = segInfo(car.seg));
+    car.t += dt / s.dur;
+    if (car.t >= 1){
+      car.at = (car.seg + 1) % n; car.t = 0; car.phase = 'dwell';
+      car.dwellUntil = ts + (car.stops[car.at] && car.stops[car.at].clu ? 380 : CAR_DWELL);
+      setCarPose(s.b.lat, s.b.lng, s.ang);
+      return;
+    }
+    var e = car.t * car.t * (3 - 2 * car.t);
+    var ll = unmercXY(s.ax + (s.bx - s.ax) * e, s.ay + (s.by - s.ay) * e);
+    setCarPose(ll[0], ll[1], s.ang);
+  }
+  function clearRoute(){
+    routeLayers.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
+    routeLayers = [];
+  }
+  function drawRoute(stops){
+    clearRoute();
+    if (stops.length < 2) return;
+    var pts = stops.map(function(it){ return [it.lat, it.lng]; });
+    pts.push(pts[0]);
+    var glow = L.polyline(pts, { color: '#C8FF3E', weight: 9, opacity: .16, lineCap: 'round', lineJoin: 'round', interactive: false, className: 'route-glow' });
+    var dash = L.polyline(pts, { color: '#C8FF3E', weight: 2.6, opacity: .95, dashArray: '0.6 9', lineCap: 'round', lineJoin: 'round', interactive: false, className: 'route-dash' });
+    glow.addTo(map); dash.addTo(map);
+    routeLayers = [glow, dash];
+  }
+  function syncRoute(){
+    if (!mapReady || !car.marker) return;
+    var vis = visibleItems();
+    var clusterView = (state.region === 'all' && state.cat === 'all' && !state.q && map.getZoom() < CLUSTER_ZOOM);
+    var stops = clusterView ? buildClusterStops(vis) : (vis.length >= 2 ? buildStops(vis) : []);
+    var key = (clusterView ? 'c|' : 'p|') + stops.map(function(it){ return it.id; }).join('|');
+    if (key === car.keys) return;
+    car.keys = key;
+    car.stops = stops;
+    drawRoute(stops);
+    if (els.carToggle) els.carToggle.hidden = !stops.length;
+    if (!stops.length){
+      if (map.hasLayer(car.marker)) map.removeLayer(car.marker);
+      car.onMap = false;
+      return;
+    }
+    if (!map.hasLayer(car.marker)) car.marker.addTo(map);
+    car.onMap = true;
+    var el = car.marker.getElement();
+    car.rot = el ? el.querySelector('.car-rot') : null;
+    car.seg = 0; car.t = 0; car.at = 0; car.phase = 'dwell'; car.dwellUntil = 0; car.geo = null;
+    setCarPose(stops[0].lat, stops[0].lng, segInfo(0).ang);
+    if (car.running){ car.lastTs = 0; window.cancelAnimationFrame(car.raf); car.raf = window.requestAnimationFrame(carTick); }
+  }
+  function startCar(){
+    if (!car.stops || car.stops.length < 2 || !car.onMap || car.running) return;
+    car.running = true; car.lastTs = 0;
+    window.cancelAnimationFrame(car.raf);
+    car.raf = window.requestAnimationFrame(carTick);
+    syncCarToggle();
+  }
+  function stopCar(){
+    car.running = false;
+    window.cancelAnimationFrame(car.raf);
+    syncCarToggle();
+  }
+  function syncCarToggle(){
+    var b = els.carToggle; if (!b) return;
+    b.setAttribute('aria-pressed', car.running ? 'true' : 'false');
+    b.setAttribute('aria-label', car.running ? '미니카 주행 멈추기' : '미니카 주행 다시 시작');
+    if (els.carToggleTx) els.carToggleTx.textContent = car.running ? '정지' : '주행';
+  }
+  function onCarClick(){
+    var idx = carStopIndex(); if (idx < 0) return;
+    var it = car.stops[idx]; if (!it) return;
+    if (it.clu){ selectRegion(it.clu); return; }
+    car.at = idx; car.seg = idx; car.t = 0; car.phase = 'dwell'; car.dwellUntil = 0; car.geo = null;
+    if (car.running) stopCar();
+    setCarPose(it.lat, it.lng, car.ang);
+    openItem(it.id, { fly: true, scroll: true });
   }
 
   /* ── 가게 카드 ── */
@@ -1207,6 +1438,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
   }
 
   function bindEvents(){
+    if (els.carToggle) els.carToggle.addEventListener('click', function(){ if (car.running) stopCar(); else startCar(); });
     els.rchips.forEach(function(b){
       b.addEventListener('click', function(){ selectRegion(b.getAttribute('data-region')); });
     });
