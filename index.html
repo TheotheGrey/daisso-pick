@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0F1115">
 <title>okpick — 생활 결정 10초 웹툴 허브</title>
 <meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대·여행비교·복리·절세 계산기·주식 계산기 5가지 무료 웹툴과 생활·여행 가이드 24편, 오늘 기준 이슈·브리핑 15편을 한곳에. 무가입·무료로 바로 쓰는 okpick.me.">
 <meta property="og:title" content="okpick — 생활 결정 10초 웹툴 허브">
@@ -23,184 +23,189 @@
 <!-- ads-head: AdSense ca-pub 스크립트 삽입 자리 (승인 코드 받으면 이 줄 바로 아래에 script 1줄) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8822115853054666" crossorigin="anonymous"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://okpick.me/#website","name":"okpick","url":"https://okpick.me/","inLanguage":"ko","description":"생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브 — 오늘뭐먹지, 쇼핑등대, 여행비교, 복리·배당·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기."},{"@type":"WebPage","@id":"https://okpick.me/#webpage","url":"https://okpick.me/","name":"okpick — 생활 결정 10초 웹툴 허브","inLanguage":"ko","isPartOf":{"@id":"https://okpick.me/#website"},"mainEntity":{"@type":"ItemList","name":"okpick 무료 도구","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"오늘뭐먹지","url":"https://okpick.me/recipe.html"},{"@type":"ListItem","position":2,"name":"쇼핑등대","url":"https://okpick.me/lighthouse.html"},{"@type":"ListItem","position":3,"name":"여행비교","url":"https://okpick.me/travel.html"},{"@type":"ListItem","position":4,"name":"복리·배당금·ISA 절세 계산기","url":"https://okpick.me/invest-calc.html"},{"@type":"ListItem","position":5,"name":"주식 물타기·수익률·양도세 계산기","url":"https://okpick.me/stock-calc.html"}]}}]}
 </script>
 <style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   :root{
-    --bg:#FFFFFF;
-    --card:#FAFAFA;
-    --card2:#F3F4F6;
-    --ink:#111111;
-    --soft:#666666;
-    --mute:#9A9A9A;
-    --line:#E5E5E5;
-    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
-    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --dark:#0F1115; --surface:#1A1E26; --line-d:#2A2F38; --lime:#C8FF3E;
+    --white:#FFFFFF; --ink:#0F1115; --sub:#4E5561; --mid:#6B7280; --mute:#8C94A1; --line:#E3E5E8;
+    --sans:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+    --num:'Archivo','Pretendard Variable',sans-serif;
+    --mono:'Space Grotesk','Pretendard Variable',sans-serif;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:15px;
-    line-height:1.55;
-    letter-spacing:-.2px;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-  }
-  a{color:inherit}
-  .wrap{position:relative;max-width:560px;margin:0 auto;padding:0 14px 40px}
+  html,body{margin:0;padding:0;background:var(--dark)}
+  body{color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;letter-spacing:-0.025em;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:560px;margin:0 auto}
 
-  /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
-  .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
-  .ok-top-in{max-width:520px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
-  .ok-brand{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:#111111;text-decoration:none;flex:0 0 auto}
-  .ok-mark{width:18px;height:18px;flex:0 0 auto;color:#111111;display:block}
-  .ok-name{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#111111;line-height:1}
-  .ok-nav{display:flex;align-items:center;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-  .ok-nav::-webkit-scrollbar{display:none}
-  .ok-nav a{display:inline-flex;align-items:center;min-height:30px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#666666;text-decoration:none;white-space:nowrap}
-  .ok-nav a:hover,.ok-nav a:focus-visible{color:#111111;background:#F3F4F6}
-  .ok-nav a[aria-current="page"]{color:#FFFFFF;background:#111111}
-  .ok-foot{background:#FFFFFF;color:#666666;border-top:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;line-height:1.7;letter-spacing:-.1px;-webkit-font-smoothing:antialiased;margin:0;padding:0}
-  .ok-foot-in{max-width:520px;margin:0 auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
-  .ok-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:0 0 8px;font-size:11.5px;font-weight:700}
-  .ok-foot-nav a{color:#111111;text-decoration:none;border-bottom:1px solid #D4D4D4;padding:2px 1px}
-  .ok-foot-nav a:hover{color:#111111;border-bottom-color:#111111}
-  .ok-foot-nav .dot{color:#BDBDBD}
-  .ok-foot p{margin:0 0 5px}
-  .ok-foot .ok-foot-disc{max-width:460px;margin:0 auto 6px;color:#666666;font-size:10.5px;line-height:1.6;word-break:keep-all}
-  .ok-foot .ok-foot-copy{margin:0;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.4px;color:#666666}
-  .ok-top-in,.ok-foot-in{max-width:560px}
+  /* ── 다크 히어로 ── */
+  .hero{
+    position:relative;overflow:hidden;background:
+      radial-gradient(300px 230px at 104% -8%, rgba(200,255,62,.20), rgba(200,255,62,0) 68%),
+      radial-gradient(220px 200px at -10% 108%, rgba(200,255,62,.08), rgba(200,255,62,0) 70%),
+      #0F1115;
+    color:#FFFFFF;padding:env(safe-area-inset-top) 16px 22px;
+  }
+  .top{height:56px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:inline-flex;align-items:center;gap:6px}
+  .brand svg{width:21px;height:21px;display:block}
+  .brand b{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;line-height:1}
+  .brand b i{font-style:normal;color:var(--lime);font-weight:700}
+  .nav{display:flex;align-items:center;gap:1px}
+  .nav a{display:inline-flex;align-items:center;height:28px;padding:0 7px;font-size:12px;font-weight:700;color:#8C94A1;letter-spacing:-0.01em;white-space:nowrap}
+  .nav a.on{color:var(--lime)}
+  .nav a:hover,.nav a:focus-visible{color:#FFFFFF}
+  .nav a.on:hover,.nav a.on:focus-visible{color:var(--lime)}
 
-  /* ── 첫 화면: 에디토리얼 히어로 + 3도구 카드 ── */
-  .kicker{margin:0;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--soft)}
-  .hero{margin-top:14px}
-  .hero-in{
-    position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);
-    min-height:232px;padding:22px 18px 18px;
-    display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
-    background:#F4F1EA url("./assets/img/hero.jpg") center / cover no-repeat;
-  }
-  .hero-in::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 30%, rgba(255,255,255,.62) 52%, rgba(255,255,255,.08) 80%, rgba(255,255,255,0) 100%);
-  }
-  .hero-in>*{position:relative;z-index:1}
-  .hero-k{margin:0 0 6px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.5px;color:var(--soft)}
-  .hero h1{
-    margin:0;font-size:clamp(26px, 7.6vw, 33px);line-height:1.15;font-weight:800;
-    letter-spacing:-1px;word-break:keep-all;color:var(--ink);
-  }
-  .hero h1 em{font-style:normal;background:linear-gradient(transparent 64%, #E7E7E1 64%);padding:0 2px}
-  .hero-lead{margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:#444444;letter-spacing:-.2px;word-break:keep-all;max-width:250px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:5px 6px;margin:12px 0 0}
-  .hero-meta span{
-    display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:999px;
-    background:rgba(255,255,255,.9);border:1px solid var(--line);
-    font-size:10.5px;font-weight:700;color:#444444;letter-spacing:-.1px;white-space:nowrap;
-  }
-  .hero-meta b{font-weight:800;color:var(--ink);margin-left:3px}
+  .kicker{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .kicker .date{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:0.14em;color:var(--lime)}
+  .kicker .bar{flex:1;height:1px;background:#2A2F38}
+  .kicker .ko{font-size:10.5px;font-weight:700;color:#8C94A1;letter-spacing:0}
 
-  .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
-  .app{
-    display:flex;flex-direction:column;align-items:flex-start;
-    background:#FFFFFF;border:1px solid var(--line);border-radius:18px;
-    padding:13px 12px 12px;text-decoration:none;color:var(--ink);
-    transition:border-color .15s ease, box-shadow .18s ease, transform .18s ease;
-  }
-  .app:hover,.app:focus-visible{border-color:#111111;box-shadow:0 10px 24px rgba(0,0,0,.07);transform:translateY(-2px);outline:none}
-  .app:focus-visible{box-shadow:0 0 0 3px var(--line), 0 10px 24px rgba(0,0,0,.07)}
-  .app-ico{
-    width:52px;height:52px;aspect-ratio:1/1;border-radius:26%;
-    display:grid;place-items:center;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 8px 18px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.06);
-    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
-  }
-  .app-ico svg{width:58%;height:58%;display:block}
-  .app.recipe .app-ico{background:linear-gradient(155deg,#10B981 0%,#059669 48%,#047857 100%)}
-  .app.lighthouse .app-ico{background:linear-gradient(155deg,#EF4444 0%,#DC2626 48%,#B91C1C 100%)}
-  .app.travel .app-ico{background:linear-gradient(155deg,#3B82F6 0%,#2563EB 48%,#1D4ED8 100%)}
-  .app.invest .app-ico{background:linear-gradient(155deg,#8B5CF6 0%,#7C3AED 48%,#5B21B6 100%)}
-  .app.stock .app-ico{background:linear-gradient(155deg,#F59E0B 0%,#D97706 48%,#B45309 100%)}
-  .app:hover .app-ico,.app:focus-visible .app-ico{transform:translateY(-2px) scale(1.04);filter:brightness(1.03)}
-  .app:active .app-ico{transform:translateY(0) scale(.96)}
-  .app-t{margin-top:11px;font-size:clamp(12.5px, 3.7vw, 14.5px);font-weight:800;letter-spacing:-.45px;line-height:1.3;white-space:nowrap}
-  .app-d{margin-top:3px;font-size:11px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.15px;word-break:keep-all}
-  .app-go{margin-top:auto;padding-top:10px;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-.1px;white-space:nowrap}
+  .bigrow{display:flex;align-items:flex-end;gap:12px;margin-top:12px}
+  .dday{flex:none;font-family:var(--num);font-weight:900;font-size:98px;line-height:0.82;letter-spacing:-0.055em;color:var(--lime)}
+  .bigtx{flex:1;padding-bottom:2px;min-width:0}
+  .bigtx .l1{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--lime);color:var(--dark);font-size:11px;font-weight:800;letter-spacing:-0.01em}
+  .bigtx .l2{margin-top:8px;font-size:20px;font-weight:800;line-height:1.24;letter-spacing:-0.05em;color:#FFFFFF;word-break:keep-all}
+  .bigtx .l2 span{display:block;white-space:nowrap}
 
-  .sec{margin-top:26px;scroll-margin-top:12px}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
-  .sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
-  .sec-head .idx{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute)}
-  .sec-sub{margin:-4px 2px 11px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
+  .amount{margin-top:14px;display:flex;align-items:baseline;gap:6px}
+  .amount .pre{font-size:12.5px;font-weight:700;color:#8C94A1;letter-spacing:-0.01em}
+  .amount .num{font-size:25px;font-weight:800;color:#FFFFFF;letter-spacing:-0.055em;line-height:1.1;white-space:nowrap}
+  .amount .num em{font-style:normal;color:var(--lime)}
+  .sub{margin-top:5px;font-size:11.5px;font-weight:500;color:#8C94A1;line-height:1.55;letter-spacing:-0.01em;word-break:keep-all}
 
-  /* 생활 가이드 리스트 */
-  .guides{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .guides li{min-width:0}
-  .guide{
-    display:flex;align-items:center;gap:11px;
-    background:#FFFFFF;border:1px solid var(--line);border-radius:14px;
-    padding:11px 12px;text-decoration:none;color:var(--ink);
-    transition:border-color .15s ease,background .15s ease;
-  }
-  .guide:hover,.guide:focus-visible{border-color:var(--ink);background:#FFFFFF;box-shadow:0 6px 18px rgba(0,0,0,.05);outline:none}
-  .guide:focus-visible{box-shadow:0 0 0 3px var(--line)}
-  .g-ico{width:52px;height:52px;flex:0 0 auto;border-radius:14px;overflow:hidden;display:block;line-height:0;background:var(--card)}
-  .g-ico svg{display:block;width:100%;height:100%}
-  .g-tx{flex:1;min-width:0}
-  .g-t{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.35}
-  .g-d{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--soft);line-height:1.45;letter-spacing:-.1px;word-break:keep-all}
-  .g-go{flex:0 0 auto;font-size:14px;line-height:1;color:var(--mute)}
-  .xline{margin:12px 2px 0;font-size:12px;color:var(--soft);line-height:1.55;letter-spacing:-.15px;word-break:keep-all}
-  .xline a{font-weight:800;color:var(--ink);text-decoration:none;border-bottom:1px solid #D4D4D4}
+  .cta{margin-top:13px;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px;border-radius:8px;background:var(--lime);color:var(--dark);font-size:13.5px;font-weight:800;letter-spacing:-0.02em}
+  .cta span{font-family:var(--mono);font-size:15px;font-weight:700}
+  .cta:hover,.cta:focus-visible{filter:brightness(1.06);outline:3px solid rgba(200,255,62,.55);outline-offset:2px}
 
-  /* 신뢰 블록 */
-  .trust{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
-  .trust h2{margin:7px 0 12px;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
-  .trust ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  .trust li{position:relative;padding-left:27px;font-size:12.8px;line-height:1.6;letter-spacing:-.2px;color:#333333;word-break:keep-all}
-  .trust li .n{
-    position:absolute;left:0;top:1px;
-    font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.3px;color:var(--ink);
-    background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:1px 4px;line-height:1.55;
-  }
-  .tlinks{display:flex;gap:8px;margin-top:15px}
-  .tbtn{
-    flex:1;display:inline-flex;align-items:center;justify-content:center;
-    min-height:44px;padding:0 10px;border-radius:11px;
-    border:1px solid var(--line);background:#FFFFFF;color:var(--ink);
-    font-size:13px;font-weight:800;letter-spacing:-.25px;text-decoration:none;
-    transition:border-color .15s ease,background .15s ease;
-  }
-  .tbtn:hover,.tbtn:focus-visible{border-color:var(--ink);outline:none}
-  .tbtn.primary{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
-  .tbtn.primary:hover{background:#333333}
-  .tnote{margin:11px 0 0;font-size:10.5px;line-height:1.55;color:var(--mute);text-align:center;word-break:keep-all}
+  /* 검색 + 칩 (다크) */
+  .s-box{margin-top:14px;display:flex;align-items:center;gap:8px;height:46px;padding:0 12px 0 13px;background:#1A1E26;border:1px solid #2A2F38;border-radius:10px;transition:border-color .15s ease}
+  .s-box:focus-within{border-color:rgba(200,255,62,.65)}
+  .s-box svg{width:17px;height:17px;flex:none;color:var(--lime)}
+  .s-in{flex:1;min-width:0;height:100%;border:0;background:transparent;color:#FFFFFF;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:-0.01em;outline:none;padding:0;-webkit-appearance:none;appearance:none}
+  .s-in::placeholder{color:#7C8491;opacity:1}
+  .s-in::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .s-box .go{flex:none;border:0;background:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--lime);cursor:pointer;padding:8px 0 8px 6px}
+  .s-box .go:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:4px}
+  .chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:1px 0 2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;display:inline-flex;align-items:center;height:29px;padding:0 10px;border-radius:999px;border:1px solid rgba(200,255,62,.42);color:var(--lime);font-size:11.5px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+  .chip:hover,.chip:focus-visible{background:rgba(200,255,62,.14);border-color:var(--lime)}
 
-  /* ── 비한국어 브라우저 전용 영문 전환 배너 (기본 숨김, ko 사용자에겐 안 보임) ── */
-  .ok-langbar{background:#111111;color:#FFFFFF;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:-.1px;line-height:1.4}
+  /* ── 화이트 시트 ── */
+  .sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:20px 14px 24px}
+  .sec{margin-top:20px;scroll-margin-top:12px}
+  .sec:first-child{margin-top:0}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+  .sec-head h2{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;letter-spacing:-0.05em;color:var(--ink);line-height:1.3}
+  .sec-head h2::before{content:"";width:8px;height:17px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 1px var(--ink) inset}
+  .sec-head .lbl{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.14em;color:#7C8491}
+
+  /* 이슈 카드: 볼드 보더 + 하드 섀도 */
+  .feed{display:grid;gap:10px}
+  .issue{display:block;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:11px 13px 11px;transition:transform .12s ease,box-shadow .12s ease}
+  .issue:hover,.issue:focus-visible{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);outline:none}
+  .issue:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+  .im{display:flex;align-items:center;gap:5px}
+  .im .no{flex:none;width:26px;height:22px;border-radius:5px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:var(--num);font-size:11.5px;font-weight:900;letter-spacing:-0.01em;line-height:1}
+  .badge{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap}
+  .badge.cat{background:#0F1115;color:#FFFFFF}
+  .badge.due{background:var(--lime);color:var(--ink);border:1px solid var(--ink)}
+  .badge.soon{background:#FFFFFF;color:var(--ink);border:1px solid var(--ink)}
+  .im .date{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.08em;color:#8C94A1}
+  .issue h3{margin-top:7px;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-0.045em;color:var(--ink);word-break:keep-all}
+  .issue p{margin-top:4px;font-size:12px;font-weight:500;color:var(--sub);line-height:1.5;letter-spacing:-0.015em;word-break:keep-all}
+  .issue .go{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;background:linear-gradient(transparent 55%, var(--lime) 55%);padding:0 1px}
+  .alllink{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:8px;background:var(--ink);color:var(--lime);font-size:12.5px;font-weight:800;letter-spacing:-0.01em}
+  .alllink span{font-family:var(--mono);font-size:14px;font-weight:700}
+  .alllink:hover,.alllink:focus-visible{filter:brightness(1.18)}
+
+  /* 쿠팡 파트너스 배너 (실제 위젯 · 공정위 문구 포함) */
+  .cp-banner{margin-top:14px;padding:9px 9px 9px;border:1.5px solid var(--ink);border-radius:12px;background:var(--dark);box-shadow:3px 3px 0 rgba(15,17,21,.28)}
+  .cp-banner .cp-disc{margin:0 0 8px;padding:0 2px;background:none;color:var(--lime);font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;text-align:center;word-break:keep-all}
+  .cp-banner .cp-widget{min-height:120px;border-radius:8px;overflow:hidden;background:#FFFFFF}
+  .cp-banner iframe{display:block;width:100%;height:120px;border:0}
+
+  /* 도구 5종 */
+  .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .tool{display:flex;flex-direction:column;align-items:center;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:12px;padding:9px 2px 8px;text-align:center;box-shadow:2px 2px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .tool:hover,.tool:focus-visible{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);outline:none}
+  .tool:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+  .tool .ico{width:40px;height:40px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+  .tool .ico svg{width:58%;height:58%;display:block}
+  .tool .nm{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);line-height:1.25;white-space:nowrap}
+  .tool .ds{margin-top:1px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:0.02em;color:#7C8491;line-height:1.3;white-space:nowrap}
+
+  /* 가이드 24편 */
+  .guides{border-top:1.5px solid var(--ink)}
+  .guide{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+  .guide .no{flex:none;width:22px;height:22px;border-radius:5px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:var(--num);font-size:10.5px;font-weight:900;line-height:1}
+  .guide .tx{flex:1;min-width:0}
+  .guide .tt{display:block;font-size:13px;font-weight:800;letter-spacing:-0.035em;color:var(--ink);line-height:1.35}
+  .guide .dd{display:block;margin-top:1px;font-size:10.5px;font-weight:500;color:var(--mid);letter-spacing:-0.015em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .guide .ar{flex:none;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
+  .guide:hover .tt,.guide:focus-visible .tt{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .guide:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:4px}
+
+  .gmore{margin-top:10px}
+  .gmore summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:8px;background:var(--ink);color:var(--lime);font-size:12.5px;font-weight:800;letter-spacing:-0.01em;cursor:pointer;user-select:none}
+  .gmore summary::-webkit-details-marker{display:none}
+  .gmore summary .ar{font-family:var(--mono);font-size:14px;font-weight:700;transition:transform .15s ease}
+  .gmore[open] summary .ar{transform:rotate(90deg)}
+  .gmore[open] summary{margin-bottom:8px}
+  .gmore summary:hover,.gmore summary:focus-visible{filter:brightness(1.18)}
+  .gmore summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+  /* 검수 원칙 (접기) */
+  .trust{margin-top:16px;border:1.5px solid var(--ink);border-radius:12px;padding:0 12px;background:#FFFFFF}
+  .trust summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;font-size:12.5px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);cursor:pointer}
+  .trust summary::-webkit-details-marker{display:none}
+  .trust summary::after{content:"+";font-family:var(--mono);font-size:16px;font-weight:700;line-height:1}
+  .trust[open] summary::after{content:"−"}
+  .trust summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+  .trust ol{list-style:none;display:grid;gap:7px;padding:0 0 4px}
+  .trust li{position:relative;padding-left:30px;font-size:12px;line-height:1.55;letter-spacing:-0.015em;color:#3A404B;word-break:keep-all}
+  .trust li .n{position:absolute;left:0;top:1px;width:22px;height:18px;border-radius:4px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:var(--num);font-size:9.5px;font-weight:900;line-height:1}
+  .tlinks{display:flex;gap:6px;padding:8px 0 12px}
+  .tbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:38px;border-radius:8px;border:1.5px solid var(--ink);background:#FFFFFF;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:-0.02em}
+  .tbtn.primary{background:var(--ink);color:var(--lime)}
+
+  /* 푸터 (다크) */
+  .foot{background:var(--dark);color:#8C94A1;padding:18px 16px calc(24px + env(safe-area-inset-bottom));text-align:center}
+  .foot .fb{display:inline-block;font-family:var(--mono);font-size:15px;font-weight:700;color:#FFFFFF;letter-spacing:-0.02em}
+  .foot .fb i{font-style:normal;color:var(--lime)}
+  .foot .fn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;margin:8px 0 0;font-size:11px;font-weight:700}
+  .foot .fn a{color:#D5DAE2;padding:2px 1px;border-bottom:1px solid #3A424E}
+  .foot .fn a:hover,.foot .fn a:focus-visible{color:var(--lime);border-bottom-color:var(--lime)}
+  .foot .fn .dot{color:#4A525E}
+  .foot p{margin-top:6px;font-size:10.5px;font-weight:500;line-height:1.7;letter-spacing:-0.01em}
+  .foot .fd{max-width:460px;margin:8px auto 0;color:#7C8491;word-break:keep-all}
+  .foot .cp{margin-top:8px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:0.1em;color:#545B67}
+
+  /* ── 비한국어 브라우저 전용 영문 전환 배너 (기본 숨김) ── */
+  .ok-langbar{background:#1A1E26;color:#E6E9EE;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:-0.01em;line-height:1.4;border-bottom:1px solid #2A2F38}
   .ok-langbar[hidden]{display:none !important}
   .ok-langbar-in{max-width:560px;margin:0 auto;padding:7px 12px;display:flex;align-items:center;justify-content:center;gap:4px 10px;flex-wrap:wrap;text-align:center}
-  .ok-langbar a{color:#FFFFFF;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);white-space:nowrap}
-  .ok-langbar a:hover,.ok-langbar a:focus-visible{border-bottom-color:#FFFFFF}
-  .ok-langbar button{appearance:none;background:none;border:0;color:#A3A3A3;font-size:16px;line-height:1;padding:2px 6px;cursor:pointer}
+  .ok-langbar a{color:var(--lime);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(200,255,62,.55);white-space:nowrap}
+  .ok-langbar button{appearance:none;background:none;border:0;color:#8C94A1;font-size:16px;line-height:1;padding:2px 6px;cursor:pointer}
   .ok-langbar button:hover,.ok-langbar button:focus-visible{color:#FFFFFF}
 
   @media (max-width:359px){
-    .hero-in{min-height:208px;padding:18px 14px 14px}
-    .app{padding:11px 9px 10px;border-radius:16px}
-    .app-ico{width:44px;height:44px}
-    .app-go{padding-top:8px;font-size:9.5px}
-    .g-ico{width:46px;height:46px}
+    .dday{font-size:78px}
+    .bigtx .l2{font-size:17px}
+    .amount .num{font-size:21px}
+    .tool .ico{width:34px;height:34px;border-radius:9px}
+    .tool .nm{font-size:10px}
+    .tool .ds{font-size:7.5px}
+    .guide .tt{font-size:12.5px}
   }
-  /* ── 쿠팡 파트너스 다이나믹 배너 (subId=okpickme · 2026-12-25) ── */
-  .cp-banner{margin:16px 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;font-family:var(--sans,sans-serif)}
-  .cp-banner .cp-disc{margin:0 0 8px;padding:7px 10px;border-radius:9px;background:#111111;color:#FFFFFF;font-size:11.5px;font-weight:800;line-height:1.5;letter-spacing:-.1px;text-align:center;word-break:keep-all}
-  .cp-banner .cp-widget{min-height:120px;border-radius:9px;overflow:hidden;background:#FAFAFA}
-  .cp-banner iframe{display:block;width:100%;height:120px;border:0}
 </style>
   <script src="/assets/pv.js" defer></script>
 </head>
@@ -211,274 +216,201 @@
     <button type="button" aria-label="Dismiss language notice" title="Dismiss">×</button>
   </div>
 </div>
-<header class="ok-top" role="banner">
-  <div class="ok-top-in">
-    <a class="ok-brand" href="./index.html" aria-label="okpick 홈"><svg class="ok-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.78 8.28 6.95 10.45 11.25 5.85" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ok-name">okpick</span></a>
-    <nav class="ok-nav" aria-label="주요 메뉴">
-      <a href="./recipe.html">오늘뭐먹지</a>
-      <a href="./lighthouse.html">쇼핑등대</a>
-      <a href="./travel.html">여행비교</a>
-      <a href="./guides/fridge-storage.html">가이드</a>
-      <a href="./issues.html">이슈</a>
-    </nav>
-  </div>
-</header>
+<div class="page">
 
-<main class="wrap">
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-in">
-      <p class="hero-k">OKPICK · DAILY DECISION</p>
-      <h1 id="hero-h">생활 결정,<br><em>10초면 끝.</em></h1>
-      <p class="hero-lead">오늘 뭐 먹지 · 뭐 살지 · 어디 갈지 — 로그인 없이 바로.</p>
-      <p class="hero-meta"><span>무료 도구 <b>5</b></span><span>생활 가이드 <b>10</b></span><span>무가입 · 무료</span></p>
-    </div>
-  </section>
-
-  <section class="sec" id="tools" aria-labelledby="tools-h">
-    <div class="sec-head">
-      <h2 id="tools-h">바로 쓰는 무료 도구</h2>
-      <span class="idx">TOOLS · 05</span>
-    </div>
-    <div class="apps">
-      <a class="app recipe" href="./recipe.html">
-        <span class="app-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false"><path d="M12.2 10.8c-.7-1.4.9-2.3.2-3.7M24 10.8c-.7-1.4.9-2.3.2-3.7M35.8 10.8c-.7-1.4.9-2.3.2-3.7" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity=".85"/><path d="M10.5 8.6c2.5 0 4.1 1.9 4.1 4.2s-1.6 4.1-4.1 4.1-4.1-1.8-4.1-4.1 1.6-4.2 4.1-4.2Z" fill="#FFFFFF"/><path d="M10.5 16.9v5.4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M33 8.6l8.2 12.4M38.4 8.2l6.6 10" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/><rect x="5" y="21.5" width="38" height="4.2" rx="2.1" fill="#FFFFFF"/><path d="M7.5 24.5h33c0 9.3-7.4 16.5-16.5 16.5S7.5 33.8 7.5 24.5Z" fill="#FFFFFF"/><path d="M14.2 28.6c1.9 4.4 5.4 7.2 9.8 7.2s7.9-2.8 9.8-7.2" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/><rect x="17.5" y="39.6" width="13" height="3.4" rx="1.7" fill="#FFFFFF"/></svg>
-        </span>
-        <span class="app-t">오늘뭐먹지</span>
-        <span class="app-d">있는 재료로 513종 레시피, 부족한 건 장보기</span>
-        <span class="app-go" aria-hidden="true">바로 열기 →</span>
+  <!-- 다크 히어로 -->
+  <header class="hero">
+    <div class="top">
+      <a class="brand" href="./index.html" aria-label="okpick 홈">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#C8FF3E"/><path d="M7.2 12.4 10.5 15.6 16.8 8.7" fill="none" stroke="#0F1115" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>okpick<i>.me</i></b>
       </a>
-      <a class="app lighthouse" href="./lighthouse.html">
-        <span class="app-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false"><path d="M20 15 8 10v10z" fill="#FDE047"/><path d="M28 15 40 10v10z" fill="#FDE047"/><path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/><rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/><path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/><path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/><rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/></svg>
-        </span>
-        <span class="app-t">쇼핑등대</span>
-        <span class="app-d">생활필수템 210종 가격·평점·리뷰 비교</span>
-        <span class="app-go" aria-hidden="true">바로 열기 →</span>
-      </a>
-      <a class="app travel" href="./travel.html">
-        <span class="app-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false"><path d="M41.5 6.5 6 21l13.2 5.6L24.6 40 41.5 6.5Z" fill="#FFFFFF"/><path d="M19.2 26.6 41.5 6.5" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </span>
-        <span class="app-t">여행비교</span>
-        <span class="app-d">14개 도시 비교표 · 체크리스트 · 한국 축제</span>
-        <span class="app-go" aria-hidden="true">바로 열기 →</span>
-      </a>
-      <a class="app invest" href="./invest-calc.html">
-        <span class="app-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false"><rect x="8" y="28" width="7" height="12" rx="1.6" fill="#FFFFFF" opacity=".72"/><rect x="19" y="22" width="7" height="18" rx="1.6" fill="#FFFFFF" opacity=".86"/><rect x="30" y="14" width="7" height="26" rx="1.6" fill="#FFFFFF"/><path d="M9.5 22 20 15.5 27 17.5 38.5 8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8h6.5v6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="app-t">투자계산기</span>
-        <span class="app-d">복리 성장·배당 DRIP·ISA·연금저축 절세 비교</span>
-        <span class="app-go" aria-hidden="true">바로 열기 →</span>
-      </a>
-      <a class="app stock" href="./stock-calc.html">
-        <span class="app-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false"><path d="M13 9v30M24 6v34M35 11v28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".82"/><rect x="9" y="18" width="8" height="11" rx="1.6" fill="#FFFFFF"/><rect x="20" y="12" width="8" height="15" rx="1.6" fill="#FFFFFF"/><rect x="31" y="21" width="8" height="10" rx="1.6" fill="#FFFFFF"/></svg>
-        </span>
-        <span class="app-t">주식계산기</span>
-        <span class="app-d">물타기 평단가·손익분기·해외주식 양도세</span>
-        <span class="app-go" aria-hidden="true">바로 열기 →</span>
-      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="on" href="./issues.html">이슈</a>
+        <a href="#tools">도구</a>
+        <a href="#guides">가이드</a>
+        <a href="./travel.html">여행</a>
+      </nav>
     </div>
-  </section>
 
-  <section class="sec" id="issues" aria-labelledby="issues-h">
-    <div class="sec-head">
-      <h2 id="issues-h">이슈·브리핑 15편</h2>
-      <span class="idx">ISSUES · 15</span>
+    <div class="kicker">
+      <span class="date">2026.12.27 SUN</span>
+      <span class="bar"></span>
+      <span class="ko">오늘의 이슈</span>
     </div>
-    <p class="sec-sub">사회·정책, 경제·생활, 테크·AI, 할인·혜택 — 2026년 12월 27일 기준 확인한 뉴스와 제도를 3줄 요약과 1분 확인 순서로 정리했습니다. 마감·금액·대상이 눈에 들어오는 최신 4편입니다.</p>
-    <ul class="guides">
-      <li><a class="guide" href="./issues/cold-wave-snow-2026-12-27.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F3F4F6"/><rect x="12" y="14" width="32" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/><path d="M18 22h20M18 28h20M18 34h12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">12월 27일 최강 한파·수도권 최대 7㎝ 눈 — 아침 최저 영하 16도</span><span class="g-d">12월 27일 일요일, 서울 아침 영하 12도·오후부터 눈. 내 지역 적설과 빙판길 시간대를 1분 안에 확인하세요.</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./issues/year-end-deadlines-2026.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F3F4F6"/><rect x="12" y="14" width="32" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/><path d="M18 22h20M18 28h20M18 34h12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">12월 31일 마감 — 에너지바우처·문화누리카드·소상공인 바우처·연금저축</span><span class="g-d">에너지바우처 최대 70만원, 문화누리카드 15만원, 연금저축 세액공제 최대 148만 5,000원. 마감은 모두 12월 31일입니다.</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./issues/jeonse-loan-rule-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F3F4F6"/><rect x="12" y="14" width="32" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/><path d="M18 22h20M18 28h20M18 34h12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">2027년 1월 1일 전세대출 규제 — 비거주 1주택자 제한·보증비율 70%</span><span class="g-d">1월 1일부터 비거주 1주택자는 전세대출 신규·연장이 제한되고 보증비율도 70%로 내려갑니다. 12월 31일 전 갱신계약이 기준입니다.</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./issues/korea-data-breach-dec-2026.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F3F4F6"/><rect x="12" y="14" width="32" height="28" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/><path d="M18 22h20M18 28h20M18 34h12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">12월 개인정보 유출 — 관세청 86만명·롯데온 714만명</span><span class="g-d">12월 25일 관세청 세관신고 웹 86만명 노출 추정. 유출 안내를 받았다면 지금 비밀번호와 2차 인증을 점검하세요.</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-    </ul>
-    <p class="xline"><a href="./issues.html">이슈·브리핑 15편 전체 보기 →</a></p>
-  </section>
-  <section class="sec" id="guides" aria-labelledby="guides-h">
-    <div class="sec-head">
-      <h2 id="guides-h">생활·여행 가이드 24편</h2>
-      <span class="idx">GUIDES · 24</span>
+
+    <div class="bigrow">
+      <div class="dday" aria-hidden="true">D-4</div>
+      <div class="bigtx">
+        <span class="l1">12.31 마감</span>
+        <h1 class="l2"><span>지금 안 받으면</span><span>사라지는 돈 4가지</span></h1>
+      </div>
     </div>
-    <p class="sec-sub">표 하나로 바로 꺼내 보는 식재료·양념·조리 시간, 세탁조·욕실 청소, 2027년 달라지는 제도·연말정산·부가세·4대보험·최저임금, 자동차세 연납·고향사랑기부·겨울 난방비·전주 여행·일본 eSIM 정리. 가이드 본문에는 특정 상품 제휴 링크를 넣지 않고, 쿠팡 추천 배너만 광고로 표시합니다.</p>
-    <ul class="guides">
-      <li><a class="guide" href="./guides/washer-tub-cleaning.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EFF6FF"/><rect x="14" y="9" width="28" height="38" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/><path d="M14 18h28" stroke="#2563EB" stroke-width="2.4"/><circle cx="32" cy="34" r="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/><path d="M25.5 35.5c2-2 3.4-2 5-.4s3 1.6 5-.4" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="14" r="1.6" fill="#2563EB"/><circle cx="37" cy="14" r="1.6" fill="#2563EB"/></svg></span>
-        <span class="g-tx"><span class="g-t">세탁조 청소</span><span class="g-d">한 달에 한 번, 통돌이·드럼 세탁조 냄새 없애는 순서</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/bathroom-mold-routine.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#ECFDF5"/><path d="M13 15h14a8 8 0 0 1 8 8v4" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/><path d="M26 27h20l-3.5 7h-13z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round"/><path d="M31 38.5v3M37 40.5v3M42.5 38.5v3" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.5" cy="34" r="2.2" fill="#0D9488"/><circle cx="23.5" cy="41" r="1.6" fill="#5EEAD4"/></svg></span>
-        <span class="g-tx"><span class="g-t">욕실 물때·곰팡이</span><span class="g-d">매일 3분, 주 1회, 월 1회로 물때와 곰팡이 막는 루틴</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/egg-shelf-life.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFFBEB"/><path d="M27 9c6.8 0 12 9.6 12 18.6C39 37.2 33.6 44 27 44S15 37.2 15 27.6C15 18.6 20.2 9 27 9Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2.4"/><path d="M21.5 22c.8-3.4 2.6-5.6 5-6.6" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" opacity=".55"/><circle cx="41" cy="13" r="2.4" fill="#F59E0B"/><circle cx="46" cy="19" r="1.4" fill="#FCD34D"/></svg></span>
-        <span class="g-tx"><span class="g-t">계란 소비기한</span><span class="g-d">냉장 보관 기간과 물에 띄워 상한 것 구별하기</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/tofu-storage.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#ECFDF5"/><path d="M13 23 20 14h23l-7 9z" fill="#D1FAE5" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="23" width="23" height="19" rx="3" fill="#FFFFFF" stroke="#059669" stroke-width="2.4"/><path d="M36 23l7-9v19l-7 9z" fill="#A7F3D0" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 30h4M19 35h7" stroke="#059669" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
-        <span class="g-tx"><span class="g-t">두부 보관</span><span class="g-d">남은 두부 물 교체 주기와 며칠 가는지, 냉동 두부 해동법</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/green-onion-freeze.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0FDF4"/><path d="M15 44V19a5 5 0 0 1 10 0v25" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 44V13a5 5 0 0 1 10 0v31" fill="#BBF7D0" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 25l10-6M25 21l10-6" stroke="#16A34A" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M14 44h28" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">대파 냉동</span><span class="g-d">씻지 않고 냉동해 1~2개월 쓰는 법, 용도별 썰기</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/frozen-rice-reheat.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFF7ED"/><path d="M13 28h30c0 8.8-6.7 15-15 15s-15-6.2-15-15Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 44h18" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/><path d="M20 21c-1.6-2.6 1.6-3.6 0-6.2M28 21c-1.6-2.6 1.6-3.6 0-6.2M36 21c-1.6-2.6 1.6-3.6 0-6.2" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></svg></span>
-        <span class="g-tx"><span class="g-t">밥 냉동해동</span><span class="g-d">납작하게 얼려 전자레인지로 갓 지은 듯 데우는 시간표</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/essential-seasonings.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FEF3C7"/><path d="M20 22h16l-2-9H22z" fill="#FDE68A" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round"/><rect x="17" y="22" width="22" height="24" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.4"/><circle cx="24" cy="15.5" r="1.3" fill="#B45309"/><circle cx="28" cy="15.5" r="1.3" fill="#B45309"/><circle cx="32" cy="15.5" r="1.3" fill="#B45309"/><path d="M23 31h10M23 37h6" stroke="#B45309" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
-        <span class="g-tx"><span class="g-t">자취 필수 양념</span><span class="g-d">1·2·3순위 우선순위와 처음 살 때 크기, 소량 구매 체크리스트</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/fridge-storage.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0F9FF"/><rect x="17" y="8" width="22" height="40" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/><path d="M17 24h22" stroke="#0284C7" stroke-width="2.4"/><path d="M22 15v5M22 29v7" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="17" r="1.6" fill="#38BDF8"/><circle cx="33" cy="33" r="1.6" fill="#38BDF8"/></svg></span>
-        <span class="g-tx"><span class="g-t">냉장고 보관표</span><span class="g-d">핵심 20재료 냉장·냉동 보관 기간과 소분법</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/seasoning-ratio.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFF1F2"/><ellipse cx="22" cy="19" rx="8" ry="10" transform="rotate(-35 22 19)" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.4"/><path d="M28.5 25.5 43 41" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round"/><path d="M17 16c1.4-2 3.2-3.3 5-4" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
-        <span class="g-tx"><span class="g-t">양념 황금비율</span><span class="g-d">밥숟가락 하나로 맞추는 10가지 양념 비율</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/microwave-time.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EEF2FF"/><rect x="8" y="16" width="40" height="26" rx="5" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.4"/><rect x="13" y="21" width="21" height="16" rx="2.5" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/><circle cx="40.5" cy="24" r="2" fill="#6366F1"/><circle cx="40.5" cy="31" r="2" fill="#6366F1"/><path d="M14 46h6M36 46h6" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round"/><path d="M18 29h4M25 29h4" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" opacity=".45"/></svg></span>
-        <span class="g-tx"><span class="g-t">전자레인지 시간표</span><span class="g-d">700W·1000W 환산, 계란찜·감자·만두·떡 시간과 온도</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/japan-travel-checklist.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F2F7FF"/><rect x="17" y="18" width="22" height="30" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.4"/><path d="M23 18v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/><path d="M23 26v14M33 26v14" stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity=".45"/><path d="M25.5 34l2.5 2.5 4-5" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">일본 여행 짐 체크</span><span class="g-d">계절 옷차림·100V 어댑터·기내 반입·2026 면세 환급</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/osaka-rapit-guide.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0FDFA"/><path d="M9 25c4-6 10-8 19-8h12a7 7 0 0 1 7 7v8a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4v-4c0-1.4.8-2.4 2-3Z" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 24h14c4 0 7 2 10 6H10Z" fill="#CCFBF1" stroke="#0E7490" stroke-width="2" stroke-linejoin="round"/><circle cx="19" cy="39" r="3.5" fill="#0E7490"/><circle cx="39" cy="39" r="3.5" fill="#0E7490"/><path d="M40 22h5M40 27h5" stroke="#0E7490" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></span>
-        <span class="g-tx"><span class="g-t">오사카 난카이 라피트</span><span class="g-d">간사이공항→난바 요금 5가지·타는 순서·공항급행 비교</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/tokyo-subway-pass-guide.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EEF2FF"/><rect x="14" y="8" width="28" height="40" rx="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.4"/><circle cx="28" cy="25" r="8.5" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.2"/><path d="M28 16.5v17M19.5 25h17" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" opacity=".5"/><rect x="21" y="38" width="14" height="3.4" rx="1.7" fill="#C7D2FE"/></svg></span>
-        <span class="g-tx"><span class="g-t">도쿄 지하철 패스</span><span class="g-d">24·48·72시간권 1,000/1,500/2,000엔 본전 계산 vs Suica</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/yearend-tax-2026-final.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#ECFDF5"/><path d="M15 9h26v38l-4-3-4 3-5-3-5 3-4-3-4 3z" fill="#FFFFFF" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 21l4 4 8-8" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 33h14M21 38h9" stroke="#059669" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg></span>
-        <span class="g-tx"><span class="g-t">연말정산 마지막 체크</span><span class="g-d">12월 31일 전 연금저축·고향사랑기부·카드 25%·월세</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/winter-heating-bill-saving.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFF7ED"/><rect x="24" y="8" width="9" height="27" rx="4.5" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.4"/><circle cx="28.5" cy="36" r="8" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.4"/><path d="M28.5 32v5" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/><path d="M39 16c-2 3 2 4 0 7M44 14c-2 3 2 4 0 7" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M14 46h30" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" opacity=".4"/></svg></span>
-        <span class="g-tx"><span class="g-t">겨울 난방비 절약</span><span class="g-d">실내 1℃ −7%, 외출모드, 전기요·전기히터 월 요금 비교</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/car-tax-prepay-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EEF2FF"/><rect x="13" y="12" width="30" height="34" rx="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.4"/><path d="M13 22h30" stroke="#4F46E5" stroke-width="2.4"/><path d="M21 8v8M35 8v8" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/><path d="M21 32l4.5 4.5L35 28" fill="none" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">자동차세 연납 2027</span><span class="g-d">1/16~2/1, 실효 4.58%·위택스 신청·자동이체 불가</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/yearend-hometown-donation-2026.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFF7ED"/><rect x="14" y="25" width="28" height="21" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.4"/><rect x="11" y="17" width="34" height="9" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.4"/><path d="M28 17v29" stroke="#EA580C" stroke-width="2.4"/><path d="M28 17c-4-7-12-6-12-2 0 2.4 3.4 3.2 7 2M28 17c4-7 12-6 12-2 0 2.4-3.4 3.2-7 2" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">고향사랑기부제</span><span class="g-d">10만 원 전액 공제·20만 원 44%·답례품 30%·12/31 마감</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/jeonju-day-trip-course.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0FDFA"/><path d="M9 27c5-8 13-8 19 0 6-8 14-8 19 0" fill="none" stroke="#0D9488" stroke-width="2.8" stroke-linecap="round"/><path d="M7 27h42" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/><rect x="19" y="31" width="18" height="15" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.4"/><path d="M25 46v-7h6v7" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><path d="M12 46h32" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">전주 한옥마을 코스</span><span class="g-d">경기전→전주향교→오목대→남부시장 도보 동선·주차·셔틀</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/japan-esim-comparison-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F5F3FF"/><rect x="15" y="8" width="18" height="32" rx="4.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.4"/><path d="M21 14h6" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/><path d="M19 25c2.8-3 6.2-3 9 0M21 30c1.8-1.8 3.6-1.8 5.4 0" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.7" cy="34" r="1.6" fill="#7C3AED"/><path d="M38 24a10 10 0 0 1 0 12M43 20a16 16 0 0 1 0 20" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg></span>
-        <span class="g-tx"><span class="g-t">일본 eSIM 비교</span><span class="g-d">eSIM·유심·포켓와이파이 요금·FUP·기종별 설정법</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/changes-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F1F5F9"/><rect x="13" y="12" width="30" height="34" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2.4"/><path d="M13 22h30" stroke="#334155" stroke-width="2.4"/><path d="M21 8v8M35 8v8" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/><path d="M21 31h5M21 38h5M31 31h5M31 38h5" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">2027 달라지는 제도</span><span class="g-d">최저임금 10,700원·국민연금 10%·월세 공제 1,400만 원·복지</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/year-end-tax-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#ECFDF5"/><path d="M17 8h22v40l-4-3-4 3-5-3-5 3-4-3v-37z" fill="#FFFFFF" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 19h12M22 26h12M22 33h7" stroke="#059669" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><circle cx="39" cy="40" r="7" fill="#D1FAE5" stroke="#059669" stroke-width="2.2"/><path d="M35.8 40l2.2 2.2 4-4.4" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">연말정산 간소화 2027</span><span class="g-d">1/15 개통·일괄제공 1/19·2026년 귀속 달라지는 4가지·46종</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/vat-jan-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#EEF2FF"/><rect x="15" y="8" width="26" height="40" rx="5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.4"/><path d="M20 17h16M20 24h16M20 31h10" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><text x="28" y="43" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="800" fill="#4F46E5">1.25</text></svg></span>
-        <span class="g-tx"><span class="g-t">1월 부가세 확정신고</span><span class="g-d">1/25 마감·개인 7~12월·간이 1년·공제·가산세</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/four-insurance-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#F0F9FF"/><path d="M23 11h10v12h12v10H33v12H23V33H11V23h12z" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">2027 4대보험료</span><span class="g-d">국민연금 10%·건강보험 동결·장기요양 13.90%·월급별 인상액</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="guide" href="./guides/minimum-wage-2027.html">
-        <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 56 56" focusable="false"><rect width="56" height="56" fill="#FFFBEB"/><circle cx="28" cy="28" r="18" fill="#FEF3C7" stroke="#B45309" stroke-width="2.4"/><path d="M19 20l4 15 5-11 5 11 4-15" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 26h18M19 31h18" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="g-tx"><span class="g-t">2027 최저임금</span><span class="g-d">시급 10,700원·월 2,236,300원·주휴수당·실수령액</span></span>
-        <span class="g-go" aria-hidden="true">→</span>
-      </a></li>
-    </ul>
-    <p class="xline">여행 준비물은 <a href="./lighthouse.html">쇼핑등대</a>, 도시별 eSIM·숙소는 <a href="./travel.html">여행비교</a>에서 한 번에 골라 보세요.</p>
-  </section>
 
-  <!-- ads-slot: index-after-guides — 첫 화면(런처) 아래·가이드 목록 뒤·신뢰 블록 앞 (상단 밀집·오클릭 방지) -->
-  <!-- 쿠팡 파트너스 다이나믹 배너 ① · 고객 관심 기반 추천 상품 피드 (id=1072099 · subId=okpickme) — 한국어 페이지 전용, /en/ 금지 -->
-  <div class="cp-banner" role="complementary" aria-label="쿠팡 파트너스 추천 상품">
-    <p class="cp-disc">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <div class="cp-widget"><iframe src="https://ads-partners.coupang.com/widgets.html?id=1072099&template=carousel&trackingCode=AF0693269&subId=okpickme&width=100%&height=120&tsource=" width="100%" height="120" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe></div>
-  </div>
-
-  <section class="trust" aria-labelledby="trust-h">
-    <p class="kicker">HOW WE MAKE · 검수 원칙</p>
-    <h2 id="trust-h">okpick은 이렇게 만듭니다</h2>
-    <ol>
-      <li><span class="n">01</span>식약처 등 공식 자료와 판매처 공개 안내를 확인해 적고, 확인할 수 없는 내용은 단정하지 않습니다.</li>
-      <li><span class="n">02</span>모든 도구는 로그인·회원가입 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.</li>
-      <li><span class="n">03</span>추천에는 아쉬운 점도 함께 적고, 생활 가이드 본문에는 특정 상품 제휴 링크를 넣지 않습니다.</li>
-    </ol>
-    <div class="tlinks">
-      <a class="tbtn primary" href="./about.html">소개 전체 보기</a>
-      <a class="tbtn" href="./privacy.html">개인정보처리방침</a>
+    <div class="amount">
+      <span class="pre">놓치면 손해</span>
+      <span class="num">최대 <em>148만 5,000원</em></span>
     </div>
-    <p class="tnote">이 홈 화면에는 특정 상품 제휴 링크를 넣지 않고, 쿠팡 추천 배너만 광고로 표시했습니다.</p>
-  </section>
-</main>
+    <p class="sub">에너지바우처 70만 · 문화누리카드 15만 · 소상공인 바우처 25만 · 연금저축 세액공제 — 마감은 모두 12월 31일</p>
 
-<footer class="ok-foot" aria-label="okpick.me 사이트 정보">
-  <div class="ok-foot-in">
-    <nav class="ok-foot-nav" aria-label="사이트 안내">
+    <a class="cta" href="./issues/year-end-deadlines-2026.html">1분 안에 확인하기 <span aria-hidden="true">→</span></a>
+
+    <form class="s-box" action="./issues.html" method="get" role="search" aria-label="이슈 검색">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="2"/><path d="M13.2 13.2 17.2 17.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="s-in" type="search" name="q" id="homeSearch" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="무엇이 궁금하세요?  예) 연말정산, 자동차세 연납" aria-label="이슈 검색어">
+      <button class="go" type="submit" aria-label="이슈 검색">SEARCH</button>
+    </form>
+    <div class="chips" aria-label="빠른 검색">
+      <a class="chip" href="./issues.html?q=2027">2027 변화</a>
+      <a class="chip" href="./issues.html?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0">연말정산</a>
+      <a class="chip" href="./issues.html?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8%20%EC%97%B0%EB%82%A9">자동차세 연납</a>
+      <a class="chip" href="./issues.html?cat=deals">무료혜택</a>
+    </div>
+  </header>
+
+  <!-- 화이트 시트 -->
+  <main class="sheet">
+
+    <section class="sec" id="issues" aria-labelledby="issues-h">
+      <div class="sec-head">
+        <h2 id="issues-h">이슈·브리핑</h2>
+        <span class="lbl">LATEST · 15</span>
+      </div>
+      <div class="feed">
+        <a class="issue" href="./issues/year-end-deadlines-2026.html">
+          <div class="im"><span class="no">01</span><span class="badge cat">할인·혜택</span><span class="badge due">D-4 마감</span><span class="date">12.27</span></div>
+          <h3>12월 31일 지나면 0원 — 에너지바우처·문화누리카드·연금저축</h3>
+          <p>에너지바우처 최대 70만원, 문화누리카드 15만원, 연금저축 세액공제 최대 148만 5,000원. 마감은 모두 12월 31일입니다.</p>
+          <span class="go">1분 확인하기 →</span>
+        </a>
+        <a class="issue" href="./issues/cold-wave-snow-2026-12-27.html">
+          <div class="im"><span class="no">02</span><span class="badge cat">사회·정책</span><span class="badge soon">오늘</span><span class="date">12.27</span></div>
+          <h3>12월 27일 최강 한파 — 아침 영하 16도·수도권 최대 7cm 눈</h3>
+          <p>12월 27일 일요일, 서울 아침 영하 12도·오후부터 눈. 내 지역 적설과 빙판길 시간대를 1분 안에 확인하세요.</p>
+          <span class="go">1분 확인하기 →</span>
+        </a>
+        <a class="issue" href="./issues/jeonse-loan-rule-2027.html">
+          <div class="im"><span class="no">03</span><span class="badge cat">경제·생활</span><span class="badge soon">D-5</span><span class="date">12.27</span></div>
+          <h3>1월 1일 전세대출 규제 — 비거주 1주택 제한·보증비율 70%</h3>
+          <p>1월 1일부터 신규·연장이 제한되고 보증비율도 70%로 내려가요. 12월 31일 전 갱신계약이 기준입니다.</p>
+          <span class="go">1분 확인하기 →</span>
+        </a>
+        <a class="issue" href="./issues/korea-data-breach-dec-2026.html">
+          <div class="im"><span class="no">04</span><span class="badge cat">테크·AI</span><span class="date">12.27</span></div>
+          <h3>12월 개인정보 유출 — 관세청 86만명·롯데온 714만명</h3>
+          <p>유출 안내를 받았다면 지금 비밀번호와 2차 인증을 점검하세요.</p>
+          <span class="go">1분 확인하기 →</span>
+        </a>
+      </div>
+      <a class="alllink" href="./issues.html">이슈·브리핑 15편 전체 보기 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- 쿠팡 파트너스 다이나믹 배너 (id=1072100 · subId=okpickme) — 한국어 페이지 전용, /en/ 금지 -->
+    <div class="cp-banner" role="complementary" aria-label="쿠팡 파트너스 추천 상품">
+      <p class="cp-disc">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="cp-widget"><iframe src="https://ads-partners.coupang.com/widgets.html?id=1072100&template=carousel&trackingCode=AF0693269&subId=okpickme&width=100%&height=120&tsource=" width="100%" height="120" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 파트너스 추천 상품"></iframe></div>
+    </div>
+
+    <section class="sec" id="tools" aria-labelledby="tools-h">
+      <div class="sec-head">
+        <h2 id="tools-h">도구 5종</h2>
+        <span class="lbl">FREE · NO LOGIN</span>
+      </div>
+      <div class="tools">
+        <a class="tool" href="./recipe.html" aria-label="오늘뭐먹지 — 513종 레시피">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.2 10.8c-.7-1.4.9-2.3.2-3.7M24 10.8c-.7-1.4.9-2.3.2-3.7M35.8 10.8c-.7-1.4.9-2.3.2-3.7" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity=".85"/><path d="M10.5 8.6c2.5 0 4.1 1.9 4.1 4.2s-1.6 4.1-4.1 4.1-4.1-1.8-4.1-4.1 1.6-4.2 4.1-4.2Z" fill="#FFFFFF"/><path d="M10.5 16.9v5.4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M33 8.6l8.2 12.4M38.4 8.2l6.6 10" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/><rect x="5" y="21.5" width="38" height="4.2" rx="2.1" fill="#FFFFFF"/><path d="M7.5 24.5h33c0 9.3-7.4 16.5-16.5 16.5S7.5 33.8 7.5 24.5Z" fill="#FFFFFF"/><path d="M14.2 28.6c1.9 4.4 5.4 7.2 9.8 7.2s7.9-2.8 9.8-7.2" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/><rect x="17.5" y="39.6" width="13" height="3.4" rx="1.7" fill="#FFFFFF"/></svg></span>
+          <span class="nm">오늘뭐먹지</span><span class="ds">513</span>
+        </a>
+        <a class="tool" href="./lighthouse.html" aria-label="쇼핑등대 — 생활필수템 210종 비교">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M20 15 8 10v10z" fill="#FDE047"/><path d="M28 15 40 10v10z" fill="#FDE047"/><path d="M19.5 15.5 24 9.5l4.5 6z" fill="#FACC15"/><rect x="20" y="15" width="8" height="4.2" rx="1" fill="#FACC15"/><path d="M19.6 40.5 21.5 19.2h5l1.9 21.3z" fill="#FFFFFF"/><path d="M21.2 26.2h5.6M20.7 32.2h6.6" fill="none" stroke="#DC2626" stroke-width="2.3"/><rect x="15.5" y="39.5" width="17" height="3.2" rx="1.6" fill="#FFFFFF"/></svg></span>
+          <span class="nm">쇼핑등대</span><span class="ds">210</span>
+        </a>
+        <a class="tool" href="./invest-calc.html" aria-label="투자계산기 — 복리·배당·ISA 절세">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="8" y="28" width="7" height="12" rx="1.6" fill="#FFFFFF" opacity=".72"/><rect x="19" y="22" width="7" height="18" rx="1.6" fill="#FFFFFF" opacity=".86"/><rect x="30" y="14" width="7" height="26" rx="1.6" fill="#FFFFFF"/><path d="M9.5 22 20 15.5 27 17.5 38.5 8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8h6.5v6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="nm">투자계산기</span><span class="ds">ISA</span>
+        </a>
+        <a class="tool" href="./stock-calc.html" aria-label="주식계산기 — 물타기·수익률·양도세">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M13 9v30M24 6v34M35 11v28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".82"/><rect x="9" y="18" width="8" height="11" rx="1.6" fill="#FFFFFF"/><rect x="20" y="12" width="8" height="15" rx="1.6" fill="#FFFFFF"/><rect x="31" y="21" width="8" height="10" rx="1.6" fill="#FFFFFF"/></svg></span>
+          <span class="nm">주식계산기</span><span class="ds">STOCK</span>
+        </a>
+        <a class="tool" href="./travel.html" aria-label="여행비교 — 14개 도시 비교">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M41.5 6.5 6 21l13.2 5.6L24.6 40 41.5 6.5Z" fill="#FFFFFF"/><path d="M19.2 26.6 41.5 6.5" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span class="nm">여행비교</span><span class="ds">14 CITY</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="guides" aria-labelledby="guides-h">
+      <div class="sec-head">
+        <h2 id="guides-h">가이드 24편</h2>
+        <span class="lbl">GUIDES · 24</span>
+      </div>
+      <div class="guides">
+        <a class="guide" href="./guides/yearend-tax-2026-final.html"><span class="no">01</span><span class="tx"><span class="tt">연말정산 마지막 체크</span><span class="dd">12월 31일 전 연금저축·고향사랑기부·카드 25%·월세</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="guide" href="./guides/changes-2027.html"><span class="no">02</span><span class="tx"><span class="tt">2027 달라지는 제도</span><span class="dd">최저임금 10,700원·국민연금 10%·월세 공제 1,400만 원</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="guide" href="./guides/car-tax-prepay-2027.html"><span class="no">03</span><span class="tx"><span class="tt">자동차세 연납 2027</span><span class="dd">1/16~2/1 · 실효 4.58% · 위택스 신청</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="guide" href="./guides/washer-tub-cleaning.html"><span class="no">04</span><span class="tx"><span class="tt">세탁조 청소</span><span class="dd">한 달에 한 번, 통돌이·드럼 냄새 없애는 순서</span></span><span class="ar" aria-hidden="true">→</span></a>
+      </div>
+
+      <details class="gmore">
+        <summary>가이드 24편 전체 보기 <span class="ar" aria-hidden="true">→</span></summary>
+        <div class="guides">
+          <a class="guide" href="./guides/bathroom-mold-routine.html"><span class="no">05</span><span class="tx"><span class="tt">욕실 물때·곰팡이</span><span class="dd">매일 3분, 주 1회, 월 1회로 물때와 곰팡이 막는 루틴</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/egg-shelf-life.html"><span class="no">06</span><span class="tx"><span class="tt">계란 소비기한</span><span class="dd">냉장 보관 기간과 물에 띄워 상한 것 구별하기</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/tofu-storage.html"><span class="no">07</span><span class="tx"><span class="tt">두부 보관</span><span class="dd">남은 두부 물 교체 주기와 며칠 가는지, 냉동 두부 해동법</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/green-onion-freeze.html"><span class="no">08</span><span class="tx"><span class="tt">대파 냉동</span><span class="dd">씻지 않고 냉동해 1~2개월 쓰는 법, 용도별 썰기</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/frozen-rice-reheat.html"><span class="no">09</span><span class="tx"><span class="tt">밥 냉동해동</span><span class="dd">납작하게 얼려 전자레인지로 갓 지은 듯 데우는 시간표</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/essential-seasonings.html"><span class="no">10</span><span class="tx"><span class="tt">자취 필수 양념</span><span class="dd">1·2·3순위 우선순위와 처음 살 때 크기, 소량 구매 체크리스트</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/fridge-storage.html"><span class="no">11</span><span class="tx"><span class="tt">냉장고 보관표</span><span class="dd">핵심 20재료 냉장·냉동 보관 기간과 소분법</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/seasoning-ratio.html"><span class="no">12</span><span class="tx"><span class="tt">양념 황금비율</span><span class="dd">밥숟가락 하나로 맞추는 10가지 양념 비율</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/microwave-time.html"><span class="no">13</span><span class="tx"><span class="tt">전자레인지 시간표</span><span class="dd">700W·1000W 환산, 계란찜·감자·만두·떡 시간과 온도</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/japan-travel-checklist.html"><span class="no">14</span><span class="tx"><span class="tt">일본 여행 짐 체크</span><span class="dd">계절 옷차림·100V 어댑터·기내 반입·2026 면세 환급</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/osaka-rapit-guide.html"><span class="no">15</span><span class="tx"><span class="tt">오사카 난카이 라피트</span><span class="dd">간사이공항→난바 요금 5가지·타는 순서·공항급행 비교</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/tokyo-subway-pass-guide.html"><span class="no">16</span><span class="tx"><span class="tt">도쿄 지하철 패스</span><span class="dd">24·48·72시간권 1,000/1,500/2,000엔 본전 계산 vs Suica</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/winter-heating-bill-saving.html"><span class="no">17</span><span class="tx"><span class="tt">겨울 난방비 절약</span><span class="dd">실내 1℃ −7%, 외출모드, 전기요·전기히터 월 요금 비교</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/yearend-hometown-donation-2026.html"><span class="no">18</span><span class="tx"><span class="tt">고향사랑기부제</span><span class="dd">10만 원 전액 공제·20만 원 44%·답례품 30%·12/31 마감</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/jeonju-day-trip-course.html"><span class="no">19</span><span class="tx"><span class="tt">전주 한옥마을 코스</span><span class="dd">경기전→전주향교→오목대→남부시장 도보 동선·주차·셔틀</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/japan-esim-comparison-2027.html"><span class="no">20</span><span class="tx"><span class="tt">일본 eSIM 비교</span><span class="dd">eSIM·유심·포켓와이파이 요금·FUP·기종별 설정법</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/year-end-tax-2027.html"><span class="no">21</span><span class="tx"><span class="tt">연말정산 간소화 2027</span><span class="dd">1/15 개통·일괄제공 1/19·2026년 귀속 달라지는 4가지·46종</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/vat-jan-2027.html"><span class="no">22</span><span class="tx"><span class="tt">1월 부가세 확정신고</span><span class="dd">1/25 마감·개인 7~12월·간이 1년·공제·가산세</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/four-insurance-2027.html"><span class="no">23</span><span class="tx"><span class="tt">2027 4대보험료</span><span class="dd">국민연금 10%·건강보험 동결·장기요양 13.90%·월급별 인상액</span></span><span class="ar" aria-hidden="true">→</span></a>
+          <a class="guide" href="./guides/minimum-wage-2027.html"><span class="no">24</span><span class="tx"><span class="tt">2027 최저임금</span><span class="dd">시급 10,700원·월 2,236,300원·주휴수당·실수령액</span></span><span class="ar" aria-hidden="true">→</span></a>
+        </div>
+      </details>
+    </section>
+
+    <!-- 쿠팡 파트너스 다이나믹 배너 (id=1072100 · subId=okpickme) — 한국어 페이지 전용, /en/ 금지 -->
+    <div class="cp-banner" role="complementary" aria-label="쿠팡 파트너스 추천 상품">
+      <p class="cp-disc">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="cp-widget"><iframe src="https://ads-partners.coupang.com/widgets.html?id=1072100&template=carousel&trackingCode=AF0693269&subId=okpickme&width=100%&height=120&tsource=" width="100%" height="120" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" title="쿠팡 파트너스 추천 상품"></iframe></div>
+    </div>
+
+    <details class="trust">
+      <summary>okpick은 이렇게 만듭니다</summary>
+      <ol>
+        <li><span class="n">01</span>식약처 등 공식 자료와 판매처 공개 안내를 확인해 적고, 확인할 수 없는 내용은 단정하지 않습니다.</li>
+        <li><span class="n">02</span>모든 도구는 로그인·회원가입 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.</li>
+        <li><span class="n">03</span>추천에는 아쉬운 점도 함께 적고, 생활 가이드 본문에는 특정 상품 제휴 링크를 넣지 않습니다.</li>
+      </ol>
+      <div class="tlinks">
+        <a class="tbtn primary" href="./about.html">소개 전체 보기</a>
+        <a class="tbtn" href="./privacy.html">개인정보처리방침</a>
+      </div>
+    </details>
+  </main>
+
+  <footer class="foot" aria-label="okpick.me 사이트 정보">
+    <a class="fb" href="./index.html">okpick<i>.me</i></a>
+    <nav class="fn" aria-label="사이트 안내">
       <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
       <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
       <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
       <a href="./about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
-    <p class="ok-foot-copy">© 2026 okpick.me</p>
-  </div>
-</footer>
+    <p class="fd">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다. 이 홈 화면에는 특정 상품 제휴 링크를 넣지 않고, 쿠팡 추천 배너만 광고로 표시했습니다.</p>
+    <p class="cp">© 2026 OKPICK.ME</p>
+  </footer>
+</div>
 <script>
 (function(){
   var AC = window.AudioContext || window.webkitAudioContext, ctx = null;
@@ -506,24 +438,18 @@
   function resetState(){
     busy = false;
     if(navTimer){ clearTimeout(navTimer); navTimer = null; }
-    document.querySelectorAll('a.app .app-ico').forEach(function(ico){
-      ico.style.transform = '';
-    });
+    document.querySelectorAll('a.tool .ico').forEach(function(ico){ ico.style.transform = ''; });
   }
   window.addEventListener('pageshow', resetState);
-  window.addEventListener('pagehide', function(){
-    if(navTimer){ clearTimeout(navTimer); navTimer = null; }
-  });
-  document.addEventListener('visibilitychange', function(){
-    if(document.visibilityState === 'visible') resetState();
-  });
-  document.querySelectorAll('a.app').forEach(function(a){
+  window.addEventListener('pagehide', function(){ if(navTimer){ clearTimeout(navTimer); navTimer = null; } });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') resetState(); });
+  document.querySelectorAll('a.tool').forEach(function(a){
     a.addEventListener('click', function(e){
       if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       if(busy) return;
       busy = true;
-      var href = a.getAttribute('href'), ico = a.querySelector('.app-ico');
+      var href = a.getAttribute('href'), ico = a.querySelector('.ico');
       if(ico) ico.style.transform = 'translateY(-1px) scale(.94)';
       var ok = snap();
       navTimer = setTimeout(function(){
@@ -532,7 +458,7 @@
         if(ico) ico.style.transform = '';
         window.location.href = href;
       }, ok ? 100 : 0);
-    }, {passive: false});
+    }, {passive:false});
   });
 })();
 </script>
