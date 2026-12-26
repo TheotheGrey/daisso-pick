@@ -163,36 +163,30 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 .mapwrap.fs .mapfs{top:calc(118px + env(safe-area-inset-top,0px))}
 .mapwrap.fs .leaflet-bottom.leaflet-right{bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
-/* ── 1️⃣ 지도 핀 선택 시 하단 미니 요약 바 → [자세히 보기] 로 하단 상세 시트 열기 ── */
-.mapbar{position:absolute;left:10px;right:10px;bottom:30px;z-index:1080;
-  display:flex;align-items:center;gap:6px;min-height:68px;padding:8px 8px 8px 9px;border-radius:16px;
-  background:rgba(20,23,29,.92);border:1px solid rgba(232,198,112,.55);
-  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 1px rgba(200,255,62,.08),inset 0 1px 0 rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;
-  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.86,.24,1)}
-.mapbar.show{opacity:1;transform:none;pointer-events:auto}
-@media (prefers-reduced-motion: reduce){.mapbar{transition:none}}
-.mapwrap.fs .mapbar{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-.mb-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:#FFFFFF}
-.mb-main:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:12px}
-.mb-ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--lime);color:#0F1115;
-  box-shadow:inset 0 0 0 1px rgba(15,17,21,.55)}
-.mb-ic svg{width:22px;height:22px;display:block}
-.mb-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mb-name{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.04em;line-height:1.2;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mb-sub{display:block;font-size:11.5px;font-weight:600;line-height:1.3;color:#AEB6C2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mb-go{flex:0 0 auto;height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--lime);color:#0F1115;
-  font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
-  box-shadow:0 2px 0 rgba(15,17,21,.9);display:inline-flex;align-items:center;gap:3px}
-.mb-go::after{content:"›";font-size:16px;line-height:1;margin-top:-1px}
-.mb-go:active{transform:translateY(1px);box-shadow:none}
-.mb-go:hover,.mb-go:focus-visible{background:#FFFFFF;outline:none}
-.mb-x{position:absolute;right:-5px;top:-13px;width:28px;height:28px;padding:0;border-radius:50%;
-  display:grid;place-items:center;background:#14171D;color:#E8C670;border:1px solid rgba(232,198,112,.55);
-  box-shadow:0 4px 10px rgba(0,0,0,.5);cursor:pointer}
-.mb-x svg{width:11px;height:11px;display:block}
-.mb-x:hover,.mb-x:focus-visible{background:var(--lime);color:#0F1115;border-color:var(--lime);outline:none}
+/* ── 1️⃣ 지도 핀 선택 시 핀 바로 위 Leaflet 커스텀 팝업(.pin-pop) → [자세히 보기]로 하단 상세 시트 열기 ── */
+.pin-pop .leaflet-popup-content-wrapper{padding:0;border-radius:14px;background:rgba(20,23,29,.96);color:#FFFFFF;
+  border:1px solid rgba(232,198,112,.6);
+  box-shadow:0 14px 34px rgba(0,0,0,.62),0 0 0 1px rgba(200,255,62,.08),inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pin-pop .leaflet-popup-content{margin:0;width:232px !important;min-height:0;line-height:1.3;font-family:var(--sans);overflow:visible}
+.pin-pop .leaflet-popup-tip-container{width:28px;height:10px;margin:-1px 0 0 -14px;left:50%;position:absolute;overflow:hidden;pointer-events:none}
+.pin-pop .leaflet-popup-tip{width:14px;height:14px;padding:0;margin:-8px auto 0;background:rgba(20,23,29,.97);
+  border-right:1px solid rgba(232,198,112,.6);border-bottom:1px solid rgba(232,198,112,.6);box-shadow:none;
+  -webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.pp-in{position:relative;display:block;padding:11px 11px 10px;text-align:left;color:#FFFFFF}
+.pp-name{display:block;padding:0 30px 0 1px;font-size:15px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-sub{display:block;margin-top:3px;padding-right:1px;font-size:12px;font-weight:600;line-height:1.35;color:#AEB6C2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-go{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:40px;margin-top:10px;padding:0 12px;border:0;border-radius:11px;
+  background:var(--lime);color:#0F1115;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
+  box-shadow:0 2px 0 rgba(15,17,21,.9)}
+.pp-go::after{content:"›";font-size:17px;line-height:1;margin-top:-1px}
+.pp-go:active{transform:translateY(1px);box-shadow:none}
+.pp-go:hover,.pp-go:focus-visible{background:#FFFFFF;outline:none}
+.pp-x{position:absolute;right:5px;top:5px;width:28px;height:28px;padding:0;border-radius:50%;
+  display:grid;place-items:center;background:transparent;color:#AEB6C2;border:0;cursor:pointer}
+.pp-x svg{width:10px;height:10px;display:block}
+.pp-x:hover,.pp-x:focus-visible{background:rgba(255,255,255,.12);color:#FFFFFF;outline:none}
+.mapwrap.pop-on .pin.on .pin-lbl{display:none}
 /* 하단 상세 시트: 지도·전체화면 어디서든 화면 하단 고정 */
 .sheet-dim{position:fixed;inset:0;z-index:5090;background:rgba(6,8,11,.6);opacity:0;transition:opacity .2s ease;touch-action:none}
 .sheet-dim.on{opacity:1}
@@ -200,7 +194,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
   max-height:70vh;max-height:70dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   background:#FFFFFF;color:var(--ink);border-top:1.5px solid #0F1115;border-radius:22px 22px 0 0;
   box-shadow:0 -14px 40px rgba(0,0,0,.6);
-  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 .foodsheet.open{display:flex;flex-direction:column;animation:fsUp .28s cubic-bezier(.2,.86,.24,1) both}
 @keyframes fsUp{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion: reduce){.foodsheet.open{animation:none}}
@@ -422,7 +416,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
 <section class="mapsec" id="mapsec" aria-labelledby="maplab">
   <h2 class="sr-only" id="maplab">전국 맛집 지도 — 권역 핀이나 가게 핀을 눌러 카드 열기</h2>
   <div class="mapwrap" id="mapWrap">
-    <div id="foodMap" role="application" aria-label="전국 192곳 현지인 맛집 인터랙티브 지도 — 핀을 누르면 가게 요약이 뜨고, 자세히 보기를 누르면 가게 카드가 열립니다"></div>
+    <div id="foodMap" role="application" aria-label="전국 192곳 현지인 맛집 인터랙티브 지도 — 핀을 누르면 핀 위에 가게 요약 팝업이 뜨고, 자세히 보기를 누르면 가게 카드가 열립니다"></div>
     <div class="map-shade" aria-hidden="true"></div>
     <div class="map-filter" id="mapFilter" role="group" aria-label="권역 필터">
       <button type="button" class="rchip" data-region="all" aria-pressed="true">전체 <span class="n">192</span></button>
@@ -442,18 +436,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
       <svg class="ic-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/></svg>
       <svg class="ic-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <!-- 1️⃣ 핀 선택 시 지도 하단 미니 요약 바 → [자세히 보기]로 하단 상세 시트 열기 -->
-    <div class="mapbar" id="mapBar" role="region" aria-label="선택한 가게 요약" aria-hidden="true">
-      <button type="button" class="mb-main" id="mapBarMain">
-        <span class="mb-ic" id="mapBarIc" aria-hidden="true"></span>
-        <span class="mb-tx">
-          <b class="mb-name" id="mapBarName"></b>
-          <span class="mb-sub" id="mapBarSub"></span>
-        </span>
-      </button>
-      <button type="button" class="mb-go" id="mapBarGo">자세히 보기</button>
-      <button type="button" class="mb-x" id="mapBarX" aria-label="가게 선택 닫기"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2 12 12 M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
-    </div>
+    <!-- 1️⃣ 핀 선택 시 핀 바로 위 Leaflet 커스텀 팝업(.pin-pop) → [자세히 보기]로 하단 상세 시트 열기 -->
   </div>
 
   <div class="chipbar-head">
@@ -494,7 +477,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
     <div class="fs-body" id="fsBody"></div>
   </section>
 
-  <p class="pick-note">지도를 움직이거나 두 손가락으로 확대·축소할 수 있어요. 전국 보기에서는 권역별 숫자 핀(클러스터)으로 묶여 있고, 권역 칩을 누르거나 확대하면 가게 핀(물방울 핀)이 펼쳐집니다. 핀·목록을 누르면 가게가 선택됩니다. 지도 핀을 누르면 지도 아래 요약 바가 뜨고 <b>[자세히 보기]</b>를 누르면 가게 카드가 화면 아래에서 열립니다. 목록 카드를 누르면 카드가 바로 열립니다. 지도 위 가는 연결선은 전국 보기에서는 8권역 클러스터를, 권역을 고르면 그 권역에서 가까운 노포끼리를 이어 주는 안내선입니다. 영업시간·좌표는 2026-12-27 지도 기준이며, 가격·휴무·주차는 바뀔 수 있어 방문 전 전화로 확인하세요.</p>
+  <p class="pick-note">지도를 움직이거나 두 손가락으로 확대·축소할 수 있어요. 전국 보기에서는 권역별 숫자 핀(클러스터)으로 묶여 있고, 권역 칩을 누르거나 확대하면 가게 핀(물방울 핀)이 펼쳐집니다. 핀·목록을 누르면 가게가 선택됩니다. 지도 핀을 누르면 그 핀 바로 위에 가게 요약 팝업이 뜨고 <b>[자세히 보기]</b>를 누르면 가게 카드가 화면 아래에서 열립니다. 목록 카드를 누르면 카드가 바로 열립니다. 지도 위 가는 연결선은 전국 보기에서는 8권역 클러스터를, 권역을 고르면 그 권역에서 가까운 노포끼리를 이어 주는 안내선입니다. 영업시간·좌표는 2026-12-27 지도 기준이며, 가격·휴무·주차는 바뀔 수 있어 방문 전 전화로 확인하세요.</p>
 </section>
 
 <section class="sec foodlist" id="foodList" aria-labelledby="foodlist-h">
@@ -1776,7 +1759,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote','mapBar','mapBarMain','mapBarIc','mapBarName','mapBarSub','mapBarGo','mapBarX','sheetDim'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
     els.cards = qsa('.fcard[data-id]');
@@ -1897,7 +1880,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
     });
     DATA.items.forEach(function(it){
       layers['pin:' + it.id] = L.marker([it.lat, it.lng], { icon: pinIcon(it), zIndexOffset: 300, title: it.name + ' — 가게 요약 보기' })
-        .on('click', function(){ openItem(it.id, { fly: true }); });
+        .on('click', function(){ openItem(it.id, { popup: true }); });
     });
   }
   function initMap(){
@@ -2023,6 +2006,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
       if (state.sel) scrollToMap();
       else refitForSize();
     }
+    if (state.sel && !els.foodSheet.classList.contains('open')) showPinPopup(ITEM_BY[state.sel]);
   }
   function pinTarget(it, z){
     var ll = L.latLng(it.lat, it.lng);
@@ -2141,29 +2125,67 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
       '<p class="fs-verify"><b>선정 근거</b> · ' + esc(it.basis) + ' · 가게명·주소·좌표·영업상태는 ' + esc(it.verifiedAt) + ' 지도(카카오·구글) 기준으로 확인했습니다. 영업 중인 곳만 수록했고, 가격·영업시간·휴무·주차는 바뀔 수 있으니 방문 전 확인하세요.</p>';
   }
 
-  /* ── 1️⃣ 미니 요약 바 · 하단 상세 시트 ── */
-  function renderBar(it){
-    els.mapBarIc.innerHTML = catGlyphSvg(it.category);
-    els.mapBarName.textContent = it.name;
+  /* ── 1️⃣ 핀 위 Leaflet 커스텀 팝업(.pin-pop) · 하단 상세 시트 ── */
+  var pinPopup = null;
+  function popupHtml(it){
     var m = it.menus.length ? it.menus[0].name : '';
-    els.mapBarSub.textContent = it.area + (m ? ' · ' + m : '');
-    var al = it.name + ' 자세히 보기';
-    els.mapBarMain.setAttribute('aria-label', al);
-    els.mapBarGo.setAttribute('aria-label', al);
+    var sub = it.area + (m ? ' · ' + m : '');
+    return '<div class="pp-in" data-id="' + esc(it.id) + '">' +
+      '<button type="button" class="pp-x" aria-label="' + esc(it.name) + ' 요약 닫기"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2 12 12 M12 2 2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>' +
+      '<b class="pp-name">' + esc(it.name) + '</b>' +
+      '<span class="pp-sub">' + esc(sub) + '</span>' +
+      '<button type="button" class="pp-go" aria-label="' + esc(it.name) + ' 자세히 보기">자세히 보기</button>' +
+      '</div>';
   }
-  function showBar(it){
-    if (!it || !els.mapBar) return;
-    renderBar(it);
-    els.mapBar.classList.add('show');
-    els.mapBar.setAttribute('aria-hidden', 'false');
+  function ensurePopup(){
+    if (pinPopup || !mapReady) return pinPopup;
+    pinPopup = L.popup({
+      className: 'pin-pop',
+      closeButton: false,
+      autoClose: false,
+      closeOnClick: false,
+      closeOnEscapeKey: false,
+      autoPan: true,
+      autoPanPaddingTopLeft: L.point(14, 96),
+      autoPanPaddingBottomRight: L.point(14, 16),
+      offset: L.point(0, -43),
+      minWidth: 232,
+      maxWidth: 232,
+      keyboard: false
+    });
+    return pinPopup;
   }
-  function hideBar(){
-    if (!els.mapBar) return;
-    els.mapBar.classList.remove('show');
-    els.mapBar.setAttribute('aria-hidden', 'true');
+  function envSafeTop(){
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px)';
+    document.body.appendChild(d);
+    var v = parseFloat(getComputedStyle(d).paddingTop) || 0;
+    document.body.removeChild(d);
+    return v;
+  }
+  function showPinPopup(it){
+    if (!it || !mapReady || !map) return;
+    if (!ensurePopup()) return;
+    /* 상단 권역 칩·지도 그라데이션·⛶ 버튼(전체화면에선 상태바 높이 포함) 아래로 팝업이 내려오게 */
+    pinPopup.options.autoPanPaddingTopLeft = L.point(14, 160 + (fsOn ? envSafeTop() : 0));
+    var html = popupHtml(it);
+    if (pinPopup.isOpen()){
+      pinPopup.setContent(html);
+      pinPopup.setLatLng([it.lat, it.lng]);
+      pinPopup.update();
+    } else {
+      pinPopup.setLatLng([it.lat, it.lng]).setContent(html);
+      map.openPopup(pinPopup);
+    }
+    els.mapWrap.classList.add('pop-on');
+  }
+  function hidePinPopup(){
+    if (els.mapWrap) els.mapWrap.classList.remove('pop-on');
+    if (map && pinPopup && pinPopup.isOpen && pinPopup.isOpen()) map.closePopup(pinPopup);
   }
   function openDetail(){
     if (!state.sel) return;
+    hidePinPopup();
     if (els.sheetDim){
       els.sheetDim.hidden = false;
       requestAnimationFrame(function(){ if (!els.sheetDim.hidden) els.sheetDim.classList.add('on'); });
@@ -2171,7 +2193,6 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
     els.foodSheet.classList.add('open');
     els.foodSheet.setAttribute('aria-hidden', 'false');
     els.foodSheet.scrollTop = 0;
-    hideBar();
   }
   function hideDetail(){
     els.foodSheet.classList.remove('open');
@@ -2183,7 +2204,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
   function closeDetail(){
     if (!els.foodSheet.classList.contains('open')) return;
     hideDetail();
-    if (state.sel) showBar(ITEM_BY[state.sel]);
+    if (state.sel) showPinPopup(ITEM_BY[state.sel]);
   }
 
   function openItem(id, opts){
@@ -2198,14 +2219,18 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
     state.sel = id;
     renderSheet(it);
     hideDetail();
-    showBar(it);
+    if (!opts.popup) hidePinPopup();
     updateList();
     renderMarkers();
     if (mapReady){
-      var z = 13;
-      var target = pinTarget(it, z);
-      if (reduceMotion) map.setView(target, z, { animate: false });
-      else map.flyTo(target, z, { duration: 0.95, easeLinearity: 0.2 });
+      if (opts.popup){
+        showPinPopup(it);
+      } else {
+        var z = 13;
+        var target = pinTarget(it, z);
+        if (reduceMotion) map.setView(target, z, { animate: false });
+        else map.flyTo(target, z, { duration: 0.95, easeLinearity: 0.2 });
+      }
     }
     try{ history.replaceState(null, '', '#food-' + id); }catch(e){}
     if (opts.scroll) scrollToMap();
@@ -2216,7 +2241,7 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
     if (!state.sel) return;
     state.sel = null;
     hideDetail();
-    hideBar();
+    hidePinPopup();
     els.cards.forEach(function(c){ c.classList.remove('on'); });
     renderMarkers();
     if (!silent) syncHash();
@@ -2288,9 +2313,12 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
       b.addEventListener('click', function(){ selectCat(b.getAttribute('data-cat')); });
     });
     els.fsClose.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); closeDetail(); });
-    if (els.mapBarMain) els.mapBarMain.addEventListener('click', function(ev){ ev.preventDefault(); openDetail(); });
-    if (els.mapBarGo) els.mapBarGo.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); openDetail(); });
-    if (els.mapBarX) els.mapBarX.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); closeItem(false); });
+    els.foodMap.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.pp-x')){ ev.preventDefault(); closeItem(false); return; }
+      if (t.closest('.pp-go')){ ev.preventDefault(); openDetail(); return; }
+    });
     if (els.sheetDim) els.sheetDim.addEventListener('click', function(){ closeDetail(); });
     /* 하단 상세 시트: 아래로 쓸어내려 닫기 */
     var sy = null, sdy = 0;
@@ -2320,8 +2348,8 @@ html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
     document.addEventListener('keydown', function(ev){
       if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
       if (els.foodSheet.classList.contains('open')){ closeDetail(); return; }
+      if (state.sel){ closeItem(false); return; }
       if (fsOn){ setFullscreen(false); return; }
-      if (state.sel) closeItem(false);
     });
     els.foodList.addEventListener('click', function(ev){
       var c = ev.target.closest ? ev.target.closest('.fcard[data-id]') : null;
