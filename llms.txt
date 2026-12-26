@@ -1,6 +1,6 @@
 # okpick.me
 
-> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기와 생활·여행 가이드 19편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기와 생활·여행 가이드 24편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
 
 ## 무료 도구
 
@@ -10,7 +10,7 @@
 - [복리·배당금·ISA 절세 계산기](https://okpick.me/invest-calc.html): 초기금·월 적립금·연 수익률로 복리 최종액과 연도별 성장 그래프를 계산하고, 배당금 세후 연·월 수령액·DRIP 재투자, 일반계좌 vs ISA vs 연금저축(IRP) 절세 효과를 2026년 12월 현행 세법 기준으로 비교합니다. 참고용 계산기이며 투자 권유가 아닙니다.
 - [주식 물타기·수익률·양도세 계산기](https://okpick.me/stock-calc.html): 물타기 새 평단가(원화·달러), 수수료·증권거래세(코스피 0.20%·코스닥 0.20%·미국 0%)를 뺀 실수령 수익률·손익분기 매도가, 해외주식 양도소득세(기본공제 250만원·22%, 환율 직접 입력)를 계산합니다. 참고용 계산기이며 투자 권유가 아닙니다.
 
-## 생활·여행 가이드 (19편, 본문 제휴 링크 없음 · 쿠팡 추천 배너만 광고로 표시)
+## 생활·여행 가이드 (24편, 본문 제휴 링크 없음 · 쿠팡 추천 배너만 광고로 표시)
 
 - [냉장·냉동 식재료 보관 기간 완전 가이드](https://okpick.me/guides/fridge-storage.html): 핵심 20재료의 냉장·냉동 보관 기간과 소분법, 상한 음식 구별법.
 - [자취 필수 양념 황금비율 치트시트](https://okpick.me/guides/seasoning-ratio.html): 밥숟가락 하나로 맞추는 10가지 양념 비율.
@@ -31,6 +31,11 @@
 - [고향사랑기부제 연말정산·답례품 총정리](https://okpick.me/guides/yearend-hometown-donation-2026.html): 12월 31일 23시 30분 마감, 10만 원 전액·10~20만 원 44%·20만 원 초과 16.5% 세액공제, 기부금 30% 답례품, 연간 한도 2,000만 원.
 - [전주 당일치기·1박2일 여행 코스](https://okpick.me/guides/jeonju-day-trip-course.html): 경기전(3,000원·입장마감 17:00)→전주향교→오목대→전동성당→남부시장 도보 2.5km 동선, 공영주차장 8곳 요금·무료 셔틀(10:00~18:30), 무료 해설투어.
 - [일본 여행 eSIM·유심·포켓와이파이 비교](https://okpick.me/guides/japan-esim-comparison-2027.html): 2026년 12월 가격 비교(eSIM 5일 1만~1.3만 원대, 포켓와이파이 하루 3,200~4,900원), 무제한 FUP 속도 제한, 아이폰·갤럭시 설정법, 듀얼심 인증문자.
+- [2027년 달라지는 제도 총정리](https://okpick.me/guides/changes-2027.html): 2027년 1월 1일부터 최저임금 10,700원(월 2,236,300원), 국민연금 10%(근로자 5.0%), 건강보험료율 7.19% 동결, 장기요양보험료 건보료의 13.90%, 기준중위소득 6.70% 인상(4인 6,929,885원), 12월 22일 공포 세법(월세 세액공제 1,400만원·부양가족 소득요건 300만원·근로장려금 확대·가상자산 과세 2029년 유예)까지 적용 시점과 함께 정리.
+- [2027년 연말정산(2026년 귀속) 간소화 1월 15일 개통](https://okpick.me/guides/year-end-tax-2027.html): 간소화 서비스 1월 15일 개통·공제자료 46종(국민성장펀드 추가), 일괄제공 동의 1월 19일, 2026년 귀속 달라지는 4가지(맞벌이 월세 공제·보육수당 자녀 1인당 월 20만원·9세 미만 예능 학원비·카드 공제 한도), 조회 안 되는 의료비 신고센터(1/15~17).
+- [2027년 1월 부가가치세 확정신고](https://okpick.me/guides/vat-jan-2027.html): 2026년 제2기 확정신고 2027년 1월 25일(월) 마감. 개인 일반과세자 7~12월·간이과세자 1~12월, 예정고지 차감, 무거래 세금계산서 가산세 4%·전자신고세액공제 5,000원, 신용카드매출 세액공제 1.3%(연 1,000만원), 가산세와 기한 후 신고 감면.
+- [2027년 4대보험료율](https://okpick.me/guides/four-insurance-2027.html): 국민연금 9.5%→10%(근로자·사업주 각 5.0%), 건강보험료율 7.19% 동결(근로자 3.595%), 장기요양 건보료의 13.14%→13.90%(0.9994%), 고용보험 2.0% 인상안은 시행령 공포 전. 월급별 국민연금·장기요양 인상액과 월 300만원 +8,320원 계산.
+- [2027년 최저임금 10,700원](https://okpick.me/guides/minimum-wage-2027.html): 시급 10,700원(+3.7%), 월 환산 2,236,300원(209시간), 주휴수당 85,600원(주 40시간)·주 15시간 미만 미지급, 수습 90%(9,630원), 산입·비산입 임금, 4대보험 공제 후 실수령액 약 197만 4,000원 계산 예시.
 
 ## 사이트 안내
 
@@ -59,4 +64,4 @@ okpick.me is a free, no-sign-up hub for everyday decisions. The English section 
 - [Best Korean Seasonal Festivals](https://okpick.me/en/guides/korea-seasonal-festivals.html): 13 Korean festivals by season (spring cherry blossom, summer, autumn lanterns and fireworks, winter lights and ice fishing) with typical timing — dates vary each year, check official sites.
 - [3-Day Seoul Winter Itinerary (2027)](https://okpick.me/en/guides/seoul-winter-itinerary-3days.html): January weather (2.1°C high / –5.5°C low), Gyeongbokgung winter hours and closed days, warm indoor stops (museums, jjimjilbang, underground arcades), Seoul Plaza ice rink (₩1,000 until 9 Feb 2027), T-money vs the Climate Card short-term pass, cold-day swaps.
 
-The Korean-only tools are Today's Meal (513 recipes, https://okpick.me/recipe.html), Shopping Lighthouse (210 everyday items, https://okpick.me/lighthouse.html), two investment calculators — Compound / Dividend / ISA Tax Saver (https://okpick.me/invest-calc.html) and Stock Averaging Down / Return / Overseas Capital Gains Tax (https://okpick.me/stock-calc.html) — and 19 life guides (https://okpick.me/guides/fridge-storage.html). The investment calculators are reference tools only (not investment advice) using Korean tax rules as of December 2026. No login is required and selections never leave your device. okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice and may earn a small commission on affiliate purchases at no extra cost to the buyer; prices and ratings are as checked 2026-12-22 to 25 and may change.
+The Korean-only tools are Today's Meal (513 recipes, https://okpick.me/recipe.html), Shopping Lighthouse (210 everyday items, https://okpick.me/lighthouse.html), two investment calculators — Compound / Dividend / ISA Tax Saver (https://okpick.me/invest-calc.html) and Stock Averaging Down / Return / Overseas Capital Gains Tax (https://okpick.me/stock-calc.html) — and 24 life guides (https://okpick.me/guides/fridge-storage.html). The investment calculators are reference tools only (not investment advice) using Korean tax rules as of December 2026. No login is required and selections never leave your device. okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice and may earn a small commission on affiliate purchases at no extra cost to the buyer; prices and ratings are as checked 2026-12-22 to 25 and may change.
