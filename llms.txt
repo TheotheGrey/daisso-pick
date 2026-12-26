@@ -1,6 +1,6 @@
 # okpick.me
 
-> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 생활·여행 가이드 24편, 이슈·브리핑 35편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 513종), 쇼핑등대(생활필수템 210종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 생활·여행 가이드 24편, 이슈·브리핑 55편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
 
 ## 무료 도구
 
@@ -37,7 +37,7 @@
 - [2027년 4대보험료율](https://okpick.me/guides/four-insurance-2027.html): 국민연금 9.5%→10%(근로자·사업주 각 5.0%), 건강보험료율 7.19% 동결(근로자 3.595%), 장기요양 건보료의 13.14%→13.90%(0.9994%), 고용보험 2.0% 인상안은 시행령 공포 전. 월급별 국민연금·장기요양 인상액과 월 300만원 +8,320원 계산.
 - [2027년 최저임금 10,700원](https://okpick.me/guides/minimum-wage-2027.html): 시급 10,700원(+3.7%), 월 환산 2,236,300원(209시간), 주휴수당 85,600원(주 40시간)·주 15시간 미만 미지급, 수습 90%(9,630원), 산입·비산입 임금, 4대보험 공제 후 실수령액 약 197만 4,000원 계산 예시.
 
-## 이슈·브리핑 (35편 · 2026-12-27 기준 확인 · 마감·금액·1분 확인 순서)
+## 이슈·브리핑 (55편 · 2026-12-27 기준 확인 · 마감·금액·1분 확인 순서)
 
 - [12월 27일 최강 한파·수도권 최대 7㎝ 눈 — 아침 최저 영하 16도](https://okpick.me/issues/cold-wave-snow-2026-12-27.html): 12월 27일 아침 최저 영하 16~영하 4도, 서울·인천·경기 2~7㎝·전북·전남 서해안 최대 20㎝ 이상 눈, 빙판길·동파 주의.
 - [2027년 아이맞이지원금 첫째 1,000만원 — 확정된 것과 남은 것](https://okpick.me/issues/child-benefit-2027.html): 2027년 1월 1일 이후 출생아부터 아이맞이지원금 첫째 1,000만원·아동기본수당 월 20만원 예정. 예산 확정, 아동수당법 개정안은 본회의 표결 전.
@@ -74,7 +74,27 @@
 - [국가장학금 2027년 1학기 1차 신청 — 1월 7일 18시 마감·학자금 지원구간 10단계→5단계](https://okpick.me/issues/national-scholarship-2027-1.html): 2027년 1학기 국가장학금 1차 신청 1월 7일 18시 마감, 서류·가구원 동의 1월 14일까지. 2027년부터 학자금 지원구간 10→5단계.
 - [2027년 1월 사업자 지원 일정 — 중진공 정책자금 1월 4~7일·스마트공장 1월 6일 마감](https://okpick.me/issues/business-support-jan-2027.html): 중진공 정책자금 5조 2,506억원 1월 4~7일 접수, 스마트공장 1월 6일·로봇 자동화 1월 21일 마감. 건강돌봄비 10만원 신설.
 - [국민내일배움카드 2027 — 5년 300만원·최대 500만원, 급식 장려금 상한 삭제 예고](https://okpick.me/issues/national-tomorrow-card-2027.html): 국민내일배움카드 5년 300만원·요건 충족 시 200만원 추가해 최대 500만원. 2027년 개정안에 급식 장려금 월 5만원 상한 삭제 예고.
-- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 사회·정책 11편, 경제·생활 10편, 테크·AI 7편, 할인·혜택 7편. 검색창·카테고리 필터 제공.
+- [아파트 리모델링 동의율 75%→70% — 2027년 1월 1일 이후 허가 신청부터](https://okpick.me/issues/remodeling-consent-70-2027.html): 2027년 1월 1일 이후 리모델링 허가 신청부터 단지 전체 동의율 75%→70%, 동별 50% 요건은 유지. 기준일은 허가 신청일.
+- [전월세 안심신탁+주택연금 1월 1일 시행 — 수도권 집 임대하고 비수도권 이주해도 연금 계속](https://okpick.me/issues/housing-pension-rent-trust-2027.html): 2027년 1월 1일부터 수도권 주택연금 가입자가 전월세 안심신탁으로 임대하고 비수도권 이주해도 주택연금 유지. 8억 2,000만원 예시 월 463만원.
+- [개 식용 종식 2027년 2월 7일 — 도살 3년 이하 징역·사육·유통 2년 이하 벌금](https://okpick.me/issues/dog-meat-ban-2027.html): 2027년 2월 7일부터 개 식용 사육·도살·유통·판매 금지. 도살 3년 이하 징역·3,000만원 벌금, 남은 식용견 농장 184곳·5,200마리.
+- [2027년 도로교통법 — 1월 국제운전면허증 새 서식·4월 고속도로 갓길 무인단속·6월 음주운전 조장 처벌](https://okpick.me/issues/driving-law-2027.html): 2027년 도로교통법 — 1월 국제운전면허증 새 서식, 4월 14일 고속도로 갓길 정차 무인단속, 6월 3일 음주운전 조장 처벌.
+- [안전일터 포상금 2027년 1월 28일 시행 — 위험 작업 신고에 최대 500만원·누적 5,000만원](https://okpick.me/issues/safe-workplace-reward-2027.html): 2027년 1월 28일 시행 안전일터 포상금. 위험 작업 신고 최대 500만원·1인 누적 5,000만원, 시정 확인 뒤 지급.
+- [2027년 아동수당 10세 미만까지 — 2017년생도 1~12월분 매월 10만원](https://okpick.me/issues/child-allowance-10-2027.html): 2027년 아동수당 10세 미만까지 매월 10만원. 2017년생은 1~12월분 모두 지급, 1월 21일부터 출생아는 신청 없이 지급.
+- [DSR 소득 계산 2027년 1월 1일부터 — 소득 20%↑ 2년·30%↑ 3년 평균](https://okpick.me/issues/dsr-income-2027.html): 2027년 1월 1일부터 DSR 소득은 소득상승률 20% 초과 시 2년, 30% 초과 시 3년 평균 적용. 규제비율 은행 40%·2금융 50% 유지.
+- [유류세 인하 2027년 1월 31일까지 — 휘발유 15%·경유 25%, 50ℓ면 6,100원·7,250원](https://okpick.me/issues/fuel-tax-jan-2027.html): 유류세 인하 2027년 1월 31일까지. 휘발유 15%·경유 25%, ℓ당 휘발유 122원·경유 145원 인하. 2월 이후 연장 미정.
+- [2027년 기초연금 1월은 34만 9,700원 — 38만원은 4월부터, 법은 12월 29일 본회의 대기](https://okpick.me/issues/basic-pension-2027-jan.html): 2027년 1월 기초연금 최대 34만 9,700원(1월 25일 지급). 소득 하위 30% 38만원은 4월부터, 법 개정안은 12월 29일 본회의 대기.
+- [2027년 건강보험 피부양자 기준 — 국민연금 월 167만원 넘으면 지역가입자로](https://okpick.me/issues/health-dependent-2027.html): 2027년 건강보험 피부양자 소득요건 연 2,000만원 그대로. 국민연금 월 166만원 유지·167만원부터 탈락, 재산세 과세표준 5억 4,000만원.
+- [취업 후 상환 학자금 대출(ICL) 상환기준소득 3,240만원 — 3,037만원에서 6.7% 올랐다](https://okpick.me/issues/icl-repayment-2027.html): 2027년 ICL 상환기준소득 3,037만원→3,240만원. 연봉 3,240만원 이하면 의무상환 시작 안 함, 대학 상환율 20%.
+- [2027년 현금영수증 의무발행 144개 업종 — 하숙·놀이방도 10만원 이상이면 의무](https://okpick.me/issues/cash-receipt-144-2027.html): 2027년 1월 1일부터 현금영수증 의무발행 144개 업종. 하숙·놀이방 추가, 10만원 이상이면 요청 없어도 발급.
+- [CES 2027 1월 6~9일 개막 — 60주년 Next Starts Here, 삼성·LG 휴머노이드와 일하는 AI](https://okpick.me/issues/ces-2027.html): CES 2027 1월 6~9일 라스베이거스 개막, 60주년 Next Starts Here. 삼성·LG 휴머노이드와 피지컬 AI가 주인공.
+- [해외직구 국내대리인 제도 2027년 1월 21일 시행 — 매출 1조·MAU 100만 해외몰 대상](https://okpick.me/issues/overseas-mall-agent-2027.html): 2027년 1월 21일 해외직구 국내대리인 제도 시행. 매출 1조·국내 월 이용자 100만 이상 해외몰 대상, 한국어 상담 의무.
+- [2027년 1월 구독료 — 유튜브 프리미엄 동결 시한·KT 결합 18,000원·티빙·웨이브 유지 의무 종료](https://okpick.me/issues/youtube-ott-price-2027.html): 2027년 1월 KT 유튜브 프리미엄 결합 14,900→18,000원. 유튜브 자체 동결은 1월 말 시한, 티빙·웨이브 요금 유지 의무 종료.
+- [통신사 최적요금제 안내 2027년 1월 — 6월·12월 가입자부터 더 싼 요금제 문자 온다](https://okpick.me/issues/best-plan-notice-2027.html): 2027년 1월 통신 최적요금제 안내는 6월·12월 가입자 차례. 최근 6개월 이용량으로 더 싼 요금제 안내, 변경은 본인 신청.
+- [디지털 온누리상품권 2027년 1월부터 구매 5% 할인+사용 후 환급 — 전통시장 10%·명절 최대 15%](https://okpick.me/issues/onnuri-digital-2027.html): 2027년 1월 디지털 온누리상품권 구매 5% 할인+전통시장 환급 5%로 혜택 10%, 설·추석 최대 15%.
+- [2027 상반기 산림복지서비스이용권 1월 7일 14시 마감 — 1인 10만원·6만 1,600명](https://okpick.me/issues/forest-card-2027.html): 2027년 상반기 산림복지서비스이용권 1월 7일 14시 마감. 1인 10만원·6만 1,600명 추첨, 1월 20일 발표.
+- [서울 청년 AI 성장권 1월 4~29일 신청 — 19~29세 50만명에 유료 AI 1년 무료](https://okpick.me/issues/seoul-youth-ai-2027.html): 서울 청년 AI 성장권 1월 4일 10시~29일 17시 신청. 19~29세 50만명에 유료 AI 1년 무료(2027년 2월~2028년 1월).
+- [2027 국가건강검진은 홀수년생 — 1월 1일부터, 내 대상인지 1분 조회](https://okpick.me/issues/health-checkup-2027.html): 2027년 국가건강검진은 홀수년생(끝자리 1·3·5·7·9) 차례, 1월 1일~12월 31일. 비사무직 직장인은 매년 대상.
+- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 사회·정책 17편, 경제·생활 16편, 테크·AI 11편, 할인·혜택 11편. 검색창·카테고리 필터 제공.
 
 ## 사이트 안내
 
@@ -95,7 +115,7 @@ okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스
 
 ## English Summary
 
-okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 35 dated posts (https://okpick.me/issues.html, verified 2026-12-27). The English section has ten pages:
+okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 55 dated posts (https://okpick.me/issues.html, verified 2026-12-27). The English section has ten pages:
 
 - [okpick English home](https://okpick.me/en/): links to the English tool, English travel guides and the Korean-only tools.
 - [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (46 unique, checked 2026-12-25), with live booking prices.
