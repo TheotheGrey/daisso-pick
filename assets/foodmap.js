@@ -16,6 +16,13 @@
     jeolla: { label: '여행비교에서 숙소·교통 비교', url: './travel.html#cities', aff: false }
   };
 
+  /* 창모드(~400px) 핏(zoom 6)에서 8권역 클러스터·라벨이 겹치지 않도록 클러스터 표시 좌표를 아주 조금 보정(lat, lng) */
+  var CLU_NUDGE = { seoul: [0.20, 0.13], gyeonggi: [-0.13, -0.15], gangwon: [0, 0.62], chungcheong: [-0.40, 0] };
+  function cluLatLng(r){
+    var c = r.cluster || [r.lat, r.lng];
+    var o = CLU_NUDGE[r.id];
+    return o ? [c[0] + o[0], c[1] + o[1]] : c;
+  }
   function byId(id){ return document.getElementById(id); }
   function qsa(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -31,7 +38,7 @@
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','filterBar','filterChips','filterReset','emptyReset'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
   }
@@ -172,6 +179,42 @@
     try{ history.replaceState(null, '', h); }catch(e){}
   }
 
+  /* ── 적용 조건 칩 바 + [↺ 초기화] 1탭 복귀 ── */
+  function activeChips(){
+    var out = [];
+    if (state.region !== 'all'){
+      var rr = REG_BY[state.region] || {};
+      out.push({ t: rr.short || rr.name || state.region, c: 'r' });
+    }
+    if (!allTypes()){
+      var on = [];
+      if (state.heritage) on.push('현지인·노포');
+      if (state.lx) on.push('LX추천');
+      if (state.cafe) on.push('카페');
+      out.push({ t: on.length === 1 ? on[0] : (on.length ? on.join(' + ') : '출처 없음'), c: 's' });
+    }
+    if (state.cat !== 'all') out.push({ t: catName(state.cat), c: 'm' });
+    if (state.q) out.push({ t: '\u201c' + state.q + '\u201d', c: 'q' });
+    return out;
+  }
+  function updateFilterBar(){
+    if (!els.filterBar) return;
+    var chips = activeChips();
+    els.filterBar.hidden = chips.length === 0;
+    if (els.filterChips) els.filterChips.innerHTML = chips.map(function(c){ return '<span class="fchip ' + c.c + '">' + esc(c.t) + '</span>'; }).join('');
+  }
+  function resetFilters(){
+    if (state.sel) closeItem(true);
+    state.region = 'all'; state.cat = 'all'; state.q = '';
+    state.heritage = true; state.lx = true; state.cafe = true;
+    if (els.foodSearch) els.foodSearch.value = '';
+    if (els.foodSearchClear) els.foodSearchClear.classList.remove('on');
+    resetChunk();
+    syncChips(); syncToggles(); updateLodging();
+    updateList(); renderMarkers();
+    flyKorea(true);
+    syncHash();
+  }
   /* ── 목록 지연 렌더링: 초기 30곳 + [더 보기] (권역 선택·검색 시 해당 결과 전체) ── */
   function cardHtml(it){
     var menus = it.menus.map(function(m){ return m.name; }).join(' · ');
@@ -205,8 +248,10 @@
     els.foodBarN.textContent = vis.length + '곳';
     els.foodListIdx.textContent = 'PLACES · ' + vis.length;
     els.emptyMsg.hidden = vis.length !== 0;
-    els.emptyMsg.textContent = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 현지인·노포·LX추천·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
+    var emptyLine = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 현지인·노포·LX추천·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
+    if (els.emptyText) els.emptyText.textContent = emptyLine; else els.emptyMsg.textContent = emptyLine;
     updateChipCounts();
+    updateFilterBar();
   }
   function updateList(){
     var vis = visibleItems();
@@ -239,7 +284,7 @@
   }
   function buildMarkers(){
     DATA.regions.forEach(function(r){
-      var cp = r.cluster || [r.lat, r.lng];
+      var cp = cluLatLng(r);
       layers['clu:' + r.id] = L.marker(cp, { icon: clusterIcon(r), zIndexOffset: 400, title: r.name + ' ' + r.count + '곳 모아 보기' })
         .on('click', function(){ selectRegion(r.id); });
     });
@@ -254,7 +299,7 @@
       preferCanvas: true,
       zoomControl: false,
       minZoom: 5, maxZoom: 16,
-      zoomSnap: 0.5, zoomDelta: 0.5,
+      zoomSnap: 0.25, zoomDelta: 0.5,
       wheelPxPerZoomLevel: 110,
       worldCopyJump: false,
       maxBounds: [[31.4, 121.4], [40.6, 134.6]],
@@ -320,17 +365,27 @@
     syncRoute();
   }
 
+  function isCompactFit(){ return mapReady && map.getSize().y < 480; }
+  function fitPadTop(){ return isCompactFit() ? 96 : 64; }
+  function fitPadBottom(){ return isCompactFit() ? 34 : 28; }
+  /* 창모드(~400px)에서는 상단 드롭다운·3칩(82px) 아래로 8권역 클러스터가 겹침·잘림 없이 다 들어오는 zoom 6 핏,
+     전체화면·PC(높이 ≥480)는 기존 korea_bounds fit(최대 6.5) 그대로 */
   function flyKorea(animate){
     if (!mapReady) return;
+    var bounds = DATA.korea_bounds;
     var o = { paddingTopLeft: [34, 62], paddingBottomRight: [46, 32], maxZoom: 6.5 };
-    if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(DATA.korea_bounds, o); }
-    else { o.duration = 0.9; map.flyToBounds(DATA.korea_bounds, o); }
+    if (isCompactFit()){
+      bounds = L.latLngBounds(DATA.regions.map(function(r){ return cluLatLng(r); }));
+      o = { paddingTopLeft: [34, 112], paddingBottomRight: [46, 30], maxZoom: 6 };
+    }
+    if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(bounds, o); }
+    else { o.duration = 0.9; map.flyToBounds(bounds, o); }
   }
   function flyToItems(items, animate){
     if (!mapReady) return;
     if (!items.length){ flyKorea(animate === false ? false : true); return; }
     var b = L.latLngBounds(items.map(function(it){ return [it.lat, it.lng]; }));
-    var o = { paddingTopLeft: [28, 64], paddingBottomRight: [28, 28], maxZoom: 12 };
+    var o = { paddingTopLeft: [28, fitPadTop()], paddingBottomRight: [28, fitPadBottom()], maxZoom: 12 };
     if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(b, o); }
     else { o.duration = 0.9; map.flyToBounds(b, o); }
   }
@@ -344,7 +399,7 @@
     var vis = visibleItems();
     if (!vis.length){ flyKorea(false); return; }
     var b = L.latLngBounds(vis.map(function(it){ return [it.lat, it.lng]; }));
-    map.fitBounds(b, { paddingTopLeft: [28, 64], paddingBottomRight: [28, 28], maxZoom: 12, animate: false });
+    map.fitBounds(b, { paddingTopLeft: [28, fitPadTop()], paddingBottomRight: [28, fitPadBottom()], maxZoom: 12, animate: false });
   }
   /* ── 전체화면 토글(⛶): CSS fixed 100vw×100dvh 오버레이 ── */
   function setFullscreen(on){
@@ -394,7 +449,7 @@
 
   function buildNight(){
     DATA.regions.forEach(function(r){
-      var cp = r.cluster || [r.lat, r.lng];
+      var cp = cluLatLng(r);
       L.marker(cp, { icon: L.divIcon({ className: 'tm-ic', html: '<div class="cityglow"><i></i></div>', iconSize: [0, 0], iconAnchor: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: -100 }).addTo(map);
     });
   }
@@ -445,7 +500,7 @@
       var pts = [];
       ['seoul','gyeonggi','chungcheong','jeolla','jeju','busan','gyeongsang','gangwon'].forEach(function(rid){
         var r = REG_BY[rid]; if (!r || !has[rid]) return;
-        var cp = r.cluster || [r.lat, r.lng];
+        var cp = cluLatLng(r);
         pts.push([cp[0], cp[1]]);
       });
       if (pts.length >= 2){ pts.push(pts[0]); addLink(pts); }
@@ -784,6 +839,8 @@
       if (state.sel) closeItem(false);
       flyKorea(true);
     });
+    bindTap(els.filterBar, '#filterReset', function(){ resetFilters(); });
+    bindTap(els.emptyMsg, '#emptyReset', function(){ resetFilters(); });
     window.addEventListener('hashchange', function(){ applyHash(location.hash, true); });
   }
 
