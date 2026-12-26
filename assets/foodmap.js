@@ -31,7 +31,7 @@
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
   }
@@ -69,9 +69,53 @@
     window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
   }
 
+  function regionMenuOpen(){ return !!(els.regionMenu && !els.regionMenu.hidden); }
+  function setRegionMenu(open){
+    if (!els.regionMenu || !els.regionBtn) return;
+    els.regionMenu.hidden = !open;
+    els.regionBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  /* ── 터치·클릭 공용 탭 핸들러: iOS 인앱브라우저에서 버튼 안 SVG 자식 탭이 click으로 안 올 때를 대비해 touchend 폴백 ── */
+  function bindTap(el, sel, cb){
+    if (!el) return;
+    var tid = null, sx = 0, sy = 0, st = 0, moved = false, handled = 0;
+    el.addEventListener('touchstart', function(ev){
+      var t = ev.target && ev.target.closest ? ev.target.closest(sel) : null;
+      if (!t || !el.contains(t) || ev.touches.length !== 1){ tid = null; return; }
+      tid = t; sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; st = Date.now(); moved = false;
+    }, { passive: true });
+    el.addEventListener('touchmove', function(ev){
+      if (!tid) return;
+      var p = ev.touches[0];
+      if (Math.abs(p.clientX - sx) > 10 || Math.abs(p.clientY - sy) > 10) moved = true;
+    }, { passive: true });
+    el.addEventListener('touchend', function(ev){
+      var t = tid; tid = null;
+      if (!t || moved || Date.now() - st > 700) return;
+      var now = Date.now();
+      if (now - handled < 800) return;
+      handled = now;
+      if (ev.cancelable) ev.preventDefault();
+      cb(t);
+    }, { passive: false });
+    el.addEventListener('touchcancel', function(){ tid = null; }, { passive: true });
+    el.addEventListener('click', function(ev){
+      var t = ev.target && ev.target.closest ? ev.target.closest(sel) : null;
+      if (!t || !el.contains(t)) return;
+      var now = Date.now();
+      if (now - handled < 800) return;
+      handled = now;
+      cb(t);
+    });
+  }
   function syncChips(){
     els.rchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-region') === state.region ? 'true' : 'false'); });
     els.kchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false'); });
+    if (els.regionBtn && els.regionBtnT){
+      var rr = REG_BY[state.region] || {};
+      els.regionBtnT.textContent = state.region === 'all' ? '전체' : (rr.short || rr.name || state.region);
+      els.regionBtn.classList.toggle('on', state.region !== 'all');
+    }
   }
   function syncToggles(){
     if (!els.chkHeritage || !els.chkLx || !els.chkCafe) return;
@@ -89,6 +133,12 @@
       var n = r === 'all' ? base.length : base.filter(function(it){ return it.region === r; }).length;
       var s = b.querySelector('.n'); if (s) s.textContent = String(n);
     });
+    if (els.regionBtnN){
+      var cur = state.region === 'all' ? base.length : base.filter(function(it){ return it.region === state.region; }).length;
+      els.regionBtnN.textContent = String(cur);
+      var rr = REG_BY[state.region] || {};
+      if (els.regionBtn) els.regionBtn.setAttribute('aria-label', '권역 선택 — ' + (state.region === 'all' ? '전체' : (rr.name || state.region)) + ' ' + cur + '곳');
+    }
   }
   function updateLodging(){
     var line = els.lodgingLine, a = els.lodgingLink, note = els.lodgingNote;
@@ -300,6 +350,7 @@
   function setFullscreen(on){
     on = !!on;
     if (on === fsOn) return;
+    setRegionMenu(false);
     fsOn = on;
     var root = document.documentElement;
     if (on){
@@ -571,6 +622,7 @@
   function resetChunk(){ chunkLimit = CHUNK; }
 
   function selectRegion(r){
+    setRegionMenu(false);
     if (state.sel) closeItem(true);
     state.region = r;
     resetChunk();
@@ -651,12 +703,16 @@
   }
 
   function bindEvents(){
-    els.rchips.forEach(function(b){
-      b.addEventListener('click', function(){ selectRegion(b.getAttribute('data-region')); });
-    });
-    els.kchips.forEach(function(b){
-      b.addEventListener('click', function(){ selectCat(b.getAttribute('data-cat')); });
-    });
+    bindTap(els.regionMenu, '.rchip[data-region]', function(b){ setRegionMenu(false); selectRegion(b.getAttribute('data-region')); });
+    bindTap(els.regionBtn, '#regionBtn', function(){ setRegionMenu(!regionMenuOpen()); });
+    bindTap(els.catBar, '.kchip[data-cat]', function(b){ selectCat(b.getAttribute('data-cat')); });
+    function closeRegionMenuOut(ev){
+      if (!regionMenuOpen()) return;
+      if (els.regionPick && ev.target && els.regionPick.contains(ev.target)) return;
+      setRegionMenu(false);
+    }
+    document.addEventListener('pointerdown', closeRegionMenuOut, true);
+    document.addEventListener('mousedown', closeRegionMenuOut, true);
     if (els.chkHeritage) els.chkHeritage.addEventListener('change', function(){ setType('heritage', els.chkHeritage.checked); });
     if (els.chkLx) els.chkLx.addEventListener('change', function(){ setType('lx', els.chkLx.checked); });
     if (els.chkCafe) els.chkCafe.addEventListener('change', function(){ setType('cafe', els.chkCafe.checked); });
@@ -699,6 +755,7 @@
     els.mapFs.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); setFullscreen(!fsOn); });
     document.addEventListener('keydown', function(ev){
       if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
+      if (regionMenuOpen()){ setRegionMenu(false); if (els.regionBtn) els.regionBtn.focus(); return; }
       if (els.foodSheet.classList.contains('open')){ closeDetail(); return; }
       if (state.sel){ closeItem(false); return; }
       if (fsOn){ setFullscreen(false); return; }
@@ -739,6 +796,7 @@
     bindEvents();
     syncToggles();
     updateList();
+    syncChips();
     initMap();
     updateLodging();
     var h = String(location.hash || '').replace(/^#/, '');
