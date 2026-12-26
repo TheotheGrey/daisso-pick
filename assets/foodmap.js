@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  var DATA_URL = './data/foodmap.json?v=a19a356075';
+  var DATA_URL = './data/foodmap.json?v=feb3103f67';
   var CLUSTER_ZOOM = 7;
   var CHUNK = 30;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -36,8 +36,9 @@
     els.kchips = qsa('.kchip[data-cat]');
   }
 
-  /* ── 필터: 노포·백년(라임) · LX추천(스카이 민트) · 카페·빵집(bakery, 웜 앰버) 체크박스 + 권역 + 메뉴 + 검색 ── */
+  /* ── 필터: 현지인·노포(라임) · LX추천(스카이 민트) · 카페·빵집(bakery, 웜 앰버) 체크박스 + 권역 + 메뉴 + 검색 ── */
   function isLX(it){ return String(it.basis || '').indexOf('LX 한국국토정보공사') > -1; }
+  function isTG(it){ return String(it.basis || '').indexOf('전국팔도 현지인·직장인 검증') > -1; }
   function itemSrc(it){ return it.category === 'bakery' ? 'cafe' : (isLX(it) ? 'lx' : 'heritage'); }
   function typeOk(it){
     var s = itemSrc(it);
@@ -154,7 +155,7 @@
     els.foodBarN.textContent = vis.length + '곳';
     els.foodListIdx.textContent = 'PLACES · ' + vis.length;
     els.emptyMsg.hidden = vis.length !== 0;
-    els.emptyMsg.textContent = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 노포·백년·LX추천·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
+    els.emptyMsg.textContent = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 현지인·노포·LX추천·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
     updateChipCounts();
   }
   function updateList(){
@@ -413,7 +414,7 @@
     els.fsTitle.innerHTML = esc(it.name) + ' <span class="area">' + esc(it.area) + '</span>';
     els.fsSub.textContent = it.menus.map(function(m){ return m.name; }).join(' · ');
     var checkSvg = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.8 6.2 4.6 9l5.6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var badges = (isLX(it) ? '<span class="fsb lx">LX추천</span>' : '<span class="fsb stamp">노포</span>') +
+    var badges = (isLX(it) ? '<span class="fsb lx">LX추천</span>' : (isTG(it) ? '' : '<span class="fsb stamp">노포</span>')) +
       '<span class="fsb lime">' + checkSvg + '현지인 검증</span>' +
       '<span class="fsb">' + esc(regName(it.region)) + '</span>' +
       '<span class="fsb' + (it.category === 'bakery' ? ' amber' : '') + '">' + esc(catName(it.category)) + '</span>' +
