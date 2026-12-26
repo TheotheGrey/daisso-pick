@@ -95,7 +95,9 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 
 /* ── 지도 섹션 (풀블리드) ── */
 .mapsec{margin:0 -14px 0;padding-top:8px}
-.mapwrap{position:relative;height:clamp(320px,44svh,380px);min-height:0;background:#090B0E;overflow:hidden;isolation:isolate}
+.mapwrap{position:relative;height:clamp(500px,66vh,620px);min-height:0;background:#090B0E;overflow:hidden;isolation:isolate}
+/* PC(페이지 폭 560px 이상)에서는 지도 높이 640px 고정 */
+@media (min-width:561px){.mapwrap{height:640px}}
 #foodMap{position:absolute;inset:0;z-index:0;background:#090B0E}
 .map-shade{position:absolute;left:0;right:0;top:0;height:92px;z-index:800;pointer-events:none;
   background:linear-gradient(180deg, rgba(15,17,21,.96) 0%, rgba(15,17,21,.74) 46%, rgba(15,17,21,0) 100%)}
@@ -143,6 +145,28 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 .mapwrap .leaflet-control-attribution{background:rgba(15,17,21,.72);color:#8C94A1;font-size:8.5px;line-height:1.5;
   padding:1px 5px;border-radius:6px 0 0 0;max-width:80%}
 .mapwrap .leaflet-control-attribution a{color:#C8FF3E;text-decoration:none}
+
+/* ── 전체화면 토글(⛶): CSS fixed 오버레이 — Fullscreen API 없이 iOS Safari에서도 동작 ── */
+.mapwrap .mapfs{position:absolute;right:10px;top:118px;z-index:1000;width:34px;height:34px;padding:0;
+  display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;
+  background:rgba(15,17,21,.8);color:var(--lime);border:1px solid rgba(200,255,62,.45);
+  box-shadow:0 8px 22px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .16s ease,color .16s ease,border-color .16s ease}
+.mapwrap .mapfs svg{width:17px;height:17px;display:block}
+.mapwrap .mapfs .ic-x{display:none}
+.mapwrap .mapfs[aria-pressed="true"] .ic-g{display:none}
+.mapwrap .mapfs[aria-pressed="true"] .ic-x{display:block}
+.mapwrap .mapfs:hover,.mapwrap .mapfs:focus-visible{background:var(--lime);color:#0F1115;border-color:var(--lime)}
+.mapwrap.fs{position:fixed;left:0;right:0;top:0;bottom:0;width:100vw;height:100vh;height:100dvh;z-index:5000;border-radius:0}
+.mapwrap.fs .map-filter{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.mapwrap.fs .leaflet-top.leaflet-right{top:calc(44px + env(safe-area-inset-top,0px))}
+.mapwrap.fs .mapfs{top:calc(118px + env(safe-area-inset-top,0px))}
+.mapwrap.fs .leaflet-bottom.leaflet-right{bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+html.mapfs-lock,html.mapfs-lock body{overflow:hidden;overscroll-behavior:none}
+/* 전체화면에서는 가게 카드를 지도 아래가 아니라 화면 하단 시트로 띄운다 */
+html.mapfs-lock .foodsheet.open{position:fixed;left:0;right:0;bottom:0;z-index:5100;max-width:560px;margin:0 auto;
+  max-height:60dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;
+  padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -12px 34px rgba(0,0,0,.6)}
 
 /* ── 가게 핀: 36×44 물방울 SVG · 터치 44×46 · 선택 시 라임 채움 + 1.25× + 펄스 ── */
 .tm-ic{background:none !important;border:0 !important}
@@ -379,6 +403,11 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
     </div>
     <div class="map-night" aria-hidden="true"></div>
     <p class="map-fallback" id="mapFallback" hidden>지도를 불러오지 못했어요 — 아래 <b>권역별 전체 목록</b>에서 가게를 눌러도 같은 카드가 열립니다.</p>
+    <!-- ⛶ 전체화면 토글 (CSS fixed 100vw×100dvh — iOS Safari 포함) -->
+    <button type="button" class="mapfs" id="mapFs" aria-label="지도 전체화면으로 보기" aria-pressed="false" title="전체화면으로 보기">
+      <svg class="ic-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/></svg>
+      <svg class="ic-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
   </div>
 
   <div class="chipbar-head">
@@ -1670,12 +1699,13 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 (function(){
   "use strict";
   var DATA_URL = './data/foodmap.json?v=3cd922607f';
-  var CLUSTER_ZOOM = 6.5;
+  var CLUSTER_ZOOM = 7; /* 지도 높이 확대(모바일 clamp 500~620px)로 전국 핏 줌이 6.5가 되면서 6.5에서도 8권역 클러스터(24) 유지 → 7.0 이상에서 개별 핀 */
   var VERIFIED = '2026-12-27';
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var DATA = null, ITEM_BY = {}, CAT_BY = {}, REG_BY = {};
   var map = null, mapReady = false, layers = {};
   var state = { region: 'all', cat: 'all', q: '', sel: null };
+  var fsOn = false, scrollY0 = 0;
   var LODGING = {
     gangwon: { label: '아고다 강릉 숙소 검색', url: 'https://app.ac/r3CG7tJ83', aff: true },
     jeju: { label: '아고다 제주 숙소 검색', url: 'https://app.ac/vtnuHwM73', aff: true },
@@ -1698,7 +1728,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','mapFilter','catBar','lodgingLine','lodgingLink','lodgingNote'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
     els.cards = qsa('.fcard[data-id]');
@@ -1721,7 +1751,7 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 
   function scrollBehavior(){ return reduceMotion ? 'auto' : 'smooth'; }
   function scrollToMap(){
-    var el = els.mapWrap; if (!el) return;
+    var el = els.mapWrap; if (!el || fsOn) return;
     var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + el.getBoundingClientRect().top - 6;
     window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
   }
@@ -1891,22 +1921,65 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
 
   function flyKorea(animate){
     if (!mapReady) return;
-    var o = { paddingTopLeft: [10, 56], paddingBottomRight: [10, 10], maxZoom: 6.5 };
+    /* 8권역 클러스터(24)와 권역 라벨이 서로 겹치지 않도록 사방에 여유 패딩 — 위 칩바·오른쪽 라벨·아래 제주 */
+    var o = { paddingTopLeft: [34, 62], paddingBottomRight: [46, 32], maxZoom: 6.5 };
     if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(DATA.korea_bounds, o); }
     else { o.duration = 0.9; map.flyToBounds(DATA.korea_bounds, o); }
   }
-  function flyToItems(items){
+  function flyToItems(items, animate){
     if (!mapReady) return;
-    if (!items.length){ flyKorea(true); return; }
+    if (!items.length){ flyKorea(animate === false ? false : true); return; }
     var b = L.latLngBounds(items.map(function(it){ return [it.lat, it.lng]; }));
     var o = { paddingTopLeft: [28, 64], paddingBottomRight: [28, 28], maxZoom: 12 };
-    if (reduceMotion){ o.animate = false; map.fitBounds(b, o); }
+    if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(b, o); }
     else { o.duration = 0.9; map.flyToBounds(b, o); }
+  }
+  /* 현재 선택(권역·필터·검색·가게)에 맞춰 지도 크기가 바뀐 뒤(전체화면 토글 등) 다시 맞춘다 */
+  function refitForSize(){
+    if (!mapReady) return;
+    if (state.sel){
+      var it = ITEM_BY[state.sel];
+      if (it){ map.setView(pinTarget(it, 13), 13, { animate: false }); return; }
+    }
+    if (state.region === 'all' && state.cat === 'all' && !state.q){ flyKorea(false); return; }
+    var vis = visibleItems();
+    if (!vis.length){ flyKorea(false); return; }
+    var b = L.latLngBounds(vis.map(function(it){ return [it.lat, it.lng]; }));
+    map.fitBounds(b, { paddingTopLeft: [28, 64], paddingBottomRight: [28, 28], maxZoom: 12, animate: false });
+  }
+  /* ── 전체화면 토글(⛶): CSS fixed 100vw×100dvh 오버레이 — Fullscreen API 없이 iOS Safari에서도 동작 ── */
+  function setFullscreen(on){
+    on = !!on;
+    if (on === fsOn) return;
+    fsOn = on;
+    var root = document.documentElement;
+    if (on){
+      scrollY0 = window.pageYOffset || document.documentElement.scrollTop || 0;
+      els.mapWrap.classList.add('fs');
+      root.classList.add('mapfs-lock');
+      els.mapFs.setAttribute('aria-pressed', 'true');
+      els.mapFs.setAttribute('aria-label', '전체화면 닫기');
+      els.mapFs.setAttribute('title', '전체화면 닫기');
+    } else {
+      els.mapWrap.classList.remove('fs');
+      root.classList.remove('mapfs-lock');
+      els.mapFs.setAttribute('aria-pressed', 'false');
+      els.mapFs.setAttribute('aria-label', '지도 전체화면으로 보기');
+      els.mapFs.setAttribute('title', '전체화면으로 보기');
+    }
+    if (mapReady) map.invalidateSize({ animate: false });
+    if (on){
+      refitForSize();
+    } else {
+      try { window.scrollTo(0, scrollY0); }catch(e){}
+      if (state.sel) scrollToMap();
+      else refitForSize();
+    }
   }
   function pinTarget(it, z){
     var ll = L.latLng(it.lat, it.lng);
     var size = map.getSize();
-    var topPad = 58, bottomPad = 26;
+    var topPad = 58, bottomPad = fsOn ? Math.min(400, Math.round(size.y * 0.48)) : 26;
     var visH = Math.max(70, size.y - topPad - bottomPad);
     var y = topPad + visH / 2;
     var dy = size.y / 2 - y;
@@ -2119,7 +2192,12 @@ main.sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:0 14px 20px;ma
       b.addEventListener('click', function(){ selectCat(b.getAttribute('data-cat')); });
     });
     els.fsClose.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); closeItem(false); });
-    document.addEventListener('keydown', function(ev){ if ((ev.key === 'Escape' || ev.keyCode === 27) && state.sel) closeItem(false); });
+    els.mapFs.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); setFullscreen(!fsOn); });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
+      if (fsOn){ setFullscreen(false); return; }
+      if (state.sel) closeItem(false);
+    });
     els.foodList.addEventListener('click', function(ev){
       var c = ev.target.closest ? ev.target.closest('.fcard[data-id]') : null;
       if (!c) return;
