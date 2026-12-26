@@ -109,6 +109,23 @@
   .big-l{margin:0 0 2px;font-size:12px;font-weight:700;color:#BDBDBD;letter-spacing:-.1px}
   .big-v{margin:0;font-family:var(--mono);font-size:27px;font-weight:800;letter-spacing:-1px;line-height:1.2;word-break:break-all}
   .big-s{margin:5px 0 0;font-size:12px;font-weight:600;color:#BDBDBD;word-break:keep-all}
+  .field.span2{grid-column:1 / -1}
+  details.opts{margin:2px 0 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  details.opts > summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:#333;cursor:pointer;list-style:none;user-select:none}
+  details.opts > summary::-webkit-details-marker{display:none}
+  details.opts > summary::after{content:"";flex:0 0 auto;width:7px;height:7px;margin-left:2px;border-right:1.8px solid #9A9A9A;border-bottom:1.8px solid #9A9A9A;transform:rotate(45deg) translateY(-2px);transition:transform .15s ease}
+  details.opts[open] > summary::after{transform:rotate(-135deg) translateY(-2px)}
+  details.opts > summary .det-now{margin-left:auto;font-size:11px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  details.opts > summary:focus-visible{outline:2px solid #111;outline-offset:-2px;border-radius:12px}
+  details.opts .opts-body{padding:10px 12px 2px;border-top:1px solid var(--line)}
+  .answer{background:#111;color:#fff;border-radius:16px;padding:16px 16px 14px}
+  .ans-k{margin:0 0 4px;font-size:12px;font-weight:700;color:#BDBDBD;letter-spacing:-.1px}
+  .ans-v{margin:0;font-size:20px;font-weight:800;letter-spacing:-.6px;line-height:1.4;word-break:keep-all}
+  .ans-v b{font-family:var(--mono);font-size:26px;font-weight:800;letter-spacing:-1.2px;word-break:break-all}
+  .ans-t{font-size:13.5px;font-weight:700;color:#D4D4D4;letter-spacing:-.3px;word-break:keep-all}
+  .ans-t b{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.4px;color:#fff;word-break:break-all}
+  .ans-s{margin:7px 0 0;font-size:12px;font-weight:600;color:#BDBDBD;line-height:1.55;word-break:keep-all}
+  .ans-s b{color:#fff;font-family:var(--mono);font-weight:800}
   .mid{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px 14px}
   .mid-l{margin:0 0 1px;font-size:12px;font-weight:700;color:var(--soft)}
   .mid-v{margin:0;font-family:var(--mono);font-size:23px;font-weight:800;letter-spacing:-.8px;line-height:1.25;word-break:break-all}
@@ -149,6 +166,8 @@
   @media (max-width:380px){
     .igroup input{font-size:14.5px;padding:10px 9px}
     .big-v{font-size:24px}
+    .ans-v{font-size:18px}
+    .ans-v b{font-size:22px}
     .mid-v{font-size:20px}
     .stat .s-v{font-size:13px}
   }
@@ -199,7 +218,7 @@
         <button type="button" data-cur="usd" aria-pressed="false">달러 $</button>
       </div>
       <div class="grid2">
-        <label class="field">
+        <label class="field span2">
           <span class="fl">현재 평단가</span>
           <span class="igroup"><input id="ad-avg" type="number" inputmode="decimal" min="0" step="100" value="50000" aria-label="현재 평단가"><span class="unit" data-ad-unit="price">원</span></span>
         </label>
@@ -211,22 +230,29 @@
           <span class="fl">추가 매수가</span>
           <span class="igroup"><input id="ad-price" type="number" inputmode="decimal" min="0" step="100" value="40000" aria-label="추가 매수가"><span class="unit" data-ad-unit="price">원</span></span>
         </label>
-        <label class="field">
-          <span class="fl">추가 매수 수량</span>
-          <span class="igroup"><input id="ad-addqty" type="number" inputmode="decimal" min="0" step="1" value="100" aria-label="추가 매수 수량"><span class="unit">주</span></span>
-        </label>
       </div>
-      <label class="field">
-        <span class="fl">목표가 <em>선택 · 도달 시 손익률 계산</em></span>
-        <span class="igroup"><input id="ad-target" type="number" inputmode="decimal" min="0" step="100" value="50000" aria-label="목표가"><span class="unit" data-ad-unit="price">원</span></span>
-      </label>
+      <details class="opts">
+        <summary>세부 설정 열기 <span class="det-now" id="ad-det-now">추가 100주 · 목표가 50,000원</span></summary>
+        <div class="opts-body">
+          <div class="grid2">
+            <label class="field">
+              <span class="fl">추가 매수 수량</span>
+              <span class="igroup"><input id="ad-addqty" type="number" inputmode="decimal" min="0" step="1" value="100" aria-label="추가 매수 수량"><span class="unit">주</span></span>
+            </label>
+            <label class="field">
+              <span class="fl">목표가 <em>선택</em></span>
+              <span class="igroup"><input id="ad-target" type="number" inputmode="decimal" min="0" step="100" value="50000" aria-label="목표가"><span class="unit" data-ad-unit="price">원</span></span>
+            </label>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section class="result" aria-label="물타기 계산 결과">
-      <div class="big" aria-live="polite">
-        <p class="big-l">물타기 후 새 평단가</p>
-        <p class="big-v" id="ad-new">0원</p>
-        <p class="big-s" id="ad-sub">기존 평단 → 변화</p>
+      <div class="answer" aria-live="polite">
+        <p class="ans-k">물타기 후 새 평단가</p>
+        <p class="ans-v" id="ad-answer">새 평단가는 <b id="ad-new">0원</b> <span class="ans-t" id="ad-answer-tail">(-0.0% 낮아져요)</span></p>
+        <p class="ans-s" id="ad-sub">기존 평단 → 변화</p>
       </div>
       <div class="stats">
         <div class="stat"><span class="s-l">총 보유 수량</span><span class="s-v" id="ad-total-qty">—</span></div>
@@ -259,48 +285,47 @@
           <span class="fl">매도가</span>
           <span class="igroup"><input id="pl-sell" type="number" inputmode="decimal" min="0" step="10" value="11000" aria-label="매도가"><span class="unit" id="pl-sell-unit">원</span></span>
         </label>
-        <label class="field">
+        <label class="field span2">
           <span class="fl">수량</span>
           <span class="igroup"><input id="pl-qty" type="number" inputmode="decimal" min="0" step="1" value="100" aria-label="수량"><span class="unit">주</span></span>
         </label>
-        <label class="field">
-          <span class="fl">수수료율 <em>매수·매도 각각</em></span>
-          <span class="igroup"><input id="pl-fee" type="number" inputmode="decimal" min="0" max="10" step="0.005" value="0.015" aria-label="수수료율 (%)"><span class="unit">%</span></span>
-        </label>
       </div>
-      <label class="field">
-        <span class="fl">시장 · 증권거래세</span>
-        <select id="pl-market" aria-label="시장과 증권거래세율">
-          <option value="kospi" selected>국내 코스피 — 0.05% + 농특세 0.15% = 0.20%</option>
-          <option value="kosdaq">국내 코스닥·K-OTC — 0.20%</option>
-          <option value="konex">국내 코넥스 — 0.10%</option>
-          <option value="us">미국 주식 — 국내 거래세 없음</option>
-        </select>
-      </label>
-      <p class="hint" id="pl-tax-hint">적용 증권거래세 0.20% (코스피 거래세 0.05% + 농어촌특별세 0.15%). 2026년 1월 1일 양도분부터 적용.</p>
+      <details class="opts">
+        <summary>세부 설정 열기 <span class="det-now" id="pl-det-now">수수료 0.015% · 코스피 0.20%</span></summary>
+        <div class="opts-body">
+          <label class="field">
+            <span class="fl">수수료율 <em>매수·매도 각각</em></span>
+            <span class="igroup"><input id="pl-fee" type="number" inputmode="decimal" min="0" max="10" step="0.005" value="0.015" aria-label="수수료율 (%)"><span class="unit">%</span></span>
+          </label>
+          <label class="field">
+            <span class="fl">시장 · 증권거래세</span>
+            <select id="pl-market" aria-label="시장과 증권거래세율">
+              <option value="kospi" selected>국내 코스피 — 0.05% + 농특세 0.15% = 0.20%</option>
+              <option value="kosdaq">국내 코스닥·K-OTC — 0.20%</option>
+              <option value="konex">국내 코넥스 — 0.10%</option>
+              <option value="us">미국 주식 — 국내 거래세 없음</option>
+            </select>
+          </label>
+          <p class="hint" id="pl-tax-hint">적용 증권거래세 0.20% (코스피 거래세 0.05% + 농어촌특별세 0.15%). 2026년 1월 1일 양도분부터 적용.</p>
+        </div>
+      </details>
     </section>
 
     <section class="result" aria-label="수익률 계산 결과">
-      <div class="big" aria-live="polite">
-        <p class="big-l">실수령 순익 (수수료·세금 차감 후)</p>
-        <p class="big-v" id="pl-net">0원</p>
-        <p class="big-s" id="pl-sub">수익률 · 세전 차익</p>
+      <div class="answer" aria-live="polite">
+        <p class="ans-k">수수료·세금 떼고 실제 손에 쥐는 돈</p>
+        <p class="ans-v">실제로 손에 쥐는 순익: <b id="pl-net">0원</b> <span class="ans-t">(본전 매도가 <b id="pl-breakeven">—</b>)</span></p>
+        <p class="ans-s" id="pl-sub">수익률 · 세전 차익</p>
       </div>
       <div class="stats">
         <div class="stat"><span class="s-l">매수 원가 (수수료 포함)</span><span class="s-v" id="pl-cost">—</span></div>
         <div class="stat"><span class="s-l">매도 순수령 (수수료·세금 차감)</span><span class="s-v" id="pl-proceeds">—</span></div>
         <div class="stat"><span class="s-l">수수료 합계 (매수+매도)</span><span class="s-v" id="pl-fees">—</span></div>
         <div class="stat"><span class="s-l">증권거래세</span><span class="s-v" id="pl-tax">—</span></div>
+        <div class="stat"><span class="s-l">세전 차익 (매도−매수)</span><span class="s-v" id="pl-gross">—</span></div>
+        <div class="stat"><span class="s-l">총 비용 (수수료+거래세)</span><span class="s-v" id="pl-totalcost">—</span></div>
       </div>
-      <div class="mid">
-        <p class="mid-l">손익분기 매도가 (본전 가격)</p>
-        <p class="mid-v" id="pl-breakeven">—</p>
-        <p class="mid-s" id="pl-be-sub">이 가격 이상에 팔아야 수수료·증권거래세를 빼고 본전입니다.</p>
-        <div class="stats">
-          <div class="stat"><span class="s-l">세전 차익 (매도−매수)</span><span class="s-v" id="pl-gross">—</span></div>
-          <div class="stat"><span class="s-l">총 비용 (수수료+거래세)</span><span class="s-v" id="pl-totalcost">—</span></div>
-        </div>
-      </div>
+      <p class="fine" id="pl-be-sub">이 가격 이상에 팔아야 수수료·증권거래세를 빼고 본전입니다.</p>
       <p class="fine">수수료는 매수 금액·매도 금액에 각각 같은 요율로 부과하고, 증권거래세는 이익·손실과 관계없이 매도 금액에만 부과합니다. 환전 스프레드·유관기관 수수료·최소수수료는 반영하지 않았습니다.</p>
     </section>
   </div>
@@ -313,30 +338,35 @@
         <button type="button" data-cur="usd" aria-pressed="false">달러 $ · 환율 직접 입력</button>
       </div>
       <div class="grid2">
-        <label class="field">
+        <label class="field span2">
           <span class="fl">연간 매매차익 <em>손익통산 후 · 환차익 포함</em></span>
           <span class="igroup"><input id="ts-gain" type="number" inputmode="decimal" step="100000" value="10000000" aria-label="연간 매매차익"><span class="unit" id="ts-gain-unit">원</span></span>
         </label>
-        <label class="field" id="ts-fx-field" hidden>
+        <label class="field span2" id="ts-fx-field" hidden>
           <span class="fl">환율 <em>원/달러</em></span>
           <span class="igroup"><input id="ts-fx" type="number" inputmode="decimal" min="0" step="0.1" value="1335" aria-label="환율 (원/달러)"><span class="unit">원</span></span>
         </label>
       </div>
-      <label class="field">
-        <span class="fl">세율 구분</span>
-        <select id="ts-rate" aria-label="세율 구분">
-          <option value="0.22" selected>일반 해외주식 — 22% (소득세 20% + 지방세 2%)</option>
-          <option value="0.11">해외상장 중소기업 주식 — 11% (10% + 1%)</option>
-        </select>
-      </label>
+      <details class="opts">
+        <summary>세부 설정 열기 <span class="det-now" id="ts-det-now">일반 해외주식 22%</span></summary>
+        <div class="opts-body">
+          <label class="field">
+            <span class="fl">세율 구분</span>
+            <select id="ts-rate" aria-label="세율 구분">
+              <option value="0.22" selected>일반 해외주식 — 22% (소득세 20% + 지방세 2%)</option>
+              <option value="0.11">해외상장 중소기업 주식 — 11% (10% + 1%)</option>
+            </select>
+          </label>
+        </div>
+      </details>
       <p class="hint" id="ts-fx-note">기본공제 250만원은 연 1회, 국내 과세대상 주식과 합산해 적용합니다. 환율은 2026-12-24 매매기준율(1,338.2원) 부근을 기본값으로 두었으니 직접 수정하세요.</p>
     </section>
 
     <section class="result" aria-label="양도소득세 계산 결과">
-      <div class="big" aria-live="polite">
-        <p class="big-l">예상 납부 세액 (참고용 계산)</p>
-        <p class="big-v" id="ts-total">0원</p>
-        <p class="big-s" id="ts-sub">과세표준 × 세율</p>
+      <div class="answer" aria-live="polite">
+        <p class="ans-k">해외주식 양도소득세 (참고용)</p>
+        <p class="ans-v" id="ts-answer">내년 5월 낼 세금: <b>약 0원</b> <span class="ans-t">(250만 원 공제 후)</span></p>
+        <p class="ans-s">정확히 <b id="ts-total">0원</b> · <span id="ts-sub">과세표준 × 세율 · 참고용 계산 · 투자 권유 아님</span></p>
       </div>
       <div class="stats">
         <div class="stat"><span class="s-l">양도차익 (원화 환산)</span><span class="s-v" id="ts-gain-krw">—</span></div>
@@ -442,6 +472,20 @@
   }
   function pct(v, d) { d = d == null ? 2 : d; return (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(d) + '%'; }
   function intStr(n) { return round(n).toLocaleString('ko-KR'); }
+  /* 초보자용 쉬운 금액 표기: 1,650,000 → 165만 원 */
+  function korWon(v) {
+    var a = Math.abs(v), sign = v < 0 ? '-' : '';
+    if (a >= 1e8) {
+      var eok = Math.floor(a / 1e8), man = Math.round((a % 1e8) / 1e4);
+      if (man >= 10000) { eok += 1; man = 0; }
+      return sign + eok.toLocaleString('ko-KR') + '억' + (man > 0 ? ' ' + man.toLocaleString('ko-KR') + '만' : '') + ' 원';
+    }
+    if (a >= 1e4) {
+      var m = a / 1e4, rr = m >= 100 ? Math.round(m) : Math.round(m * 10) / 10;
+      return sign + rr.toLocaleString('ko-KR') + '만 원';
+    }
+    return sign + Math.round(a).toLocaleString('ko-KR') + '원';
+  }
 
   /* ── 탭 ── */
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[data-tab]'));
@@ -513,6 +557,14 @@
     var r = C.avgDown({ avgPrice: avg, quantity: qty, addPrice: addP, addQuantity: addQ, targetPrice: target });
 
     setText('ad-new', money(r.newAvg, c));
+    var adTail = '';
+    if (r.newAvg > 0) {
+      if (r.avgChangePct < -0.0001) adTail = '(' + pct(r.avgChangePct, 1) + ' 낮아져요)';
+      else if (r.avgChangePct > 0.0001) adTail = '(' + pct(r.avgChangePct, 1) + ' 높아져요)';
+      else adTail = '(변화 없음)';
+    }
+    setText('ad-answer-tail', adTail);
+    setText('ad-det-now', '추가 ' + intStr(addQ) + '주' + (target > 0 ? ' · 목표가 ' + money(target, c) : ' · 목표가 없음'));
     if (r.newAvg > 0) {
       setText('ad-sub', '기존 평단 ' + money(avg, c) + ' → ' + signedMoney(r.avgDelta, c) + ' (' + pct(r.avgChangePct, 1) + ')');
     } else {
@@ -541,10 +593,10 @@
 
   /* ── 2. 수익률·손익분기 ── */
   var MARKETS = {
-    kospi: { rate: 0.20, desc: '코스피 거래세 0.05% + 농어촌특별세 0.15% = 0.20%' },
-    kosdaq: { rate: 0.20, desc: '코스닥·K-OTC 증권거래세 0.20%' },
-    konex: { rate: 0.10, desc: '코넥스 증권거래세 0.10%' },
-    us: { rate: 0, desc: '미국 주식은 국내 증권거래세 없음 (미국 거래 수수료·SEC fee 등은 별도)' }
+    kospi: { rate: 0.20, short: '코스피 0.20%', desc: '코스피 거래세 0.05% + 농어촌특별세 0.15% = 0.20%' },
+    kosdaq: { rate: 0.20, short: '코스닥 0.20%', desc: '코스닥·K-OTC 증권거래세 0.20%' },
+    konex: { rate: 0.10, short: '코넥스 0.10%', desc: '코넥스 증권거래세 0.10%' },
+    us: { rate: 0, short: '미국 0%', desc: '미국 주식은 국내 증권거래세 없음 (미국 거래 수수료·SEC fee 등은 별도)' }
   };
   var PL_PRESET = { krw: { buy: 10000, sell: 11000 }, usd: { buy: 100, sell: 110 } };
   function onMarketChange() {
@@ -572,6 +624,7 @@
     setText('pl-buy-unit', c === 'krw' ? '원' : 'USD');
     setText('pl-sell-unit', c === 'krw' ? '원' : 'USD');
     setText('pl-tax-hint', '적용 증권거래세 ' + mk.rate.toFixed(2) + '% — ' + mk.desc + '. 2026년 1월 1일 양도분부터 적용.');
+    setText('pl-det-now', '수수료 ' + fee + '% · ' + mk.short);
     setText('pl-net', signedMoney(r.netPnl, c));
     setText('pl-sub', '수익률 ' + pct(r.returnPct, 2) + ' · 세전 차익 ' + signedMoney(r.grossPnl, c));
     setText('pl-cost', money(r.cost, c));
@@ -620,6 +673,17 @@
     var rate = Number($('ts-rate').value) || 0.22;
     var r = C.capitalGainsTax({ gain: gainKrw, rate: rate });
 
+    /* 맨 위 큰 한 줄 결론 */
+    if (r.gain > 0 && r.taxable === 0) {
+      $('ts-answer').innerHTML = '낼 세금 없음 <span class="ans-t">(250만 원 공제 한도 안 · 신고는 필요)</span>';
+    } else if (r.gain < 0) {
+      $('ts-answer').innerHTML = '낼 세금 0원 <span class="ans-t">(손실)</span>';
+    } else if (r.gain === 0) {
+      $('ts-answer').innerHTML = '낼 세금 0원';
+    } else {
+      $('ts-answer').innerHTML = '내년 5월 낼 세금: <b>약 ' + korWon(r.totalTax) + '</b> <span class="ans-t">(250만 원 공제 후)</span>';
+    }
+    setText('ts-det-now', rate === 0.11 ? '해외 중소기업 11%' : '일반 해외주식 22%');
     setText('ts-total', won(r.totalTax));
     setText('ts-sub', '과세표준 ' + won(r.taxable) + ' × ' + (rate * 100).toFixed(0) + '% · 참고용 계산 · 투자 권유 아님');
     setText('ts-gain-krw', won(gainKrw));
