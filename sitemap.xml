@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://okpick.me/issues.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -507,6 +507,18 @@
   <url>
     <loc>https://okpick.me/issues/fukuoka-travel-ban-factcheck.html</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://okpick.me/issues/2027-first-sunrise-time-spots.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://okpick.me/issues/ai-life-prompts-newyear-2027.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
