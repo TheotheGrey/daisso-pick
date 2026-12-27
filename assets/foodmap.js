@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  var DATA_URL = './data/foodmap.json?v=96a2ef1e92';
+  var DATA_URL = './data/foodmap.json?v=9494c3dede';
   var CLUSTER_ZOOM = 7;
   var CHUNK = 30;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
