@@ -38,12 +38,12 @@
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','filterBar','filterChips','filterReset','emptyReset'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','kindPick','kindBtn','kindBtnT','kindBtnN','kindMenu','kindAll','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','filterBar','filterChips','filterReset','emptyReset'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.kchips = qsa('.kchip[data-cat]');
   }
 
-  /* ── 필터: 현지인·노포(라임) · LX추천(스카이 민트) · 카페·빵집(bakery, 웜 앰버) 체크박스 + 권역 + 메뉴 + 검색 ── */
+  /* ── 필터: 지도 아래 지역·구분 드롭다운(현지인·노포 라임 · LX추천 스카이 민트 · 카페·빵집 웜 앰버) + 메뉴 + 검색 ── */
   function isLX(it){ return String(it.basis || '').indexOf('LX 한국국토정보공사') > -1; }
   function isTG(it){ return String(it.basis || '').indexOf('전국팔도 현지인·직장인 검증') > -1; }
   function itemSrc(it){ return it.category === 'bakery' ? 'cafe' : (isLX(it) ? 'lx' : 'heritage'); }
@@ -77,10 +77,47 @@
   }
 
   function regionMenuOpen(){ return !!(els.regionMenu && !els.regionMenu.hidden); }
+  function kindMenuOpen(){ return !!(els.kindMenu && !els.kindMenu.hidden); }
+  function revealMenu(el){
+    if (!el) return;
+    requestAnimationFrame(function(){
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (!vh) return;
+      var gap = 10;
+      if (r.bottom > vh - gap){
+        var dy = Math.min(r.bottom - vh + gap, Math.max(0, r.top - 12));
+        if (dy > 0) window.scrollBy({ top: dy, behavior: scrollBehavior() });
+      }
+    });
+  }
   function setRegionMenu(open){
     if (!els.regionMenu || !els.regionBtn) return;
     els.regionMenu.hidden = !open;
     els.regionBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open){
+      if (els.kindMenu && !els.kindMenu.hidden){
+        els.kindMenu.hidden = true;
+        if (els.kindBtn) els.kindBtn.setAttribute('aria-expanded', 'false');
+      }
+      revealMenu(els.regionMenu);
+    }
+  }
+  function setKindMenu(open){
+    if (!els.kindMenu || !els.kindBtn) return;
+    els.kindMenu.hidden = !open;
+    els.kindBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open){
+      if (els.regionMenu && !els.regionMenu.hidden){
+        els.regionMenu.hidden = true;
+        if (els.regionBtn) els.regionBtn.setAttribute('aria-expanded', 'false');
+      }
+      revealMenu(els.kindMenu);
+    }
+  }
+  function closeMenus(){
+    if (regionMenuOpen()) setRegionMenu(false);
+    if (kindMenuOpen()) setKindMenu(false);
   }
   /* ── 터치·클릭 공용 탭 핸들러: iOS 인앱브라우저에서 버튼 안 SVG 자식 탭이 click으로 안 올 때를 대비해 touchend 폴백 ── */
   function bindTap(el, sel, cb){
@@ -132,6 +169,19 @@
     els.ktogHeritage.classList.toggle('on', state.heritage);
     els.ktogLx.classList.toggle('on', state.lx);
     els.ktogCafe.classList.toggle('on', state.cafe);
+    var names = [];
+    if (state.heritage) names.push('노포');
+    if (state.lx) names.push('LX추천');
+    if (state.cafe) names.push('카페');
+    var all = allTypes();
+    var label = all ? '전체' : (names.length ? names.join('·') : '선택 없음');
+    if (els.kindBtnT) els.kindBtnT.textContent = label;
+    if (els.kindBtnN) els.kindBtnN.textContent = String(names.length);
+    if (els.kindBtn){
+      els.kindBtn.classList.toggle('on', !all);
+      els.kindBtn.setAttribute('aria-label', '구분 선택 — ' + label + ' ' + names.length + '종');
+    }
+    if (els.kindAll) els.kindAll.classList.toggle('all-on', all);
   }
   function updateChipCounts(){
     var base = DATA.items.filter(function(it){ return typeOk(it) && (state.cat === 'all' || it.category === state.cat) && qOk(it); });
@@ -204,6 +254,7 @@
     if (els.filterChips) els.filterChips.innerHTML = chips.map(function(c){ return '<span class="fchip ' + c.c + '">' + esc(c.t) + '</span>'; }).join('');
   }
   function resetFilters(){
+    closeMenus();
     if (state.sel) closeItem(true);
     state.region = 'all'; state.cat = 'all'; state.q = '';
     state.heritage = true; state.lx = true; state.cafe = true;
@@ -248,7 +299,7 @@
     els.foodBarN.textContent = vis.length + '곳';
     els.foodListIdx.textContent = 'PLACES · ' + vis.length;
     els.emptyMsg.hidden = vis.length !== 0;
-    var emptyLine = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위에서 현지인·노포·LX추천·카페를 체크하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
+    var emptyLine = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 아래 구분 드롭다운에서 현지인·노포·LX추천·카페를 선택하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
     if (els.emptyText) els.emptyText.textContent = emptyLine; else els.emptyMsg.textContent = emptyLine;
     updateChipCounts();
     updateFilterBar();
@@ -318,7 +369,7 @@
     buildMarkers();
     buildNight();
     map.on('zoomend', renderMarkers);
-    map.on('click', function(){ if (state.sel) closeItem(false); });
+    map.on('click', function(){ closeMenus(); if (state.sel) closeItem(false); });
     mapReady = true;
     flyKorea(false);
     renderMarkers();
@@ -366,17 +417,17 @@
   }
 
   function isCompactFit(){ return mapReady && map.getSize().y < 480; }
-  function fitPadTop(){ return isCompactFit() ? 96 : 64; }
-  function fitPadBottom(){ return isCompactFit() ? 34 : 28; }
-  /* 창모드(~400px)에서는 상단 드롭다운·3칩(82px) 아래로 8권역 클러스터가 겹침·잘림 없이 다 들어오는 zoom 6 핏,
-     전체화면·PC(높이 ≥480)는 기존 korea_bounds fit(최대 6.5) 그대로 */
+  function fitPadTop(){ return isCompactFit() ? 62 : 56; }
+  function fitPadBottom(){ return 28; }
+  /* 지도 위 필터 오버레이가 없어져 상단 여백을 줄이고, 창모드(~400px)에서는 8권역 클러스터가 잘림 없이
+     다 들어오는 zoom 6 핏, 전체화면·PC(높이 ≥480)는 korea_bounds fit(최대 6.5) */
   function flyKorea(animate){
     if (!mapReady) return;
     var bounds = DATA.korea_bounds;
-    var o = { paddingTopLeft: [34, 62], paddingBottomRight: [46, 32], maxZoom: 6.5 };
+    var o = { paddingTopLeft: [34, 34], paddingBottomRight: [46, 32], maxZoom: 6.5 };
     if (isCompactFit()){
       bounds = L.latLngBounds(DATA.regions.map(function(r){ return cluLatLng(r); }));
-      o = { paddingTopLeft: [34, 112], paddingBottomRight: [46, 30], maxZoom: 6 };
+      o = { paddingTopLeft: [32, 36], paddingBottomRight: [44, 30], maxZoom: 6 };
     }
     if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(bounds, o); }
     else { o.duration = 0.9; map.flyToBounds(bounds, o); }
@@ -405,7 +456,7 @@
   function setFullscreen(on){
     on = !!on;
     if (on === fsOn) return;
-    setRegionMenu(false);
+    closeMenus();
     fsOn = on;
     var root = document.documentElement;
     if (on){
@@ -677,7 +728,7 @@
   function resetChunk(){ chunkLimit = CHUNK; }
 
   function selectRegion(r){
-    setRegionMenu(false);
+    closeMenus();
     if (state.sel) closeItem(true);
     state.region = r;
     resetChunk();
@@ -689,6 +740,7 @@
     syncHash();
   }
   function selectCat(c){
+    closeMenus();
     if (state.sel) closeItem(true);
     state.cat = c;
     if (c === 'bakery') state.cafe = true;
@@ -704,6 +756,18 @@
     state[which] = !!on;
     if (!state.cafe && state.cat === 'bakery') state.cat = 'all';
     if (!state.heritage && !state.lx && state.cat !== 'all' && state.cat !== 'bakery') state.cat = 'all';
+    if (state.sel && !matches(ITEM_BY[state.sel])) closeItem(true);
+    resetChunk();
+    syncChips(); syncToggles();
+    updateList();
+    renderMarkers();
+    var vis = visibleItems();
+    if (!vis.length) flyKorea(true); else flyToItems(vis);
+    syncHash();
+  }
+  function setAllTypes(){
+    if (allTypes()) return;
+    state.heritage = true; state.lx = true; state.cafe = true;
     if (state.sel && !matches(ITEM_BY[state.sel])) closeItem(true);
     resetChunk();
     syncChips(); syncToggles();
@@ -759,15 +823,17 @@
 
   function bindEvents(){
     bindTap(els.regionMenu, '.rchip[data-region]', function(b){ setRegionMenu(false); selectRegion(b.getAttribute('data-region')); });
-    bindTap(els.regionBtn, '#regionBtn', function(){ setRegionMenu(!regionMenuOpen()); });
+    bindTap(els.regionBtn, '#regionBtn', function(){ setKindMenu(false); setRegionMenu(!regionMenuOpen()); });
+    bindTap(els.kindMenu, '#kindAll', function(){ setAllTypes(); });
+    bindTap(els.kindBtn, '#kindBtn', function(){ setRegionMenu(false); setKindMenu(!kindMenuOpen()); });
     bindTap(els.catBar, '.kchip[data-cat]', function(b){ selectCat(b.getAttribute('data-cat')); });
-    function closeRegionMenuOut(ev){
-      if (!regionMenuOpen()) return;
-      if (els.regionPick && ev.target && els.regionPick.contains(ev.target)) return;
-      setRegionMenu(false);
+    function closeMenusOut(ev){
+      var t = ev.target;
+      if (regionMenuOpen() && !(els.regionPick && t && els.regionPick.contains(t))) setRegionMenu(false);
+      if (kindMenuOpen() && !(els.kindPick && t && els.kindPick.contains(t))) setKindMenu(false);
     }
-    document.addEventListener('pointerdown', closeRegionMenuOut, true);
-    document.addEventListener('mousedown', closeRegionMenuOut, true);
+    document.addEventListener('pointerdown', closeMenusOut, true);
+    document.addEventListener('mousedown', closeMenusOut, true);
     if (els.chkHeritage) els.chkHeritage.addEventListener('change', function(){ setType('heritage', els.chkHeritage.checked); });
     if (els.chkLx) els.chkLx.addEventListener('change', function(){ setType('lx', els.chkLx.checked); });
     if (els.chkCafe) els.chkCafe.addEventListener('change', function(){ setType('cafe', els.chkCafe.checked); });
@@ -811,6 +877,7 @@
     document.addEventListener('keydown', function(ev){
       if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
       if (regionMenuOpen()){ setRegionMenu(false); if (els.regionBtn) els.regionBtn.focus(); return; }
+      if (kindMenuOpen()){ setKindMenu(false); if (els.kindBtn) els.kindBtn.focus(); return; }
       if (els.foodSheet.classList.contains('open')){ closeDetail(); return; }
       if (state.sel){ closeItem(false); return; }
       if (fsOn){ setFullscreen(false); return; }
