@@ -38,12 +38,12 @@
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','kindPick','kindBtn','kindBtnT','kindBtnN','kindMenu','kindAll','catBar','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','filterBar','filterChips','filterReset','emptyReset'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','topBar','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','kindPick','kindBtn','kindBtnT','kindBtnN','kindMenu','kindAll','kindAllN','catPick','catBtn','catBtnT','catMenu','ktgHeritageN','ktgLxN','ktgCafeN','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','emptyReset'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
-    els.kchips = qsa('.kchip[data-cat]');
+    els.mchips = qsa('.mchip[data-cat]');
   }
 
-  /* ── 필터: 지도 아래 지역·구분 드롭다운(현지인·노포 라임 · LX추천 스카이 민트 · 카페·빵집 웜 앰버) + 메뉴 + 검색 ── */
+  /* ── 필터: 지도 위 다크 바의 지역·구분·메뉴 3개 드롭다운(현지인·노포 라임 · LX추천 스카이 민트 · 카페·빵집 웜 앰버) + 검색 ── */
   function isLX(it){ return String(it.basis || '').indexOf('LX 한국국토정보공사') > -1; }
   function isTG(it){ return String(it.basis || '').indexOf('전국팔도 현지인·직장인 검증') > -1; }
   function itemSrc(it){ return it.category === 'bakery' ? 'cafe' : (isLX(it) ? 'lx' : 'heritage'); }
@@ -78,6 +78,7 @@
 
   function regionMenuOpen(){ return !!(els.regionMenu && !els.regionMenu.hidden); }
   function kindMenuOpen(){ return !!(els.kindMenu && !els.kindMenu.hidden); }
+  function catMenuOpen(){ return !!(els.catMenu && !els.catMenu.hidden); }
   function revealMenu(el){
     if (!el) return;
     requestAnimationFrame(function(){
@@ -91,38 +92,32 @@
       }
     });
   }
-  function setRegionMenu(open){
-    if (!els.regionMenu || !els.regionBtn) return;
-    els.regionMenu.hidden = !open;
-    els.regionBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open){
-      if (els.kindMenu && !els.kindMenu.hidden){
-        els.kindMenu.hidden = true;
-        if (els.kindBtn) els.kindBtn.setAttribute('aria-expanded', 'false');
+  function setMenu(which, open){
+    var panes = [['region', els.regionMenu, els.regionBtn], ['kind', els.kindMenu, els.kindBtn], ['cat', els.catMenu, els.catBtn]];
+    panes.forEach(function(p){
+      var m = p[1], b = p[2]; if (!m || !b) return;
+      if (p[0] === which){
+        m.hidden = !open;
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) revealMenu(m);
+      } else if (open){
+        m.hidden = true;
+        b.setAttribute('aria-expanded', 'false');
       }
-      revealMenu(els.regionMenu);
-    }
+    });
   }
-  function setKindMenu(open){
-    if (!els.kindMenu || !els.kindBtn) return;
-    els.kindMenu.hidden = !open;
-    els.kindBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open){
-      if (els.regionMenu && !els.regionMenu.hidden){
-        els.regionMenu.hidden = true;
-        if (els.regionBtn) els.regionBtn.setAttribute('aria-expanded', 'false');
-      }
-      revealMenu(els.kindMenu);
-    }
-  }
+  function setRegionMenu(open){ setMenu('region', open); }
+  function setKindMenu(open){ setMenu('kind', open); }
+  function setCatMenu(open){ setMenu('cat', open); }
   function closeMenus(){
     if (regionMenuOpen()) setRegionMenu(false);
     if (kindMenuOpen()) setKindMenu(false);
+    if (catMenuOpen()) setCatMenu(false);
   }
   /* ── 터치·클릭 공용 탭 핸들러: iOS 인앱브라우저에서 버튼 안 SVG 자식 탭이 click으로 안 올 때를 대비해 touchend 폴백 ── */
   function bindTap(el, sel, cb){
     if (!el) return;
-    var tid = null, sx = 0, sy = 0, st = 0, moved = false, handled = 0;
+    var tid = null, sx = 0, sy = 0, st = 0, moved = false, lastTouch = 0;
     el.addEventListener('touchstart', function(ev){
       var t = ev.target && ev.target.closest ? ev.target.closest(sel) : null;
       if (!t || !el.contains(t) || ev.touches.length !== 1){ tid = null; return; }
@@ -136,9 +131,7 @@
     el.addEventListener('touchend', function(ev){
       var t = tid; tid = null;
       if (!t || moved || Date.now() - st > 700) return;
-      var now = Date.now();
-      if (now - handled < 800) return;
-      handled = now;
+      lastTouch = Date.now();
       if (ev.cancelable) ev.preventDefault();
       cb(t);
     }, { passive: false });
@@ -146,19 +139,23 @@
     el.addEventListener('click', function(ev){
       var t = ev.target && ev.target.closest ? ev.target.closest(sel) : null;
       if (!t || !el.contains(t)) return;
-      var now = Date.now();
-      if (now - handled < 800) return;
-      handled = now;
+      if (Date.now() - lastTouch < 800) return; /* touchend가 이미 처리한 탭의 합성 click 무시 */
       cb(t);
     });
   }
   function syncChips(){
     els.rchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-region') === state.region ? 'true' : 'false'); });
-    els.kchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false'); });
+    els.mchips.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false'); });
     if (els.regionBtn && els.regionBtnT){
       var rr = REG_BY[state.region] || {};
       els.regionBtnT.textContent = state.region === 'all' ? '전체' : (rr.short || rr.name || state.region);
       els.regionBtn.classList.toggle('on', state.region !== 'all');
+    }
+    if (els.catBtn && els.catBtnT){
+      var cl = state.cat === 'all' ? '전체' : catName(state.cat);
+      els.catBtnT.textContent = cl;
+      els.catBtn.classList.toggle('on', state.cat !== 'all');
+      els.catBtn.setAttribute('aria-label', '메뉴 선택 — ' + cl);
     }
   }
   function syncToggles(){
@@ -182,6 +179,7 @@
       els.kindBtn.setAttribute('aria-label', '구분 선택 — ' + label + ' ' + names.length + '종');
     }
     if (els.kindAll) els.kindAll.classList.toggle('all-on', all);
+    if (els.kindAllN) els.kindAllN.textContent = all ? '3종 모두' : '모두 켜기';
   }
   function updateChipCounts(){
     var base = DATA.items.filter(function(it){ return typeOk(it) && (state.cat === 'all' || it.category === state.cat) && qOk(it); });
@@ -194,8 +192,22 @@
       var cur = state.region === 'all' ? base.length : base.filter(function(it){ return it.region === state.region; }).length;
       els.regionBtnN.textContent = String(cur);
       var rr = REG_BY[state.region] || {};
-      if (els.regionBtn) els.regionBtn.setAttribute('aria-label', '권역 선택 — ' + (state.region === 'all' ? '전체' : (rr.name || state.region)) + ' ' + cur + '곳');
+      if (els.regionBtn) els.regionBtn.setAttribute('aria-label', '지역 선택 — ' + (state.region === 'all' ? '전체' : (rr.name || state.region)) + ' ' + cur + '곳');
     }
+    /* 메뉴 드롭다운 각 항목 수 — 현재 지역·구분·검색 기준 */
+    var mbase = DATA.items.filter(function(it){ return typeOk(it) && (state.region === 'all' || it.region === state.region) && qOk(it); });
+    els.mchips.forEach(function(b){
+      var c = b.getAttribute('data-cat');
+      var n = c === 'all' ? mbase.length : mbase.filter(function(it){ return it.category === c; }).length;
+      var s = b.querySelector('.mn'); if (s) s.textContent = String(n);
+    });
+    /* 구분 3종 각각 수 — 현재 지역·메뉴·검색 기준(구분 필터 제외) */
+    var tbase = DATA.items.filter(function(it){ return (state.region === 'all' || it.region === state.region) && (state.cat === 'all' || it.category === state.cat) && qOk(it); });
+    var tn = { heritage: 0, lx: 0, cafe: 0 };
+    tbase.forEach(function(it){ tn[itemSrc(it)]++; });
+    if (els.ktgHeritageN) els.ktgHeritageN.textContent = String(tn.heritage);
+    if (els.ktgLxN) els.ktgLxN.textContent = String(tn.lx);
+    if (els.ktgCafeN) els.ktgCafeN.textContent = String(tn.cafe);
   }
   function updateLodging(){
     var line = els.lodgingLine, a = els.lodgingLink, note = els.lodgingNote;
@@ -299,7 +311,7 @@
     els.foodBarN.textContent = vis.length + '곳';
     els.foodListIdx.textContent = 'PLACES · ' + vis.length;
     els.emptyMsg.hidden = vis.length !== 0;
-    var emptyLine = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 아래 구분 드롭다운에서 현지인·노포·LX추천·카페를 선택하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
+    var emptyLine = noType() ? '볼 항목을 1개 이상 선택해 주세요 — 지도 위 구분 드롭다운에서 현지인·노포·LX추천·카페를 선택하면 핀이 다시 나타납니다.' : '조건에 맞는 가게가 없어요 — 다른 권역이나 메뉴를 골라 보세요.';
     if (els.emptyText) els.emptyText.textContent = emptyLine; else els.emptyMsg.textContent = emptyLine;
     updateChipCounts();
     updateFilterBar();
@@ -427,7 +439,8 @@
     var o = { paddingTopLeft: [34, 34], paddingBottomRight: [46, 32], maxZoom: 6.5 };
     if (isCompactFit()){
       bounds = L.latLngBounds(DATA.regions.map(function(r){ return cluLatLng(r); }));
-      o = { paddingTopLeft: [32, 36], paddingBottomRight: [44, 30], maxZoom: 6 };
+      /* 우측 +/−·전체보기 컨트롤과 겹치지 않도록 오른쪽 여백을 넓게(모바일 320px 포함) */
+      o = { paddingTopLeft: [24, 36], paddingBottomRight: [60, 30], maxZoom: 6 };
     }
     if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(bounds, o); }
     else { o.duration = 0.9; map.flyToBounds(bounds, o); }
@@ -823,14 +836,14 @@
 
   function bindEvents(){
     bindTap(els.regionMenu, '.rchip[data-region]', function(b){ setRegionMenu(false); selectRegion(b.getAttribute('data-region')); });
-    bindTap(els.regionBtn, '#regionBtn', function(){ setKindMenu(false); setRegionMenu(!regionMenuOpen()); });
+    bindTap(els.regionBtn, '#regionBtn', function(){ setMenu('region', !regionMenuOpen()); });
     bindTap(els.kindMenu, '#kindAll', function(){ setAllTypes(); });
-    bindTap(els.kindBtn, '#kindBtn', function(){ setRegionMenu(false); setKindMenu(!kindMenuOpen()); });
-    bindTap(els.catBar, '.kchip[data-cat]', function(b){ selectCat(b.getAttribute('data-cat')); });
+    bindTap(els.kindBtn, '#kindBtn', function(){ setMenu('kind', !kindMenuOpen()); });
+    bindTap(els.catMenu, '.mchip[data-cat]', function(b){ setCatMenu(false); selectCat(b.getAttribute('data-cat')); });
+    bindTap(els.catBtn, '#catBtn', function(){ setMenu('cat', !catMenuOpen()); });
     function closeMenusOut(ev){
       var t = ev.target;
-      if (regionMenuOpen() && !(els.regionPick && t && els.regionPick.contains(t))) setRegionMenu(false);
-      if (kindMenuOpen() && !(els.kindPick && t && els.kindPick.contains(t))) setKindMenu(false);
+      if ((regionMenuOpen() || kindMenuOpen() || catMenuOpen()) && !(els.topBar && t && els.topBar.contains(t))) closeMenus();
     }
     document.addEventListener('pointerdown', closeMenusOut, true);
     document.addEventListener('mousedown', closeMenusOut, true);
@@ -878,6 +891,7 @@
       if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
       if (regionMenuOpen()){ setRegionMenu(false); if (els.regionBtn) els.regionBtn.focus(); return; }
       if (kindMenuOpen()){ setKindMenu(false); if (els.kindBtn) els.kindBtn.focus(); return; }
+      if (catMenuOpen()){ setCatMenu(false); if (els.catBtn) els.catBtn.focus(); return; }
       if (els.foodSheet.classList.contains('open')){ closeDetail(); return; }
       if (state.sel){ closeItem(false); return; }
       if (fsOn){ setFullscreen(false); return; }
@@ -911,12 +925,21 @@
     window.addEventListener('hashchange', function(){ applyHash(location.hash, true); });
   }
 
+  function buildCatMenu(){
+    var menu = els.catMenu || byId('catMenu'); if (!menu) return;
+    menu.innerHTML = '<button type="button" class="mchip" data-cat="all" aria-pressed="true"><span class="mtx">전체</span><span class="mn">837</span></button>' +
+      DATA.cats.map(function(c){
+        return '<button type="button" class="mchip" data-cat="' + esc(c.id) + '" aria-pressed="false">' + catGlyphSvg(c.id, 'mg') + '<span class="mtx">' + esc(c.name) + '</span><span class="mn">0</span></button>';
+      }).join('');
+  }
   function start(){
     ITEM_BY = {}; CAT_BY = {}; REG_BY = {};
     DATA.items.forEach(function(it){ ITEM_BY[it.id] = it; });
     DATA.cats.forEach(function(c){ CAT_BY[c.id] = c; });
     DATA.regions.forEach(function(r){ REG_BY[r.id] = r; });
     cacheEls();
+    buildCatMenu();
+    els.mchips = qsa('.mchip[data-cat]');
     bindEvents();
     syncToggles();
     updateList();
