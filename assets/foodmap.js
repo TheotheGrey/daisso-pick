@@ -4,6 +4,9 @@
   var CLUSTER_ZOOM = 7;
   var CHUNK = 30;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* 터치 기기: 한 손가락 드래그는 페이지 스크롤(지도는 [지도 이동] 토글·전체모드에서만 드래그) */
+  var TOUCH = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (('ontouchstart' in window) && (navigator.maxTouchPoints || 0) > 0);
+  var dragOn = false;
   var DATA = null, ITEM_BY = {}, CAT_BY = {}, REG_BY = {};
   var map = null, mapReady = false, layers = {};
   var state = { region: 'all', cat: 'all', q: '', sel: null, heritage: true, lx: true, cafe: true };
@@ -38,7 +41,7 @@
 
   var els = {};
   function cacheEls(){
-    ['mapWrap','foodMap','mapFallback','mapFs','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','topBar','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','kindPick','kindBtn','kindBtnT','kindBtnN','kindMenu','kindAll','kindAllN','catPick','catBtn','catBtnT','catMenu','ktgHeritageN','ktgLxN','ktgCafeN','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','emptyReset'].forEach(function(id){ els[id] = byId(id); });
+    ['mapWrap','foodMap','mapFallback','mapFs','mapDrag','foodBarN','foodSearch','foodSearchClear','emptyMsg','foodSheet','fsEmoji','fsTitle','fsSub','fsBadges','fsBody','fsClose','foodList','foodListIdx','topBar','regionPick','regionBtn','regionBtnT','regionBtnN','regionMenu','kindPick','kindBtn','kindBtnT','kindBtnN','kindMenu','kindAll','kindAllN','catPick','catBtn','catBtnT','catMenu','ktgHeritageN','ktgLxN','ktgCafeN','lodgingLine','lodgingLink','lodgingNote','sheetDim','listBody','moreWrap','moreN','chkHeritage','chkLx','chkCafe','ktogHeritage','ktogLx','ktogCafe','emptyText','emptyReset'].forEach(function(id){ els[id] = byId(id); });
     els.rchips = qsa('.rchip[data-region]');
     els.mchips = qsa('.mchip[data-cat]');
   }
@@ -358,14 +361,16 @@
   }
   function initMap(){
     if (typeof L === 'undefined' || !L.map){ var fb = els.mapFallback; if (fb) fb.hidden = false; return; }
+    if (TOUCH && els.mapWrap) els.mapWrap.classList.add('touch');
     map = L.map(els.foodMap, {
       preferCanvas: true,
       zoomControl: false,
+      dragging: !TOUCH,
       minZoom: 5, maxZoom: 16,
       zoomSnap: 0.25, zoomDelta: 0.5,
       wheelPxPerZoomLevel: 110,
       worldCopyJump: false,
-      maxBounds: [[31.4, 121.4], [40.6, 134.6]],
+      maxBounds: [[30.4, 119.2], [42.6, 136.8]],
       maxBoundsViscosity: 0.85,
       attributionControl: true
     });
@@ -380,11 +385,30 @@
     L.control.zoom({ position: 'topright' }).addTo(map);
     buildMarkers();
     buildNight();
-    map.on('zoomend', renderMarkers);
+    map.on('zoomend', function(){
+      renderMarkers();
+      /* +/- 확대·축소로 열린 팝업이 컨트롤·지도 밖으로 밀리지 않게 다시 맞춘다 */
+      if (pinPopup && pinPopup.isOpen && pinPopup.isOpen() && pinPopup._adjustPan) pinPopup._adjustPan();
+    });
     map.on('click', function(){ closeMenus(); if (state.sel) closeItem(false); });
     mapReady = true;
     flyKorea(false);
     renderMarkers();
+    syncDrag();
+  }
+
+  /* ── 터치 스크롤 우선: [지도 이동] 토글·전체모드에서만 지도 드래그, PC는 항상 드래그 ── */
+  function syncDrag(){
+    if (!mapReady || !map || !map.dragging) return;
+    var on = fsOn ? true : (TOUCH ? dragOn : true);
+    if (on) map.dragging.enable(); else map.dragging.disable();
+    if (els.mapWrap) els.mapWrap.classList.toggle('drag-on', !!(TOUCH && !fsOn && dragOn));
+    if (els.mapDrag) els.mapDrag.setAttribute('aria-pressed', (TOUCH && dragOn) ? 'true' : 'false');
+  }
+  function setDragMode(on){
+    if (fsOn) return;
+    dragOn = !!on;
+    syncDrag();
   }
 
   var lastSel = null;
@@ -429,8 +453,8 @@
   }
 
   function isCompactFit(){ return mapReady && map.getSize().y < 480; }
-  function fitPadTop(){ return isCompactFit() ? 62 : 56; }
-  function fitPadBottom(){ return 28; }
+  function fitPadTop(){ return isCompactFit() ? 26 : 56; }
+  function fitPadBottom(){ return isCompactFit() ? 16 : 28; }
   /* 지도 위 필터 오버레이가 없어져 상단 여백을 줄이고, 창모드(~400px)에서는 8권역 클러스터가 잘림 없이
      다 들어오는 zoom 6 핏, 전체화면·PC(높이 ≥480)는 korea_bounds fit(최대 6.5) */
   function flyKorea(animate){
@@ -449,7 +473,7 @@
     if (!mapReady) return;
     if (!items.length){ flyKorea(animate === false ? false : true); return; }
     var b = L.latLngBounds(items.map(function(it){ return [it.lat, it.lng]; }));
-    var o = { paddingTopLeft: [28, fitPadTop()], paddingBottomRight: [28, fitPadBottom()], maxZoom: 12 };
+    var o = { paddingTopLeft: [isCompactFit() ? 22 : 28, fitPadTop()], paddingBottomRight: [isCompactFit() ? 22 : 28, fitPadBottom()], maxZoom: 12 };
     if (reduceMotion || animate === false){ o.animate = false; map.fitBounds(b, o); }
     else { o.duration = 0.9; map.flyToBounds(b, o); }
   }
@@ -463,7 +487,7 @@
     var vis = visibleItems();
     if (!vis.length){ flyKorea(false); return; }
     var b = L.latLngBounds(vis.map(function(it){ return [it.lat, it.lng]; }));
-    map.fitBounds(b, { paddingTopLeft: [28, fitPadTop()], paddingBottomRight: [28, fitPadBottom()], maxZoom: 12, animate: false });
+    map.fitBounds(b, { paddingTopLeft: [isCompactFit() ? 22 : 28, fitPadTop()], paddingBottomRight: [isCompactFit() ? 22 : 28, fitPadBottom()], maxZoom: 12, animate: false });
   }
   /* ── 전체화면 토글(⛶): CSS fixed 100vw×100dvh 오버레이 ── */
   function setFullscreen(on){
@@ -477,16 +501,17 @@
       els.mapWrap.classList.add('fs');
       root.classList.add('mapfs-lock');
       els.mapFs.setAttribute('aria-pressed', 'true');
-      els.mapFs.setAttribute('aria-label', '전체화면 닫기');
-      els.mapFs.setAttribute('title', '전체화면 닫기');
+      els.mapFs.setAttribute('aria-label', '전체모드 닫기');
+      els.mapFs.setAttribute('title', '전체모드 닫기');
     } else {
       els.mapWrap.classList.remove('fs');
       root.classList.remove('mapfs-lock');
       els.mapFs.setAttribute('aria-pressed', 'false');
-      els.mapFs.setAttribute('aria-label', '지도 전체화면으로 보기');
-      els.mapFs.setAttribute('title', '전체화면으로 보기');
+      els.mapFs.setAttribute('aria-label', '전체모드로 보기 — 지도를 화면 전체로');
+      els.mapFs.setAttribute('title', '전체모드');
     }
     if (mapReady) map.invalidateSize({ animate: false });
+    syncDrag();
     if (on){
       refitForSize();
     } else {
@@ -499,7 +524,7 @@
   function pinTarget(it, z){
     var ll = L.latLng(it.lat, it.lng);
     var size = map.getSize();
-    var topPad = 58, bottomPad = fsOn ? Math.min(400, Math.round(size.y * 0.48)) : 104;
+    var topPad = fsOn ? 58 : 30, bottomPad = fsOn ? Math.min(400, Math.round(size.y * 0.48)) : 70;
     var visH = Math.max(70, size.y - topPad - bottomPad);
     var y = topPad + visH / 2;
     var dy = size.y / 2 - y;
@@ -633,11 +658,12 @@
       closeOnClick: false,
       closeOnEscapeKey: false,
       autoPan: true,
-      autoPanPaddingTopLeft: L.point(14, 96),
-      autoPanPaddingBottomRight: L.point(14, 16),
+      autoPanPaddingTopLeft: L.point(10, 124),
+      autoPanPaddingBottomRight: L.point(10, 12),
       offset: L.point(0, -43),
       minWidth: 232,
       maxWidth: 232,
+      maxHeight: 150,
       keyboard: false
     });
     return pinPopup;
@@ -653,7 +679,9 @@
   function showPinPopup(it){
     if (!it || !mapReady || !map) return;
     if (!ensurePopup()) return;
-    pinPopup.options.autoPanPaddingTopLeft = L.point(14, 160 + (fsOn ? envSafeTop() : 0));
+    /* 컴팩트 지도에서도 팝업이 우측 상단 컨트롤(줌 +/-·전체모드)을 가리지 않도록 팝업 상단을 그 아래(124px)로 내린다. 전체모드에서는 safe-area + 160px */
+    pinPopup.options.autoPanPaddingTopLeft = L.point(10, fsOn ? (160 + envSafeTop()) : 124);
+    pinPopup.options.autoPanPaddingBottomRight = L.point(10, 12);
     var html = popupHtml(it);
     if (pinPopup.isOpen()){
       pinPopup.setContent(html);
@@ -887,6 +915,7 @@
     els.foodSheet.addEventListener('touchend', endSheetDrag);
     els.foodSheet.addEventListener('touchcancel', endSheetDrag);
     els.mapFs.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); setFullscreen(!fsOn); });
+    bindTap(els.mapDrag, '#mapDrag', function(){ setDragMode(!dragOn); });
     document.addEventListener('keydown', function(ev){
       if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
       if (regionMenuOpen()){ setRegionMenu(false); if (els.regionBtn) els.regionBtn.focus(); return; }
