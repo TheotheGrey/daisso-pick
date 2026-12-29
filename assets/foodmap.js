@@ -7,8 +7,17 @@
   /* 터치 기기: 한 손가락 드래그는 페이지 스크롤(지도는 [지도 이동] 토글·전체모드에서만 드래그) */
   var TOUCH = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (('ontouchstart' in window) && (navigator.maxTouchPoints || 0) > 0);
   var dragOn = false;
+  /* 휴대폰 설정(prefers-color-scheme)에 따라 지도 기본맵 자동 전환 — 라이트: OSM 기본맵 / 다크: Esri Dark Gray(무채색, 골드 틴트 없음) */
+  var THEME_MQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var themeDark = !!(THEME_MQ && THEME_MQ.matches);
+  function syncThemeClass(){
+    var root = document.documentElement; if (!root) return;
+    root.classList.toggle('map-dark', themeDark);
+    root.classList.toggle('map-light', !themeDark);
+  }
+  syncThemeClass();
   var DATA = null, ITEM_BY = {}, CAT_BY = {}, REG_BY = {};
-  var map = null, mapReady = false, layers = {};
+  var map = null, mapReady = false, layers = {}, tileLayers = {};
   var state = { region: 'all', cat: 'all', q: '', sel: null, heritage: true, lx: true, cafe: true };
   var chunkLimit = CHUNK;
   var fsOn = false, scrollY0 = 0;
@@ -359,6 +368,28 @@
         .on('click', function(){ openItem(it.id, { popup: true }); });
     });
   }
+  /* ── 기본맵 타일: 라이트=OSM 표준 기본맵(한글 라벨) · 다크=Esri Dark Gray Canvas(무채색) ── */
+  function showThemeTiles(){
+    if (!mapReady || !map) return;
+    ['light', 'darkBase', 'darkRef'].forEach(function(k){
+      var l = tileLayers[k]; if (l && map.hasLayer(l)) map.removeLayer(l);
+    });
+    if (themeDark){
+      tileLayers.darkBase.addTo(map);
+      tileLayers.darkRef.addTo(map);
+    } else {
+      tileLayers.light.addTo(map);
+    }
+  }
+  function onColorSchemeChange(){
+    var dark = !!(THEME_MQ && THEME_MQ.matches);
+    if (dark === themeDark) return;
+    themeDark = dark;
+    syncThemeClass();
+    showThemeTiles();
+    routeKeys = '';
+    syncRoute();
+  }
   function initMap(){
     if (typeof L === 'undefined' || !L.map){ var fb = els.mapFallback; if (fb) fb.hidden = false; return; }
     if (TOUCH && els.mapWrap) els.mapWrap.classList.add('touch');
@@ -375,13 +406,21 @@
       attributionControl: true
     });
     if (map.attributionControl) map.attributionControl.setPrefix(false);
-    var TILE_ATTR = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
-    L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16, minZoom: 5, attribution: TILE_ATTR, className: 'tile-base'
-    }).addTo(map);
-    L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16, minZoom: 5, className: 'tile-ref'
-    }).addTo(map);
+    var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+    var ESRI_ATTR = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+    tileLayers.light = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, minZoom: 5, attribution: OSM_ATTR, className: 'tile-base tile-light'
+    });
+    tileLayers.darkBase = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16, minZoom: 5, attribution: ESRI_ATTR, className: 'tile-base tile-dark'
+    });
+    tileLayers.darkRef = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16, minZoom: 5, className: 'tile-ref tile-dark'
+    });
+    if (THEME_MQ){
+      if (THEME_MQ.addEventListener) THEME_MQ.addEventListener('change', onColorSchemeChange);
+      else if (THEME_MQ.addListener) THEME_MQ.addListener(onColorSchemeChange);
+    }
     L.control.zoom({ position: 'topright' }).addTo(map);
     buildMarkers();
     buildNight();
@@ -392,6 +431,7 @@
     });
     map.on('click', function(){ closeMenus(); if (state.sel) closeItem(false); });
     mapReady = true;
+    showThemeTiles();
     flyKorea(false);
     renderMarkers();
     syncDrag();
@@ -554,7 +594,7 @@
   }
   function addLink(pts){
     if (pts.length < 2) return;
-    var line = L.polyline(pts, { color: '#E8C670', weight: 1, opacity: .42, interactive: false });
+    var line = L.polyline(pts, { color: themeDark ? '#C8FF3E' : '#0F1115', weight: 1, opacity: themeDark ? .26 : .2, interactive: false });
     line.addTo(map);
     routeLayers.push(line);
   }
