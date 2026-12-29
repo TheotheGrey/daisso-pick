@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://okpick.me/assets/og-guides.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚇</text></svg>">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "도쿄 지하철 패스 비교 — Tokyo Subway Ticket 24·48·72시간권 vs Suica·PASMO (2026 요금)", "description": "도쿄 지하철 패스 Tokyo Subway Ticket 24·48·72시간권 요금과 손익 계산, Suica·PASMO·Welcome Suica·TOURIST PASMO 비교.", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "다이쏘 픽"}, "publisher": {"@type": "Organization", "name": "다이쏘 픽"}, "mainEntityOfPage": "https://okpick.me/guides/tokyo-subway-pass-guide.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "도쿄 지하철 패스 비교 — Tokyo Subway Ticket 24·48·72시간권 vs Suica·PASMO (2026 요금)", "description": "도쿄 지하철 패스 Tokyo Subway Ticket 24·48·72시간권 요금과 손익 계산, Suica·PASMO·Welcome Suica·TOURIST PASMO 비교.", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "다이쏘 픽"}, "publisher": {"@type": "Organization", "name": "다이쏘 픽"}, "mainEntityOfPage": "https://okpick.me/guides/tokyo-subway-pass-guide.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tokyo Subway Ticket은 날짜 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요, 시간 기준입니다. 24·48·72시간권 모두 첫 개찰 통과 시각부터 그 시간만큼 유효합니다. 저녁 8시에 처음 태그하면 다음 날 저녁 8시까지 쓸 수 있어요. PASMO에 넣는 버전은 구입 시각부터 계산합니다."}}, {"@type": "Question", "name": "한국에서 미리 사야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "필수는 아닙니다. 나리타·하네다 공항과 도쿄메트로·도에이 주요 역 발매기·판매소에서 살 수 있고, 2026년 3월 25일부터는 온라인 QR 판매도 시작했습니다. 가격은 공식 발매가 1,000 / 1,500 / 2,000엔으로 같습니다."}}, {"@type": "Question", "name": "JR도 탈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 도쿄메트로와 도에이 지하철 전 노선만입니다. JR 야마노테선·도카이도선, 게이큐·오다큐 같은 사철, 도쿄 모노레일, 린카이선, 공항버스는 범위 밖이라 Suica·PASMO를 따로 써야 합니다."}}, {"@type": "Question", "name": "48시간권은 이틀용인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시간제라서 첫 개찰 통과 시각부터 48시간입니다. 첫날 아침에 쓰기 시작하면 셋째 날 아침까지 쓸 수 있어요."}}, {"@type": "Question", "name": "어린이 요금은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "24시간권 500엔, 48시간권 750엔, 72시간권 1,000엔입니다(어른의 절반)."}}, {"@type": "Question", "name": "Welcome Suica와 TOURIST PASMO는 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 보증금이 없고 구매일 포함 28일간만 유효하며 잔액 환불이 없습니다. Welcome Suica는 JR동일본(나리타 T1·T2-3, 하네다 T3 모노레일, 주요 JR 여행센터), TOURIST PASMO는 PASMO 쪽(하네다 T1-2·T3 게이큐, 나리타 T1·T2 게이큐)에서 팝니다."}}]}
@@ -219,6 +219,19 @@
   .duo .card p{margin:0;font-size:12px;line-height:1.6;font-weight:600}
   @media (max-width:350px){.duo{grid-template-columns:1fr}}
 
+  /* ── 2026-12-29 네이버 호텔 9개 OTA 최저가 비교 카드 ── */
+  .stay-list{display:grid;gap:9px;margin:8px 0 10px}
+  .stay-card{display:flex;flex-direction:column;padding:13px 13px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .stay-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  .stay-badge{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:6px;background:#111111;color:#FFFFFF;font-size:10.5px;font-weight:800;line-height:1}
+  .stay-meta{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--soft)}
+  .stay-name{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:-.3px;line-height:1.35;color:var(--ink);word-break:keep-all}
+  .stay-desc{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
+  .stay-go{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;margin-top:auto;padding:0 12px;border-radius:10px;background:#111111;color:#FFFFFF;font-size:12.5px;font-weight:800;text-decoration:none}
+  .stay-go i{font-style:normal;font-weight:900;font-size:14px;line-height:1}
+  .stay-go:hover,.stay-go:focus-visible{opacity:.86}
+  .sheet a.stay-go{color:#FFFFFF;text-decoration:none}
+  .stay-disc{margin:8px 0 0;padding:9px 11px;border:1px solid var(--line);border-left:4px solid #111111;border-radius:10px;background:var(--card);font-size:11.5px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
 </style>
   <script src="/assets/pv.js" defer></script>
 </head>
@@ -266,7 +279,7 @@
             <p class="kicker">🚇 여행비교 · 도쿄 교통 패스 가이드</p>
       <h1>도쿄 지하철 패스 비교<br>24·48·72시간권 vs Suica·PASMO</h1>
       <p class="lead">2026년 3월 14일부터 Tokyo Subway Ticket이 올랐습니다(24시간 1,000엔·48시간 1,500엔·72시간 2,000엔, 어른). 하루에 몇 번 타면 본전인지, Suica·PASMO와 뭐가 다른지 공식 요금만으로 계산했습니다.</p>
-      <p class="byline">작성·수정 2026-12-25 · 도쿄도 교통국·도쿄메트로 공식 요금 확인</p>
+      <p class="byline">작성·수정 2026-12-29 · 도쿄도 교통국·도쿄메트로 공식 요금 확인</p>
       <div class="tags">
         <span class="tag butter">1,000 / 1,500 / 2,000엔</span>
         <span class="tag mint">2026-03-14 인상</span>
@@ -279,6 +292,7 @@
         <a href="#s3">Suica·PASMO</a>
         <a href="#s4">사는 곳·유효기간</a>
         <a href="#s5">안 맞는 경우</a>
+        <a href="#stay">숙소 2곳</a>
       </nav>
     </header>
 
@@ -388,8 +402,30 @@
       <p class="note">반대로 <b>도쿄 3일 + 지하철 위주 일정</b>이면 72시간권(2,000엔) 하나가 가장 깔끔합니다. 첫날 아침 첫 지하철에서 태그하면 셋째 날 아침까지 무제한이에요.</p>
     </section>
 
+
+    <section id="stay">
+      <h2><span class="num">06</span> 도쿄 숙소 2곳 — 9개 OTA 최저가 비교</h2>
+      <p>도쿄 지하철 주요 역에서 가까운 호텔 두 곳입니다. 아래 버튼을 누르면 네이버 호텔에서 9개 OTA의 실시간 최저가를 한 번에 비교할 수 있어요.</p>
+      <div class="stay-list">
+        <article class="stay-card">
+          <div class="stay-top"><span class="stay-badge">도쿄 · 5성급</span><span class="stay-meta">★ 8.7 · 후기 2,725</span></div>
+          <h3 class="stay-name">더 프린스 파크 타워 도쿄</h3>
+          <p class="stay-desc">도쿄타워 뷰 객실 · 시바코엔역 도보 3분</p>
+          <a class="stay-go" href="https://naver.me/GvWjxQQh" target="_blank" rel="noopener sponsored">9개 OTA 최저가 비교 <i aria-hidden="true">→</i></a>
+        </article>
+        <article class="stay-card">
+          <div class="stay-top"><span class="stay-badge">도쿄 · 4성급</span><span class="stay-meta">★ 9.1 · 후기 3,155</span></div>
+          <h3 class="stay-name">다이-이치 호텔 도쿄</h3>
+          <p class="stay-desc">신바시역 도보 2분 · 피트니스·사우나, 24시간 룸서비스</p>
+          <a class="stay-go" href="https://naver.me/xNpF5tKP" target="_blank" rel="noopener sponsored">9개 OTA 최저가 비교 <i aria-hidden="true">→</i></a>
+        </article>
+      </div>
+      <p class="stay-disc" role="note">이 페이지의 숙소 링크는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
+      <p class="src">호텔 정보·평점은 2026-12-29 네이버 호텔 기준이며, 요금은 날짜·객실에 따라 달라집니다. 21곳 전체(국내 14 · 일본 7)는 <a href="../travel.html#naverHotels">여행비교 네이버 호텔 비교</a>에서 볼 수 있어요.</p>
+    </section>
+
     <section id="faq">
-      <h2><span class="num">06</span> 자주 묻는 질문</h2>
+      <h2><span class="num">07</span> 자주 묻는 질문</h2>
       <div class="faq">
         <div class="qa">
           <p class="q">Tokyo Subway Ticket은 날짜 기준인가요?</p>
@@ -428,7 +464,7 @@
     <a class="back-lg" href="../travel.html">← 여행비교로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 도쿄도 교통국·도쿄메트로의 2026년 3월 14일 요금 개정 안내와 JR동일본·PASMO 공식 안내를 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 판매처는 바뀔 수 있으니 구입 전 공식 페이지에서 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="disc">이 가이드는 도쿄도 교통국·도쿄메트로의 2026년 3월 14일 요금 개정 안내와 JR동일본·PASMO 공식 안내를 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 판매처는 바뀔 수 있으니 구입 전 공식 페이지에서 확인하세요. 아래 숙소 비교 카드에는 네이버 여행 커넥트 제휴 링크가 포함되어 있습니다.</p>
       <p class="fl"><a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>

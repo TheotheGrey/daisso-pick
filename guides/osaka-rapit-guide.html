@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://okpick.me/assets/og-guides.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚄</text></svg>">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "오사카 난카이 라피트 타는 법 — 2026 요금·소요시간·탑승 위치·공항급행 비교", "description": "간사이공항에서 난바까지 난카이 특급 라피트 요금·소요시간·탑승 위치·첫차 막차와 공항급행·리무진버스 비교.", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "다이쏘 픽"}, "publisher": {"@type": "Organization", "name": "다이쏘 픽"}, "mainEntityOfPage": "https://okpick.me/guides/osaka-rapit-guide.html"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "오사카 난카이 라피트 타는 법 — 2026 요금·소요시간·탑승 위치·공항급행 비교", "description": "간사이공항에서 난바까지 난카이 특급 라피트 요금·소요시간·탑승 위치·첫차 막차와 공항급행·리무진버스 비교.", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "다이쏘 픽"}, "publisher": {"@type": "Organization", "name": "다이쏘 픽"}, "mainEntityOfPage": "https://okpick.me/guides/osaka-rapit-guide.html"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "라피트는 승차권만 사면 타나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 일반 운임 970엔과 특급권(레귤러 시트 700엔, 어린이 350엔)이 함께 있어야 합니다. 전 좌석 지정석이라 티켓에 차량 번호와 좌석 번호가 찍힙니다."}}, {"@type": "Question", "name": "간사이공항역에서 어느 쪽으로 가야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "제1터미널 도착층(1층)에서 2층으로 올라가 '철도' 표지를 따라 연결 다리를 건너면 간사이공항역입니다. 다리를 건너 먼저 나오는 개찰구가 난카이선이고, 더 안쪽이 JR(하루카) 개찰구예요."}}, {"@type": "Question", "name": "밤 늦게 도착하면 라피트를 탈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "간사이공항발 라피트 막차는 평일 23:00, 토·휴일 22:55입니다. 입국심사와 수하물 시간을 생각하면 22:35 이전 열차를 목표로 잡는 게 안전하고, 놓쳤다면 공항급행 막차(23:55 출발, 난바 00:39 도착)가 있습니다."}}, {"@type": "Question", "name": "공항급행과 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "공항급행은 970엔으로 특급권 없이 탈 수 있지만 약 45분 걸리고 좌석 지정이 없습니다. 라피트는 1,410~1,670엔에 34~42분, 전 좌석 지정석입니다."}}, {"@type": "Question", "name": "슈퍼 시트는 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "5·6호차 3열 좌석으로 시트피치 1,200mm, 좌석 폭 485mm입니다. 레귤러 시트(1~4호차, 4열)보다 특급권이 210엔 비쌉니다."}}, {"@type": "Question", "name": "클룩 같은 예약 사이트에서 사는 게 싸나요?", "acceptedAnswer": {"@type": "Answer", "text": "원화 결제와 QR 탑승 안내가 있어 편하지만 가격은 환율에 따라 달라집니다. 난카이 공식 디지털 티켓(성인 레귤러 1,410엔)과 비교해 보세요. 오사카 예약 링크는 여행비교 오사카 카드에 모아 두었습니다."}}]}
@@ -219,6 +219,19 @@
   .duo .card p{margin:0;font-size:12px;line-height:1.6;font-weight:600}
   @media (max-width:350px){.duo{grid-template-columns:1fr}}
 
+  /* ── 2026-12-29 네이버 호텔 9개 OTA 최저가 비교 카드 ── */
+  .stay-list{display:grid;gap:9px;margin:8px 0 10px}
+  .stay-card{display:flex;flex-direction:column;padding:13px 13px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .stay-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  .stay-badge{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:6px;background:#111111;color:#FFFFFF;font-size:10.5px;font-weight:800;line-height:1}
+  .stay-meta{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--soft)}
+  .stay-name{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:-.3px;line-height:1.35;color:var(--ink);word-break:keep-all}
+  .stay-desc{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
+  .stay-go{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;margin-top:auto;padding:0 12px;border-radius:10px;background:#111111;color:#FFFFFF;font-size:12.5px;font-weight:800;text-decoration:none}
+  .stay-go i{font-style:normal;font-weight:900;font-size:14px;line-height:1}
+  .stay-go:hover,.stay-go:focus-visible{opacity:.86}
+  .sheet a.stay-go{color:#FFFFFF;text-decoration:none}
+  .stay-disc{margin:8px 0 0;padding:9px 11px;border:1px solid var(--line);border-left:4px solid #111111;border-radius:10px;background:var(--card);font-size:11.5px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
 </style>
   <script src="/assets/pv.js" defer></script>
 </head>
@@ -264,7 +277,7 @@
             <p class="kicker">🚄 여행비교 · 오사카 공항 이동 가이드</p>
       <h1>오사카 난카이 라피트<br>타는 법과 요금 비교</h1>
       <p class="lead">간사이공항에서 난바까지 최속 34분. 전 좌석 지정석이라 승차권과 별도로 특급권이 필요한데, 어디서 사느냐에 따라 성인 편도가 1,410~1,970엔으로 달라집니다. 2026년 12월 공식 안내 기준으로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-25 · 난카이 전철 공식 안내 확인</p>
+      <p class="byline">작성·수정 2026-12-29 · 난카이 전철 공식 안내 확인</p>
       <div class="tags">
         <span class="tag butter">최속 34분</span>
         <span class="tag mint">특급권 700엔</span>
@@ -278,6 +291,7 @@
         <a href="#s4">α·β·좌석</a>
         <a href="#s5">첫차·막차</a>
         <a href="#s6">다른 교통 비교</a>
+        <a href="#stay">숙소 2곳</a>
       </nav>
     </header>
 
@@ -405,8 +419,30 @@
       <p class="note ok"><b>이런 분께:</b> 짐이 많고 좌석을 미리 잡고 싶으면 라피트, 970엔이면 되고 10분 더 걸려도 괜찮으면 공항급행, 호텔이 난바 OCAT·JR 난바역 쪽이면 난바 리무진버스(왕복 2,500엔)가 편합니다.</p>
     </section>
 
+
+    <section id="stay">
+      <h2><span class="num">07</span> 오사카 숙소 2곳 — 9개 OTA 최저가 비교</h2>
+      <p>라피트가 닿는 난바·닛폰바시 쪽 호텔 두 곳입니다. 아래 버튼을 누르면 네이버 호텔에서 9개 OTA의 실시간 최저가를 한 번에 비교할 수 있어요.</p>
+      <div class="stay-list">
+        <article class="stay-card">
+          <div class="stay-top"><span class="stay-badge">오사카 · 5성급</span><span class="stay-meta">★ 9.0 · 후기 3,731</span></div>
+          <h3 class="stay-name">칸데오 호텔 오사카 더 타워</h3>
+          <p class="stay-desc">오사카 중심 · 루프탑 노천탕·사우나, 24시간 피트니스</p>
+          <a class="stay-go" href="https://naver.me/5LQJjei1" target="_blank" rel="noopener sponsored">9개 OTA 최저가 비교 <i aria-hidden="true">→</i></a>
+        </article>
+        <article class="stay-card">
+          <div class="stay-top"><span class="stay-badge">오사카 · 4성급</span><span class="stay-meta">★ 9.0 · 후기 3,881</span></div>
+          <h3 class="stay-name">온야도 노노 난바 내추럴 핫 스프링</h3>
+          <p class="stay-desc">닛폰바시역 옆 · 일본식 천연 온천, 구로몬시장 도보 2분</p>
+          <a class="stay-go" href="https://naver.me/FAAeHqg2" target="_blank" rel="noopener sponsored">9개 OTA 최저가 비교 <i aria-hidden="true">→</i></a>
+        </article>
+      </div>
+      <p class="stay-disc" role="note">이 페이지의 숙소 링크는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
+      <p class="src">호텔 정보·평점은 2026-12-29 네이버 호텔 기준이며, 요금은 날짜·객실에 따라 달라집니다. 21곳 전체(국내 14 · 일본 7)는 <a href="../travel.html#naverHotels">여행비교 네이버 호텔 비교</a>에서 볼 수 있어요.</p>
+    </section>
+
     <section id="faq">
-      <h2><span class="num">07</span> 자주 묻는 질문</h2>
+      <h2><span class="num">08</span> 자주 묻는 질문</h2>
       <div class="faq">
         <div class="qa">
           <p class="q">라피트는 승차권만 사면 타나요?</p>
@@ -445,7 +481,7 @@
     <a class="back-lg" href="../travel.html">← 여행비교로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 난카이 전철 공식 안내(특급 라피트·요금·시간표)와 간사이공항교통(KATE) 공식 시간표·운임을 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 시간표는 개정될 수 있으니 탑승 전 공식 페이지에서 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="disc">이 가이드는 난카이 전철 공식 안내(특급 라피트·요금·시간표)와 간사이공항교통(KATE) 공식 시간표·운임을 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 시간표는 개정될 수 있으니 탑승 전 공식 페이지에서 확인하세요. 아래 숙소 비교 카드에는 네이버 여행 커넥트 제휴 링크가 포함되어 있습니다.</p>
       <p class="fl"><a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
