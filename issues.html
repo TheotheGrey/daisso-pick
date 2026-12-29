@@ -108,11 +108,21 @@
   /* ── 화이트 시트 ── */
   .sheet{background:#FFFFFF;border-radius:24px 24px 0 0;padding:16px 14px 24px}
 
-  .resbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;font-size:11.5px;font-weight:700;color:var(--mid);letter-spacing:-0.01em}
+  .resbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px;font-size:11.5px;font-weight:700;color:var(--mid);letter-spacing:-0.01em}
+  .resbar .rsum{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .resbar b{font-family:var(--num);font-size:13px;font-weight:900;color:var(--ink);margin-right:2px}
   .resbar .ctx{color:var(--ink);font-weight:800}
-  .resbar .reset{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .resbar .rtools{display:inline-flex;align-items:center;gap:7px;flex:none}
+  .resbar .reset{border:0;background:none;padding:0;font:inherit;font-size:11px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
   .resbar .reset[hidden]{display:none}
+  .sorts{display:inline-flex;align-items:center;gap:4px;flex:none}
+  .sort{display:inline-flex;align-items:center;justify-content:center;height:27px;padding:0 9px;border-radius:999px;border:1px solid #C9CED6;background:#FFFFFF;color:var(--sub);font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .sort:hover,.sort:focus-visible{border-color:var(--ink);color:var(--ink)}
+  .sort[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+  .sort:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .sortnote{margin:-4px 2px 10px;font-size:10.5px;font-weight:600;color:var(--mid);letter-spacing:-0.01em;word-break:keep-all}
+  .sortnote[hidden]{display:none}
+  .ic-pv{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:4px;background:#F1F3F5;border:1px solid var(--line);color:var(--sub);font-family:var(--num);font-size:9.5px;font-weight:800;letter-spacing:0;white-space:nowrap}
 
   .ilist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .icard{min-width:0}
@@ -173,6 +183,8 @@
     .dday{font-size:78px}
     .bigtx .l2{font-size:22px}
     .ic-t{font-size:14.5px}
+    .sort{padding:0 7px;font-size:10.5px}
+    .resbar .reset{font-size:10.5px}
   }
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -235,10 +247,18 @@
 
   <!-- 화이트 시트 -->
   <main class="sheet">
-    <div class="resbar" aria-live="polite">
-      <span><b id="issueCount">89</b>편 표시 중<span id="issueCtx" class="ctx"></span></span>
-      <button type="button" class="reset" id="issueReset" hidden>필터 초기화</button>
+    <div class="resbar">
+      <span class="rsum" aria-live="polite"><b id="issueCount">89</b>편 표시 중<span id="issueCtx" class="ctx"></span></span>
+      <span class="rtools">
+        <button type="button" class="reset" id="issueReset" hidden>필터 초기화</button>
+        <span class="sorts" role="group" aria-label="정렬 방식">
+          <button type="button" class="sort" data-sort="latest" aria-pressed="true">최신순</button>
+          <button type="button" class="sort" data-sort="views" aria-pressed="false">조회순</button>
+          <button type="button" class="sort" data-sort="deadline" aria-pressed="false">마감순</button>
+        </span>
+      </span>
     </div>
+    <p class="sortnote" id="sortNote" hidden></p>
 
     <noscript><p class="noscript">검색·카테고리 필터는 JavaScript를 켜야 동작합니다. 아래 목록에서 바로 글을 열 수 있습니다.</p></noscript>
 
@@ -987,17 +1007,210 @@
 (function(){
   var form = document.getElementById('issueSearchForm');
   var input = document.getElementById('issueSearch');
+  var listEl = document.getElementById('issueList');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.icard'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.sort'));
   var countEl = document.getElementById('issueCount');
   var ctxEl = document.getElementById('issueCtx');
   var emptyEl = document.getElementById('issueEmpty');
   var resetEl = document.getElementById('issueReset');
   var clrEl = document.getElementById('issueClear');
   var hubTotal = document.getElementById('hubTotal');
+  var sortNoteEl = document.getElementById('sortNote');
   var total = cards.length;
-  var state = { cat: 'all', q: '' };
+  var state = { cat: 'all', q: '', sort: 'latest' };
   var composing = false;
+
+  /* ── 정렬 데이터: 카드의 표시일(MM.DD)·이슈 번호·마감일·PV 경로 ── */
+  var DAY = 86400000;
+  var now = new Date();
+  var TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function makeDate(y, m, d){
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function inferPastDate(m, d){
+    var y = TODAY.getFullYear();
+    var dt = makeDate(y, m, d);
+    if (!dt) return null;
+    if (dt.getTime() - TODAY.getTime() > 3 * DAY) dt = makeDate(y - 1, m, d);
+    return dt;
+  }
+  function parseCardDate(s){
+    var m = /^(\d{1,2})\s*\.\s*(\d{1,2})$/.exec((s || '').trim());
+    return m ? inferPastDate(+m[1], +m[2]) : null;
+  }
+  var DATE_RE = /(?:(\d{4})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+  var CUE_RE = /까지|마감|전에|종료|만료|소멸|시한/;
+  var PRE_RE = /(마감|기한|데드라인)\s*(은|는|이|가)?\s*(모두|바로|곧)?\s*$/;
+  /* 카드 제목·요약·태그에서 '오늘 이후' 마감일(가장 임박한 날) 하나를 찾는다.
+     마감을 뜻하는 말(까지·마감·전에·종료·만료·소멸·시한)이 붙은 날짜만 후보로 보고,
+     '부터'가 붙은 시행일·시작일은 제외한다. */
+  function parseDeadline(text){
+    if (!text) return null;
+    var best = null, m;
+    DATE_RE.lastIndex = 0;
+    while ((m = DATE_RE.exec(text))) {
+      var mo = +m[2], dd = +m[3];
+      if (mo < 1 || mo > 12 || dd < 1 || dd > 31) continue;
+      var gap = text.slice(m.index + m[0].length, m.index + m[0].length + 22);
+      gap = gap.split(/[.,\n|!?]/)[0];
+      if (/^\s*[~\-–]/.test(gap) || gap.indexOf('부터') !== -1) continue;
+      var pre = text.slice(Math.max(0, m.index - 12), m.index);
+      if (!(CUE_RE.test(gap) || PRE_RE.test(pre))) continue;
+      var dt = null, yr = m[1] ? +m[1] : 0;
+      if (!yr) {
+        var ym = text.slice(Math.max(0, m.index - 24), m.index).match(/(\d{4})\s*년/g);
+        if (ym) yr = +ym[ym.length - 1].replace(/\D/g, '');
+      }
+      if (yr) dt = makeDate(yr, mo, dd);
+      if (!dt) {
+        var y0 = TODAY.getFullYear();
+        dt = makeDate(y0, mo, dd);
+        if (dt && dt.getTime() < TODAY.getTime()) dt = makeDate(y0 + 1, mo, dd);
+      }
+      if (!dt || dt.getTime() < TODAY.getTime()) continue;
+      if (!best || dt.getTime() < best.getTime()) best = dt;
+    }
+    var ddM = /\bD\s*[-–]\s*(\d{1,2})\b/i.exec(text);
+    if (ddM) {
+      var dtD = new Date(TODAY.getTime() + (+ddM[1]) * DAY);
+      if (!best || dtD.getTime() < best.getTime()) best = dtD;
+    } else if (/\bD\s*-\s*day\b/i.test(text)) {
+      if (!best || TODAY.getTime() < best.getTime()) best = TODAY;
+    }
+    return best;
+  }
+  var items = cards.map(function(li, idx){
+    var noEl = li.querySelector('.ic-no');
+    var dateEl = li.querySelector('.ic-date');
+    var aEl = li.querySelector('a[href]');
+    var tEl = li.querySelector('.ic-t');
+    var hEl = li.querySelector('.ic-h');
+    var num = parseInt((noEl ? noEl.textContent : '').replace(/[^0-9]/g, ''), 10) || 0;
+    var date = parseCardDate(dateEl ? dateEl.textContent : '');
+    var dlText = [
+      tEl ? tEl.textContent : '',
+      hEl ? hEl.textContent : '',
+      Array.prototype.map.call(li.querySelectorAll('.ic-tags span'), function(x){ return x.textContent; }).join(' ')
+    ].join('\n');
+    var href = aEl ? aEl.getAttribute('href') : '';
+    var path = String(href || '').replace(/^\.?\//, '/').split('#')[0].split('?')[0].toLowerCase();
+    return { li: li, idx: idx, num: num, date: date ? date.getTime() : 0, deadline: parseDeadline(dlText), path: path, pv: 0, pvEl: null };
+  });
+  function cmpLatest(a, b){
+    if (b.date !== a.date) return b.date - a.date;
+    if (b.num !== a.num) return b.num - a.num;
+    return a.idx - b.idx;
+  }
+  function cmpViews(a, b){
+    if (b.pv !== a.pv) return b.pv - a.pv;
+    return cmpLatest(a, b);
+  }
+  function cmpDeadline(a, b){
+    var da = a.deadline ? a.deadline.getTime() : Infinity;
+    var db = b.deadline ? b.deadline.getTime() : Infinity;
+    if (da !== db) return da - db;
+    return cmpLatest(a, b);
+  }
+  var CMP = { latest: cmpLatest, views: cmpViews, deadline: cmpDeadline };
+
+  /* ── Cloudflare Worker 실시간 PV (30일 누적) — 실패해도 정렬은 최신순으로 안전하게 ── */
+  var PV_API = 'https://okpick-clicks.jinsonamoo.workers.dev/pv/stats?days=30';
+  var pvState = 'loading';
+  function pvBadge(n){
+    if (n >= 1000) return String(Math.round(n / 100) / 10).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+  function paintPvBadges(){
+    items.forEach(function(it){
+      if (it.pv <= 0 || !it.li) return;
+      if (it.pvEl) { it.pvEl.textContent = '조회 ' + pvBadge(it.pv); return; }
+      var top = it.li.querySelector('.ic-top');
+      if (!top) return;
+      var el = document.createElement('span');
+      el.className = 'ic-pv';
+      el.textContent = '조회 ' + pvBadge(it.pv);
+      top.insertBefore(el, top.querySelector('.ic-date') || null);
+      it.pvEl = el;
+    });
+  }
+  function applyPvPages(pages){
+    var map = {};
+    Object.keys(pages).forEach(function(k){
+      var n = Number(pages[k]);
+      if (isFinite(n) && n > 0) map[String(k).toLowerCase()] = Math.floor(n);
+    });
+    items.forEach(function(it){ it.pv = map[it.path] || 0; });
+  }
+  function updateSortNote(){
+    if (!sortNoteEl) return;
+    var msg = '';
+    if (state.sort === 'views') {
+      if (pvState === 'fail') msg = '조회수 정보를 불러오지 못해 최신순으로 보여드려요.';
+      else if (pvState === 'loading') msg = '조회수 불러오는 중…';
+    }
+    sortNoteEl.textContent = msg;
+    sortNoteEl.hidden = !msg;
+  }
+  function pvDone(ok){
+    pvState = ok ? 'ok' : 'fail';
+    if (ok) paintPvBadges();
+    if (state.sort === 'views') renderOrder(); else updateSortNote();
+  }
+  function loadPv(){
+    if (typeof window.fetch !== 'function' || (typeof navigator !== 'undefined' && navigator.onLine === false)) { pvDone(false); return; }
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 7000) : null;
+    var opts = { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
+    if (ctl) opts.signal = ctl.signal;
+    var req;
+    try { req = window.fetch(PV_API, opts); } catch(e){ if (timer) clearTimeout(timer); pvDone(false); return; }
+    req.then(function(r){
+      if (!r || !r.ok) throw new Error('pv_' + (r ? r.status : 0));
+      return r.json();
+    }).then(function(d){
+      if (timer) clearTimeout(timer);
+      if (!d || d.ok !== true) throw new Error('pv_bad');
+      var pages = (d.pages && typeof d.pages === 'object') ? d.pages : null;
+      if (!pages && Array.isArray(d.days)) {
+        pages = {};
+        d.days.forEach(function(day){
+          var p = day && day.pages;
+          if (!p) return;
+          Object.keys(p).forEach(function(k){ pages[k] = (Number(pages[k]) || 0) + (Number(p[k]) || 0); });
+        });
+      }
+      if (!pages) throw new Error('pv_empty');
+      applyPvPages(pages);
+      pvDone(true);
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      if (pvState !== 'ok') pvDone(false);
+    });
+  }
+  function renderOrder(){
+    var cmp = CMP[state.sort] || cmpLatest;
+    var order = items.slice().sort(cmp);
+    if (listEl) {
+      var frag = document.createDocumentFragment();
+      order.forEach(function(it){ frag.appendChild(it.li); });
+      listEl.appendChild(frag);
+    }
+    sortBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sort') === state.sort ? 'true' : 'false'); });
+    updateSortNote();
+  }
+  function setSort(sort, pushUrl){
+    if (!CMP[sort]) sort = 'latest';
+    state.sort = sort;
+    renderOrder();
+    if (pushUrl) syncUrl();
+  }
+  sortBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setSort(b.getAttribute('data-sort'), true); });
+  });
 
   var catCount = { all: total };
   cards.forEach(function(li){
@@ -1020,6 +1233,7 @@
     var parts = [];
     if (state.cat !== 'all') parts.push('cat=' + encodeURIComponent(state.cat));
     if (state.q && state.q.trim()) parts.push('q=' + encodeURIComponent(state.q.trim()));
+    if (state.sort !== 'latest') parts.push('sort=' + encodeURIComponent(state.sort));
     return location.pathname + (parts.length ? '?' + parts.join('&') : '');
   }
   function syncUrl(){
@@ -1071,7 +1285,7 @@
   if (clrEl){ clrEl.addEventListener('click', function(){ if(input){ input.value = ''; input.focus(); } state.q = ''; apply(); syncUrl(); }); }
   if (resetEl){ resetEl.addEventListener('click', function(){ state.cat = 'all'; state.q = ''; if(input) input.value = ''; apply(); syncUrl(); }); }
 
-  /* URL 쿼리 파라미터 (?cat= / ?q=) 초기 반영 */
+  /* URL 쿼리 파라미터 (?cat= / ?q= / ?sort=) 초기 반영 */
   try {
     var m = /[?&]cat=(policy|economy|tech|deals|ai)(?:&|#|$)/.exec(location.search);
     if (m) state.cat = m[1];
@@ -1080,8 +1294,12 @@
       var qv = decodeURIComponent(mq[1].replace(/\+/g, ' '));
       if (qv) { state.q = qv; if (input) input.value = qv; }
     }
+    var ms = /[?&]sort=(views|deadline)(?:&|#|$)/.exec(location.search);
+    if (ms) state.sort = ms[1];
   } catch(e){}
   apply();
+  renderOrder();
+  loadPv();
 })();
 </script>
 <script>
