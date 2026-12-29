@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  var DATA_URL = './data/foodmap.json?v=89794e4b59';
+  var DATA_URL = './data/foodmap.json?v=f350685287';
   var CLUSTER_ZOOM = 7;
   var CHUNK = 30;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -927,7 +927,7 @@
 
   function buildCatMenu(){
     var menu = els.catMenu || byId('catMenu'); if (!menu) return;
-    menu.innerHTML = '<button type="button" class="mchip" data-cat="all" aria-pressed="true"><span class="mtx">전체</span><span class="mn">837</span></button>' +
+    menu.innerHTML = '<button type="button" class="mchip" data-cat="all" aria-pressed="true"><span class="mtx">전체</span><span class="mn">1000</span></button>' +
       DATA.cats.map(function(c){
         return '<button type="button" class="mchip" data-cat="' + esc(c.id) + '" aria-pressed="false">' + catGlyphSvg(c.id, 'mg') + '<span class="mtx">' + esc(c.name) + '</span><span class="mn">0</span></button>';
       }).join('');
