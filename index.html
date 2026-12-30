@@ -68,10 +68,10 @@
   .kicker .bar{flex:1;height:1px;background:#2A2F38}
   .kicker .ko{font-size:10.5px;font-weight:700;color:#8C94A1;letter-spacing:0}
 
-  .bigrow{display:flex;align-items:flex-end;gap:12px;margin-top:12px}
-  .dday{flex:none;font-family:var(--num);font-weight:900;font-size:98px;line-height:0.82;letter-spacing:-0.055em;color:var(--lime)}
+  .bigrow{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .dday{flex:none;font-family:var(--num);font-weight:900;font-size:clamp(44px,13.5vw,62px);line-height:0.92;letter-spacing:-0.04em;color:var(--lime);white-space:nowrap}
   .bigtx{flex:1;padding-bottom:2px;min-width:0}
-  .bigtx .l1{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--lime);color:var(--dark);font-size:11px;font-weight:800;letter-spacing:-0.01em}
+  .bigtx .l1{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--lime);color:var(--dark);font-size:11px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap}
   .bigtx .l2{margin-top:8px;font-size:20px;font-weight:800;line-height:1.24;letter-spacing:-0.05em;color:#FFFFFF;word-break:keep-all}
   .bigtx .l2 span{display:block;white-space:nowrap}
 
@@ -198,7 +198,7 @@
   .ok-langbar button:hover,.ok-langbar button:focus-visible{color:#FFFFFF}
 
   @media (max-width:359px){
-    .dday{font-size:78px}
+    .dday{font-size:40px}
     .bigtx .l2{font-size:17px}
     .amount .num{font-size:21px}
     .tool .ico{width:34px;height:34px;border-radius:9px}
