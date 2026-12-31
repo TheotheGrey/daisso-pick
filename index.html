@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F1115">
 <title>okpick — 생활 결정 10초 웹툴 허브</title>
-<meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대·여행비교·전국 현지인 맛집 지도·복리·절세 계산기·주식 계산기·2027 기준 중위소득 지원금 계산기 7가지 무료 웹툴과 생활·여행 가이드 24편, 오늘 기준 이슈·브리핑 98편을 한곳에. 무가입·무료로 바로 쓰는 okpick.me.">
+<meta name="description" content="생활 결정, 10초면 끝. 오늘뭐먹지·쇼핑등대·여행비교·전국 현지인 맛집 지도·복리·절세 계산기·주식 계산기·2027 기준 중위소득 지원금 계산기 7가지 무료 웹툴과 생활·여행 가이드 24편, 오늘 기준 이슈·브리핑 101편을 한곳에. 무가입·무료로 바로 쓰는 okpick.me.">
 <meta property="og:title" content="okpick — 생활 결정 10초 웹툴 허브">
-<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 오늘뭐먹지·쇼핑등대·여행비교·전국 현지인 맛집 지도·복리·절세 계산기·주식 계산기·2027 중위소득 지원금 계산기 7종과 생활·여행 가이드 24편, 이슈·브리핑 98편.">
+<meta property="og:description" content="무료 · 무가입 · 필요한 도구만 바로 고르세요. 오늘뭐먹지·쇼핑등대·여행비교·전국 현지인 맛집 지도·복리·절세 계산기·주식 계산기·2027 중위소득 지원금 계산기 7종과 생활·여행 가이드 24편, 이슈·브리핑 101편.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okpick.me/">
 <meta property="og:site_name" content="okpick">
@@ -69,7 +69,8 @@
   .kicker .ko{font-size:10.5px;font-weight:700;color:#8C94A1;letter-spacing:0}
 
   .bigrow{display:flex;align-items:center;gap:12px;margin-top:12px}
-  .dday{flex:none;font-family:var(--num);font-weight:900;font-size:clamp(44px,13.5vw,62px);line-height:0.92;letter-spacing:-0.04em;color:var(--lime);white-space:nowrap}
+  .dday{flex:none;display:flex;flex-direction:column;align-items:flex-start;font-family:var(--num);font-weight:900;font-size:clamp(42px,12.6vw,60px);line-height:0.9;letter-spacing:-0.04em;color:var(--lime);white-space:nowrap}
+  .dday .mo{margin-top:5px;font-family:var(--mono);font-size:clamp(12px,3.5vw,15px);font-weight:700;letter-spacing:0.26em;line-height:1;color:#FFFFFF}
   .bigtx{flex:1;padding-bottom:2px;min-width:0}
   .bigtx .l1{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;background:var(--lime);color:var(--dark);font-size:11px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap}
   .bigtx .l2{margin-top:8px;font-size:20px;font-weight:800;line-height:1.24;letter-spacing:-0.05em;color:#FFFFFF;word-break:keep-all}
@@ -235,36 +236,36 @@
     </div>
 
     <div class="kicker">
-      <span class="date">2026.12.31 THU</span>
+      <span class="date">2027.01.01 FRI</span>
       <span class="bar"></span>
       <span class="ko">오늘의 이슈</span>
     </div>
 
     <div class="bigrow">
-      <div class="dday" aria-hidden="true">D-DAY</div>
+      <div class="dday" aria-hidden="true">2027<span class="mo">JAN</span></div>
       <div class="bigtx">
-        <span class="l1">12.31 마감</span>
-        <h1 class="l2"><span>지금 안 받으면</span><span>사라지는 돈 4가지</span></h1>
+        <span class="l1">2027 새해 · 1월 일정</span>
+        <h1 class="l2"><span>2027년 새해, </span><span>지금 신청할 수 있는 </span><span>지원금과 1월 일정</span></h1>
       </div>
     </div>
 
     <div class="amount">
-      <span class="pre">놓치면 손해</span>
-      <span class="num">최대 <em>148만 5,000원</em></span>
+      <span class="pre">지방 취업 청년</span>
+      <span class="num">2년 최대 <em>1,800만 원</em></span>
     </div>
-    <p class="sub">에너지바우처 70만 · 문화누리카드 15만 · 소상공인 바우처 25만 · 연금저축 세액공제 — 마감은 모두 12월 31일</p>
+    <p class="sub">신청 중인 혜택부터 곧 시작될 접수 일정까지. 내 조건에 맞는 정보만 공식 공고로 확인하세요.</p>
 
-    <a class="cta" href="./issues/year-end-deadlines-2026.html">1분 안에 확인하기 <span aria-hidden="true">→</span></a>
+    <a class="cta" href="./issues.html">1월 지원금·일정 확인하기 <span aria-hidden="true">→</span></a>
 
     <form class="s-box" action="./issues.html" method="get" role="search" aria-label="이슈 검색">
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="2"/><path d="M13.2 13.2 17.2 17.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input class="s-in" type="search" name="q" id="homeSearch" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="무엇이 궁금하세요?  예) 연말정산, 자동차세 연납" aria-label="이슈 검색어">
+      <input class="s-in" type="search" name="q" id="homeSearch" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="무엇이 궁금하세요?  예) 등록면허세, 청년일자리도약장려금" aria-label="이슈 검색어">
       <button class="go" type="submit" aria-label="이슈 검색">SEARCH</button>
     </form>
     <div class="chips" aria-label="빠른 검색">
       <a class="chip" href="./issues.html?q=2027">2027 변화</a>
-      <a class="chip" href="./issues.html?q=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0">연말정산</a>
-      <a class="chip" href="./issues.html?q=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8%20%EC%97%B0%EB%82%A9">자동차세 연납</a>
+      <a class="chip" href="./issues.html?q=%EB%93%B1%EB%A1%9D%EB%A9%B4%ED%97%88%EC%84%B8">등록면허세</a>
+      <a class="chip" href="./issues.html?q=%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88">국가장학금</a>
       <a class="chip" href="./issues.html?cat=deals">무료혜택</a>
     </div>
   </header>
@@ -275,35 +276,35 @@
     <section class="sec" id="issues" aria-labelledby="issues-h">
       <div class="sec-head">
         <h2 id="issues-h">이슈·브리핑</h2>
-        <span class="lbl">LATEST · 98</span>
+        <span class="lbl">LATEST · 101</span>
       </div>
       <div class="feed">
-        <a class="issue" href="./issues/welfare-application-improvement-2027.html">
-          <div class="im"><span class="no">01</span><span class="badge cat">사회·정책</span><span class="badge soon">오늘</span><span class="date">12.31</span></div>
-          <h3>1월 21일부터 아동수당·부모급여, 신청 없이 출생한 달부터</h3>
-          <p>2027년 1월 21일부터 아동수당·부모급여·첫만남이용권은 신청 없이 출생한 달부터 지급됩니다. 기초연금·장애인연금은 신청 간주, 위기가구는 공무원이 직권 신청합니다.</p>
+        <a class="issue" href="./issues/national-univ-free-tuition-2027.html">
+          <div class="im"><span class="no">01</span><span class="badge cat">할인·혜택</span><span class="badge soon">오늘</span><span class="date">01.01</span></div>
+          <h3>지방 국립대 신입생 등록금 0원 — 30개교, 국가장학금 1차 1월 7일 마감</h3>
+          <p>2027학년도 비수도권 국립대 30개교 신입생은 소득·재산과 관계없이 등록금 전액을 지원받습니다. 의·약학 계열은 제외이고, 직전 학기 12학점·80점(B학점) 이상 성적 요건을 채워야 합니다. 국가장학금 1차 신청은 1월 7일 18시 마감입니다.</p>
           <span class="go">1분 확인하기 →</span>
         </a>
-        <a class="issue" href="./issues/storm-earthquake-insurance-2027.html">
-          <div class="im"><span class="no">02</span><span class="badge cat">경제·생활</span><span class="date">12.31</span></div>
-          <h3>풍수해보험, 1월부터 주택 보험금 1억 원·대문·담장도 보상</h3>
-          <p>80㎡ 단독주택 정액형 최대 보험금이 8,000만 원에서 1억 원으로. 대문·담장, 전통시장 가게 밖 상품도 특약으로 보장합니다. 정부가 보험료의 55~100%를 지원합니다.</p>
+        <a class="issue" href="./issues/youth-job-leap-2027.html">
+          <div class="im"><span class="no">02</span><span class="badge cat">할인·혜택</span><span class="date">01.01</span></div>
+          <h3>지방 취업 청년 2년 최대 1,800만 원 — 청년일자리도약장려금 1월부터</h3>
+          <p>2027년 1월 1일부터 청년일자리도약장려금이 확대됩니다. 비수도권 중소·중견기업에 취업한 청년은 2년간 최대 1,800만 원, 수도권 청년도 2년 480만 원을 받습니다. 청년을 정규직으로 채용한 기업에는 1년간 최대 720만 원이 갑니다.</p>
           <span class="go">1분 확인하기 →</span>
         </a>
-        <a class="issue" href="./issues/smallbiz-policy-fund-2027.html">
-          <div class="im"><span class="no">03</span><span class="badge cat">할인·혜택</span><span class="date">12.31</span></div>
-          <h3>소상공인 정책자금, 1월 4일 대리대출·1월 11일 직접대출 접수</h3>
-          <p>2027년 소상공인 정책자금 4조 5,500억 원. 대리대출은 1월 4일, 직접대출은 1월 11일(성장촉진 1월 26일)부터 접수합니다. 이차보전 2조 원 신설·신용취약자금 1조·대환대출 연 4.5%.</p>
+        <a class="issue" href="./issues/registration-license-tax-jan-2027.html">
+          <div class="im"><span class="no">03</span><span class="badge cat">경제·생활</span><span class="date">01.01</span></div>
+          <h3>1월 등록면허세, 1월 16일~2월 1일 — 통신판매업 4만 500원·음식점 2만 7,000원</h3>
+          <p>2027년 1월 1일 현재 면허를 가진 사업자·법인에 정기분 등록면허세(면허분)가 부과됩니다. 납부는 1월 16일부터 2월 1일까지, 세액은 종별·지역에 따라 4,500~67,500원이고 면허분에는 지방교육세가 붙지 않습니다.</p>
           <span class="go">1분 확인하기 →</span>
         </a>
-        <a class="issue" href="./issues/year-end-deadlines-2026.html">
-          <div class="im"><span class="no">04</span><span class="badge cat">할인·혜택</span><span class="badge due">D-DAY 마감</span><span class="date">12.31</span></div>
-          <h3>12월 31일 지나면 0원 — 에너지바우처·문화누리카드·연금저축</h3>
-          <p>에너지바우처 최대 70만원, 문화누리카드 15만원, 연금저축 세액공제 최대 148만 5,000원. 마감은 모두 오늘 12월 31일입니다.</p>
+        <a class="issue" href="./issues/national-scholarship-2027-1.html">
+          <div class="im"><span class="no">04</span><span class="badge cat">할인·혜택</span><span class="badge due">1.7 마감</span><span class="date">1.7</span></div>
+          <h3>국가장학금 1학기 1차, 1월 7일 18시 전에 신청하세요</h3>
+          <p>2027년 1학기 국가장학금 1차 신청이 1월 7일 오후 6시에 마감됩니다. 서류 제출과 가구원 동의는 1월 14일까지, 2027년부터 지원구간은 5단계로 바뀝니다.</p>
           <span class="go">1분 확인하기 →</span>
         </a>
       </div>
-      <a class="alllink" href="./issues.html">이슈·브리핑 98편 전체 보기 <span aria-hidden="true">→</span></a>
+      <a class="alllink" href="./issues.html">이슈·브리핑 101편 전체 보기 <span aria-hidden="true">→</span></a>
     </section>
 
     <!-- 쿠팡 파트너스 다이나믹 배너 (id=1072100 · subId=okpickme) — 한국어 페이지 전용, /en/ 금지 -->

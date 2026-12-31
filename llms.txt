@@ -1,6 +1,6 @@
 # okpick.me
 
-> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 613종), 쇼핑등대(생활필수템 252종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 전국 현지인 맛집 지도(8권역 맛집 1,000곳), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 2027 기준 중위소득 계산기·지원금 20선, 생활·여행 가이드 24편, 이슈·브리핑 92편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 613종), 쇼핑등대(생활필수템 252종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 전국 현지인 맛집 지도(8권역 맛집 1,000곳), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 2027 기준 중위소득 계산기·지원금 20선, 생활·여행 가이드 24편, 이슈·브리핑 101편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
 
 ## 무료 도구
 
@@ -39,7 +39,7 @@
 - [2027년 4대보험료율](https://okpick.me/guides/four-insurance-2027.html): 국민연금 9.5%→10%(근로자·사업주 각 5.0%), 건강보험료율 7.19% 동결(근로자 3.595%), 장기요양 건보료의 13.14%→13.90%(0.9994%), 고용보험 2.0% 인상안은 시행령 공포 전. 월급별 국민연금·장기요양 인상액과 월 300만원 +8,320원 계산.
 - [2027년 최저임금 10,700원](https://okpick.me/guides/minimum-wage-2027.html): 시급 10,700원(+3.7%), 월 환산 2,236,300원(209시간), 주휴수당 85,600원(주 40시간)·주 15시간 미만 미지급, 수습 90%(9,630원), 산입·비산입 임금, 4대보험 공제 후 실수령액 약 197만 4,000원 계산 예시.
 
-## 이슈·브리핑 (98편 · 2026-12-31 기준 확인 · 마감·금액·1분 확인 순서)
+## 이슈·브리핑 (101편 · 2027-01-01 기준 확인 · 마감·금액·1분 확인 순서)
 
 - [12월 27일 최강 한파·수도권 최대 7㎝ 눈 — 아침 최저 영하 16도](https://okpick.me/issues/cold-wave-snow-2026-12-27.html): 12월 27일 아침 최저 영하 16~영하 4도, 서울·인천·경기 2~7㎝·전북·전남 서해안 최대 20㎝ 이상 눈, 빙판길·동파 주의.
 - [2027년 아이맞이지원금 첫째 1,000만원 — 확정된 것과 남은 것](https://okpick.me/issues/child-benefit-2027.html): 2027년 1월 1일 이후 출생아부터 아이맞이지원금 첫째 1,000만원·아동기본수당 월 20만원 예정. 예산 확정, 아동수당법 개정안은 본회의 표결 전.
@@ -139,7 +139,10 @@
 - [2027년 소상공인 정책자금 4조 5,500억 — 대리대출 1월 4일·직접대출 1월 11일 접수](https://okpick.me/issues/smallbiz-policy-fund-2027.html): 2027년 소상공인 정책자금 융자는 4조 5,500억 원(전년비 35.3%↑). 대리대출 2027년 1월 4일, 직접대출 1월 11일(성장촉진자금 1월 26일)부터 ols.semas.or.kr·소진공 지역센터 80곳에서 접수. 신용취약자금 1조·금리 1%p 인하, 대환대출 연 4.5% 고정, 이차보전 2조 신설.
 - [2027년 풍수해·지진재해보험 — 주택 최대 보험금 1억·대문·담장도 보상](https://okpick.me/issues/storm-earthquake-insurance-2027.html): 2027년 1월 1일부터 주택 정액형 최대 보험금이 80㎡ 단독주택 기준 8,000만 원에서 1억 원으로 오릅니다. 단독주택 부속물(대문·담장) 특약, 전통시장 적치물 보장 특약, 소상공인 목적물별 한도 자율 배분, 온실은 농작물재해보험으로 일원화. 정부가 보험료 55~100% 지원.
 - [복지급여 신청주의 개선 6법 2027년 1월 21일 시행 — 아동수당·부모급여 신청 없이 지급](https://okpick.me/issues/welfare-application-improvement-2027.html): 2027년 1월 21일부터 아동수당·부모급여·첫만남이용권은 신청 없이 출생한 달부터 지급됩니다. 장애인연금 수급자가 65세가 되면 기초연금 신청 간주, 생계·의료급여 수급 중증장애인은 장애인연금 신청 간주, 위기가구는 담당 공무원이 직권 신청. 시행일 이후 출생아부터 적용.
-- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 사회·정책 32편, 경제·생활 26편, 테크·AI 15편, AI 활용 4편, 할인·혜택 21편. 검색창·카테고리 필터 제공.
+- [2027년 1월 등록면허세(면허분) — 1월 16일~2월 1일, 면허 종별 4,500~67,500원](https://okpick.me/issues/registration-license-tax-jan-2027.html): 2027년 1월 1일 현재 유효기간이 없거나 1년을 넘는 면허를 가진 개인·법인에 정기분 등록면허세가 부과됩니다. 납부는 1월 16일~2월 1일, 세액은 종별·지역에 따라 4,500~67,500원(서울 통신판매업 제3종 40,500원, 300㎡ 미만 일반음식점 제4종 27,000원). 면허분에는 지방교육세가 없고, 기한을 넘기면 납부지연가산세 3%.
+- [2027년 청년일자리도약장려금 — 비수도권 2년 최대 1,800만 원·수도권 480만 원](https://okpick.me/issues/youth-job-leap-2027.html): 2027년 1월 1일부터 확대. 16만 명·9,810억 원 규모, 비수도권 청년 2년 1,440만~1,800만 원, 수도권 480만 원 신설, 건설·조선업 2년 600만 원 추가, 채용 기업 1년 최대 720만 원(졸업자 채용 시 1,080만 원). 사업 수행·참여 신청은 1월 25일 예정, 고용24에서 회사가 먼저 신청.
+- [2027학년도 비수도권 국립대 신입생 등록금 전액 지원 — 30개교·의약학 제외](https://okpick.me/issues/national-univ-free-tuition-2027.html): 지역균형발전 장학금으로 비수도권 국립대 30개교 2027학년도 신입생의 등록금을 전액 지원(의약학 계열 제외, 소득 무관). 직전 학기 12학점·80점(B) 이상, 추가지원금 약정 후 자퇴 시 환수. 국가장학금 1차 신청 1월 7일 18시 마감, 지방 사립대 지역인재장학금 4,000명→약 3만 명.
+- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 사회·정책 32편, 경제·생활 27편, 테크·AI 15편, AI 활용 4편, 할인·혜택 23편. 검색창·카테고리 필터 제공.
 
 ## 사이트 안내
 
@@ -160,7 +163,7 @@ okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스
 
 ## English Summary
 
-okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 98 dated posts (https://okpick.me/issues.html, verified 2026-12-31). The English section has fifteen pages:
+okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 101 dated posts (https://okpick.me/issues.html, verified 2027-01-01). The English section has fifteen pages:
 
 - [okpick English home](https://okpick.me/en/): links to the English tool, English travel guides and the Korean-only tools.
 - [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (46 unique, checked 2026-12-25), with live booking prices.
