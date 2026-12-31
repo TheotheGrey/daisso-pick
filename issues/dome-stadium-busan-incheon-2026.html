@@ -68,8 +68,8 @@
   .topnav{margin:2px 0 10px}
   .topnav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;background:var(--card);border:2px solid var(--line);border-radius:10px;box-shadow:0 3px 0 var(--shadow);color:var(--ink);font-size:12px;font-weight:900;text-decoration:none}
   .sheet{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 14px 20px;box-shadow:0 7px 0 var(--shadow)}
-  .kicker{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--coral-ink)}
-  h1{margin:0 0 8px;font-size:24px;line-height:1.24;font-weight:900;letter-spacing:-1px;word-break:keep-all}
+  .kicker{margin:0 0 4px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--coral-ink)}
+  h1{margin:0 0 6px;font-size:24px;line-height:1.24;font-weight:900;letter-spacing:-1px;word-break:keep-all}
   .lead{margin:0 0 12px;font-size:13px;line-height:1.65;font-weight:700;color:var(--soft);word-break:keep-all}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
   .tag{display:inline-flex;align-items:center;padding:3px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);font-size:10.5px;font-weight:800;font-family:var(--mono);letter-spacing:.1px}
@@ -227,16 +227,16 @@
 
 
   /* ── 이슈·브리핑 전용 (2026-12-27) ── */
-  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 2px 10px;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.1px}
+  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 2px 8px;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.1px}
   .crumb a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid #D4D4D4}
   .crumb a:hover,.crumb a:focus-visible{border-bottom-color:#111111}
   .crumb .sep{color:#BDBDBD}
   .crumb .cur{color:var(--soft);font-weight:800}
   .hook{margin:0 0 10px;padding:9px 12px;background:#111111;color:#FFFFFF;border-radius:10px;font-size:13.5px;font-weight:800;line-height:1.55;letter-spacing:-.2px;word-break:keep-all}
-  .summary{margin:0 0 14px;padding:12px 13px 11px;background:var(--card);border:2px solid var(--line);border-left:6px solid #111111;border-radius:12px}
-  .summary .sl{margin:0 0 7px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--soft)}
-  .summary ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-  .summary li{position:relative;padding-left:24px;margin:0;font-size:13.5px;line-height:1.6;font-weight:700;word-break:keep-all;color:var(--ink)}
+  .summary{margin:0 0 12px;padding:10px 13px 9px;background:var(--card);border:2px solid var(--line);border-left:6px solid #111111;border-radius:12px}
+  .summary .sl{margin:0 0 5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--soft)}
+  .summary ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+  .summary li{position:relative;padding-left:24px;margin:0;font-size:13.5px;line-height:1.55;font-weight:700;word-break:keep-all;color:var(--ink)}
   .summary li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;background:#111111;color:#FFFFFF;border-radius:5px;font-family:var(--mono);font-size:9.5px;font-weight:800}
   .prevnext{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
   .prevnext a{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 11px;background:var(--card);border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
@@ -252,15 +252,17 @@
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
 
-  .hero-fig{margin:0 0 14px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 5px 0 var(--shadow)}
+  .hero-fig{margin:0 0 10px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 5px 0 var(--shadow)}
   .hero-fig img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
-  .hero-fig figcaption{padding:5px 11px 6px;border-top:1px solid var(--rule);font-size:9.5px;line-height:1.5;font-weight:600;letter-spacing:-.1px;color:var(--soft);text-align:right;word-break:keep-all}
+  .hero-fig figcaption{padding:4px 11px 5px;border-top:1px solid var(--rule);font-size:9.5px;line-height:1.5;font-weight:600;letter-spacing:-.1px;color:var(--soft);text-align:right;word-break:keep-all}
   .hero-fig figcaption a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
   .yt-fig{margin:10px 0 12px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
   .yt-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
   .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .yt-fig figcaption{display:block;padding:5px 11px 6px;background:var(--card);border-top:1px solid var(--rule);font-size:9.5px;line-height:1.5;font-weight:600;letter-spacing:-.1px;color:var(--soft);word-break:keep-all}
   .yt-fig figcaption a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+  /* ── 상단 순서 개편(2027-01-01): 제목 → 대표 이미지 → 3줄 요약 → 인트로·태그·목차 → 관련 도구 ── */
+  .sheet .xtools{margin:14px 0 0}
 </style>
   <script src="/assets/pv.js" defer></script>
 </head>
@@ -284,28 +286,11 @@
     <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
     <a href="../issues.html?cat=sports">스포츠</a>
   </nav>
-  <nav class="xtools" aria-label="관련 도구">
-    <span class="xl">RELATED</span>
-    <a href="./2027-public-holidays-calendar.html">📅 2027 공휴일·<wbr>대체공휴일</a>
-    <a href="./2027-first-sunrise-time-spots.html">🌅 2027 첫 해돋이 명소 일출 시간</a>
-    <a href="../issues.html?cat=sports">🏟️ 스포츠 이슈 전체</a>
-    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
-  </nav>
 
   <article class="sheet">
     <header>
       <p class="kicker">ISSUE 103 ·<wbr> 스포츠 ·<wbr> 돔구장 후보지</p>
       <h1>부산 북항·<wbr>인천 문학에<br>돔구장 후보지 선정</h1>
-      <p class="hook">문화체육관광부가 12월 31일 스포츠·<wbr>공연 복합형 돔구장 후보지로 부산 북항과 인천 문학경기장 일원을 선정했습니다. 부산은 4만 석 이상 대규모(롯데 자이언츠 홈구장), 인천은 2만~4만 석 미만 중규모이고 2031년 착공·<wbr>2034년 준공이 목표입니다.</p>
-      <p class="lead">문화체육관광부는 12월 31일 스포츠·<wbr>공연 복합형 돔구장 건립 후보지 공모 결과를 발표했습니다. 10월 14일부터 12월 8일까지 전국 광역지방자치단체와 공공기관을 대상으로 후보지를 공모한 결과입니다.</p>
-      <p class="byline">작성·<wbr>수정 2027-01-01 ·<wbr> 확인 기준 2027-01-01 ·<wbr> okpick 이슈·<wbr>브리핑</p>
-      <div class="tags">
-        <span class="tag butter">돔구장 후보지 선정</span>
-        <span class="tag">부산 북항 4만 석</span>
-        <span class="tag">인천 문학경기장 2만 석</span>
-        <span class="tag">롯데 자이언츠 홈구장</span>
-        <span class="tag">2034년 준공 목표</span>
-      </div>
     </header>
 
     <figure class="hero-fig">
@@ -322,6 +307,15 @@
       </ol>
     </div>
 
+    <p class="lead">문화체육관광부는 12월 31일 스포츠·<wbr>공연 복합형 돔구장 건립 후보지 공모 결과를 발표했습니다. 10월 14일부터 12월 8일까지 전국 광역지방자치단체와 공공기관을 대상으로 후보지를 공모한 결과입니다.</p>
+    <p class="byline">작성·<wbr>수정 2027-01-01 ·<wbr> 확인 기준 2027-01-01 ·<wbr> okpick 이슈·<wbr>브리핑</p>
+    <div class="tags">
+      <span class="tag butter">돔구장 후보지 선정</span>
+      <span class="tag">부산 북항 4만 석</span>
+      <span class="tag">인천 문학경기장 2만 석</span>
+      <span class="tag">롯데 자이언츠 홈구장</span>
+      <span class="tag">2034년 준공 목표</span>
+    </div>
 
     <nav class="toc" aria-label="목차">
       <a href="#s1">한눈에 — 후보지·<wbr>규모</a>
@@ -330,6 +324,14 @@
       <a href="#s4">함께 본 스포츠 — EPL 연말</a>
       <a href="#s5">확인할 것 — 아직 후보지 단계</a>
       <a href="#faq">FAQ</a>
+    </nav>
+
+    <nav class="xtools" aria-label="관련 도구">
+      <span class="xl">RELATED</span>
+      <a href="./2027-public-holidays-calendar.html">📅 2027 공휴일·<wbr>대체공휴일</a>
+      <a href="./2027-first-sunrise-time-spots.html">🌅 2027 첫 해돋이 명소 일출 시간</a>
+      <a href="../issues.html?cat=sports">🏟️ 스포츠 이슈 전체</a>
+      <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
     </nav>
 
     <section id="s1">

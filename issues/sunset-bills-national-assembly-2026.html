@@ -68,8 +68,8 @@
   .topnav{margin:2px 0 10px}
   .topnav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;background:var(--card);border:2px solid var(--line);border-radius:10px;box-shadow:0 3px 0 var(--shadow);color:var(--ink);font-size:12px;font-weight:900;text-decoration:none}
   .sheet{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 14px 20px;box-shadow:0 7px 0 var(--shadow)}
-  .kicker{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--coral-ink)}
-  h1{margin:0 0 8px;font-size:24px;line-height:1.24;font-weight:900;letter-spacing:-1px;word-break:keep-all}
+  .kicker{margin:0 0 4px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--coral-ink)}
+  h1{margin:0 0 6px;font-size:24px;line-height:1.24;font-weight:900;letter-spacing:-1px;word-break:keep-all}
   .lead{margin:0 0 12px;font-size:13px;line-height:1.65;font-weight:700;color:var(--soft);word-break:keep-all}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
   .tag{display:inline-flex;align-items:center;padding:3px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);font-size:10.5px;font-weight:800;font-family:var(--mono);letter-spacing:.1px}
@@ -227,16 +227,16 @@
 
 
   /* ── 이슈·브리핑 전용 (2026-12-27) ── */
-  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 2px 10px;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.1px}
+  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 2px 8px;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:-.1px}
   .crumb a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid #D4D4D4}
   .crumb a:hover,.crumb a:focus-visible{border-bottom-color:#111111}
   .crumb .sep{color:#BDBDBD}
   .crumb .cur{color:var(--soft);font-weight:800}
   .hook{margin:0 0 10px;padding:9px 12px;background:#111111;color:#FFFFFF;border-radius:10px;font-size:13.5px;font-weight:800;line-height:1.55;letter-spacing:-.2px;word-break:keep-all}
-  .summary{margin:0 0 14px;padding:12px 13px 11px;background:var(--card);border:2px solid var(--line);border-left:6px solid #111111;border-radius:12px}
-  .summary .sl{margin:0 0 7px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--soft)}
-  .summary ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-  .summary li{position:relative;padding-left:24px;margin:0;font-size:13.5px;line-height:1.6;font-weight:700;word-break:keep-all;color:var(--ink)}
+  .summary{margin:0 0 12px;padding:10px 13px 9px;background:var(--card);border:2px solid var(--line);border-left:6px solid #111111;border-radius:12px}
+  .summary .sl{margin:0 0 5px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--soft)}
+  .summary ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+  .summary li{position:relative;padding-left:24px;margin:0;font-size:13.5px;line-height:1.55;font-weight:700;word-break:keep-all;color:var(--ink)}
   .summary li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;background:#111111;color:#FFFFFF;border-radius:5px;font-family:var(--mono);font-size:9.5px;font-weight:800}
   .prevnext{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
   .prevnext a{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 11px;background:var(--card);border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
@@ -252,15 +252,17 @@
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
 
-  .hero-fig{margin:0 0 14px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 5px 0 var(--shadow)}
+  .hero-fig{margin:0 0 10px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 5px 0 var(--shadow)}
   .hero-fig img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
-  .hero-fig figcaption{padding:5px 11px 6px;border-top:1px solid var(--rule);font-size:9.5px;line-height:1.5;font-weight:600;letter-spacing:-.1px;color:var(--soft);text-align:right;word-break:keep-all}
+  .hero-fig figcaption{padding:4px 11px 5px;border-top:1px solid var(--rule);font-size:9.5px;line-height:1.5;font-weight:600;letter-spacing:-.1px;color:var(--soft);text-align:right;word-break:keep-all}
   .hero-fig figcaption a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
   .yt-fig{margin:10px 0 12px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
   .yt-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
   .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .yt-fig figcaption{display:block;padding:5px 11px 6px;background:var(--card);border-top:1px solid var(--rule);font-size:9.5px;line-height:1.5;font-weight:600;letter-spacing:-.1px;color:var(--soft);word-break:keep-all}
   .yt-fig figcaption a{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+  /* ── 상단 순서 개편(2027-01-01): 제목 → 대표 이미지 → 3줄 요약 → 인트로·태그·목차 → 관련 도구 ── */
+  .sheet .xtools{margin:14px 0 0}
 </style>
   <script src="/assets/pv.js" defer></script>
 </head>
@@ -284,28 +286,11 @@
     <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
     <a href="../issues.html?cat=society">사건·<wbr>사회</a>
   </nav>
-  <nav class="xtools" aria-label="관련 도구">
-    <span class="xl">RELATED</span>
-    <a href="./registration-license-tax-jan-2027.html">🧾 1월 등록면허세 1월 16일~2월 1일</a>
-    <a href="./median-income-2027.html">💰 2027 기준중위소득 6.7% 인상</a>
-    <a href="../issues.html?cat=society">🏛️ 사건·<wbr>사회 이슈 전체</a>
-    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
-  </nav>
 
   <article class="sheet">
     <header>
       <p class="kicker">ISSUE 104 ·<wbr> 사건·<wbr>사회 ·<wbr> 국회 본회의</p>
       <h1>일몰 4시간 앞두고<br>지방세법·<wbr>지방세기본법 통과</h1>
-      <p class="hook">12월 31일 국회 본회의에서 지방세법·<wbr>지방세기본법 개정안이 가결됐습니다. 담배소비세분 지방교육세(2025년 기준 1조 5,000억 원)가 폐지돼 지방주거복지세와 소방분 지역자원시설세로 50대 50 배분됩니다. 일몰법안 8건 가운데 5건은 처리됐고 3건은 1월로 미뤄졌습니다.</p>
-      <p class="lead">국회는 12월 29일부터 31일까지 사흘간 제440회 국회(임시회) 제3차 본회의를 열어 일몰을 앞둔 법안을 처리했습니다. 12월 31일 회의에서는 지방세기본법·<wbr>지방세법 개정안이 가결됐고, 나머지 일몰법안 3건은 2027년 1월로 넘어갔습니다.</p>
-      <p class="byline">작성·<wbr>수정 2027-01-01 ·<wbr> 확인 기준 2027-01-01 ·<wbr> okpick 이슈·<wbr>브리핑</p>
-      <div class="tags">
-        <span class="tag butter">일몰법안 국회 통과</span>
-        <span class="tag">지방주거복지세 신설</span>
-        <span class="tag">담배소비세분 지방교육세 폐지</span>
-        <span class="tag">지방세법 12월 31일</span>
-        <span class="tag">소방분 지역자원시설세</span>
-      </div>
     </header>
 
     <figure class="hero-fig">
@@ -322,6 +307,15 @@
       </ol>
     </div>
 
+    <p class="lead">국회는 12월 29일부터 31일까지 사흘간 제440회 국회(임시회) 제3차 본회의를 열어 일몰을 앞둔 법안을 처리했습니다. 12월 31일 회의에서는 지방세기본법·<wbr>지방세법 개정안이 가결됐고, 나머지 일몰법안 3건은 2027년 1월로 넘어갔습니다.</p>
+    <p class="byline">작성·<wbr>수정 2027-01-01 ·<wbr> 확인 기준 2027-01-01 ·<wbr> okpick 이슈·<wbr>브리핑</p>
+    <div class="tags">
+      <span class="tag butter">일몰법안 국회 통과</span>
+      <span class="tag">지방주거복지세 신설</span>
+      <span class="tag">담배소비세분 지방교육세 폐지</span>
+      <span class="tag">지방세법 12월 31일</span>
+      <span class="tag">소방분 지역자원시설세</span>
+    </div>
 
     <nav class="toc" aria-label="목차">
       <a href="#s1">한눈에 — 12월 31일 처리 안건</a>
@@ -330,6 +324,14 @@
       <a href="#s4">29일 통과 3건 — 청년고용·<wbr>예금자보호·<wbr>지방세특례</a>
       <a href="#s5">남은 3건과 파병 연장</a>
       <a href="#faq">FAQ</a>
+    </nav>
+
+    <nav class="xtools" aria-label="관련 도구">
+      <span class="xl">RELATED</span>
+      <a href="./registration-license-tax-jan-2027.html">🧾 1월 등록면허세 1월 16일~2월 1일</a>
+      <a href="./median-income-2027.html">💰 2027 기준중위소득 6.7% 인상</a>
+      <a href="../issues.html?cat=society">🏛️ 사건·<wbr>사회 이슈 전체</a>
+      <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
     </nav>
 
     <section id="s1">
