@@ -75,14 +75,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -121,7 +119,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -147,7 +145,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -226,8 +223,8 @@
           <circle cx="476" cy="0" r="86" fill="#FEF3C7" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#FEF3C7" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#B45309" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#B45309">OKPICK GUIDE · FIRST SEASONINGS</text>
-          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">1·2·3순위부터</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#B45309">OKPICK GUIDE ·<wbr> FIRST SEASONINGS</text>
+          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">1·<wbr>2·<wbr>3순위부터</text>
           <path d="M24 96h44" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
           <path d="M428 38h56l-9-24h-38z" fill="#FDE68A" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
     <rect x="418" y="38" width="76" height="86" rx="17" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
@@ -240,10 +237,10 @@
     <rect x="358" y="88" width="15" height="15" rx="4" fill="#FDE68A" stroke="#B45309" stroke-width="2.4"/>
         </svg>
       </div>
-            <p class="kicker">🧂 오늘뭐먹지 · 양념 체크리스트</p>
+            <p class="kicker">🧂 오늘뭐먹지 ·<wbr> 양념 체크리스트</p>
       <h1>자취 필수 양념<br>우선순위와 소량 구매</h1>
       <p class="lead">양념을 한 번에 다 사면 쓰지 않고 버리는 것이 더 많아요. 자주 쓰는 것부터 순서대로, 필요한 크기만 사는 기준을 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-22</p>
+      <p class="byline">작성·<wbr>수정 2026-12-22</p>
       <div class="tags">
         <span class="tag butter">1순위 5종</span>
         <span class="tag mint">2~3순위 8종</span>
@@ -270,9 +267,9 @@
             <tr><th scope="col">순위</th><th scope="col">양념</th><th scope="col">이럴 때 필요해요</th></tr>
           </thead>
           <tbody>
-            <tr><td>1순위 필수 5</td><td>소금 · 식용유 · 간장 · 설탕 · 후추</td><td>계란 요리, 볶음, 국 등 거의 모든 요리</td></tr>
-            <tr><td>2순위 기본 5</td><td>식초 · 고춧가루 · 다진 마늘 · 참기름 · 굴소스</td><td>무침, 찌개, 볶음에 맛을 더할 때</td></tr>
-            <tr><td>3순위 취향 8</td><td>된장 · 고추장 · 케첩 · 마요네즈 · 맛술 · 올리고당 · 깨 · 카레가루</td><td>자주 해 먹는 메뉴가 정해졌을 때</td></tr>
+            <tr><td>1순위 필수 5</td><td>소금 ·<wbr> 식용유 ·<wbr> 간장 ·<wbr> 설탕 ·<wbr> 후추</td><td>계란 요리, 볶음, 국 등 거의 모든 요리</td></tr>
+            <tr><td>2순위 기본 5</td><td>식초 ·<wbr> 고춧가루 ·<wbr> 다진 마늘 ·<wbr> 참기름 ·<wbr> 굴소스</td><td>무침, 찌개, 볶음에 맛을 더할 때</td></tr>
+            <tr><td>3순위 취향 8</td><td>된장 ·<wbr> 고추장 ·<wbr> 케첩 ·<wbr> 마요네즈 ·<wbr> 맛술 ·<wbr> 올리고당 ·<wbr> 깨 ·<wbr> 카레가루</td><td>자주 해 먹는 메뉴가 정해졌을 때</td></tr>
           </tbody>
         </table>
       </div>
@@ -313,10 +310,10 @@
       <h2><span class="num">03</span> 소량 구매 체크리스트</h2>
       <ul class="check">
         <li>지난달에 실제로 쓴 양념만 적어 봤나요?</li>
-        <li>반찬·볶음·국 중 자주 하는 요리가 뭔지 정했나요?</li>
-        <li>소금·설탕·식용유는 가장 작은 크기로 샀나요?</li>
-        <li>고춧가루·다진 마늘을 냉동 보관할 자리가 있나요?</li>
-        <li>마요네즈·케첩·다진 마늘처럼 유통기한이 짧은 양념은 작은 용량인가요?</li>
+        <li>반찬·<wbr>볶음·<wbr>국 중 자주 하는 요리가 뭔지 정했나요?</li>
+        <li>소금·<wbr>설탕·<wbr>식용유는 가장 작은 크기로 샀나요?</li>
+        <li>고춧가루·<wbr>다진 마늘을 냉동 보관할 자리가 있나요?</li>
+        <li>마요네즈·<wbr>케첩·<wbr>다진 마늘처럼 유통기한이 짧은 양념은 작은 용량인가요?</li>
         <li>양념통에 옮길 때 마른 숟가락을 쓰나요?</li>
         <li>낯선 양념은 반찬 하나 해 보고 나서 추가하나요?</li>
       </ul>
@@ -326,7 +323,7 @@
       <h2><span class="num">04</span> 양념 보관, 이것만 지키세요</h2>
       <ul>
         <li>직사광선과 가스레인지 바로 옆은 피하고, 서늘한 곳이나 냉장실에 둬요.</li>
-        <li><b>냉장 보관</b> — 참기름·들기름, 개봉한 고춧가루, 다진 마늘, 마요네즈.</li>
+        <li><b>냉장 보관</b> — 참기름·<wbr>들기름, 개봉한 고춧가루, 다진 마늘, 마요네즈.</li>
         <li><b>냉동 보관</b> — 고춧가루(밀폐), 다진 마늘, 남은 파기름.</li>
         <li>라벨에 개봉일을 적어 두고, 마른 숟가락만 사용해요.</li>
         <li>기름에서 쉰 냄새가 나면 아깝더라도 버리세요.</li>
@@ -345,7 +342,7 @@
         </div>
         <div class="qa">
           <p class="q">간장은 어떤 걸 사나요?</p>
-          <p class="a">처음에는 진간장 하나면 충분해요. 국간장·양조간장은 요리에 익숙해진 뒤에 추가하세요.</p>
+          <p class="a">처음에는 진간장 하나면 충분해요. 국간장·<wbr>양조간장은 요리에 익숙해진 뒤에 추가하세요.</p>
         </div>
         <div class="qa">
           <p class="q">고춧가루를 냉동해도 되나요?</p>
@@ -353,27 +350,27 @@
         </div>
         <div class="qa">
           <p class="q">양념 5종만으로 뭘 만들 수 있나요?</p>
-          <p class="a">소금·식용유·간장·설탕·후추만으로도 계란 요리, 두부 조림, 간장 볶음밥 같은 기본 메뉴는 대부분 됩니다.</p>
+          <p class="a">소금·<wbr>식용유·<wbr>간장·<wbr>설탕·<wbr>후추만으로도 계란 요리, 두부 조림, 간장 볶음밥 같은 기본 메뉴는 대부분 됩니다.</p>
         </div>
         <div class="qa">
           <p class="q">양념을 다 쓰지 못하고 남으면 어떻게 하나요?</p>
-          <p class="a">비슷한 양념으로 대체할 수 있는지 먼저 확인해 보세요. 케첩·마요네즈는 감자·계란 요리에, 굴소스는 간장 대신 조금만 써도 감칠맛을 낼 수 있어요.</p>
+          <p class="a">비슷한 양념으로 대체할 수 있는지 먼저 확인해 보세요. 케첩·<wbr>마요네즈는 감자·<wbr>계란 요리에, 굴소스는 간장 대신 조금만 써도 감칠맛을 낼 수 있어요.</p>
         </div>
       </div>
       <p>양념을 갖췄다면 <a href="../recipe.html">오늘뭐먹지</a>에서 있는 재료로 레시피를 찾아 보세요. 남은 두부는 <a href="./tofu-storage.html">두부 보관법</a>을 참고해 보관하면 좋아요.</p>
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./fridge-storage.html">냉장·냉동 식재료 보관 기간 완전 가이드 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./fridge-storage.html">냉장·<wbr>냉동 식재료 보관 기간 완전 가이드 <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../recipe.html">← 오늘뭐먹지로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 가정에서 흔히 쓰는 양념 구매·보관 기준을 정리한 참고 자료입니다. 사용하는 양념 브랜드와 보관 환경에 따라 달라질 수 있습니다.</p>
-      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> · <a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 가정에서 흔히 쓰는 양념 구매·<wbr>보관 기준을 정리한 참고 자료입니다. 사용하는 양념 브랜드와 보관 환경에 따라 달라질 수 있습니다.</p>
+      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> ·<wbr> <a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -381,12 +378,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

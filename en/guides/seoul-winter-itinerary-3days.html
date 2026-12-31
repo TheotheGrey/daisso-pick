@@ -81,14 +81,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -127,7 +125,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -153,7 +151,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -250,7 +247,7 @@
           <circle cx="476" cy="0" r="86" fill="#DBEAFE" opacity=".8"/>
           <circle cx="46" cy="146" r="58" fill="#DBEAFE" opacity=".6"/>
           <path d="M24 22h22M24 28h12" stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#2563EB">OKPICK GUIDE · SEOUL WINTER</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#2563EB">OKPICK GUIDE ·<wbr> SEOUL WINTER</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">Seoul in 3 days</text>
           <path d="M24 96h44" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
           <path d="M436 30v74M400 49l72 38M472 49l-72 38" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
@@ -259,10 +256,10 @@
           <circle cx="350" cy="62" r="6" fill="#7DD3FC" opacity=".7"/>
         </svg>
       </div>
-            <p class="kicker">❄️ TRAVEL COMPARE · SEOUL WINTER GUIDE</p>
+            <p class="kicker">❄️ TRAVEL COMPARE ·<wbr> SEOUL WINTER GUIDE</p>
       <h1>3-Day Seoul Winter Itinerary</h1>
       <p class="lead">Seoul in January averages 2°C by day and –5.5°C at night. This plan keeps the outdoor blocks short, fills the gaps with warm indoor stops and cafés, and hops between them by subway. Written for winter 2026–27.</p>
-      <p class="byline">Written & updated 2026-12-26 · hours and fares checked 2026-12-26</p>
+      <p class="byline">Written & updated 2026-12-26 ·<wbr> hours and fares checked 2026-12-26</p>
       <div class="tags">
         <span class="tag butter">Jan 2.1°C / –5.5°C</span>
         <span class="tag mint">Ice rink ₩1,000 to 9 Feb</span>
@@ -271,9 +268,9 @@
       </div>
       <nav class="toc" aria-label="Contents">
         <a href="#s1">January weather</a>
-        <a href="#s2">Day 1 · Palaces</a>
-        <a href="#s3">Day 2 · Rink & Namsan</a>
-        <a href="#s4">Day 3 · Indoor Seoul</a>
+        <a href="#s2">Day 1 ·<wbr> Palaces</a>
+        <a href="#s3">Day 2 ·<wbr> Rink & Namsan</a>
+        <a href="#s4">Day 3 ·<wbr> Indoor Seoul</a>
         <a href="#s5">Warm spots</a>
         <a href="#s6">Transit tips</a>
         <a href="#s7">Checklist</a>
@@ -310,8 +307,8 @@
             <tr><th scope="col">When</th><th scope="col">Where</th><th scope="col">Note</th></tr>
           </thead>
           <tbody>
-            <tr><td>09:00–11:30</td><td>Gyeongbokgung (Line 3, Gyeongbokgung Stn)</td><td>Open 09:00–17:00, last entry 16:00, closed Tuesdays · ₩3,000, free in hanbok · arrive at opening</td></tr>
-            <tr><td>11:30–13:00</td><td>Anguk / Samcheong-dong</td><td>Hot soup or a café to warm up · 1 stop or a short walk from Gyeongbokgung</td></tr>
+            <tr><td>09:00–11:30</td><td>Gyeongbokgung (Line 3, Gyeongbokgung Stn)</td><td>Open 09:00–17:00, last entry 16:00, closed Tuesdays ·<wbr> ₩3,000, free in hanbok ·<wbr> arrive at opening</td></tr>
+            <tr><td>11:30–13:00</td><td>Anguk / Samcheong-dong</td><td>Hot soup or a café to warm up ·<wbr> 1 stop or a short walk from Gyeongbokgung</td></tr>
             <tr><td>13:00–15:00</td><td>Bukchon Hanok Village (Anguk Stn)</td><td>Hanok alleys — people live here, keep your voice down</td></tr>
             <tr><td>15:00–17:00</td><td>Insadong</td><td>Traditional tea houses, Ssamziegil, indoor galleries to warm up</td></tr>
             <tr><td>17:30–</td><td>Gwangjang Market (Jongno 5-ga / Euljiro 4-ga)</td><td>Bindaetteok (mung bean pancake) and kalguksu (knife-cut noodle soup)</td></tr>
@@ -330,10 +327,10 @@
             <tr><th scope="col">When</th><th scope="col">Where</th><th scope="col">Note</th></tr>
           </thead>
           <tbody>
-            <tr><td>10:00–11:30</td><td>Seoul Plaza ice rink (City Hall Stn, exit 5)</td><td>'SEOUL ON ICE' · 18 Dec 2026 – 9 Feb 2027 · ₩1,000 per 1-hour session incl. skates, helmet, knee pads · 600 places (300 online on Naver, 300 on site)</td></tr>
+            <tr><td>10:00–11:30</td><td>Seoul Plaza ice rink (City Hall Stn, exit 5)</td><td>'SEOUL ON ICE' ·<wbr> 18 Dec 2026 – 9 Feb 2027 ·<wbr> ₩1,000 per 1-hour session incl. skates, helmet, knee pads ·<wbr> 600 places (300 online on Naver, 300 on site)</td></tr>
             <tr><td>11:30–13:00</td><td>Myeongdong</td><td>Lunch, then use the underground shopping arcades to hop between shops without going outside</td></tr>
             <tr><td>13:30–16:30</td><td>Jjimjilbang (Korean sauna)</td><td>Heated floors, hot baths and a sweet rice drink — the local answer to January</td></tr>
-            <tr><td>16:30–18:00</td><td>Namsan Cable Car → N Seoul Tower</td><td>Sunset is ~17:30 · windy at the top — wear every layer · the walk to the cable car is uphill</td></tr>
+            <tr><td>16:30–18:00</td><td>Namsan Cable Car → N Seoul Tower</td><td>Sunset is ~17:30 ·<wbr> windy at the top — wear every layer ·<wbr> the walk to the cable car is uphill</td></tr>
             <tr><td>18:30–</td><td>Myeongdong street food or Korean BBQ</td><td>Walk back down or take a taxi with Kakao T</td></tr>
           </tbody>
         </table>
@@ -350,9 +347,9 @@
             <tr><th scope="col">When</th><th scope="col">Where</th><th scope="col">Note</th></tr>
           </thead>
           <tbody>
-            <tr><td>10:00–13:00</td><td>National Museum of Korea (Ichon Stn, Line 4 / Gyeongui-Jungang)</td><td>Permanent exhibitions are free · large and warm — an easy 2–3 hours · check closed days on the official site</td></tr>
-            <tr><td>13:30–15:30</td><td>Hannam-dong / Itaewon (Hangangjin Stn)</td><td>Lunch and select shops · about 15 min by bus or taxi</td></tr>
-            <tr><td>16:00–18:00</td><td>Seongsu-dong cafés (Seongsu Stn, Line 2) or COEX Starfield Library (Samseong Stn)</td><td>Warehouse cafés and design shops in Seongsu · COEX is fully indoor if it is bitter outside</td></tr>
+            <tr><td>10:00–13:00</td><td>National Museum of Korea (Ichon Stn, Line 4 / Gyeongui-Jungang)</td><td>Permanent exhibitions are free ·<wbr> large and warm — an easy 2–3 hours ·<wbr> check closed days on the official site</td></tr>
+            <tr><td>13:30–15:30</td><td>Hannam-dong / Itaewon (Hangangjin Stn)</td><td>Lunch and select shops ·<wbr> about 15 min by bus or taxi</td></tr>
+            <tr><td>16:00–18:00</td><td>Seongsu-dong cafés (Seongsu Stn, Line 2) or COEX Starfield Library (Samseong Stn)</td><td>Warehouse cafés and design shops in Seongsu ·<wbr> COEX is fully indoor if it is bitter outside</td></tr>
             <tr><td>18:30–</td><td>Dinner in Seongsu / Hongdae / Myeongdong</td><td>Leave luggage at your hotel or in a station locker before you head out</td></tr>
           </tbody>
         </table>
@@ -383,7 +380,7 @@
       </div>
       <ul>
         <li><b>T-money</b> — buy a card at a convenience store (₩3,000–5,000), top up with cash, and tap on the subway (₩1,550 up to 10 km), buses (₩1,500) and some taxis. Free transfers within 30 minutes (60 minutes 21:00–07:00), up to 4 transfers.</li>
-        <li><b>Climate Card short-term pass</b> — 1-day ₩5,000 · 2-day ₩8,000 · 3-day ₩10,000 · 5-day ₩15,000 · 7-day ₩20,000, plus a ₩3,000 card. Unlimited Seoul subway and Seoul-licensed buses; since 1 October 2026 it is Seoul-only, with a drop-off exception at Incheon Airport T1/T2. It wins over T-money at about 2.2 paid rides a day on the 3-day pass.</li>
+        <li><b>Climate Card short-term pass</b> — 1-day ₩5,000 ·<wbr> 2-day ₩8,000 ·<wbr> 3-day ₩10,000 ·<wbr> 5-day ₩15,000 ·<wbr> 7-day ₩20,000, plus a ₩3,000 card. Unlimited Seoul subway and Seoul-licensed buses; since 1 October 2026 it is Seoul-only, with a drop-off exception at Incheon Airport T1/T2. It wins over T-money at about 2.2 paid rides a day on the 3-day pass.</li>
         <li><b>Where the pass does not work</b> — Shinbundang Line, GTX, red express buses, airport limousine buses, buses licensed outside Seoul, taxis and Ttareungi bikes.</li>
         <li><b>Stations are warm, trains are frequent</b> — but many stations have long transfers and lots of stairs. Shoes with grip matter in winter.</li>
         <li><b>Airport to the city</b> — take the all-stop AREX train to Seoul Station or an airport limousine bus; check the current fare and last train time on arrival day.</li>
@@ -446,16 +443,16 @@
     </section>
 
     <nav class="next" aria-label="Next guide">
-      <span class="nl">NEXT GUIDE · NEXT</span>
+      <span class="nl">NEXT GUIDE ·<wbr> NEXT</span>
       <a href="./korea-packing-checklist.html">Korea Travel Packing Checklist <span class="arrow">→</span></a>
-      <p class="next-list">All guides · <a href="./korea-packing-checklist.html">Korea Packing Checklist</a> · <a href="./korea-seasonal-festivals.html">Korean Seasonal Festivals</a> · <a href="./seoul-winter-itinerary-3days.html">Seoul Winter Itinerary</a> · <a href="../travel.html#packing">Packing checklist tool</a> · <a href="../travel.html#festivals">Festival calendar</a></p>
+      <p class="next-list">All guides ·<wbr> <a href="./korea-packing-checklist.html">Korea Packing Checklist</a> ·<wbr> <a href="./korea-seasonal-festivals.html">Korean Seasonal Festivals</a> ·<wbr> <a href="./seoul-winter-itinerary-3days.html">Seoul Winter Itinerary</a> ·<wbr> <a href="../travel.html#packing">Packing checklist tool</a> ·<wbr> <a href="../travel.html#festivals">Festival calendar</a></p>
     </nav>
 
     <a class="back-lg" href="../travel.html">← Back to Travel Compare</a>
 
     <footer class="foot">
       <p class="disc">This guide compiles Korea Meteorological Administration / WMO 1991–2020 climate normals for Seoul, Korea Heritage Service palace hours and admission, the Seoul Metropolitan Government notice on the Seoul On Ice 2026–27 rink (18 Dec 2026 – 9 Feb 2027), Seoul transit fares and Climate Card rules as checked on 2026-12-26. Hours, fares and event dates can change — confirm on official sites before you travel. No affiliate links appear in this guide.</p>
-      <p class="fl"><a href="../travel.html">Travel Compare</a> · <a href="../../about.html">About</a> · <a href="../../privacy.html">Privacy</a></p>
+      <p class="fl"><a href="../travel.html">Travel Compare</a> ·<wbr> <a href="../../about.html">About</a> ·<wbr> <a href="../../privacy.html">Privacy</a></p>
     </footer>
   </article>
 </div>
@@ -463,10 +460,10 @@
 <footer class="ok-foot" aria-label="okpick.me site information">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="Site information">
-      <a href="../../about.html">About</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../../about.html">About</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../../index.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
     <p class="ok-foot-disc">okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice. We may earn a small commission when you buy through an affiliate link — the price stays the same.</p>

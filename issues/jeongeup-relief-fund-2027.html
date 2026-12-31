@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -254,8 +251,6 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
-  table.t4{table-layout:fixed}
-  table.t4 th:nth-child(1){width:21%} table.t4 th:nth-child(2){width:27%} table.t4 th:nth-child(3){width:52%}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
 
 </style>
@@ -277,46 +272,46 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=deals">할인·혜택</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=deals">할인·<wbr>혜택</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
     <a href="./dec28-apply-start-120-scholarship.html">📰 12/28 신청 시작 120만원 3가지</a>
     <a href="../guides/changes-2027.html">🔁 2027 달라지는 제도</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 82 · 할인·혜택 · 정읍시 민생지원금</p>
+            <p class="kicker">ISSUE 82 ·<wbr> 할인·<wbr>혜택 ·<wbr> 정읍시 민생지원금</p>
       <h1>"4인 가족 120만 원, 1월 11일부터 신청"<br>정읍시 민생지원금의 진짜 조건</h1>
       <p class="hook">전북 정읍시가 2027년 1월 11일(월)부터 2월 5일(금)까지 시민 1인당 30만원 민생지원금을 신청받습니다. 2026년 12월 31일부터 신청일까지 계속 정읍시에 주민등록을 둔 시민이 대상이고, 4인 가족이 모두 해당되면 120만원입니다.</p>
       <p class="lead">네이버 메인에서 12월 26일 "4인 가족 120만 원, 1월 11일부터 신청" 글이 상위에 오르며 정읍시 민생지원금에 관심이 쏠렸습니다. 정읍시는 2026년 12월 21일 세부 신청 절차를 확정했습니다. 전 국민 지원금이 아니라 정읍시가 자체 예산으로 지급하는 사업입니다. 대상 기준일, 첫 주 5부제, 대리 신청 서류, 사용 기한과 환수까지 한 번에 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-27 · 확인 기준 2026-12-27 · okpick 이슈·브리핑</p>
+      <p class="byline">작성·<wbr>수정 2026-12-27 ·<wbr> 확인 기준 2026-12-27 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">정읍시 민생지원금</span>
         <span class="tag">4인 가족 120만원</span>
         <span class="tag">1월 11일부터 신청</span>
         <span class="tag">1인당 30만원</span>
-        <span class="tag">5부제 · 선불카드</span>
+        <span class="tag">5부제 ·<wbr> 선불카드</span>
       </div>
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
         <li data-n="01">전북 정읍시가 2027년 1월 11일(월)부터 2월 5일(금)까지 시민 1인당 30만원 민생지원금을 신청받습니다. 4인 가족이 모두 대상이면 120만원입니다.</li>
-        <li data-n="02">대상은 2026년 12월 31일부터 신청일까지 계속 정읍시에 주민등록을 둔 시민(결혼이민자 F-6·영주권자 F-5 포함)이고, 소득·재산 기준은 없습니다. 1월 1일 이후 전입하거나 신청 전 전출하면 받을 수 없습니다.</li>
-        <li data-n="03">신청 첫 주인 1월 11~15일은 출생연도 끝자리 5부제(11일 5·0, 12일 4·9, 13일 3·8, 14일 2·7, 15일 1·6)이고, 주소지 행정복지센터에서 신분증을 내면 무기명 선불카드를 바로 받습니다. 사용 기한은 2027년 5월 31일입니다.</li>
+        <li data-n="02">대상은 2026년 12월 31일부터 신청일까지 계속 정읍시에 주민등록을 둔 시민(결혼이민자 F-6·<wbr>영주권자 F-5 포함)이고, 소득·<wbr>재산 기준은 없습니다. 1월 1일 이후 전입하거나 신청 전 전출하면 받을 수 없습니다.</li>
+        <li data-n="03">신청 첫 주인 1월 11~15일은 출생연도 끝자리 5부제(11일 5·<wbr>0, 12일 4·<wbr>9, 13일 3·<wbr>8, 14일 2·<wbr>7, 15일 1·<wbr>6)이고, 주소지 행정복지센터에서 신분증을 내면 무기명 선불카드를 바로 받습니다. 사용 기한은 2027년 5월 31일입니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
         <a href="#s1">한눈에</a>
         <a href="#s2">누가 받고 누가 못 받나</a>
-        <a href="#s3">신청 순서·5부제</a>
-        <a href="#s4">함정·주의점</a>
+        <a href="#s3">신청 순서·<wbr>5부제</a>
+        <a href="#s4">함정·<wbr>주의점</a>
         <a href="#s5">다른 지역은</a>
         <a href="#faq">FAQ</a>
     </nav>
@@ -328,21 +323,21 @@
         <table class="t3">
           <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">비고</th></tr></thead>
           <tbody>
-            <tr><td>지급 금액</td><td>1인당 30만원</td><td>4인 120만·3인 90만·2인 60만원</td></tr>
-            <tr><td>대상</td><td>2026-12-31부터 신청일까지 계속 정읍시 주민등록 시민</td><td>결혼이민자(F-6)·영주권자(F-5) 포함</td></tr>
+            <tr><td>지급 금액</td><td>1인당 30만원</td><td>4인 120만·<wbr>3인 90만·<wbr>2인 60만원</td></tr>
+            <tr><td>대상</td><td>2026-12-31부터 신청일까지 계속 정읍시 주민등록 시민</td><td>결혼이민자(F-6)·<wbr>영주권자(F-5) 포함</td></tr>
             <tr><td>기준일</td><td>2026년 12월 31일</td><td>당시 주소지 관할 행정복지센터로 방문</td></tr>
             <tr><td>신청 기간</td><td>2027년 1월 11일(월) ~ 2월 5일(금)</td><td>4주간</td></tr>
-            <tr><td>신청 방법</td><td>주소지 읍·면·동 행정복지센터 방문</td><td>신청서·신분증 지참</td></tr>
+            <tr><td>신청 방법</td><td>주소지 읍·<wbr>면·<wbr>동 행정복지센터 방문</td><td>신청서·<wbr>신분증 지참</td></tr>
             <tr><td>첫 주 5부제</td><td>1월 11~15일 출생연도 끝자리</td><td>1월 18일부터 누구나</td></tr>
             <tr><td>지급 수단</td><td>무기명 선불카드 (현장 즉시 지급)</td><td>계좌 입금 아님</td></tr>
-            <tr><td>사용 기한</td><td>지급일 ~ 2027년 5월 31일</td><td>정읍사랑상품권 가맹점·정책수당 사용처</td></tr>
+            <tr><td>사용 기한</td><td>지급일 ~ 2027년 5월 31일</td><td>정읍사랑상품권 가맹점·<wbr>정책수당 사용처</td></tr>
             <tr><td>미사용 잔액</td><td>사용 기한 뒤 정읍시로 환수</td><td>기한 안에 다 쓰기</td></tr>
             <tr><td>문의</td><td>정읍시 일자리경제과 063-539-5614</td><td>온라인 신청 없음</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">정읍시가 자체 예산으로 지급하는 사업입니다. 2027년 정부 예산안에 전 국민 현금 지급 항목은 없어, 다른 지역 주민은 자기 시·군·구 공고를 따로 확인해야 합니다.</p>
-      <p class="src">정읍시 「민생지원금 신청 안내」(2026-12-16·12-21) · 연합뉴스(2026-12-21) · 한국경제TV(2026-12-21) · 2026-12-27 확인.</p>
+      <p class="note">정읍시가 자체 예산으로 지급하는 사업입니다. 2027년 정부 예산안에 전 국민 현금 지급 항목은 없어, 다른 지역 주민은 자기 시·<wbr>군·<wbr>구 공고를 따로 확인해야 합니다.</p>
+      <p class="src">정읍시 「민생지원금 신청 안내」(2026-12-16·<wbr>12-21) ·<wbr> 연합뉴스(2026-12-21) ·<wbr> 한국경제TV(2026-12-21) ·<wbr> 2026-12-27 확인.</p>
     </section>
 
     <section id="s2">
@@ -354,23 +349,23 @@
           <tbody>
             <tr><td>12월 31일 전부터 계속 정읍시 주소</td><td>지급 대상</td><td>신청일까지 주소 유지</td></tr>
             <tr><td>1월 1일 이후 정읍시로 전입</td><td>대상 아님</td><td>기준일에 정읍시 주소 아님</td></tr>
-            <tr><td>신청하기 전 다른 시·군으로 전출</td><td>대상 아님</td><td>신청일까지 계속 거주 요건</td></tr>
+            <tr><td>신청하기 전 다른 시·<wbr>군으로 전출</td><td>대상 아님</td><td>신청일까지 계속 거주 요건</td></tr>
             <tr><td>정읍시 안에서 이사</td><td>받음</td><td>12월 31일 당시 주소지 행정복지센터로 방문</td></tr>
-            <tr><td>결혼이민자(F-6)·영주권자(F-5)</td><td>받음</td><td>정읍시 체류·주민등록 요건 충족 시</td></tr>
+            <tr><td>결혼이민자(F-6)·<wbr>영주권자(F-5)</td><td>받음</td><td>정읍시 체류·<wbr>주민등록 요건 충족 시</td></tr>
             <tr><td>그 밖의 외국인</td><td>안내문 대상 아님</td><td>행정복지센터에 확인</td></tr>
             <tr><td>14세 이하 아동</td><td>법정대리인이 신청</td><td>부모가 대신 방문</td></tr>
-            <tr><td>동거인</td><td>본인 신청이 원칙</td><td>세대주가 대리 시 동거인 신분증·위임장</td></tr>
+            <tr><td>동거인</td><td>본인 신청이 원칙</td><td>세대주가 대리 시 동거인 신분증·<wbr>위임장</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note warn">정읍으로 이사를 마쳤는데 전입신고를 미뤘다면 12월 31일 전에 해야 합니다. 실제로 살지 않으면서 주소만 옮기는 것은 불법입니다.</p>
-      <p class="src">정읍시 민생지원금 신청안내문(2026-12-17) · 정읍시 발표(2026-12-21) · 2026-12-27 확인.</p>
+      <p class="src">정읍시 민생지원금 신청안내문(2026-12-17) ·<wbr> 정읍시 발표(2026-12-21) ·<wbr> 2026-12-27 확인.</p>
     </section>
 
     <section id="s3">
       <h2><span class="num">03</span> 1분 신청 순서 — 첫 주 5부제와 대리 신청</h2>
       <ol class="steps">
-        <li><b>내 요일 확인</b>1월 11~15일은 출생연도 끝자리 5부제입니다. 11일(월) 5·0, 12일(화) 4·9, 13일(수) 3·8, 14일(목) 2·7, 15일(금) 1·6인 시민이 신청합니다. 1996년생은 금요일인 15일에 갑니다.</li>
+        <li><b>내 요일 확인</b>1월 11~15일은 출생연도 끝자리 5부제입니다. 11일(월) 5·<wbr>0, 12일(화) 4·<wbr>9, 13일(수) 3·<wbr>8, 14일(목) 2·<wbr>7, 15일(금) 1·<wbr>6인 시민이 신청합니다. 1996년생은 금요일인 15일에 갑니다.</li>
         <li><b>신청서 준비</b>정읍시 신청서 서식에 위임장이 포함돼 있습니다. 본인만 신청하면 신청서와 본인 신분증만 챙깁니다.</li>
         <li><b>12월 31일 당시 주소지 행정복지센터 방문</b>정읍 안에서 이사했어도 기준일 당시 살던 동네의 행정복지센터로 가야 합니다.</li>
         <li><b>현장에서 선불카드 수령</b>대상 여부를 확인한 뒤 30만원이 충전된 무기명 선불카드를 그 자리에서 받습니다. 온라인 신청은 없습니다.</li>
@@ -382,9 +377,9 @@
           <tbody>
             <tr><td>본인</td><td>신청서, 본인 신분증</td><td>가장 간단</td></tr>
             <tr><td>세대주 (가족 몫)</td><td>위임 동의 신청서, 세대주 신분증</td><td>세대원 전체 일괄 수령</td></tr>
-            <tr><td>세대원 (가족 몫)</td><td>위임 동의 신청서, 세대주·본인 신분증</td><td>신분증 두 개 필요</td></tr>
+            <tr><td>세대원 (가족 몫)</td><td>위임 동의 신청서, 세대주·<wbr>본인 신분증</td><td>신분증 두 개 필요</td></tr>
             <tr><td>주소지가 다른 가족</td><td>위 서류 + 가족관계증명서</td><td>대리 신청 가능</td></tr>
-            <tr><td>그 밖의 대리인</td><td>위임 동의 신청서, 대리인·위임자 신분증</td><td>신청서 유의사항 기준</td></tr>
+            <tr><td>그 밖의 대리인</td><td>위임 동의 신청서, 대리인·<wbr>위임자 신분증</td><td>신청서 유의사항 기준</td></tr>
           </tbody>
         </table>
       </div>
@@ -392,44 +387,44 @@
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 놓치기 쉬운 함정·주의점</h2>
+      <h2><span class="num">04</span> 놓치기 쉬운 함정·<wbr>주의점</h2>
       <ul class="check">
-        <li><b>전 국민 지원금이 아닙니다.</b> 정읍시가 자체 예산으로 주민에게만 지급합니다. 다른 지역에 산다면 정읍시 기준일·신청일을 그대로 적용할 수 없습니다.</li>
+        <li><b>전 국민 지원금이 아닙니다.</b> 정읍시가 자체 예산으로 주민에게만 지급합니다. 다른 지역에 산다면 정읍시 기준일·<wbr>신청일을 그대로 적용할 수 없습니다.</li>
         <li><b>"4인 가족 120만원"은 네 명 모두가 대상일 때만</b>입니다. 기준일 뒤 전입한 가족이 있으면 그 사람 몫은 빠집니다.</li>
         <li><b>첫 주 5부제는 첫 주에만</b> 적용됩니다. 1월 18일(월)부터는 출생연도와 관계없이 누구나 신청할 수 있습니다.</li>
-        <li><b>지역마다 5부제 순서가 다릅니다.</b> 다른 시·군 표를 보고 가면 헛걸음할 수 있으니 정읍시 안내문을 기준으로 봅니다.</li>
+        <li><b>지역마다 5부제 순서가 다릅니다.</b> 다른 시·<wbr>군 표를 보고 가면 헛걸음할 수 있으니 정읍시 안내문을 기준으로 봅니다.</li>
         <li><b>계좌 입금이 아닙니다.</b> 무기명 선불카드를 현장에서 받으므로 카드 등록이나 앱 설치 없이 가맹점에서 바로 씁니다.</li>
         <li><b>사용 기한이 넉 달입니다.</b> 지급일부터 2027년 5월 31일까지이고, 기한이 지나면 남은 잔액은 정읍시로 환수됩니다.</li>
         <li><b>신청 기간 마지막 날은 2월 5일</b>로 설 연휴(2월 7일) 이틀 전입니다. 연휴 전에 미리 다녀오는 편이 안전합니다.</li>
-        <li><b>스미싱 문자 주의.</b> 정읍시는 문자 링크로 신청받지 않습니다. 링크 클릭이나 계좌 비밀번호·신분증 번호를 요구하는 연락은 사기로 보고 118이나 1394로 신고하세요.</li>
+        <li><b>스미싱 문자 주의.</b> 정읍시는 문자 링크로 신청받지 않습니다. 링크 클릭이나 계좌 비밀번호·<wbr>신분증 번호를 요구하는 연락은 사기로 보고 118이나 1394로 신고하세요.</li>
       </ul>
       <p class="note warn"><b>"1월 1일에 정읍으로 전입하면 받는다"는 말은 사실이 아닙니다.</b> 기준일은 2026년 12월 31일이고, 그날부터 신청일까지 계속 정읍시에 주소가 있어야 합니다.</p>
     </section>
 
     <section id="s5">
       <h2><span class="num">05</span> 정읍시민이 아니거나 해당 안 될 때 — 다른 지역 일정</h2>
-      <p>2027년 설(2월 7일) 전에 지급을 추진하는 지자체는 지역마다 금액과 신청일이 다릅니다. 2026년 12월 27일 기준으로 공고·발표된 내용은 아래와 같습니다.</p>
+      <p>2027년 설(2월 7일) 전에 지급을 추진하는 지자체는 지역마다 금액과 신청일이 다릅니다. 2026년 12월 27일 기준으로 공고·<wbr>발표된 내용은 아래와 같습니다.</p>
       <div class="tbl-wrap">
         <table class="t3">
-          <thead><tr><th scope="col">지역</th><th scope="col">1인 금액 (4인 기준)</th><th scope="col">신청·지급 일정</th></tr></thead>
+          <thead><tr><th scope="col">지역</th><th scope="col">1인 금액 (4인 기준)</th><th scope="col">신청·<wbr>지급 일정</th></tr></thead>
           <tbody>
-            <tr><td>전남광주통합특별시 무안군</td><td>10만원 (40만원)</td><td>12/28~31 마을 방문 · 미수령 1/4~29</td></tr>
-            <tr><td>전북 정읍시</td><td>30만원 (120만원)</td><td>1/11~2/5 · 기준일 12/31</td></tr>
-            <tr><td>경남 의령군</td><td>10만원 (40만원)</td><td>1/11~2/5 · 기준일 11/30</td></tr>
-            <tr><td>경북 성주군</td><td>20만원 (80만원)</td><td>1/18~2/5 · 기준일 1/7</td></tr>
-            <tr><td>부산 기장군</td><td>30만원 (120만원)</td><td>2/1~4/2 · 기준일 12/18</td></tr>
-            <tr><td>강원 횡성군 · 전남광주통합특별시 장성군</td><td>20만원 (80만원)</td><td>1월 중 (날짜 발표 전)</td></tr>
-            <tr><td>충남 당진시</td><td>17만원 (68만원)</td><td>12/24 예산 의결 · 공고 전</td></tr>
+            <tr><td>전남광주통합특별시 무안군</td><td>10만원 (40만원)</td><td>12/28~31 마을 방문 ·<wbr> 미수령 1/4~29</td></tr>
+            <tr><td>전북 정읍시</td><td>30만원 (120만원)</td><td>1/11~2/5 ·<wbr> 기준일 12/31</td></tr>
+            <tr><td>경남 의령군</td><td>10만원 (40만원)</td><td>1/11~2/5 ·<wbr> 기준일 11/30</td></tr>
+            <tr><td>경북 성주군</td><td>20만원 (80만원)</td><td>1/18~2/5 ·<wbr> 기준일 1/7</td></tr>
+            <tr><td>부산 기장군</td><td>30만원 (120만원)</td><td>2/1~4/2 ·<wbr> 기준일 12/18</td></tr>
+            <tr><td>강원 횡성군 ·<wbr> 전남광주통합특별시 장성군</td><td>20만원 (80만원)</td><td>1월 중 (날짜 발표 전)</td></tr>
+            <tr><td>충남 당진시</td><td>17만원 (68만원)</td><td>12/24 예산 의결 ·<wbr> 공고 전</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
-        <li><b>내 지역이 목록에 없다면</b> — 시·군·구청 홈페이지 공지사항·고시공고에서 '민생지원금' 또는 '민생안정지원금'을 검색합니다. 예산이 통과해도 신청 공고가 나기 전에는 창구가 없습니다.</li>
+        <li><b>내 지역이 목록에 없다면</b> — 시·<wbr>군·<wbr>구청 홈페이지 공지사항·<wbr>고시공고에서 '민생지원금' 또는 '민생안정지원금'을 검색합니다. 예산이 통과해도 신청 공고가 나기 전에는 창구가 없습니다.</li>
         <li><b>지역화폐 앱도 확인</b> — 지급 안내가 지역사랑상품권 앱 공지에 먼저 올라오는 경우가 많습니다.</li>
-        <li><b>전화로 확인</b> — 읍·면·동 행정복지센터에 내 주소지가 대상인지, 언제 신청하는지 물어보는 것이 가장 빠릅니다.</li>
+        <li><b>전화로 확인</b> — 읍·<wbr>면·<wbr>동 행정복지센터에 내 주소지가 대상인지, 언제 신청하는지 물어보는 것이 가장 빠릅니다.</li>
         <li><b>4인 가족 120만원은 30만원 지급 지역만</b> — 정읍시와 기장군이 여기 해당하고, 20만원 지급 지역은 4인 가족 80만원입니다.</li>
       </ul>
-      <p class="src">각 시·군 발표와 보도(2026-12-21~26) · 정읍시 신청안내문 · 2026-12-27 확인. 세부 일정은 각 지자체 공고가 우선합니다.</p>
+      <p class="src">각 시·<wbr>군 발표와 보도(2026-12-21~26) ·<wbr> 정읍시 신청안내문 ·<wbr> 2026-12-27 확인. 세부 일정은 각 지자체 공고가 우선합니다.</p>
     </section>
 
 
@@ -446,7 +441,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">정읍시 민생지원금은 얼마이고 언제 신청하나요?</p>
-          <p class="a">2026년 12월 31일부터 신청일까지 계속 정읍시에 주민등록을 둔 시민에게 1인당 30만원을 지급합니다. 신청 기간은 2027년 1월 11일(월)부터 2월 5일(금)까지이고, 주소지 읍·면·동 행정복지센터에서 신청합니다.</p>
+          <p class="a">2026년 12월 31일부터 신청일까지 계속 정읍시에 주민등록을 둔 시민에게 1인당 30만원을 지급합니다. 신청 기간은 2027년 1월 11일(월)부터 2월 5일(금)까지이고, 주소지 읍·<wbr>면·<wbr>동 행정복지센터에서 신청합니다.</p>
         </div>
         <div class="qa">
           <p class="q">"4인 가족 120만원"은 아무나 받을 수 있나요?</p>
@@ -454,27 +449,27 @@
         </div>
         <div class="qa">
           <p class="q">첫 주 5부제는 어떻게 되나요?</p>
-          <p class="a">1월 11일부터 15일까지 출생연도 끝자리 기준으로 11일 5·0, 12일 4·9, 13일 3·8, 14일 2·7, 15일 1·6인 시민이 신청합니다. 1월 18일부터는 출생연도와 관계없이 신청할 수 있습니다.</p>
+          <p class="a">1월 11일부터 15일까지 출생연도 끝자리 기준으로 11일 5·<wbr>0, 12일 4·<wbr>9, 13일 3·<wbr>8, 14일 2·<wbr>7, 15일 1·<wbr>6인 시민이 신청합니다. 1월 18일부터는 출생연도와 관계없이 신청할 수 있습니다.</p>
         </div>
         <div class="qa">
           <p class="q">선불카드는 언제까지 쓸 수 있나요?</p>
           <p class="a">지급받은 날부터 2027년 5월 31일까지 정읍사랑상품권 가맹점과 정책수당 사용처에서 사용합니다. 기한이 지나면 남은 금액은 정읍시로 환수됩니다.</p>
         </div>
       </div>
-      <p class="src">출처: 정읍시 「2027년 정읍시 민생지원금 신청 안내」(2026-12-16·12-21, jeongeup.go.kr) · 정읍시 민생지원금 신청서(위임장 포함) · 연합뉴스(2026-12-21) · 한국경제TV(2026-12-21) · 각 지자체 공고·보도(2026-12-21~26) · 기준일 2026-12-27.</p>
+      <p class="src">출처: 정읍시 「2027년 정읍시 민생지원금 신청 안내」(2026-12-16·<wbr>12-21, jeongeup.go.kr) ·<wbr> 정읍시 민생지원금 신청서(위임장 포함) ·<wbr> 연합뉴스(2026-12-21) ·<wbr> 한국경제TV(2026-12-21) ·<wbr> 각 지자체 공고·<wbr>보도(2026-12-21~26) ·<wbr> 기준일 2026-12-27.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
       <a class="pv" href="./dec28-apply-start-120-scholarship.html"><span class="pl">← 이전 이슈</span><span class="pt">12월 28일 신청 시작 120만원 3가지 팩트체크</span></a>
       <a class="nx" href="./fukuoka-travel-ban-factcheck.html"><span class="pl">다음 이슈 →</span><span class="pt">후쿠오카 여행 금지? 외교부 경보 팩트체크</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·빙판 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·해동법</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·<wbr>빙판 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·<wbr>해동법</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
       <p class="disc">이 글은 2026년 12월 27일 기준 공개된 정읍시 안내와 보도를 정리한 참고 자료입니다. 최종 대상과 지급은 정읍시 공고와 현장 확인이 우선합니다.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -482,12 +477,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

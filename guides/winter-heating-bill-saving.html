@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -251,7 +248,7 @@
           <circle cx="476" cy="0" r="86" fill="#FFEDD5" opacity=".8"/>
           <circle cx="46" cy="146" r="58" fill="#FFEDD5" opacity=".6"/>
           <path d="M24 22h22M24 28h12" stroke="#C2410C" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#C2410C">OKPICK GUIDE · WINTER HEATING</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#C2410C">OKPICK GUIDE ·<wbr> WINTER HEATING</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">1℃ 낮추면 7% 절약</text>
           <path d="M24 96h44" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/>
           <rect x="412" y="30" width="60" height="84" rx="12" fill="#FFFFFF" stroke="#C2410C" stroke-width="3"/>
@@ -263,27 +260,27 @@
           <circle cx="350" cy="62" r="6" fill="#FDBA74" opacity=".6"/>
         </svg>
       </div>
-            <p class="kicker">❄️ 생활 가이드 · 겨울 난방비</p>
-      <h1>겨울 난방비·보일러<br>절약 온도 설정법</h1>
-      <p class="lead">보일러는 끄는 것보다 1~2℃ 낮추는 쪽이 덜 나갑니다. 실내 온도·외출모드 기준, 누진 요금 경계, 전기요와 히터의 월 요금 차이를 2026년 4분기 전기요금으로 계산했습니다.</p>
-      <p class="byline">작성·수정 2026-12-25 · 기준 확인 2026-12-24 · 한전 주택용 저압 2026년 4분기</p>
+            <p class="kicker">❄️ 생활 가이드 ·<wbr> 겨울 난방비</p>
+      <h1>겨울 난방비·<wbr>보일러<br>절약 온도 설정법</h1>
+      <p class="lead">보일러는 끄는 것보다 1~2℃ 낮추는 쪽이 덜 나갑니다. 실내 온도·<wbr>외출모드 기준, 누진 요금 경계, 전기요와 히터의 월 요금 차이를 2026년 4분기 전기요금으로 계산했습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-25 ·<wbr> 기준 확인 2026-12-24 ·<wbr> 한전 주택용 저압 2026년 4분기</p>
       <div class="tags">
         <span class="tag butter">실내 20℃</span>
         <span class="tag mint">1℃ = −7%</span>
-        <span class="tag">누진 200·400kWh</span>
+        <span class="tag">누진 200·<wbr>400kWh</span>
         <span class="tag">2026 4Q 요금</span>
       </div>
       <nav class="toc" aria-label="목차">
         <a href="#s1">온도 기본</a>
         <a href="#s2">외출모드</a>
-        <a href="#s3">전기요·히터</a>
-        <a href="#s4">빨래·제습기</a>
+        <a href="#s3">전기요·<wbr>히터</a>
+        <a href="#s4">빨래·<wbr>제습기</a>
         <a href="#s5">체크리스트</a>
       </nav>
     </header>
 
     <section id="s0">
-      <p>겨울 난방비는 '얼마나 세게'보다 <b>어떻게 두고 나가느냐</b>에서 갈립니다. 실내 온도를 1℃만 낮춰도 에너지 소비가 7% 줄고, 같은 전기라도 몸을 데우는 전기요·온수매트가 방을 데우는 히터보다 훨씬 적게 듭니다. 2026년 4분기 전기요금으로 직접 계산해 봤습니다.</p>
+      <p>겨울 난방비는 '얼마나 세게'보다 <b>어떻게 두고 나가느냐</b>에서 갈립니다. 실내 온도를 1℃만 낮춰도 에너지 소비가 7% 줄고, 같은 전기라도 몸을 데우는 전기요·<wbr>온수매트가 방을 데우는 히터보다 훨씬 적게 듭니다. 2026년 4분기 전기요금으로 직접 계산해 봤습니다.</p>
     </section>
 
     <section id="s1">
@@ -297,8 +294,8 @@
       <ul>
         <li><b>적정 실내 온도는 20℃(18~20℃)</b> — 정부 권장 겨울철 실내 적정 온도입니다.</li>
         <li><b>1℃ 낮추면 에너지 7%</b> — 서울 도시가스 기준 한 달 약 5,150원이 줄어요(한국에너지공단).</li>
-        <li><b>체감은 옷으로</b> — 내복·양말·무릎담요만 더해도 체감 온도가 2~3℃ 올라갑니다.</li>
-        <li><b>틈새 단열</b> — 뽁뽁이·문풍지·두꺼운 커튼·러그로 창과 문 틈을 막으면 월 5.5%(약 5,230원)를 더 아낄 수 있어요.</li>
+        <li><b>체감은 옷으로</b> — 내복·<wbr>양말·<wbr>무릎담요만 더해도 체감 온도가 2~3℃ 올라갑니다.</li>
+        <li><b>틈새 단열</b> — 뽁뽁이·<wbr>문풍지·<wbr>두꺼운 커튼·<wbr>러그로 창과 문 틈을 막으면 월 5.5%(약 5,230원)를 더 아낄 수 있어요.</li>
         <li><b>습도 40~60%</b> — 습도가 너무 낮으면 같은 온도에서도 더 춥게 느껴집니다. 결로가 생기면 50% 이하로 낮추세요.</li>
       </ul>
     </section>
@@ -306,7 +303,7 @@
     <section id="s2">
       <h2><span class="num">02</span> 외출할 때 — 짧으면 1~2℃, 길면 외출모드</h2>
       <ol class="steps">
-        <li><b>짧은 외출(출근·장보기)</b>끄지 말고 평소보다 <b>1~2℃만</b> 낮추세요. 개별난방·지역난방 모두 같습니다. 껐다 켜면 10℃대까지 떨어진 집을 다시 올리는 데 에너지가 더 듭니다.</li>
+        <li><b>짧은 외출(출근·<wbr>장보기)</b>끄지 말고 평소보다 <b>1~2℃만</b> 낮추세요. 개별난방·<wbr>지역난방 모두 같습니다. 껐다 켜면 10℃대까지 떨어진 집을 다시 올리는 데 에너지가 더 듭니다.</li>
         <li><b>3일 이상 비울 때</b><b>외출모드</b>로 두세요. 동파 방지 수준으로만 유지합니다.</li>
         <li><b>지역난방은 전원을 끄지 않기</b>전원을 끄면 동파 방지 밸브가 자동으로 열려 오히려 요금이 늘 수 있습니다. 각 방 온도조절기는 켜 둔 채로 두세요.</li>
         <li><b>10평대 작은 집</b>세게 데운 뒤 따뜻해지면 온도를 점차 낮추는 편이 낫습니다. 안 쓰는 방은 문을 닫고 분배기 밸브를 잠그세요.</li>
@@ -326,17 +323,17 @@
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">기기</th><th scope="col">정격 · 사용 시간</th><th scope="col">한 달 추가 요금</th></tr>
+            <tr><th scope="col">기기</th><th scope="col">정격 ·<wbr> 사용 시간</th><th scope="col">한 달 추가 요금</th></tr>
           </thead>
           <tbody>
-            <tr><td>전기요 100W</td><td>하루 8시간 · 월 24kWh</td><td>약 6,200원</td></tr>
-            <tr><td>온수매트 300W</td><td>하루 8시간 · 월 72kWh</td><td>약 1만 8,600원</td></tr>
-            <tr><td>전기히터 1,000W</td><td>하루 4시간 · 월 120kWh</td><td>약 3만 1,000원</td></tr>
-            <tr><td>전기히터 1,500W</td><td>하루 8시간 · 월 360kWh</td><td>약 12만 1,000원 (3구간 진입)</td></tr>
+            <tr><td>전기요 100W</td><td>하루 8시간 ·<wbr> 월 24kWh</td><td>약 6,200원</td></tr>
+            <tr><td>온수매트 300W</td><td>하루 8시간 ·<wbr> 월 72kWh</td><td>약 1만 8,600원</td></tr>
+            <tr><td>전기히터 1,000W</td><td>하루 4시간 ·<wbr> 월 120kWh</td><td>약 3만 1,000원</td></tr>
+            <tr><td>전기히터 1,500W</td><td>하루 8시간 ·<wbr> 월 360kWh</td><td>약 12만 1,000원 (3구간 진입)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">기존 월 250kWh(2구간) 가구에 <b>추가</b>되는 금액 · 정격 소비전력 × 사용 시간 기준 최대치 · 온도조절·에코 모드가 있으면 실제는 더 적습니다(가동률 70% 가정 시 전기요 8시간 약 4,300원 수준).</p>
+      <p class="src">기존 월 250kWh(2구간) 가구에 <b>추가</b>되는 금액 ·<wbr> 정격 소비전력 × 사용 시간 기준 최대치 ·<wbr> 온도조절·<wbr>에코 모드가 있으면 실제는 더 적습니다(가동률 70% 가정 시 전기요 8시간 약 4,300원 수준).</p>
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
@@ -350,12 +347,12 @@
         </table>
       </div>
       <ul>
-        <li><b>실효 단가</b> — 기후환경요금 9원 + 연료비조정단가 +5원(2026년 4분기·2027년 1분기) + 부가세 10%·기금 2.7%를 더하면 약 <b>151 / 258 / 362원/kWh</b>입니다.</li>
-        <li><b>겨울에도 경계는 200·400kWh</b> — 300·450kWh로 완화되는 건 7~8월뿐입니다.</li>
+        <li><b>실효 단가</b> — 기후환경요금 9원 + 연료비조정단가 +5원(2026년 4분기·<wbr>2027년 1분기) + 부가세 10%·<wbr>기금 2.7%를 더하면 약 <b>151 / 258 / 362원/kWh</b>입니다.</li>
+        <li><b>겨울에도 경계는 200·<wbr>400kWh</b> — 300·<wbr>450kWh로 완화되는 건 7~8월뿐입니다.</li>
         <li><b>히터 1,500W를 8시간씩</b> 쓰면 기존 250kWh 가구가 610kWh로 넘어가 3구간(기본요금 7,300원)에 들어갑니다. 요금이 44,880원에서 165,990원으로 뛰는 계산이에요.</li>
-        <li><b>제품 소비전력</b> — 전기요 50~250W, 온수매트 240~400W, 카본·할로겐 히터 700~2,000W. 라벨의 W부터 확인하세요.</li>
+        <li><b>제품 소비전력</b> — 전기요 50~250W, 온수매트 240~400W, 카본·<wbr>할로겐 히터 700~2,000W. 라벨의 W부터 확인하세요.</li>
       </ul>
-      <p class="note ok"><b>정리:</b> 몸에 닿는 전기요·온수매트가 방을 데우는 전기히터보다 훨씬 적게 듭니다. 히터는 짧게, 온도조절을 쓰세요.</p>
+      <p class="note ok"><b>정리:</b> 몸에 닿는 전기요·<wbr>온수매트가 방을 데우는 전기히터보다 훨씬 적게 듭니다. 히터는 짧게, 온도조절을 쓰세요.</p>
     </section>
 
     <section id="s4">
@@ -368,7 +365,7 @@
           <tbody>
             <tr><td>건조기 12kg 이하</td><td>1,171Wh</td><td>약 300원</td></tr>
             <tr><td>건조기 20kg 이상</td><td>2,112Wh</td><td>약 545원</td></tr>
-            <tr><td>제습기 12~20L · 8시간</td><td>2,212Wh</td><td>약 570원</td></tr>
+            <tr><td>제습기 12~20L ·<wbr> 8시간</td><td>2,212Wh</td><td>약 570원</td></tr>
             <tr><td>빨래건조대</td><td>0Wh</td><td>0원</td></tr>
           </tbody>
         </table>
@@ -376,21 +373,21 @@
       <ul>
         <li><b>건조기</b> — 히터식(구형)은 1회 3~4.5kWh로 더 비싸요. 절반만 말리면 1회 전력량이 약 60% 수준으로 줄어듭니다. 라벨의 '1회 소비전력량(kWh)'을 보세요.</li>
         <li><b>제습기</b> — 문 닫고 의류건조 모드로 3~4시간만 돌리면 300W 기준 1.2kWh 약 310원. 6시간을 넘기면 건조기가 더 쌉니다.</li>
-        <li><b>환기</b> — 하루 2~3회, 5~10분 맞바람. 환기를 안 하면 습도가 올라 결로·곰팡이가 생깁니다.</li>
+        <li><b>환기</b> — 하루 2~3회, 5~10분 맞바람. 환기를 안 하면 습도가 올라 결로·<wbr>곰팡이가 생깁니다.</li>
         <li><b>난로 근처에 빨래 금지</b> — 화재 위험 때문에 소방청이 권하지 않습니다.</li>
       </ul>
-      <p class="src">한국에너지공단 효율관리제도 신고값(모델 중앙값) · 누진 2구간(약 258원/kWh) 기준 · 2026-12-24 확인.</p>
+      <p class="src">한국에너지공단 효율관리제도 신고값(모델 중앙값) ·<wbr> 누진 2구간(약 258원/kWh) 기준 ·<wbr> 2026-12-24 확인.</p>
     </section>
 
     <section id="s5">
       <h2><span class="num">05</span> 이번 겨울 난방비 체크리스트</h2>
       <ul class="check">
-        <li>실내 온도를 20℃로 맞추고 내복·양말을 챙겼나요?</li>
+        <li>실내 온도를 20℃로 맞추고 내복·<wbr>양말을 챙겼나요?</li>
         <li>짧은 외출엔 보일러를 끄지 않고 1~2℃만 낮추나요?</li>
         <li>3일 이상 비울 때만 외출모드를 쓰나요?</li>
         <li>지역난방이면 외출할 때 전원을 끄지 않나요?</li>
-        <li>뽁뽁이·문풍지·두꺼운 커튼으로 틈새를 막았나요?</li>
-        <li>전기요·온수매트를 먼저 쓰고 히터는 짧게 쓰나요?</li>
+        <li>뽁뽁이·<wbr>문풍지·<wbr>두꺼운 커튼으로 틈새를 막았나요?</li>
+        <li>전기요·<wbr>온수매트를 먼저 쓰고 히터는 짧게 쓰나요?</li>
         <li>400kWh를 넘지 않나요? (기본요금 1,600 → 7,300원)</li>
         <li>제습기는 문 닫고 의류건조 모드로 3~4시간만 돌리나요?</li>
         <li>하루 2~3회, 5~10분 환기하고 있나요?</li>
@@ -403,7 +400,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">외출할 때 보일러를 꺼야 하나요?</p>
-          <p class="a">짧은 외출(출근·장보기)이면 끄지 말고 평소보다 1~2℃만 낮추세요. 껐다가 10℃대까지 떨어진 집을 다시 23℃로 올리는 데 에너지가 더 듭니다. 3일 이상 집을 비울 때만 외출모드로 두면 돼요.</p>
+          <p class="a">짧은 외출(출근·<wbr>장보기)이면 끄지 말고 평소보다 1~2℃만 낮추세요. 껐다가 10℃대까지 떨어진 집을 다시 23℃로 올리는 데 에너지가 더 듭니다. 3일 이상 집을 비울 때만 외출모드로 두면 돼요.</p>
         </div>
         <div class="qa">
           <p class="q">전기히터 한 달 쓰면 얼마 나와요?</p>
@@ -419,23 +416,23 @@
         </div>
         <div class="qa">
           <p class="q">도시가스 캐시백은 어떻게 받나요?</p>
-          <p class="a">동절기(12~3월)에 전년 대비 3% 이상 가스를 절약하면 절감액을 현금으로 돌려받는 제도입니다(한국가스공사·도시가스사 운영). 신청하지 않으면 받을 수 없으니 해당 도시가스사 안내를 확인하세요.</p>
+          <p class="a">동절기(12~3월)에 전년 대비 3% 이상 가스를 절약하면 절감액을 현금으로 돌려받는 제도입니다(한국가스공사·<wbr>도시가스사 운영). 신청하지 않으면 받을 수 없으니 해당 도시가스사 안내를 확인하세요.</p>
         </div>
       </div>
       <p>연말정산도 아직 안 끝났다면 <a href="./yearend-tax-2026-final.html">2026 연말정산 마지막 체크 6가지</a>에서 함께 확인하세요.</p>
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트 — 계절별·기내 반입·면세 환급 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트 — 계절별·<wbr>기내 반입·<wbr>면세 환급 <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../index.html">← okpick 홈으로</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 한국에너지공단·한국지역난방공사·한국전력(주택용 저압 2026년 4분기·2027년 1분기 연료비조정 +5원)·연합뉴스 팩트체크·소방청·국토교통부 안내를 2026-12-24 기준으로 정리한 참고 자료입니다. 요금은 정격 소비전력 기준 최대치이고, 실제 요금은 사용량·누진 구간·계약종별에 따라 달라집니다. 가이드 본문에는 제휴 링크가 없습니다.</p>
-      <p class="fl"><a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 한국에너지공단·<wbr>한국지역난방공사·<wbr>한국전력(주택용 저압 2026년 4분기·<wbr>2027년 1분기 연료비조정 +5원)·<wbr>연합뉴스 팩트체크·<wbr>소방청·<wbr>국토교통부 안내를 2026-12-24 기준으로 정리한 참고 자료입니다. 요금은 정격 소비전력 기준 최대치이고, 실제 요금은 사용량·<wbr>누진 구간·<wbr>계약종별에 따라 달라집니다. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="fl"><a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -443,12 +440,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -264,8 +261,8 @@
           <circle cx="476" cy="0" r="86" fill="#E0E7FF" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#E0E7FF" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#4F46E5">OKPICK GUIDE · TOKYO METRO</text>
-          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">24·48·72시간권</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#4F46E5">OKPICK GUIDE ·<wbr> TOKYO METRO</text>
+          <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">24·<wbr>48·<wbr>72시간권</text>
           <path d="M24 96h44" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
           <rect x="404" y="16" width="76" height="108" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"/>
           <circle cx="442" cy="52" r="20" fill="#E0E7FF" stroke="#4F46E5" stroke-width="3"/>
@@ -276,10 +273,10 @@
           <circle cx="350" cy="62" r="6" fill="#A5B4FC" opacity=".6"/>
         </svg>
       </div>
-            <p class="kicker">🚇 여행비교 · 도쿄 교통 패스 가이드</p>
-      <h1>도쿄 지하철 패스 비교<br>24·48·72시간권 vs Suica·PASMO</h1>
-      <p class="lead">2026년 3월 14일부터 Tokyo Subway Ticket이 올랐습니다(24시간 1,000엔·48시간 1,500엔·72시간 2,000엔, 어른). 하루에 몇 번 타면 본전인지, Suica·PASMO와 뭐가 다른지 공식 요금만으로 계산했습니다.</p>
-      <p class="byline">작성·수정 2026-12-29 · 도쿄도 교통국·도쿄메트로 공식 요금 확인</p>
+            <p class="kicker">🚇 여행비교 ·<wbr> 도쿄 교통 패스 가이드</p>
+      <h1>도쿄 지하철 패스 비교<br>24·<wbr>48·<wbr>72시간권 vs Suica·<wbr>PASMO</h1>
+      <p class="lead">2026년 3월 14일부터 Tokyo Subway Ticket이 올랐습니다(24시간 1,000엔·<wbr>48시간 1,500엔·<wbr>72시간 2,000엔, 어른). 하루에 몇 번 타면 본전인지, Suica·<wbr>PASMO와 뭐가 다른지 공식 요금만으로 계산했습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-29 ·<wbr> 도쿄도 교통국·<wbr>도쿄메트로 공식 요금 확인</p>
       <div class="tags">
         <span class="tag butter">1,000 / 1,500 / 2,000엔</span>
         <span class="tag mint">2026-03-14 인상</span>
@@ -289,34 +286,34 @@
       <nav class="toc" aria-label="목차">
         <a href="#s1">패스 3종</a>
         <a href="#s2">본전 계산</a>
-        <a href="#s3">Suica·PASMO</a>
-        <a href="#s4">사는 곳·유효기간</a>
+        <a href="#s3">Suica·<wbr>PASMO</a>
+        <a href="#s4">사는 곳·<wbr>유효기간</a>
         <a href="#s5">안 맞는 경우</a>
         <a href="#stay">숙소 2곳</a>
       </nav>
     </header>
 
     <section id="s0">
-      <p>도쿄 여행에서 교통비를 줄이는 방법은 두 가지입니다. <b>Tokyo Subway Ticket</b>으로 지하철을 무제한으로 타거나, <b>Suica·PASMO</b>에 충전해 탄 만큼 내거나. 결론부터 말하면 하루에 지하철을 <b>4번 이상</b> 타면 패스가 남고, JR 위주로 다니면 IC 카드가 낫습니다.</p>
+      <p>도쿄 여행에서 교통비를 줄이는 방법은 두 가지입니다. <b>Tokyo Subway Ticket</b>으로 지하철을 무제한으로 타거나, <b>Suica·<wbr>PASMO</b>에 충전해 탄 만큼 내거나. 결론부터 말하면 하루에 지하철을 <b>4번 이상</b> 타면 패스가 남고, JR 위주로 다니면 IC 카드가 낫습니다.</p>
     </section>
 
     <section id="s1">
-      <h2><span class="num">01</span> Tokyo Subway Ticket 세 가지와 Suica·PASMO</h2>
+      <h2><span class="num">01</span> Tokyo Subway Ticket 세 가지와 Suica·<wbr>PASMO</h2>
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">승차권</th><th scope="col">어른 · 어린이</th><th scope="col">유효 · 범위</th></tr>
+            <tr><th scope="col">승차권</th><th scope="col">어른 ·<wbr> 어린이</th><th scope="col">유효 ·<wbr> 범위</th></tr>
           </thead>
           <tbody>
-            <tr><td>Tokyo Subway 24시간권</td><td>1,000엔 · 500엔</td><td>첫 개찰부터 24시간 · 도쿄메트로+도에이 지하철 전 노선</td></tr>
-            <tr><td>Tokyo Subway 48시간권</td><td>1,500엔 · 750엔</td><td>첫 개찰부터 48시간 · 같은 노선</td></tr>
-            <tr><td>Tokyo Subway 72시간권</td><td>2,000엔 · 1,000엔</td><td>첫 개찰부터 72시간 · 같은 노선</td></tr>
-            <tr><td>도쿄메트로·도에이 공통 1일 승차권</td><td>1,100엔 · 550엔</td><td>그날 하루(날짜제) · 같은 노선</td></tr>
-            <tr><td>Suica · PASMO</td><td>1,000엔~(보증금 500엔 포함)</td><td>선불 충전 · JR·지하철·버스·택시·편의점</td></tr>
+            <tr><td>Tokyo Subway 24시간권</td><td>1,000엔 ·<wbr> 500엔</td><td>첫 개찰부터 24시간 ·<wbr> 도쿄메트로+도에이 지하철 전 노선</td></tr>
+            <tr><td>Tokyo Subway 48시간권</td><td>1,500엔 ·<wbr> 750엔</td><td>첫 개찰부터 48시간 ·<wbr> 같은 노선</td></tr>
+            <tr><td>Tokyo Subway 72시간권</td><td>2,000엔 ·<wbr> 1,000엔</td><td>첫 개찰부터 72시간 ·<wbr> 같은 노선</td></tr>
+            <tr><td>도쿄메트로·<wbr>도에이 공통 1일 승차권</td><td>1,100엔 ·<wbr> 550엔</td><td>그날 하루(날짜제) ·<wbr> 같은 노선</td></tr>
+            <tr><td>Suica ·<wbr> PASMO</td><td>1,000엔~(보증금 500엔 포함)</td><td>선불 충전 ·<wbr> JR·<wbr>지하철·<wbr>버스·<wbr>택시·<wbr>편의점</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note warn"><b>2026년 3월 14일 인상:</b> Tokyo Subway Ticket이 24/48/72시간 800·1,200·1,500엔에서 <b>1,000·1,500·2,000엔</b>으로, 공통 1일 승차권은 900엔에서 1,100엔으로 올랐습니다. 예전 가격으로 적힌 블로그·지도 앱 정보를 그대로 믿지 마세요.</p>
+      <p class="note warn"><b>2026년 3월 14일 인상:</b> Tokyo Subway Ticket이 24/48/72시간 800·<wbr>1,200·<wbr>1,500엔에서 <b>1,000·<wbr>1,500·<wbr>2,000엔</b>으로, 공통 1일 승차권은 900엔에서 1,100엔으로 올랐습니다. 예전 가격으로 적힌 블로그·<wbr>지도 앱 정보를 그대로 믿지 마세요.</p>
       <p class="note">같은 하루짜리라면 <b>24시간권(1,000엔)</b>이 공통 1일 승차권(1,100엔)보다 100엔 싸고 유효 시간도 깁니다. 굳이 공통 1일 승차권을 고를 이유가 없어요.</p>
     </section>
 
@@ -342,11 +339,11 @@
       </div>
       <ul>
         <li><b>거리별 요금</b> — 도쿄메트로 IC 운임은 1~6km 178엔, 12~19km 252엔, 최대 324엔. 도에이는 178~430엔입니다. 도심 관광은 대부분 178~252엔 구간이에요.</li>
-        <li><b>하루 4번 이상 지하철만</b> → 24시간권이 본전. 이틀 이상 머물며 매일 3~4번 탄다면 48·72시간권이 더 남습니다.</li>
+        <li><b>하루 4번 이상 지하철만</b> → 24시간권이 본전. 이틀 이상 머물며 매일 3~4번 탄다면 48·<wbr>72시간권이 더 남습니다.</li>
         <li><b>환승</b> — 지하철역끼리 같은 회사 노선은 물론, 도쿄메트로↔도에이 환승도 개찰구를 나가지 않고 갈아타면 패스 하나로 됩니다.</li>
         <li><b>종이 승차권보다 2엔 저렴한 IC 요금</b> — 1~6km 기준 IC 178엔, 종이 180엔. Suica 없이 단발권을 사면 조금 더 들어요.</li>
       </ul>
-      <p class="src">도쿄메트로·도에이 공식 운임표(2026-09 확인) · 계산은 1회 요금 178엔·252엔 기준.</p>
+      <p class="src">도쿄메트로·<wbr>도에이 공식 운임표(2026-09 확인) ·<wbr> 계산은 1회 요금 178엔·<wbr>252엔 기준.</p>
     </section>
 
         <!-- ads-slot: guide-mid-content -->
@@ -357,33 +354,33 @@
     </div>
 
     <section id="s3">
-      <h2><span class="num">03</span> Suica·PASMO, 일반 카드와 방문자용 카드</h2>
+      <h2><span class="num">03</span> Suica·<wbr>PASMO, 일반 카드와 방문자용 카드</h2>
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">구분</th><th scope="col">일반 Suica · PASMO</th><th scope="col">Welcome Suica · TOURIST PASMO</th></tr>
+            <tr><th scope="col">구분</th><th scope="col">일반 Suica ·<wbr> PASMO</th><th scope="col">Welcome Suica ·<wbr> TOURIST PASMO</th></tr>
           </thead>
           <tbody>
             <tr><td>보증금</td><td>500엔 (카드 반납 시 환급)</td><td>없음</td></tr>
             <tr><td>유효기간</td><td>없음 (장기 미사용 시 소멸)</td><td>28일 (구매일 포함)</td></tr>
             <tr><td>환불</td><td>잔액 − 220엔 수수료 + 보증금 500엔</td><td>환불 없음</td></tr>
-            <tr><td>구매</td><td>JR·메트로 역 발매기 (1,000~10,000엔)</td><td>나리타·하네다 공항, 주요 JR·게이큐 여행센터</td></tr>
-            <tr><td>충전</td><td>역 발매기·편의점 (현금)</td><td>현금</td></tr>
+            <tr><td>구매</td><td>JR·<wbr>메트로 역 발매기 (1,000~10,000엔)</td><td>나리타·<wbr>하네다 공항, 주요 JR·<wbr>게이큐 여행센터</td></tr>
+            <tr><td>충전</td><td>역 발매기·<wbr>편의점 (현금)</td><td>현금</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
-        <li><b>Suica와 PASMO는 사실상 같은 카드</b> — JR동일본이 Suica, 메트로·사철·버스가 PASMO입니다. 전국 IC 카드끼리 호환돼서 어느 쪽이든 JR·지하철·버스·택시·편의점에서 똑같이 씁니다.</li>
-        <li><b>2~3주 여행</b> — 보증금·환불이 없는 Welcome Suica(나리타·하네다 T3 모노레일, 주요 JR 여행센터)나 TOURIST PASMO(하네다 게이큐, 나리타 게이큐)가 간단합니다. 남은 잔액은 돌려받지 못하니 2,000~3,000엔씩 충전하세요.</li>
-        <li><b>28일 넘게 체류하거나 재방문</b> — 일반 Suica·PASMO가 낫습니다. 마지막에 JR 역에서 반납하면 잔액에서 220엔을 뺀 금액과 보증금 500엔을 돌려받아요.</li>
+        <li><b>Suica와 PASMO는 사실상 같은 카드</b> — JR동일본이 Suica, 메트로·<wbr>사철·<wbr>버스가 PASMO입니다. 전국 IC 카드끼리 호환돼서 어느 쪽이든 JR·<wbr>지하철·<wbr>버스·<wbr>택시·<wbr>편의점에서 똑같이 씁니다.</li>
+        <li><b>2~3주 여행</b> — 보증금·<wbr>환불이 없는 Welcome Suica(나리타·<wbr>하네다 T3 모노레일, 주요 JR 여행센터)나 TOURIST PASMO(하네다 게이큐, 나리타 게이큐)가 간단합니다. 남은 잔액은 돌려받지 못하니 2,000~3,000엔씩 충전하세요.</li>
+        <li><b>28일 넘게 체류하거나 재방문</b> — 일반 Suica·<wbr>PASMO가 낫습니다. 마지막에 JR 역에서 반납하면 잔액에서 220엔을 뺀 금액과 보증금 500엔을 돌려받아요.</li>
       </ul>
     </section>
 
     <section id="s4">
       <h2><span class="num">04</span> Tokyo Subway Ticket은 어디서, 누가 살 수 있나</h2>
       <ol class="steps">
-        <li><b>살 수 있는 사람</b>해외에서 온 방문객, 그리고 도쿄·가나가와·사이타마·지바·이바라키·도치기·군마·야마나시 밖에 사는 사람입니다. 판매처에 따라 여권으로 외국인 여행자임을 확인합니다.</li>
-        <li><b>사는 곳</b>나리타·하네다 공항, 도쿄메트로·도에이 주요 역의 발매기와 정기승차권 판매소 등입니다. 판매처마다 살 수 있는 대상이 다를 수 있어요.</li>
+        <li><b>살 수 있는 사람</b>해외에서 온 방문객, 그리고 도쿄·<wbr>가나가와·<wbr>사이타마·<wbr>지바·<wbr>이바라키·<wbr>도치기·<wbr>군마·<wbr>야마나시 밖에 사는 사람입니다. 판매처에 따라 여권으로 외국인 여행자임을 확인합니다.</li>
+        <li><b>사는 곳</b>나리타·<wbr>하네다 공항, 도쿄메트로·<wbr>도에이 주요 역의 발매기와 정기승차권 판매소 등입니다. 판매처마다 살 수 있는 대상이 다를 수 있어요.</li>
         <li><b>판매 상한</b>여행 체류 일수만큼만 살 수 있습니다.</li>
         <li><b>QR 티켓 (2026-03-25 시작)</b>온라인으로 사서 스마트폰 QR로 개찰합니다. 구입일로부터 90일 안에 '사용 시작'을 누르면 첫 개찰부터 24/48/72시간이 흘러요.</li>
         <li><b>어디에 쓸 수 있나</b>도쿄메트로 전 노선 + 도에이 지하철 전 노선(아사쿠사선, 미타선, 신주쿠선, 오에도선 등)만입니다.</li>
@@ -395,9 +392,9 @@
       <ul class="check">
         <li>하루 지하철 2~3회 이하로만 다닌다</li>
         <li>신주쿠↔시부야, 도쿄역↔우에노처럼 JR 야마노테선을 주로 탄다</li>
-        <li>공항 ↔ 시내 이동이 있는 날이다 (게이큐 스카이라이너·N'EX·모노레일·리무진버스는 패스 범위 밖)</li>
-        <li>도쿄에서 도쿄 밖(요코하마·가마쿠라·닛코 등)으로 나가는 날이 많다</li>
-        <li>이미 Suica·PASMO가 있고 충전해서 쓰는 게 편하다</li>
+        <li>공항 ↔ 시내 이동이 있는 날이다 (게이큐 스카이라이너·<wbr>N'EX·<wbr>모노레일·<wbr>리무진버스는 패스 범위 밖)</li>
+        <li>도쿄에서 도쿄 밖(요코하마·<wbr>가마쿠라·<wbr>닛코 등)으로 나가는 날이 많다</li>
+        <li>이미 Suica·<wbr>PASMO가 있고 충전해서 쓰는 게 편하다</li>
       </ul>
       <p class="note">반대로 <b>도쿄 3일 + 지하철 위주 일정</b>이면 72시간권(2,000엔) 하나가 가장 깔끔합니다. 첫날 아침 첫 지하철에서 태그하면 셋째 날 아침까지 무제한이에요.</p>
     </section>
@@ -408,20 +405,20 @@
       <p>도쿄 지하철 주요 역에서 가까운 호텔 두 곳입니다. 아래 버튼을 누르면 네이버 호텔에서 9개 사이트의 실시간 최저가를 한 번에 비교할 수 있어요.</p>
       <div class="stay-list">
         <article class="stay-card">
-          <div class="stay-top"><span class="stay-badge">도쿄 · 5성급</span><span class="stay-meta">★ 8.7 · 후기 2,725</span></div>
+          <div class="stay-top"><span class="stay-badge">도쿄 ·<wbr> 5성급</span><span class="stay-meta">★ 8.7 ·<wbr> 후기 2,725</span></div>
           <h3 class="stay-name">더 프린스 파크 타워 도쿄</h3>
-          <p class="stay-desc">도쿄타워 뷰 객실 · 시바코엔역 도보 3분</p>
+          <p class="stay-desc">도쿄타워 뷰 객실 ·<wbr> 시바코엔역 도보 3분</p>
           <a class="stay-go" href="https://naver.me/GvWjxQQh" target="_blank" rel="noopener sponsored">9개 사이트 최저가 비교 <i aria-hidden="true">→</i></a>
         </article>
         <article class="stay-card">
-          <div class="stay-top"><span class="stay-badge">도쿄 · 4성급</span><span class="stay-meta">★ 9.1 · 후기 3,155</span></div>
+          <div class="stay-top"><span class="stay-badge">도쿄 ·<wbr> 4성급</span><span class="stay-meta">★ 9.1 ·<wbr> 후기 3,155</span></div>
           <h3 class="stay-name">다이-이치 호텔 도쿄</h3>
-          <p class="stay-desc">신바시역 도보 2분 · 피트니스·사우나, 24시간 룸서비스</p>
+          <p class="stay-desc">신바시역 도보 2분 ·<wbr> 피트니스·<wbr>사우나, 24시간 룸서비스</p>
           <a class="stay-go" href="https://naver.me/xNpF5tKP" target="_blank" rel="noopener sponsored">9개 사이트 최저가 비교 <i aria-hidden="true">→</i></a>
         </article>
       </div>
       <p class="stay-disc" role="note">이 페이지의 숙소 링크는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
-      <p class="src">호텔 정보·평점은 2026-12-29 네이버 호텔 기준이며, 요금은 날짜·객실에 따라 달라집니다. 21곳 전체(국내 14 · 일본 7)는 <a href="../travel.html#naverHotels">여행비교 네이버 호텔 비교</a>에서 볼 수 있어요.</p>
+      <p class="src">호텔 정보·<wbr>평점은 2026-12-29 네이버 호텔 기준이며, 요금은 날짜·<wbr>객실에 따라 달라집니다. 21곳 전체(국내 14 ·<wbr> 일본 7)는 <a href="../travel.html#naverHotels">여행비교 네이버 호텔 비교</a>에서 볼 수 있어요.</p>
     </section>
 
     <section id="faq">
@@ -429,15 +426,15 @@
       <div class="faq">
         <div class="qa">
           <p class="q">Tokyo Subway Ticket은 날짜 기준인가요?</p>
-          <p class="a">아니요, 시간 기준입니다. 24·48·72시간권 모두 첫 개찰 통과 시각부터 그 시간만큼 유효합니다. 저녁 8시에 처음 태그하면 다음 날 저녁 8시까지 쓸 수 있어요. PASMO에 넣는 버전은 구입 시각부터 계산합니다.</p>
+          <p class="a">아니요, 시간 기준입니다. 24·<wbr>48·<wbr>72시간권 모두 첫 개찰 통과 시각부터 그 시간만큼 유효합니다. 저녁 8시에 처음 태그하면 다음 날 저녁 8시까지 쓸 수 있어요. PASMO에 넣는 버전은 구입 시각부터 계산합니다.</p>
         </div>
         <div class="qa">
           <p class="q">한국에서 미리 사야 하나요?</p>
-          <p class="a">필수는 아닙니다. 나리타·하네다 공항과 도쿄메트로·도에이 주요 역 발매기·판매소에서 살 수 있고, 2026년 3월 25일부터는 온라인 QR 판매도 시작했습니다. 가격은 공식 발매가 1,000 / 1,500 / 2,000엔으로 같습니다.</p>
+          <p class="a">필수는 아닙니다. 나리타·<wbr>하네다 공항과 도쿄메트로·<wbr>도에이 주요 역 발매기·<wbr>판매소에서 살 수 있고, 2026년 3월 25일부터는 온라인 QR 판매도 시작했습니다. 가격은 공식 발매가 1,000 / 1,500 / 2,000엔으로 같습니다.</p>
         </div>
         <div class="qa">
           <p class="q">JR도 탈 수 있나요?</p>
-          <p class="a">아니요. 도쿄메트로와 도에이 지하철 전 노선만입니다. JR 야마노테선·도카이도선, 게이큐·오다큐 같은 사철, 도쿄 모노레일, 린카이선, 공항버스는 범위 밖이라 Suica·PASMO를 따로 써야 합니다.</p>
+          <p class="a">아니요. 도쿄메트로와 도에이 지하철 전 노선만입니다. JR 야마노테선·<wbr>도카이도선, 게이큐·<wbr>오다큐 같은 사철, 도쿄 모노레일, 린카이선, 공항버스는 범위 밖이라 Suica·<wbr>PASMO를 따로 써야 합니다.</p>
         </div>
         <div class="qa">
           <p class="q">48시간권은 이틀용인가요?</p>
@@ -449,23 +446,23 @@
         </div>
         <div class="qa">
           <p class="q">Welcome Suica와 TOURIST PASMO는 뭐가 다른가요?</p>
-          <p class="a">둘 다 보증금이 없고 구매일 포함 28일간만 유효하며 잔액 환불이 없습니다. Welcome Suica는 JR동일본(나리타 T1·T2-3, 하네다 T3 모노레일, 주요 JR 여행센터), TOURIST PASMO는 PASMO 쪽(하네다 T1-2·T3 게이큐, 나리타 T1·T2 게이큐)에서 팝니다.</p>
+          <p class="a">둘 다 보증금이 없고 구매일 포함 28일간만 유효하며 잔액 환불이 없습니다. Welcome Suica는 JR동일본(나리타 T1·<wbr>T2-3, 하네다 T3 모노레일, 주요 JR 여행센터), TOURIST PASMO는 PASMO 쪽(하네다 T1-2·<wbr>T3 게이큐, 나리타 T1·<wbr>T2 게이큐)에서 팝니다.</p>
         </div>
       </div>
-      <p>도쿄 숙소·eSIM·액티비티 링크는 <a href="../travel.html#city-tokyo">여행비교 도쿄 카드</a>에서, 출발 전 준비물은 <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트</a>에서 볼 수 있어요.</p>
+      <p>도쿄 숙소·<wbr>eSIM·<wbr>액티비티 링크는 <a href="../travel.html#city-tokyo">여행비교 도쿄 카드</a>에서, 출발 전 준비물은 <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트</a>에서 볼 수 있어요.</p>
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트 — 계절별·기내 반입·면세 환급 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트 — 계절별·<wbr>기내 반입·<wbr>면세 환급 <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../travel.html">← 여행비교로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 도쿄도 교통국·도쿄메트로의 2026년 3월 14일 요금 개정 안내와 JR동일본·PASMO 공식 안내를 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 판매처는 바뀔 수 있으니 구입 전 공식 페이지에서 확인하세요. 아래 숙소 비교 카드에는 네이버 여행 커넥트 제휴 링크가 포함되어 있습니다.</p>
-      <p class="fl"><a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 도쿄도 교통국·<wbr>도쿄메트로의 2026년 3월 14일 요금 개정 안내와 JR동일본·<wbr>PASMO 공식 안내를 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 판매처는 바뀔 수 있으니 구입 전 공식 페이지에서 확인하세요. 아래 숙소 비교 카드에는 네이버 여행 커넥트 제휴 링크가 포함되어 있습니다.</p>
+      <p class="fl"><a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -473,12 +470,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

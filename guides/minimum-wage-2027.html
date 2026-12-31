@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -252,10 +249,10 @@
           <circle cx="476" cy="0" r="86" fill="#FEF3C7" opacity=".9"/>
           <circle cx="46" cy="146" r="58" fill="#FEF3C7" opacity=".8"/>
           <path d="M24 22h22M24 28h12" stroke="#B45309" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#B45309">OKPICK GUIDE · MINIMUM WAGE 2027</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#B45309">OKPICK GUIDE ·<wbr> MINIMUM WAGE 2027</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">최저임금 10,700원</text>
           <path d="M24 93h44" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
-          <text x="24" y="116" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#B45309">월 2,236,300원 · +3.7%</text>
+          <text x="24" y="116" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#B45309">월 2,236,300원 ·<wbr> +3.7%</text>
           <circle cx="436" cy="68" r="40" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
           <circle cx="436" cy="68" r="30" fill="#FEF3C7" stroke="#B45309" stroke-width="2" opacity=".9"/>
           <text x="436" y="78" text-anchor="middle" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="28" font-weight="800" fill="#B45309">₩</text>
@@ -263,10 +260,10 @@
           <circle cx="358" cy="122" r="6" fill="#FDE68A" opacity=".9"/>
         </svg>
       </div>
-            <p class="kicker">💰 일·급여 가이드 · 최저임금 2027</p>
-      <h1>2027년 최저임금 10,700원<br>월급·주휴수당·실수령액</h1>
+            <p class="kicker">💰 일·<wbr>급여 가이드 ·<wbr> 최저임금 2027</p>
+      <h1>2027년 최저임금 10,700원<br>월급·<wbr>주휴수당·<wbr>실수령액</h1>
       <p class="lead">2027년 1월 1일부터 최저임금은 시급 10,700원, 주 40시간 기준 월 2,236,300원입니다. 2026년(10,320원)보다 3.7% 올랐습니다. 주휴수당 계산과 수습 감액, 4대보험을 뺀 실수령액까지 한 번에 확인하세요.</p>
-      <p class="byline">작성·수정 2026-12-26 · 고용노동부 고시 확인 2026-12-26</p>
+      <p class="byline">작성·<wbr>수정 2026-12-26 ·<wbr> 고용노동부 고시 확인 2026-12-26</p>
       <div class="tags">
         <span class="tag butter">시급 10,700원</span>
         <span class="tag">월 2,236,300원</span>
@@ -278,7 +275,7 @@
         <a href="#s1">확정 금액</a>
         <a href="#s2">연도별 인상</a>
         <a href="#s3">주휴수당</a>
-        <a href="#s4">수습·예외</a>
+        <a href="#s4">수습·<wbr>예외</a>
         <a href="#s5">산입 임금</a>
         <a href="#s6">실수령액</a>
         <a href="#s7">체크 8</a>
@@ -305,16 +302,16 @@
           </thead>
           <tbody>
             <tr><td>시간급</td><td>10,700원</td><td>2026년 10,320원보다 380원 인상</td></tr>
-            <tr><td>월 환산액</td><td>2,236,300원</td><td>주 40시간·월 209시간(주휴 8시간 포함)</td></tr>
-            <tr><td>연 환산(×12)</td><td>26,835,600원</td><td>세전, 상여·수당 별도</td></tr>
+            <tr><td>월 환산액</td><td>2,236,300원</td><td>주 40시간·<wbr>월 209시간(주휴 8시간 포함)</td></tr>
+            <tr><td>연 환산(×12)</td><td>26,835,600원</td><td>세전, 상여·<wbr>수당 별도</td></tr>
             <tr><td>일급(8시간)</td><td>85,600원</td><td>주휴수당 별도</td></tr>
             <tr><td>적용 기간</td><td>2027-01-01~12-31</td><td>1년 단위 고시</td></tr>
-            <tr><td>적용 범위</td><td>모든 사업장 동일</td><td>사업 종류별 구분·도급제 별도 적용 없음</td></tr>
+            <tr><td>적용 범위</td><td>모든 사업장 동일</td><td>사업 종류별 구분·<wbr>도급제 별도 적용 없음</td></tr>
             <tr><td>수습 감액(90%)</td><td>9,630원</td><td>1년 이상 계약 수습 근로자, 3개월 이내</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">고용노동부 고시 제2026-60호(2026-08-05) · 최저임금위원회 2027년 적용 최저임금 고시 · 2026-12-26 확인.</p>
+      <p class="src">고용노동부 고시 제2026-60호(2026-08-05) ·<wbr> 최저임금위원회 2027년 적용 최저임금 고시 ·<wbr> 2026-12-26 확인.</p>
     </section>
 
     <section id="s2">
@@ -332,9 +329,9 @@
           </tbody>
         </table>
       </div>
-      <p>최저임금위원회는 2026년 7월 14일 제14차 전원회의에서 노·사 최종안(10,730원 vs 10,700원)을 놓고 재적 위원 27명이 투표해 <b>사용자위원안 10,700원</b>으로 의결했습니다. 이후 민주노총과 소상공인연합회가 이의를 제기했지만 고용노동부는 수용하지 않고 8월 5일 고시했습니다.</p>
+      <p>최저임금위원회는 2026년 7월 14일 제14차 전원회의에서 노·<wbr>사 최종안(10,730원 vs 10,700원)을 놓고 재적 위원 27명이 투표해 <b>사용자위원안 10,700원</b>으로 의결했습니다. 이후 민주노총과 소상공인연합회가 이의를 제기했지만 고용노동부는 수용하지 않고 8월 5일 고시했습니다.</p>
       <p class="note">2027년 최저임금의 영향을 받는 근로자는 고용형태별 근로실태조사 기준 약 66만 명(3.8%), 경제활동인구 부가조사 기준 약 297만 8,000명(13.3%)으로 추정됩니다.</p>
-      <p class="src">최저임금위원회·고용노동부 보도자료(2026-07-15) · 고용노동부 보도자료(2026-08-05).</p>
+      <p class="src">최저임금위원회·<wbr>고용노동부 보도자료(2026-07-15) ·<wbr> 고용노동부 보도자료(2026-08-05).</p>
     </section>
 
     <section id="s3">
@@ -343,30 +340,30 @@
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">근무 형태</th><th scope="col">주휴 시간 · 주휴수당</th><th scope="col">월 환산 참고</th></tr>
+            <tr><th scope="col">근무 형태</th><th scope="col">주휴 시간 ·<wbr> 주휴수당</th><th scope="col">월 환산 참고</th></tr>
           </thead>
           <tbody>
-            <tr><td>주 40시간 (8h×5일)</td><td>8시간 · 85,600원</td><td>209시간 = 2,236,300원</td></tr>
-            <tr><td>주 30시간 (6h×5일)</td><td>6시간 · 64,200원</td><td>약 156.4시간 ≈ 1,673,800원</td></tr>
-            <tr><td>주 20시간 (4h×5일)</td><td>4시간 · 42,800원</td><td>약 104.3시간 ≈ 1,115,900원</td></tr>
-            <tr><td>주 15시간 (3h×5일)</td><td>3시간 · 32,100원</td><td>약 78.2시간 ≈ 836,900원</td></tr>
+            <tr><td>주 40시간 (8h×5일)</td><td>8시간 ·<wbr> 85,600원</td><td>209시간 = 2,236,300원</td></tr>
+            <tr><td>주 30시간 (6h×5일)</td><td>6시간 ·<wbr> 64,200원</td><td>약 156.4시간 ≈ 1,673,800원</td></tr>
+            <tr><td>주 20시간 (4h×5일)</td><td>4시간 ·<wbr> 42,800원</td><td>약 104.3시간 ≈ 1,115,900원</td></tr>
+            <tr><td>주 15시간 (3h×5일)</td><td>3시간 ·<wbr> 32,100원</td><td>약 78.2시간 ≈ 836,900원</td></tr>
             <tr><td>주 14시간</td><td>없음</td><td>15시간 미만은 주휴수당 없음</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">월급제 근로자의 월 환산액(209시간)에는 주휴 8시간분이 이미 포함돼 있습니다. 시급제·아르바이트는 같은 주 소정근로를 채웠다면 주휴수당을 별도로 받아야 합니다. 주휴일은 근로기준법상 1주에 평균 1회 이상 주어지는 유급휴일(보통 일요일)입니다.</p>
-      <p class="src">근로기준법 제55조·근로기준법 시행령 제18조 · 소정근로 40시간 기준 월 209시간 = (40+8)×365÷7÷12.</p>
+      <p class="note">월급제 근로자의 월 환산액(209시간)에는 주휴 8시간분이 이미 포함돼 있습니다. 시급제·<wbr>아르바이트는 같은 주 소정근로를 채웠다면 주휴수당을 별도로 받아야 합니다. 주휴일은 근로기준법상 1주에 평균 1회 이상 주어지는 유급휴일(보통 일요일)입니다.</p>
+      <p class="src">근로기준법 제55조·<wbr>근로기준법 시행령 제18조 ·<wbr> 소정근로 40시간 기준 월 209시간 = (40+8)×365÷7÷12.</p>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 수습 90%·적용 제외</h2>
+      <h2><span class="num">04</span> 수습 90%·<wbr>적용 제외</h2>
       <ul>
         <li><b>수습 근로자 감액</b> — 1년 이상 기간을 정한 근로계약을 맺고 수습 중인 사람은 3개월 이내에 한해 최저임금의 90%(2027년 <b>9,630원</b>)까지 낮게 지급할 수 있습니다. 3개월을 넘기거나 계약기간이 1년 미만이면 감액할 수 없습니다.</li>
-        <li><b>적용 제외</b> — 동거하는 친족만 사용하는 사업의 근로자, 가사 사용인, 정신·신체 장애로 근로능력이 현저히 낮다고 고용노동부 장관의 인가를 받은 사람 등은 최저임금 적용 대상에서 빠집니다.</li>
-        <li><b>감시·단속적 근로자</b> — 고용노동부 장관의 승인을 받은 감시·단속적 근로자는 최저임금을 적용하지 않을 수 있습니다.</li>
-        <li><b>단시간 근로자</b> — 아르바이트도 최저임금은 그대로 적용됩니다. 주 15시간 이상이면 주휴수당이 붙고, 야간·연장·휴일근로에는 가산수당이 붙어 실질 시급이 10,700원보다 높아질 수 있습니다.</li>
+        <li><b>적용 제외</b> — 동거하는 친족만 사용하는 사업의 근로자, 가사 사용인, 정신·<wbr>신체 장애로 근로능력이 현저히 낮다고 고용노동부 장관의 인가를 받은 사람 등은 최저임금 적용 대상에서 빠집니다.</li>
+        <li><b>감시·<wbr>단속적 근로자</b> — 고용노동부 장관의 승인을 받은 감시·<wbr>단속적 근로자는 최저임금을 적용하지 않을 수 있습니다.</li>
+        <li><b>단시간 근로자</b> — 아르바이트도 최저임금은 그대로 적용됩니다. 주 15시간 이상이면 주휴수당이 붙고, 야간·<wbr>연장·<wbr>휴일근로에는 가산수당이 붙어 실질 시급이 10,700원보다 높아질 수 있습니다.</li>
       </ul>
-      <p class="src">최저임금법 제3조·제5조 · 최저임금법 시행령.</p>
+      <p class="src">최저임금법 제3조·<wbr>제5조 ·<wbr> 최저임금법 시행령.</p>
     </section>
 
     <section id="s5">
@@ -374,15 +371,15 @@
       <div class="duo">
         <div class="card">
           <h3>산입되는 임금</h3>
-          <p>근로기준법상 임금으로서 매월 1회 이상 정기적으로 지급하는 임금. 기본급, 매월 지급하는 상여금·식비·교통비 등 근로자의 생활보조·복리후생 성질의 임금도 포함됩니다.</p>
+          <p>근로기준법상 임금으로서 매월 1회 이상 정기적으로 지급하는 임금. 기본급, 매월 지급하는 상여금·<wbr>식비·<wbr>교통비 등 근로자의 생활보조·<wbr>복리후생 성질의 임금도 포함됩니다.</p>
         </div>
         <div class="card">
           <h3>산입되지 않는 임금</h3>
-          <p>통화 이외의 현물, 소정근로시간·소정근로일 외의 연장·야간·휴일근로 임금과 가산수당, 연차 유급휴가 미사용수당, 법정 주휴일을 제외한 유급휴일의 임금 등.</p>
+          <p>통화 이외의 현물, 소정근로시간·<wbr>소정근로일 외의 연장·<wbr>야간·<wbr>휴일근로 임금과 가산수당, 연차 유급휴가 미사용수당, 법정 주휴일을 제외한 유급휴일의 임금 등.</p>
         </div>
       </div>
-      <p class="note warn">기본급만 보면 최저임금에 못 미쳐도, 매월 정기적으로 주는 상여금·식대처럼 산입되는 임금을 합쳐 <b>시간급으로 환산했을 때 10,700원 이상</b>이면 최저임금을 지킨 것으로 봅니다. 반대로 연장수당·야간수당·연차수당은 최저임금 계산에서 뺍니다.</p>
-      <p class="src">최저임금법 제6조 · 최저임금법 시행령 제2조·제3조 · 최저임금위원회 안내.</p>
+      <p class="note warn">기본급만 보면 최저임금에 못 미쳐도, 매월 정기적으로 주는 상여금·<wbr>식대처럼 산입되는 임금을 합쳐 <b>시간급으로 환산했을 때 10,700원 이상</b>이면 최저임금을 지킨 것으로 봅니다. 반대로 연장수당·<wbr>야간수당·<wbr>연차수당은 최저임금 계산에서 뺍니다.</p>
+      <p class="src">최저임금법 제6조 ·<wbr> 최저임금법 시행령 제2조·<wbr>제3조 ·<wbr> 최저임금위원회 안내.</p>
     </section>
 
     <section id="s6">
@@ -399,13 +396,13 @@
             <tr><td>장기요양</td><td>80,390원 × 13.90%</td><td>11,170원</td></tr>
             <tr><td>고용보험</td><td>2,236,300원 × 0.9%</td><td>20,120원</td></tr>
             <tr><td>4대보험 합계</td><td>—</td><td>223,480원</td></tr>
-            <tr><td>소득세·지방소득세</td><td>본인 1인·비과세 없음 가정</td><td>약 38,500원</td></tr>
+            <tr><td>소득세·<wbr>지방소득세</td><td>본인 1인·<wbr>비과세 없음 가정</td><td>약 38,500원</td></tr>
             <tr><td>실수령액</td><td>2,236,300 − 223,480 − 38,500</td><td>약 1,974,000원</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">2027년 요율 기준 계산 예시입니다. 소득세는 부양가족 수·비과세·공제에 따라 달라지고, 고용보험료율은 2026-12-26 기준 0.9%(시행령 개정 공포 전)로 계산했습니다. 고용보험이 1.0%로 확정되면 공제액이 2,240원 늘어납니다. 실제 금액은 회사 급여명세서가 기준입니다.</p>
-      <p class="src">국민연금 10%(근로자 5.0%) · 건강보험료율 7.19%(근로자 3.595%) · 장기요양 0.9994%(건보료의 13.90%) · 고용보험 0.9% · 2026-12-26 확인. 자세한 내용은 <a href="./four-insurance-2027.html">2027년 4대보험료율</a>.</p>
+      <p class="note">2027년 요율 기준 계산 예시입니다. 소득세는 부양가족 수·<wbr>비과세·<wbr>공제에 따라 달라지고, 고용보험료율은 2026-12-26 기준 0.9%(시행령 개정 공포 전)로 계산했습니다. 고용보험이 1.0%로 확정되면 공제액이 2,240원 늘어납니다. 실제 금액은 회사 급여명세서가 기준입니다.</p>
+      <p class="src">국민연금 10%(근로자 5.0%) ·<wbr> 건강보험료율 7.19%(근로자 3.595%) ·<wbr> 장기요양 0.9994%(건보료의 13.90%) ·<wbr> 고용보험 0.9% ·<wbr> 2026-12-26 확인. 자세한 내용은 <a href="./four-insurance-2027.html">2027년 4대보험료율</a>.</p>
     </section>
 
     <section id="s7">
@@ -415,8 +412,8 @@
         <li>월 환산 2,236,300원과 비교해 봤나요?</li>
         <li>주 15시간 이상이면 주휴수당을 받고 있나요?</li>
         <li>주 40시간 기준 주휴수당 85,600원이 맞나요?</li>
-        <li>상여금·식대 등 산입되는 임금을 합쳐 계산했나요?</li>
-        <li>연장·야간·휴일근로에는 가산수당이 붙었나요?</li>
+        <li>상여금·<wbr>식대 등 산입되는 임금을 합쳐 계산했나요?</li>
+        <li>연장·<wbr>야간·<wbr>휴일근로에는 가산수당이 붙었나요?</li>
         <li>2027년 요율로 4대보험을 공제했나요?</li>
         <li>차액이 있으면 사업주에게 지급을 요구하거나 1350에 상담할 수 있다는 걸 알고 있나요?</li>
       </ul>
@@ -437,11 +434,11 @@
       <div class="faq">
         <div class="qa">
           <p class="q">2027년 최저임금은 얼마인가요?</p>
-          <p class="a">시간급 10,700원이고, 주 40시간·월 209시간(주휴 8시간 포함) 기준 월 환산액은 2,236,300원입니다. 2026년 10,320원에서 380원(3.7%) 올랐고, 고용노동부 고시 제2026-60호로 2027년 1월 1일부터 12월 31일까지 모든 사업장에 적용됩니다.</p>
+          <p class="a">시간급 10,700원이고, 주 40시간·<wbr>월 209시간(주휴 8시간 포함) 기준 월 환산액은 2,236,300원입니다. 2026년 10,320원에서 380원(3.7%) 올랐고, 고용노동부 고시 제2026-60호로 2027년 1월 1일부터 12월 31일까지 모든 사업장에 적용됩니다.</p>
         </div>
         <div class="qa">
           <p class="q">2027년 최저임금 월급은 얼마인가요?</p>
-          <p class="a">세전 월 2,236,300원입니다. 주 40시간 근무·월 209시간 기준이고 주휴수당 8시간분이 포함돼 있습니다. 12개월로 환산하면 26,835,600원입니다.</p>
+          <p class="a">세전 월 2,236,300원입니다. 주 40시간 근무·<wbr>월 209시간 기준이고 주휴수당 8시간분이 포함돼 있습니다. 12개월로 환산하면 26,835,600원입니다.</p>
         </div>
         <div class="qa">
           <p class="q">주휴수당은 얼마인가요?</p>
@@ -457,11 +454,11 @@
         </div>
         <div class="qa">
           <p class="q">2027년 최저임금 실수령액은 얼마인가요?</p>
-          <p class="a">월 2,236,300원에서 4대보험 223,480원(국민연금 111,800·건강보험 80,390·장기요양 11,170·고용보험 20,120)과 소득세·지방소득세 약 38,500원을 빼면 약 197만 4,000원입니다. 본인 1인·비과세 없음 가정의 계산 예시라 부양가족에 따라 달라집니다.</p>
+          <p class="a">월 2,236,300원에서 4대보험 223,480원(국민연금 111,800·<wbr>건강보험 80,390·<wbr>장기요양 11,170·<wbr>고용보험 20,120)과 소득세·<wbr>지방소득세 약 38,500원을 빼면 약 197만 4,000원입니다. 본인 1인·<wbr>비과세 없음 가정의 계산 예시라 부양가족에 따라 달라집니다.</p>
         </div>
         <div class="qa">
-          <p class="q">최저임금에 식대·상여금이 포함되나요?</p>
-          <p class="a">매월 1회 이상 정기적으로 지급하는 상여금·식비·교통비 등은 최저임금에 산입됩니다. 반면 통화 이외의 현물, 연장·야간·휴일근로 수당과 가산수당, 연차 미사용수당 등은 산입되지 않습니다.</p>
+          <p class="q">최저임금에 식대·<wbr>상여금이 포함되나요?</p>
+          <p class="a">매월 1회 이상 정기적으로 지급하는 상여금·<wbr>식비·<wbr>교통비 등은 최저임금에 산입됩니다. 반면 통화 이외의 현물, 연장·<wbr>야간·<wbr>휴일근로 수당과 가산수당, 연차 미사용수당 등은 산입되지 않습니다.</p>
         </div>
         <div class="qa">
           <p class="q">최저임금을 못 받으면 어떻게 하나요?</p>
@@ -472,16 +469,16 @@
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./changes-2027.html">2027년 달라지는 제도 총정리 — 최저임금·4대보험·세금·복지 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./changes-2027.html">2027년 달라지는 제도 총정리 — 최저임금·<wbr>4대보험·<wbr>세금·<wbr>복지 <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../index.html">← okpick 홈으로</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 고용노동부 고시 제2026-60호, 최저임금위원회 결정·안내, 2027년 4대보험 요율(국민연금 10%·건강보험 7.19%·장기요양 0.9994%·고용보험 0.9%)을 2026-12-26 기준으로 확인해 정리한 참고 자료입니다. 실수령액은 계산 예시이며 개별 근로계약·급여명세서에 따라 달라집니다. 가이드 본문에는 제휴 링크가 없습니다.</p>
-      <p class="fl"><a href="../index.html">가이드 전체</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 고용노동부 고시 제2026-60호, 최저임금위원회 결정·<wbr>안내, 2027년 4대보험 요율(국민연금 10%·<wbr>건강보험 7.19%·<wbr>장기요양 0.9994%·<wbr>고용보험 0.9%)을 2026-12-26 기준으로 확인해 정리한 참고 자료입니다. 실수령액은 계산 예시이며 개별 근로계약·<wbr>급여명세서에 따라 달라집니다. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="fl"><a href="../index.html">가이드 전체</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -489,12 +486,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

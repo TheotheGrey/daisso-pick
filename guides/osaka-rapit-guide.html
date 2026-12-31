@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -264,7 +261,7 @@
           <circle cx="476" cy="0" r="86" fill="#CCFBF1" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#CCFBF1" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#0E7490" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0E7490">OKPICK GUIDE · RAPI:T</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0E7490">OKPICK GUIDE ·<wbr> RAPI:T</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">공항→난바 34분</text>
           <path d="M24 96h44" stroke="#0E7490" stroke-width="3" stroke-linecap="round"/>
           <path d="M392 44c22-14 46-16 70-16 14 0 26 12 26 26v28c0 10-8 18-18 18H392c-8 0-14-6-14-14V60c0-8 6-13 14-16Z" fill="#FFFFFF" stroke="#0E7490" stroke-width="3" stroke-linejoin="round"/>
@@ -274,10 +271,10 @@
           <path d="M332 108h44M332 116h24" stroke="#0E7490" stroke-width="2.4" stroke-linecap="round" opacity=".3"/>
         </svg>
       </div>
-            <p class="kicker">🚄 여행비교 · 오사카 공항 이동 가이드</p>
+            <p class="kicker">🚄 여행비교 ·<wbr> 오사카 공항 이동 가이드</p>
       <h1>오사카 난카이 라피트<br>타는 법과 요금 비교</h1>
       <p class="lead">간사이공항에서 난바까지 최속 34분. 전 좌석 지정석이라 승차권과 별도로 특급권이 필요한데, 어디서 사느냐에 따라 성인 편도가 1,410~1,970엔으로 달라집니다. 2026년 12월 공식 안내 기준으로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-29 · 난카이 전철 공식 안내 확인</p>
+      <p class="byline">작성·<wbr>수정 2026-12-29 ·<wbr> 난카이 전철 공식 안내 확인</p>
       <div class="tags">
         <span class="tag butter">최속 34분</span>
         <span class="tag mint">특급권 700엔</span>
@@ -288,8 +285,8 @@
         <a href="#s1">한눈에</a>
         <a href="#s2">요금 5가지</a>
         <a href="#s3">타는 순서</a>
-        <a href="#s4">α·β·좌석</a>
-        <a href="#s5">첫차·막차</a>
+        <a href="#s4">α·<wbr>β·<wbr>좌석</a>
+        <a href="#s5">첫차·<wbr>막차</a>
         <a href="#s6">다른 교통 비교</a>
         <a href="#stay">숙소 2곳</a>
       </nav>
@@ -300,7 +297,7 @@
     </section>
 
     <section id="s1">
-      <h2><span class="num">01</span> 한눈에 — 34분·970엔+특급권</h2>
+      <h2><span class="num">01</span> 한눈에 — 34분·<wbr>970엔+특급권</h2>
       <div class="lcd">
         <span><i>TIME</i> 최속 34분</span>
         <span><i>FARE</i> 970엔</span>
@@ -313,15 +310,15 @@
             <tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">메모</th></tr>
           </thead>
           <tbody>
-            <tr><td>구간</td><td>간사이공항역 ↔ 난카이 난바역</td><td>42.8km · 논스톱급</td></tr>
+            <tr><td>구간</td><td>간사이공항역 ↔ 난카이 난바역</td><td>42.8km ·<wbr> 논스톱급</td></tr>
             <tr><td>소요 시간</td><td>라피트 α 최속 34분</td><td>평균 34~42분, β는 38~49분</td></tr>
             <tr><td>성인 편도</td><td>운임 970엔 + 특급권 700엔</td><td>창구 기준 합계 1,670엔</td></tr>
-            <tr><td>좌석</td><td>전 좌석 지정석</td><td>레귤러 1~4호차 4열 · 슈퍼 5~6호차 3열</td></tr>
+            <tr><td>좌석</td><td>전 좌석 지정석</td><td>레귤러 1~4호차 4열 ·<wbr> 슈퍼 5~6호차 3열</td></tr>
             <tr><td>배차</td><td>대체로 30분 간격</td><td>하루 방향별 33편 안팎</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note warn"><b>2026년 4월 1일 인상 반영:</b> 라피트 특급요금이 520엔에서 700엔으로 올랐습니다. 난카이 한국어 소개 페이지에는 아직 '520엔 추가' 문구가 남아 있으니, 결제 전에는 요금표·운임 검색의 금액으로 확인하세요.</p>
+      <p class="note warn"><b>2026년 4월 1일 인상 반영:</b> 라피트 특급요금이 520엔에서 700엔으로 올랐습니다. 난카이 한국어 소개 페이지에는 아직 '520엔 추가' 문구가 남아 있으니, 결제 전에는 요금표·<wbr>운임 검색의 금액으로 확인하세요.</p>
     </section>
 
     <section id="s2">
@@ -332,12 +329,12 @@
             <tr><th scope="col">구입 방법</th><th scope="col">레귤러 성인</th><th scope="col">특징</th></tr>
           </thead>
           <tbody>
-            <tr><td>난카이 디지털 티켓(웹)</td><td>1,410엔</td><td>가장 저렴 · QR 전용 개찰기 · 출발 5분 전까지 변경 무료</td></tr>
-            <tr><td>특급 티켓리스(스마트폰)</td><td>1,520엔</td><td>특급권 150엔 할인(700→550) · 스마트폰으로 구매</td></tr>
-            <tr><td>간쿠 토쿠와리(할인권)</td><td>1,560엔</td><td>승차권+특급권 묶음 · 승차일부터 2일 유효 · 역 창구·발매기</td></tr>
-            <tr><td>역 창구·발매기</td><td>1,670엔</td><td>운임 970 + 특급권 700 · 현장 정가</td></tr>
+            <tr><td>난카이 디지털 티켓(웹)</td><td>1,410엔</td><td>가장 저렴 ·<wbr> QR 전용 개찰기 ·<wbr> 출발 5분 전까지 변경 무료</td></tr>
+            <tr><td>특급 티켓리스(스마트폰)</td><td>1,520엔</td><td>특급권 150엔 할인(700→550) ·<wbr> 스마트폰으로 구매</td></tr>
+            <tr><td>간쿠 토쿠와리(할인권)</td><td>1,560엔</td><td>승차권+특급권 묶음 ·<wbr> 승차일부터 2일 유효 ·<wbr> 역 창구·<wbr>발매기</td></tr>
+            <tr><td>역 창구·<wbr>발매기</td><td>1,670엔</td><td>운임 970 + 특급권 700 ·<wbr> 현장 정가</td></tr>
             <tr><td>차내에서 특급권 구입</td><td>1,970엔</td><td>300엔 가산(어린이도 같은 금액)</td></tr>
-            <tr><td>참고: 공항급행</td><td>970엔</td><td>특급권 없음 · 자유석 · 약 45분</td></tr>
+            <tr><td>참고: 공항급행</td><td>970엔</td><td>특급권 없음 ·<wbr> 자유석 ·<wbr> 약 45분</td></tr>
           </tbody>
         </table>
       </div>
@@ -345,7 +342,7 @@
         <li><b>어린이(초등학생)</b> — 운임 490엔, 레귤러 특급권 350엔. 디지털 티켓은 레귤러 710엔(어린이).</li>
         <li><b>슈퍼 시트</b> — 특급권이 레귤러보다 210엔 비쌉니다(창구 기준 910엔 → 합계 1,880엔).</li>
         <li><b>표 없이 탔다면</b> — 차내에서 특급권을 사면 300엔이 더 붙으니, 개찰 전에 꼭 사세요.</li>
-        <li><b>예약 사이트 비교</b> — 클룩 같은 온라인 예약은 원화 결제·QR 탑승 안내가 있습니다. 오사카 예약 링크는 <a href="../travel.html#city-osaka">여행비교 오사카 카드</a>에서 볼 수 있어요(요금은 예약처 실시간 기준).</li>
+        <li><b>예약 사이트 비교</b> — 클룩 같은 온라인 예약은 원화 결제·<wbr>QR 탑승 안내가 있습니다. 오사카 예약 링크는 <a href="../travel.html#city-osaka">여행비교 오사카 카드</a>에서 볼 수 있어요(요금은 예약처 실시간 기준).</li>
       </ul>
     </section>
 
@@ -361,19 +358,19 @@
       <ol class="steps">
         <li><b>1층 도착 → 2층으로</b>제1터미널 도착층(1층)에서 2층으로 올라가 '철도' 표지를 따라 연결 다리를 건너갑니다. 도보 5~10분.</li>
         <li><b>난카이 개찰구 찾기</b>다리를 건너면 먼저 나오는 개찰구가 난카이선입니다. 더 안쪽의 JR 개찰구(하루카)로 들어가지 않도록 표지판을 확인하세요.</li>
-        <li><b>표 사기·교환</b>이미 웹이나 여행사에서 산 경우는 창구 왼쪽 줄, 새로 특급권을 사는 경우는 오른쪽 줄입니다(난카이 공식 안내).</li>
+        <li><b>표 사기·<wbr>교환</b>이미 웹이나 여행사에서 산 경우는 창구 왼쪽 줄, 새로 특급권을 사는 경우는 오른쪽 줄입니다(난카이 공식 안내).</li>
         <li><b>개찰</b>QR 티켓은 전용 QR 개찰기에, 종이 티켓은 자동개찰기에 넣고 통과합니다.</li>
-        <li><b>출발 시각·차량 번호 확인</b>안내판에서 출발 시각과 승차 위치를 확인합니다. 차량 번호와 좌석 번호는 티켓에 적혀 있어요.</li>
-        <li><b>해당 차량·좌석으로</b>1~4호차는 레귤러 시트, 5~6호차는 슈퍼 시트입니다.</li>
+        <li><b>출발 시각·<wbr>차량 번호 확인</b>안내판에서 출발 시각과 승차 위치를 확인합니다. 차량 번호와 좌석 번호는 티켓에 적혀 있어요.</li>
+        <li><b>해당 차량·<wbr>좌석으로</b>1~4호차는 레귤러 시트, 5~6호차는 슈퍼 시트입니다.</li>
       </ol>
       <p class="note">제2터미널(국제선 일부 LCC)로 도착하면 제1터미널까지 무료 셔틀버스를 타야 합니다. 시간이 더 걸리니 탑승 시각을 여유 있게 잡으세요.</p>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 라피트 α·β와 좌석 차이</h2>
+      <h2><span class="num">04</span> 라피트 α·<wbr>β와 좌석 차이</h2>
       <ul>
-        <li><b>라피트 α</b> — 린쿠타운·이즈미사노·덴가차야·신이마미야에만 정차. 간사이공항 → 난바 최속 34분.</li>
-        <li><b>라피트 β</b> — α 정차역에 기시와다·사카이를 더합니다. 38~49분 걸리지만 요금은 α·β가 같아요.</li>
+        <li><b>라피트 α</b> — 린쿠타운·<wbr>이즈미사노·<wbr>덴가차야·<wbr>신이마미야에만 정차. 간사이공항 → 난바 최속 34분.</li>
+        <li><b>라피트 β</b> — α 정차역에 기시와다·<wbr>사카이를 더합니다. 38~49분 걸리지만 요금은 α·<wbr>β가 같아요.</li>
         <li><b>레귤러 시트</b> — 1~4호차, 4열 좌석. 대다수 승객이 이 좌석을 씁니다.</li>
         <li><b>슈퍼 시트</b> — 5~6호차, 3열. 시트피치 1,200mm, 좌석 폭 485mm로 여유롭습니다.</li>
         <li><b>좌석 위 짐 선반</b> — 기념품 같은 작은 짐은 각 좌석 머리 위 수납함에 넣을 수 있습니다.</li>
@@ -381,64 +378,64 @@
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 첫차·막차와 놓쳤을 때</h2>
+      <h2><span class="num">05</span> 첫차·<wbr>막차와 놓쳤을 때</h2>
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">방향</th><th scope="col">평일</th><th scope="col">토·휴일</th></tr>
+            <tr><th scope="col">방향</th><th scope="col">평일</th><th scope="col">토·<wbr>휴일</th></tr>
           </thead>
           <tbody>
-            <tr><td>공항 → 난바</td><td>첫차 06:53 · 막차 23:00</td><td>첫차 07:06 · 막차 22:55</td></tr>
-            <tr><td>난바 → 공항</td><td>첫차 06:00 · 막차 22:00</td><td>첫차 06:00 · 막차 22:00</td></tr>
+            <tr><td>공항 → 난바</td><td>첫차 06:53 ·<wbr> 막차 23:00</td><td>첫차 07:06 ·<wbr> 막차 22:55</td></tr>
+            <tr><td>난바 → 공항</td><td>첫차 06:00 ·<wbr> 막차 22:00</td><td>첫차 06:00 ·<wbr> 막차 22:00</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
-        <li><b>라피트 막차를 놓쳤다면</b> — 공항급행 막차는 간사이공항 23:55 출발(난바 00:39 도착)입니다. 첫차도 공항급행이 더 빨라 평일 05:45, 토·휴일 05:47입니다.</li>
-        <li><b>난바 → 공항</b> — 공항급행 막차는 평일 23:02, 토·휴일 22:55 출발.</li>
-        <li><b>밤 도착 비행기</b> — 입국심사·수하물 찾기를 마치고 개찰구를 통과해야 하니 착륙 시각만 보고 계산하지 마세요. 22:35 이전 라피트를 목표로 잡는 편이 안전합니다.</li>
+        <li><b>라피트 막차를 놓쳤다면</b> — 공항급행 막차는 간사이공항 23:55 출발(난바 00:39 도착)입니다. 첫차도 공항급행이 더 빨라 평일 05:45, 토·<wbr>휴일 05:47입니다.</li>
+        <li><b>난바 → 공항</b> — 공항급행 막차는 평일 23:02, 토·<wbr>휴일 22:55 출발.</li>
+        <li><b>밤 도착 비행기</b> — 입국심사·<wbr>수하물 찾기를 마치고 개찰구를 통과해야 하니 착륙 시각만 보고 계산하지 마세요. 22:35 이전 라피트를 목표로 잡는 편이 안전합니다.</li>
       </ul>
-      <p class="src">난카이 전철 공식 시간표(2024-12-21 개정판) 기준 · 2026-12 확인. 시간표는 개정될 수 있습니다.</p>
+      <p class="src">난카이 전철 공식 시간표(2024-12-21 개정판) 기준 ·<wbr> 2026-12 확인. 시간표는 개정될 수 있습니다.</p>
     </section>
 
     <section id="s6">
-      <h2><span class="num">06</span> 공항급행·리무진버스와 비교</h2>
+      <h2><span class="num">06</span> 공항급행·<wbr>리무진버스와 비교</h2>
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">수단</th><th scope="col">성인 편도 · 소요</th><th scope="col">특징</th></tr>
+            <tr><th scope="col">수단</th><th scope="col">성인 편도 ·<wbr> 소요</th><th scope="col">특징</th></tr>
           </thead>
           <tbody>
-            <tr><td>난카이 특급 라피트</td><td>1,410~1,670엔 · 34~42분</td><td>전 좌석 지정석 · 30분 간격</td></tr>
-            <tr><td>난카이 공항급행</td><td>970엔 · 약 45분</td><td>자유석 · 자주 옴 · IC 카드 OK</td></tr>
-            <tr><td>리무진버스 난바(OCAT)</td><td>1,400엔 · 약 50분</td><td>제1터미널 11번 승차장 · 선착순 · 공항 출발 06:10~21:25</td></tr>
-            <tr><td>리무진버스 우메다</td><td>1,800엔 · 약 60분</td><td>공항 출발 06:50~23:45(심야 00:15)</td></tr>
+            <tr><td>난카이 특급 라피트</td><td>1,410~1,670엔 ·<wbr> 34~42분</td><td>전 좌석 지정석 ·<wbr> 30분 간격</td></tr>
+            <tr><td>난카이 공항급행</td><td>970엔 ·<wbr> 약 45분</td><td>자유석 ·<wbr> 자주 옴 ·<wbr> IC 카드 OK</td></tr>
+            <tr><td>리무진버스 난바(OCAT)</td><td>1,400엔 ·<wbr> 약 50분</td><td>제1터미널 11번 승차장 ·<wbr> 선착순 ·<wbr> 공항 출발 06:10~21:25</td></tr>
+            <tr><td>리무진버스 우메다</td><td>1,800엔 ·<wbr> 약 60분</td><td>공항 출발 06:50~23:45(심야 00:15)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note ok"><b>이런 분께:</b> 짐이 많고 좌석을 미리 잡고 싶으면 라피트, 970엔이면 되고 10분 더 걸려도 괜찮으면 공항급행, 호텔이 난바 OCAT·JR 난바역 쪽이면 난바 리무진버스(왕복 2,500엔)가 편합니다.</p>
+      <p class="note ok"><b>이런 분께:</b> 짐이 많고 좌석을 미리 잡고 싶으면 라피트, 970엔이면 되고 10분 더 걸려도 괜찮으면 공항급행, 호텔이 난바 OCAT·<wbr>JR 난바역 쪽이면 난바 리무진버스(왕복 2,500엔)가 편합니다.</p>
     </section>
 
 
     <section id="stay">
       <h2><span class="num">07</span> 오사카 숙소 2곳 — 9개 사이트 최저가 비교</h2>
-      <p>라피트가 닿는 난바·닛폰바시 쪽 호텔 두 곳입니다. 아래 버튼을 누르면 네이버 호텔에서 9개 사이트의 실시간 최저가를 한 번에 비교할 수 있어요.</p>
+      <p>라피트가 닿는 난바·<wbr>닛폰바시 쪽 호텔 두 곳입니다. 아래 버튼을 누르면 네이버 호텔에서 9개 사이트의 실시간 최저가를 한 번에 비교할 수 있어요.</p>
       <div class="stay-list">
         <article class="stay-card">
-          <div class="stay-top"><span class="stay-badge">오사카 · 5성급</span><span class="stay-meta">★ 9.0 · 후기 3,731</span></div>
+          <div class="stay-top"><span class="stay-badge">오사카 ·<wbr> 5성급</span><span class="stay-meta">★ 9.0 ·<wbr> 후기 3,731</span></div>
           <h3 class="stay-name">칸데오 호텔 오사카 더 타워</h3>
-          <p class="stay-desc">오사카 중심 · 루프탑 노천탕·사우나, 24시간 피트니스</p>
+          <p class="stay-desc">오사카 중심 ·<wbr> 루프탑 노천탕·<wbr>사우나, 24시간 피트니스</p>
           <a class="stay-go" href="https://naver.me/5LQJjei1" target="_blank" rel="noopener sponsored">9개 사이트 최저가 비교 <i aria-hidden="true">→</i></a>
         </article>
         <article class="stay-card">
-          <div class="stay-top"><span class="stay-badge">오사카 · 4성급</span><span class="stay-meta">★ 9.0 · 후기 3,881</span></div>
+          <div class="stay-top"><span class="stay-badge">오사카 ·<wbr> 4성급</span><span class="stay-meta">★ 9.0 ·<wbr> 후기 3,881</span></div>
           <h3 class="stay-name">온야도 노노 난바 내추럴 핫 스프링</h3>
-          <p class="stay-desc">닛폰바시역 옆 · 일본식 천연 온천, 구로몬시장 도보 2분</p>
+          <p class="stay-desc">닛폰바시역 옆 ·<wbr> 일본식 천연 온천, 구로몬시장 도보 2분</p>
           <a class="stay-go" href="https://naver.me/FAAeHqg2" target="_blank" rel="noopener sponsored">9개 사이트 최저가 비교 <i aria-hidden="true">→</i></a>
         </article>
       </div>
       <p class="stay-disc" role="note">이 페이지의 숙소 링크는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
-      <p class="src">호텔 정보·평점은 2026-12-29 네이버 호텔 기준이며, 요금은 날짜·객실에 따라 달라집니다. 21곳 전체(국내 14 · 일본 7)는 <a href="../travel.html#naverHotels">여행비교 네이버 호텔 비교</a>에서 볼 수 있어요.</p>
+      <p class="src">호텔 정보·<wbr>평점은 2026-12-29 네이버 호텔 기준이며, 요금은 날짜·<wbr>객실에 따라 달라집니다. 21곳 전체(국내 14 ·<wbr> 일본 7)는 <a href="../travel.html#naverHotels">여행비교 네이버 호텔 비교</a>에서 볼 수 있어요.</p>
     </section>
 
     <section id="faq">
@@ -454,7 +451,7 @@
         </div>
         <div class="qa">
           <p class="q">밤 늦게 도착하면 라피트를 탈 수 있나요?</p>
-          <p class="a">간사이공항발 라피트 막차는 평일 23:00, 토·휴일 22:55입니다. 입국심사와 수하물 시간을 생각하면 22:35 이전 열차를 목표로 잡는 게 안전하고, 놓쳤다면 공항급행 막차(23:55 출발, 난바 00:39 도착)가 있습니다.</p>
+          <p class="a">간사이공항발 라피트 막차는 평일 23:00, 토·<wbr>휴일 22:55입니다. 입국심사와 수하물 시간을 생각하면 22:35 이전 열차를 목표로 잡는 게 안전하고, 놓쳤다면 공항급행 막차(23:55 출발, 난바 00:39 도착)가 있습니다.</p>
         </div>
         <div class="qa">
           <p class="q">공항급행과 뭐가 다른가요?</p>
@@ -462,27 +459,27 @@
         </div>
         <div class="qa">
           <p class="q">슈퍼 시트는 뭐가 다른가요?</p>
-          <p class="a">5·6호차 3열 좌석으로 시트피치 1,200mm, 좌석 폭 485mm입니다. 레귤러 시트(1~4호차, 4열)보다 특급권이 210엔 비쌉니다.</p>
+          <p class="a">5·<wbr>6호차 3열 좌석으로 시트피치 1,200mm, 좌석 폭 485mm입니다. 레귤러 시트(1~4호차, 4열)보다 특급권이 210엔 비쌉니다.</p>
         </div>
         <div class="qa">
           <p class="q">클룩 같은 예약 사이트에서 사는 게 싸나요?</p>
           <p class="a">원화 결제와 QR 탑승 안내가 있어 편하지만 가격은 환율에 따라 달라집니다. 난카이 공식 디지털 티켓(성인 레귤러 1,410엔)과 비교해 보세요. 오사카 예약 링크는 여행비교 오사카 카드에 모아 두었습니다.</p>
         </div>
       </div>
-      <p>오사카 숙소·eSIM·액티비티 링크는 <a href="../travel.html#city-osaka">여행비교 오사카 카드</a>에서, 출발 전 준비물은 <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트</a>에서 볼 수 있어요.</p>
+      <p>오사카 숙소·<wbr>eSIM·<wbr>액티비티 링크는 <a href="../travel.html#city-osaka">여행비교 오사카 카드</a>에서, 출발 전 준비물은 <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트</a>에서 볼 수 있어요.</p>
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스 비교 — 24·48·72시간권 vs Suica·PASMO <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스 비교 — 24·<wbr>48·<wbr>72시간권 vs Suica·<wbr>PASMO <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../travel.html">← 여행비교로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 난카이 전철 공식 안내(특급 라피트·요금·시간표)와 간사이공항교통(KATE) 공식 시간표·운임을 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 시간표는 개정될 수 있으니 탑승 전 공식 페이지에서 확인하세요. 아래 숙소 비교 카드에는 네이버 여행 커넥트 제휴 링크가 포함되어 있습니다.</p>
-      <p class="fl"><a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 난카이 전철 공식 안내(특급 라피트·<wbr>요금·<wbr>시간표)와 간사이공항교통(KATE) 공식 시간표·<wbr>운임을 2026-12-25 기준으로 정리한 참고 자료입니다. 요금과 시간표는 개정될 수 있으니 탑승 전 공식 페이지에서 확인하세요. 아래 숙소 비교 카드에는 네이버 여행 커넥트 제휴 링크가 포함되어 있습니다.</p>
+      <p class="fl"><a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -490,12 +487,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

@@ -75,14 +75,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -121,7 +119,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -147,7 +145,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -226,7 +223,7 @@
           <circle cx="476" cy="0" r="86" fill="#FEF3C7" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#FEF3C7" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#D97706" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#D97706">OKPICK GUIDE · EGG</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#D97706">OKPICK GUIDE ·<wbr> EGG</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">물에 띄워 확인</text>
           <path d="M24 96h44" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
           <path d="M452 16c19 0 34 27 34 53 0 25-15 42-34 42s-34-17-34-42c0-26 15-53 34-53Z" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
@@ -236,10 +233,10 @@
     <circle cx="372" cy="36" r="3.5" fill="#F59E0B" opacity=".6"/>
         </svg>
       </div>
-            <p class="kicker">🥚 오늘뭐먹지 · 계란 보관 가이드</p>
-      <h1>계란 소비기한과<br>보관법·상함 구별법</h1>
+            <p class="kicker">🥚 오늘뭐먹지 ·<wbr> 계란 보관 가이드</p>
+      <h1>계란 소비기한과<br>보관법·<wbr>상함 구별법</h1>
       <p class="lead">껍질이 있어 오래 가는 식품이지만, 보관 위치와 방법에 따라 기간이 달라집니다. 소비기한 읽는 법부터 껍질째 보관하는 이유, 상한 계란 걸러내는 법까지 표 하나로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-22</p>
+      <p class="byline">작성·<wbr>수정 2026-12-22</p>
       <div class="tags">
         <span class="tag butter">냉장 3~5주</span>
         <span class="tag mint">껍질째 보관</span>
@@ -249,7 +246,7 @@
         <a href="#s1">소비기한 읽기</a>
         <a href="#s2">보관 5단계</a>
         <a href="#s3">상함 구별법</a>
-        <a href="#s4">깨진 계란·냉동</a>
+        <a href="#s4">깨진 계란·<wbr>냉동</a>
         <a href="#s5">체크리스트</a>
         <a href="#s6">자주 묻는 질문</a>
       </nav>
@@ -269,7 +266,7 @@
       <ul>
         <li><b>산란일자</b>는 계란이 낳아진 날입니다. 포장에 8자리 숫자(예: 20261222)로 찍히는 경우가 많아요.</li>
         <li><b>소비기한</b>은 포장 그대로 냉장 보관했을 때 안전하게 먹을 수 있는 기한입니다. 한 번 열었거나 양이 줄어든 계란은 상태를 함께 확인하세요.</li>
-        <li>소비기한이 지난 식품은 먹지 않는 것이 원칙입니다. 기한이 가까운 계란은 완숙·구이처럼 충분히 가열하는 요리로 먼저 써 주세요.</li>
+        <li>소비기한이 지난 식품은 먹지 않는 것이 원칙입니다. 기한이 가까운 계란은 완숙·<wbr>구이처럼 충분히 가열하는 요리로 먼저 써 주세요.</li>
         <li>냉장 온도는 0~5°C. 계란은 문 쪽보다 <b>냉장실 안쪽 선반</b>이 온도 변화가 적어요.</li>
       </ul>
     </section>
@@ -281,7 +278,7 @@
         <li><b>포장째, 냉장실 안쪽에 둔다</b>사 온 포장 그대로 안쪽 선반에 두면 온도 변화와 냄새를 덜 받아요. 문 쪽은 여닫을 때마다 온도가 오르내립니다.</li>
         <li><b>사 온 날을 메모한다</b>포장에 날짜를 적어 두고, 오래된 것부터 쓰는 선입선출을 지켜요.</li>
         <li><b>금이 간 계란은 따로</b>껍질이 깨진 계란은 다른 용기에 옮겨 담아 그날 바로 조리합니다.</li>
-        <li><b>장기 보관은 깨서 냉동</b>흰자와 노른자를 섞거나 분리해 밀폐 용기에 담아 3개월 안에 써요. <a href="./fridge-storage.html">냉장·냉동 보관 기간 정리</a>에서 재료별 기간을 함께 볼 수 있어요.</li>
+        <li><b>장기 보관은 깨서 냉동</b>흰자와 노른자를 섞거나 분리해 밀폐 용기에 담아 3개월 안에 써요. <a href="./fridge-storage.html">냉장·<wbr>냉동 보관 기간 정리</a>에서 재료별 기간을 함께 볼 수 있어요.</li>
       </ol>
       <p class="note">계란을 냉동할 때는 껍질째 넣지 마세요. 껍질이 터지므로 반드시 깨서 담아야 합니다.</p>
     </section>
@@ -303,9 +300,9 @@
           <tbody>
             <tr><td>물에 띄우기</td><td>바닥에 가라앉아 누움</td><td>끝이 서거나 물 위에 뜸</td></tr>
             <tr><td>흔들어 보기</td><td>소리가 거의 없음</td><td>흔들리는 소리가 남</td></tr>
-            <tr><td>껍질</td><td>거칠고 뿌연 느낌</td><td>매끈하고 반짝이거나 곰팡이·금</td></tr>
+            <tr><td>껍질</td><td>거칠고 뿌연 느낌</td><td>매끈하고 반짝이거나 곰팡이·<wbr>금</td></tr>
             <tr><td>깨서 보기</td><td>노른자가 둥글고 탄력 있음</td><td>노른자가 퍼지거나 물처럼 흐름</td></tr>
-            <tr><td>냄새</td><td>비린내가 거의 없음</td><td>썩은 냄새·암모니아 냄새</td></tr>
+            <tr><td>냄새</td><td>비린내가 거의 없음</td><td>썩은 냄새·<wbr>암모니아 냄새</td></tr>
           </tbody>
         </table>
       </div>
@@ -320,7 +317,7 @@
         <li><b>삶은 계란</b> — 껍질째 냉장고에 넣어 3~4일 안에 드세요. 껍질을 벗긴 삶은 계란은 더 빨리 상합니다.</li>
         <li><b>알끈</b> — 흰자 안의 흰 줄은 상한 게 아니라 신선한 계란에도 흔히 보이는 부분이에요.</li>
       </ul>
-      <p class="note ok">전자레인지로 계란 요리를 할 때는 내열용기를 쓰고, 껍질째 계란은 절대 넣지 마세요. 시간과 화력은 <a href="./microwave-time.html">전자레인지·에어프라이어 시간 가이드</a>에서 확인할 수 있어요.</p>
+      <p class="note ok">전자레인지로 계란 요리를 할 때는 내열용기를 쓰고, 껍질째 계란은 절대 넣지 마세요. 시간과 화력은 <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어 시간 가이드</a>에서 확인할 수 있어요.</p>
     </section>
 
     <section id="s5">
@@ -331,7 +328,7 @@
         <li>껍질이 깨진 계란부터 먼저 먹었나요?</li>
         <li>계란을 쓰기 전에 미리 씻어 두지 않았나요?</li>
         <li>소비기한이 가까운 계란은 가열 요리로 먼저 썼나요?</li>
-        <li>깨서 남은 흰자·노른자는 날짜를 적어 얼렸나요?</li>
+        <li>깨서 남은 흰자·<wbr>노른자는 날짜를 적어 얼렸나요?</li>
       </ul>
     </section>
 
@@ -348,7 +345,7 @@
         </div>
         <div class="qa">
           <p class="q">소비기한이 지난 계란은 어떻게 하나요?</p>
-          <p class="a">기한이 지난 식품은 먹지 않는 것이 원칙입니다. 임박한 계란은 완숙·구이·볶음처럼 충분히 가열하는 요리로 먼저 써 주세요.</p>
+          <p class="a">기한이 지난 식품은 먹지 않는 것이 원칙입니다. 임박한 계란은 완숙·<wbr>구이·<wbr>볶음처럼 충분히 가열하는 요리로 먼저 써 주세요.</p>
         </div>
         <div class="qa">
           <p class="q">반숙이나 계란찜으로 먹어도 되나요?</p>
@@ -359,16 +356,16 @@
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
       <a href="./tofu-storage.html">남은 두부 보관법과 며칠 가는지 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../recipe.html">← 오늘뭐먹지로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 가정에서 흔히 쓰는 계란 보관 기준을 정리한 참고 자료입니다. 계란의 실제 보관 기간은 구매 시점·포장 상태·냉장고 온도에 따라 달라질 수 있습니다.</p>
-      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> · <a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 가정에서 흔히 쓰는 계란 보관 기준을 정리한 참고 자료입니다. 계란의 실제 보관 기간은 구매 시점·<wbr>포장 상태·<wbr>냉장고 온도에 따라 달라질 수 있습니다.</p>
+      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> ·<wbr> <a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -376,12 +373,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

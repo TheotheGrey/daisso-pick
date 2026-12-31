@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -271,23 +268,23 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=deals">할인·혜택</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=deals">할인·<wbr>혜택</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
     <a href="../guides/changes-2027.html">🔁 2027 달라지는 제도</a>
     <a href="../index.html">🏠 okpick 홈</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 72 · 할인·혜택 · 혼인지원금</p>
+            <p class="kicker">ISSUE 72 ·<wbr> 할인·<wbr>혜택 ·<wbr> 혼인지원금</p>
       <h1>2027년 1월 1일 이후 결혼신고하면,<br>부부 100만원 혼인지원금 받는다</h1>
-      <p class="hook">2027년 1월 1일 이후 혼인신고를 한 부부는 소득·연령과 관계없이 100만원(1인 50만원)을 한 번 받습니다. 신청·지급 절차는 2027년 하반기부터 시작될 예정이에요.</p>
-      <p class="lead">대통령 직속 인구전략위원회는 2026년 12월 22일 2027년 주요 인구 정책을 소개하며, 2027년 1월 1일 이후 혼인신고를 한 부부에게 1인당 50만원씩 모두 100만원의 혼인지원금을 지급한다고 밝혔습니다. 성평등가족부는 2027년 예산에 혼인지원금 1,663억원을 신규 편성하고, 세부 절차를 마련해 2027년 하반기부터 신청·지급을 시작할 계획입니다.</p>
-      <p class="byline">작성·수정 2026-12-27 · 확인 기준 2026-12-27 · okpick 이슈·브리핑</p>
+      <p class="hook">2027년 1월 1일 이후 혼인신고를 한 부부는 소득·<wbr>연령과 관계없이 100만원(1인 50만원)을 한 번 받습니다. 신청·<wbr>지급 절차는 2027년 하반기부터 시작될 예정이에요.</p>
+      <p class="lead">대통령 직속 인구전략위원회는 2026년 12월 22일 2027년 주요 인구 정책을 소개하며, 2027년 1월 1일 이후 혼인신고를 한 부부에게 1인당 50만원씩 모두 100만원의 혼인지원금을 지급한다고 밝혔습니다. 성평등가족부는 2027년 예산에 혼인지원금 1,663억원을 신규 편성하고, 세부 절차를 마련해 2027년 하반기부터 신청·<wbr>지급을 시작할 계획입니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-27 ·<wbr> 확인 기준 2026-12-27 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">혼인지원금 100만원</span>
         <span class="tag">2027년 1월 1일 혼인신고</span>
@@ -297,9 +294,9 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
-        <li data-n="01">2027년 1월 1일 이후 혼인신고를 한 부부에게 부부당 100만원(개인별 50만원)의 혼인지원금이 지급됩니다. 소득·연령과 관계없이 생애 1회 지원하고, 2026년 상반기에 혼인신고를 한 부부도 대상에 포함됩니다.</li>
+        <li data-n="01">2027년 1월 1일 이후 혼인신고를 한 부부에게 부부당 100만원(개인별 50만원)의 혼인지원금이 지급됩니다. 소득·<wbr>연령과 관계없이 생애 1회 지원하고, 2026년 상반기에 혼인신고를 한 부부도 대상에 포함됩니다.</li>
         <li data-n="02">2027년 1월부터 바로 지급되는 것은 아닙니다. 세부 지급 절차를 마련해 2027년 하반기부터 신청을 받아 지급할 예정이고, 2027년 예산은 1,663억원이 편성됐습니다.</li>
         <li data-n="03">혼인지원금은 2026년 말 일몰되는 혼인세액공제를 현금성 지원으로 바꾼 제도입니다. 지급 근거를 담은 건강가정기본법 개정안이 2026년 10월 29일 국회에 발의돼 있어 법률 통과와 사업 지침이 최종 조건으로 남아 있습니다.</li>
       </ol>
@@ -307,9 +304,9 @@
 
     <nav class="toc" aria-label="목차">
         <a href="#s1">누가 얼마 받나</a>
-        <a href="#s2">돈 나오는 시기·절차</a>
+        <a href="#s2">돈 나오는 시기·<wbr>절차</a>
         <a href="#s3">1분 확인 순서</a>
-        <a href="#s4">함정·주의점</a>
+        <a href="#s4">함정·<wbr>주의점</a>
         <a href="#s5">해당 안 될 때</a>
         <a href="#faq">FAQ</a>
     </nav>
@@ -323,17 +320,17 @@
           <tbody>
             <tr><td>대상</td><td>2027년 1월 1일 이후 혼인신고를 한 부부</td></tr>
             <tr><td>금액</td><td>부부당 100만원(1인 50만원)</td></tr>
-            <tr><td>소득·연령 요건</td><td>없음(소득과 연령에 관계없이 동일 지원)</td></tr>
+            <tr><td>소득·<wbr>연령 요건</td><td>없음(소득과 연령에 관계없이 동일 지원)</td></tr>
             <tr><td>지원 횟수</td><td>생애 1회</td></tr>
-            <tr><td>신청·지급</td><td>2027년 하반기부터 신청·지급 시작 예정</td></tr>
+            <tr><td>신청·<wbr>지급</td><td>2027년 하반기부터 신청·<wbr>지급 시작 예정</td></tr>
             <tr><td>예산</td><td>2027년 1,663억원 편성</td></tr>
-            <tr><td>재원 분담</td><td>중앙·지방 공동 부담, 기준 국고보조율 서울 35%·그 외 65%</td></tr>
+            <tr><td>재원 분담</td><td>중앙·<wbr>지방 공동 부담, 기준 국고보조율 서울 35%·<wbr>그 외 65%</td></tr>
             <tr><td>지급 근거</td><td>건강가정기본법 일부개정법률안(2026-10-29 발의) 논의 중</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note">소득과 나이를 따지지 않는 보편 지원입니다. 세금을 낼 소득이 없어 혼인세액공제를 못 받던 사람도 대상이 됩니다.</p>
-      <p class="src">인구전략위원회 2027년 주요 인구 정책(2026-12-22) · 성평등가족부 보도설명자료(2026-11-11) · 연합뉴스·중앙일보(2026-12-22) · 성평등가족부 2027년 예산안(2026-09-01).</p>
+      <p class="src">인구전략위원회 2027년 주요 인구 정책(2026-12-22) ·<wbr> 성평등가족부 보도설명자료(2026-11-11) ·<wbr> 연합뉴스·<wbr>중앙일보(2026-12-22) ·<wbr> 성평등가족부 2027년 예산안(2026-09-01).</p>
     </section>
 
     <section id="s2">
@@ -341,13 +338,13 @@
       <p>혼인지원금은 2027년 1월 1일부터 바로 나오는 것이 아닙니다. 정부는 지급 절차를 마련한 뒤 2027년 하반기부터 신청을 받아 지급할 예정이고, 2027년 상반기에 혼인신고를 한 부부도 지급 대상에 포함됩니다.</p>
       <ul>
         <li><b>2026년까지의 제도</b> — 2026년 12월 31일까지 혼인신고한 부부는 기존 혼인세액공제(1인 최대 50만원)를 적용받습니다.</li>
-        <li><b>왜 바꿨나</b> — 혼인세액공제는 낼 세금이 없거나 적은 저소득층은 혜택을 받지 못하거나 일부만 받는 한계가 있었습니다. 이를 보완해 소득·연령과 관계없이 현금으로 주는 방식으로 전환했습니다.</li>
+        <li><b>왜 바꿨나</b> — 혼인세액공제는 낼 세금이 없거나 적은 저소득층은 혜택을 받지 못하거나 일부만 받는 한계가 있었습니다. 이를 보완해 소득·<wbr>연령과 관계없이 현금으로 주는 방식으로 전환했습니다.</li>
         <li><b>재원</b> — 중앙정부와 지방정부가 나눠 부담합니다. 기준 국고보조율은 서울 35%, 그 외 지역 65%이고, 지자체 재정 여건에 따라 10%포인트를 더할 수 있습니다.</li>
         <li><b>지자체 준비</b> — 인천시는 2027년 7월 시행을 목표로 사업을 준비 중이라고 밝혔습니다. 지자체마다 신청 시점이 다를 수 있습니다.</li>
-        <li><b>신청 방법</b> — 세부 신청 창구·서류·지급 계좌 방식은 사업 지침이 나오면 정해집니다. 인천시 안내로는 혼인신고일부터 1년 이내 신청하고 본인 명의 계좌로 지급하는 방식이 제시됐습니다.</li>
+        <li><b>신청 방법</b> — 세부 신청 창구·<wbr>서류·<wbr>지급 계좌 방식은 사업 지침이 나오면 정해집니다. 인천시 안내로는 혼인신고일부터 1년 이내 신청하고 본인 명의 계좌로 지급하는 방식이 제시됐습니다.</li>
       </ul>
       <p class="note warn"><b>지급 근거 법률이 아직 국회에 있습니다.</b> 건강가정기본법 일부개정법률안은 2026년 10월 29일 발의돼 논의 중입니다. 법률 통과와 사업 지침 확정 전에는 세부 절차가 바뀔 수 있습니다.</p>
-      <p class="src">성평등가족부 보도설명자료(2026-11-11) · 인구전략위원회(2026-12-22) · 인천시 보도자료(2026-11-10) · 연합뉴스(2026-12-22) · 파이낸셜뉴스(2026-09-01).</p>
+      <p class="src">성평등가족부 보도설명자료(2026-11-11) ·<wbr> 인구전략위원회(2026-12-22) ·<wbr> 인천시 보도자료(2026-11-10) ·<wbr> 연합뉴스(2026-12-22) ·<wbr> 파이낸셜뉴스(2026-09-01).</p>
     </section>
 
     <section id="s3">
@@ -355,21 +352,21 @@
       <ol class="steps">
         <li><b>혼인신고 날짜 확인</b>2027년 1월 1일 이후 혼인신고를 했는지 확인합니다. 2026년 12월 31일 이전 신고분은 종전 혼인세액공제 대상입니다.</li>
         <li><b>혼인관계증명서 준비</b>지급 절차가 확정되면 혼인 관계를 증명하는 서류가 필요할 수 있습니다. 혼인관계증명서 발급 방법을 미리 확인해 둡니다.</li>
-        <li><b>2027년 하반기 지자체 공고 확인</b>거주지 시·군·구 홈페이지와 주민센터에서 혼인지원금 신청 기간·창구 안내를 확인합니다.</li>
+        <li><b>2027년 하반기 지자체 공고 확인</b>거주지 시·<wbr>군·<wbr>구 홈페이지와 주민센터에서 혼인지원금 신청 기간·<wbr>창구 안내를 확인합니다.</li>
         <li><b>본인 명의 계좌 준비</b>부부 각각 50만원을 지급할 경우 각자 본인 명의 계좌가 필요할 수 있습니다.</li>
         <li><b>신청 후 지급 내역 확인</b>지급일이 지나도 입금되지 않으면 신청 처리 상태를 주민센터에 확인합니다.</li>
       </ol>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 놓치기 쉬운 함정·주의점</h2>
+      <h2><span class="num">04</span> 놓치기 쉬운 함정·<wbr>주의점</h2>
       <ul class="check">
-        <li><b>1월 1일은 ‘대상 기준일’이지 지급일이 아닙니다.</b> 2027년 1월 1일 이후 혼인신고분이 대상이지만, 실제 신청·지급은 절차가 마련된 뒤 2027년 하반기부터 이뤄집니다.</li>
+        <li><b>1월 1일은 ‘대상 기준일’이지 지급일이 아닙니다.</b> 2027년 1월 1일 이후 혼인신고분이 대상이지만, 실제 신청·<wbr>지급은 절차가 마련된 뒤 2027년 하반기부터 이뤄집니다.</li>
         <li><b>2026년 혼인신고는 대상이 아닙니다.</b> 2026년 12월 31일 이전 혼인신고한 부부는 혼인세액공제를 적용받습니다.</li>
         <li><b>2027년 상반기 신고자도 대상</b> — 하반기 신청이 시작되기 전에 혼인신고를 해도 대상에 포함됩니다.</li>
         <li><b>생애 1회</b> — 부부당 한 번만 지원합니다.</li>
-        <li><b>지자체마다 시기가 다를 수 있습니다.</b> 국고보조율과 지방비 분담 협의에 따라 지역별 신청·지급 시점이 달라질 수 있습니다.</li>
-        <li><b>법률·지침 확정 전입니다.</b> 발의된 법안과 성평등가족부 사업 지침이 최종 기준이므로, 2027년 공고문을 확인해야 합니다.</li>
+        <li><b>지자체마다 시기가 다를 수 있습니다.</b> 국고보조율과 지방비 분담 협의에 따라 지역별 신청·<wbr>지급 시점이 달라질 수 있습니다.</li>
+        <li><b>법률·<wbr>지침 확정 전입니다.</b> 발의된 법안과 성평등가족부 사업 지침이 최종 기준이므로, 2027년 공고문을 확인해야 합니다.</li>
       </ul>
       <p class="note warn"><b>“혼인신고만 하면 자동으로 100만원이 들어온다”는 말은 아직 아닙니다.</b> 하반기 신청 절차가 열리면 별도로 신청해야 합니다.</p>
     </section>
@@ -380,9 +377,9 @@
         <li><b>2026년 12월 31일까지 혼인신고했다면</b> — 혼인세액공제(1인 50만원) 대상입니다. 2027년 1~2월 연말정산에서 적용 여부를 확인하세요.</li>
         <li><b>신청 기간을 놓쳤다면</b> — 지자체별 지급 절차와 추가 신청 기간을 주민센터에 확인합니다.</li>
         <li><b>해외에 거주한다면</b> — 거주지 국내 여부와 신청 방식은 사업 지침을 확인해야 합니다.</li>
-        <li><b>1인 가구·비혼 가구라면</b> — 혼인지원금 대상은 아닙니다. 정부는 비혼 가구·1인 가구 지원도 강화한다고 밝혔으니 별도 정책을 확인하세요.</li>
+        <li><b>1인 가구·<wbr>비혼 가구라면</b> — 혼인지원금 대상은 아닙니다. 정부는 비혼 가구·<wbr>1인 가구 지원도 강화한다고 밝혔으니 별도 정책을 확인하세요.</li>
       </ul>
-      <p class="src">성평등가족부(2026-11-11) · 인구전략위원회(2026-12-22) · 인천시(2026-11-10) · 2026-12-27 확인. 신청 절차는 2027년 지자체 공고로 확인하세요.</p>
+      <p class="src">성평등가족부(2026-11-11) ·<wbr> 인구전략위원회(2026-12-22) ·<wbr> 인천시(2026-11-10) ·<wbr> 2026-12-27 확인. 신청 절차는 2027년 지자체 공고로 확인하세요.</p>
     </section>
 
 
@@ -411,23 +408,23 @@
         </div>
         <div class="qa">
           <p class="q">혼인지원금은 어떤 제도에서 바뀐 건가요?</p>
-          <p class="a">2026년 말 일몰되는 혼인세액공제를 소득·연령과 관계없이 현금으로 지급하는 제도로 전환한 것입니다. 지급 근거를 담은 건강가정기본법 개정안은 국회 논의 중입니다.</p>
+          <p class="a">2026년 말 일몰되는 혼인세액공제를 소득·<wbr>연령과 관계없이 현금으로 지급하는 제도로 전환한 것입니다. 지급 근거를 담은 건강가정기본법 개정안은 국회 논의 중입니다.</p>
         </div>
       </div>
-      <p class="src">출처: 인구전략위원회 2027년 주요 인구 정책(2026-12-22) · 성평등가족부 보도설명자료(2026-11-11) · 인천광역시 보도자료(2026-11-10) · 성평등가족부 2027년 예산안(2026-09-01) · 연합뉴스·중앙일보(2026-12-22) · 기준일 2026-12-27.</p>
+      <p class="src">출처: 인구전략위원회 2027년 주요 인구 정책(2026-12-22) ·<wbr> 성평등가족부 보도설명자료(2026-11-11) ·<wbr> 인천광역시 보도자료(2026-11-10) ·<wbr> 성평등가족부 2027년 예산안(2026-09-01) ·<wbr> 연합뉴스·<wbr>중앙일보(2026-12-22) ·<wbr> 기준일 2026-12-27.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
       <a class="pv" href="./ai-training-privacy-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">개인정보 AI 학습 특례 2027년 3월 9일 시행</span></a>
-      <a class="nx" href="./education-benefit-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">2027 교육급여 초 51만·중 71만·고 94만원</span></a>
+      <a class="nx" href="./education-benefit-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
       <p class="disc">이 글은 정부 발표와 보도를 2026년 12월 27일 기준으로 정리한 참고 자료입니다. 혼인지원금 지급 근거 법률과 세부 신청 절차는 2027년 확정 공고를 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -435,12 +432,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -254,10 +251,7 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
-  table.t4{table-layout:fixed}
-  table.t4 th:nth-child(1){width:21%} table.t4 th:nth-child(2){width:27%} table.t4 th:nth-child(3){width:52%}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
-  table.tcal th:nth-child(1){width:16%} table.tcal th:nth-child(2){width:25%} table.tcal th:nth-child(3){width:33%} table.tcal th:nth-child(4){width:26%}
 
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -278,24 +272,24 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=deals">할인·혜택</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=deals">할인·<wbr>혜택</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
     <a href="./year-end-deadlines-2026.html">💰 12월 31일 마감 돈 4가지</a>
     <a href="./year-end-finance-calendar-2026.html">📅 연말연시 금융 달력</a>
     <a href="./yearend-tax-jan-2027.html">🧾 연말정산 간소화 1월 15일</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 92 · 할인·혜택 · 고향사랑기부 12/31 마감</p>
+            <p class="kicker">ISSUE 92 ·<wbr> 할인·<wbr>혜택 ·<wbr> 고향사랑기부 12/31 마감</p>
       <h1>고향사랑기부,<br>31일 밤 11시 30분이 마감</h1>
       <p class="hook">2026년 귀속 세액공제를 받으려면 12월 31일(목) 밤 11시 30분까지 고향사랑e음에서 결제를 마쳐야 합니다. 올해는 10만 원 초과~20만 원 이하 구간 공제율이 16.5%에서 44%로 올라, 20만 원을 내면 세액공제 14만 4,000원과 답례품 6만 원까지 받습니다.</p>
       <p class="lead">고향사랑기부금 세액공제는 돈을 지출한 과세연도에 받습니다. 기준은 신청일이 아니라 결제 완료일이라, 12월 31일 23시 30분을 넘기면 2027년 기부가 되어 2028년 연말정산으로 넘어갑니다. 행정안전부에 따르면 12월 28일까지 모인 기부금은 1,649억 원으로 역대 최대이고, 12월 29일에는 접속이 30분~1시간 지연되기도 했습니다. 해마다 연말에 몰리는 만큼 여유 있게 결제하는 게 안전합니다.</p>
-      <p class="byline">작성·수정 2026-12-30 · 확인 기준 2026-12-30 · okpick 이슈·브리핑</p>
+      <p class="byline">작성·<wbr>수정 2026-12-30 ·<wbr> 확인 기준 2026-12-30 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">고향사랑기부 12월 31일</span>
         <span class="tag">고향사랑e음 마감</span>
@@ -306,20 +300,20 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
         <li data-n="01">2026년 귀속 고향사랑기부금 세액공제를 받으려면 12월 31일(목) 밤 11시 30분까지 결제를 마쳐야 합니다. 고향사랑e음은 매일 01:00~23:30만 결제할 수 있고, 기준은 신청일이 아니라 결제 완료일입니다.</li>
         <li data-n="02">2026년 공제율은 10만 원 이하 100%, 10만 원 초과~20만 원 이하 44%, 20만 원 초과~2,000만 원 이하 16.5%입니다(지방소득세 포함). 20만 원을 기부하면 세액공제 14만 4,000원과 답례품 6만 원까지 받습니다.</li>
-        <li data-n="03">주민등록상 주소지의 광역·기초 지자체에는 기부할 수 없고, 연간 한도는 개인 2,000만 원입니다. 낼 세금이 없으면 공제도 0원이며 남은 공제는 다음 해로 넘어가지 않습니다.</li>
+        <li data-n="03">주민등록상 주소지의 광역·<wbr>기초 지자체에는 기부할 수 없고, 연간 한도는 개인 2,000만 원입니다. 낼 세금이 없으면 공제도 0원이며 남은 공제는 다음 해로 넘어가지 않습니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
         <a href="#s1">한눈에 — 12월 31일 23:30 마감</a>
-        <a href="#s2">얼마 돌려받나 — 10만원 100%·20만원 44%</a>
-        <a href="#s3">신청·기부 방법 — 고향사랑e음·농협 창구</a>
+        <a href="#s2">얼마 돌려받나 — 10만원 100%·<wbr>20만원 44%</a>
+        <a href="#s3">신청·<wbr>기부 방법 — 고향사랑e음·<wbr>농협 창구</a>
         <a href="#s4">2027년부터 달라지는 것 — 지역별 공제율</a>
-        <a href="#s5">헷갈리는 점·주의</a>
+        <a href="#s5">헷갈리는 점·<wbr>주의</a>
         <a href="#faq">FAQ</a>
     </nav>
 
@@ -340,11 +334,11 @@
       </div>
       <ul>
         <li><b>고향사랑e음</b> — 행정안전부 공식 플랫폼(ilovegohyang.go.kr)의 온라인 기부는 매일 01:00~23:30에 열리고 23:30부터 다음 날 01:00까지는 점검 시간입니다. PC와 모바일 앱 모두 같습니다.</li>
-        <li><b>농협 창구</b> — NH농협은행·농축협 창구는 12월 31일(목) 영업시간 안에 신분증을 들고 가서 기탁서를 작성합니다. 통상 09:00~16:00이지만 지점별 마감 시각을 확인하세요.</li>
-        <li><b>민간 플랫폼·은행 앱</b> — 위기브·웰로 등 민간 기부 플랫폼과 은행 앱은 마감 시각이 각자 다르므로 앱 공지나 고객센터에서 확인해야 합니다.</li>
+        <li><b>농협 창구</b> — NH농협은행·<wbr>농축협 창구는 12월 31일(목) 영업시간 안에 신분증을 들고 가서 기탁서를 작성합니다. 통상 09:00~16:00이지만 지점별 마감 시각을 확인하세요.</li>
+        <li><b>민간 플랫폼·<wbr>은행 앱</b> — 위기브·<wbr>웰로 등 민간 기부 플랫폼과 은행 앱은 마감 시각이 각자 다르므로 앱 공지나 고객센터에서 확인해야 합니다.</li>
       </ul>
       <p class="note warn"><b>연말에는 접속이 몰립니다</b> — SBS가 12월 29일 보도한 행정안전부 집계에 따르면 12월 28일까지 모인 고향사랑기부금은 1,649억 원으로 전년(1,515억 원)을 넘어 역대 최대입니다. 29일에는 동시 접속자가 2만 5,000명까지 몰려 고향사랑e음과 민간 플랫폼 접속이 30분~1시간 지연됐습니다. 마감 당일 밤을 피해 30일까지 결제하는 게 안전합니다.</p>
-      <p class="src">조세특례제한법 제58조 · 행정안전부 고향사랑e음 안내(기부 가능 시간 01:00~23:30) · 한국경제TV(2026-12-24) · SBS(2026-12-29) · 2026-12-30 확인.</p>
+      <p class="src">조세특례제한법 제58조 ·<wbr> 행정안전부 고향사랑e음 안내(기부 가능 시간 01:00~23:30) ·<wbr> 한국경제TV(2026-12-24) ·<wbr> SBS(2026-12-29) ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s2">
@@ -352,7 +346,7 @@
       <p>공제율은 연간 누적 기부액을 위에서부터 구간별로 잘라 적용합니다. 2025년 12월 23일 개정된 조세특례제한법(법률 제21223호)으로 2026년부터 <b>10만 원 초과~20만 원 이하 구간이 새로 생겼고 공제율이 16.5%에서 44%로 올랐습니다</b>.</p>
       <div class="tbl-wrap">
         <table class="t3">
-          <thead><tr><th scope="col">연간 누적 기부액</th><th scope="col">공제율(지방소득세 포함)</th><th scope="col">소득세·지방세 기준</th></tr></thead>
+          <thead><tr><th scope="col">연간 누적 기부액</th><th scope="col">공제율(지방소득세 포함)</th><th scope="col">소득세·<wbr>지방세 기준</th></tr></thead>
           <tbody>
             <tr><td><b>10만 원 이하</b></td><td><b>100%</b></td><td>소득세 기부금의 110분의 100 + 지방소득세 10%</td></tr>
             <tr><td><b>10만 원 초과~20만 원 이하</b></td><td><b>44%</b></td><td>초과분의 소득세 40% + 지방소득세 10%</td></tr>
@@ -363,72 +357,72 @@
       </div>
       <div class="tbl-wrap">
         <table class="t3">
-          <thead><tr><th scope="col">기부금</th><th scope="col">세액공제</th><th scope="col">답례품·실부담</th></tr></thead>
+          <thead><tr><th scope="col">기부금</th><th scope="col">세액공제</th><th scope="col">답례품·<wbr>실부담</th></tr></thead>
           <tbody>
-            <tr><td><b>10만 원</b></td><td>10만 원 (100%)</td><td>답례품 3만 원 · 실부담 <b>0원</b></td></tr>
-            <tr><td><b>20만 원</b></td><td>14만 4,000원</td><td>답례품 6만 원 · 실부담 <b>5만 6,000원</b></td></tr>
-            <tr><td>30만 원</td><td>16만 500원</td><td>답례품 9만 원 · 실부담 13만 9,500원</td></tr>
-            <tr><td>50만 원</td><td>19만 3,500원</td><td>답례품 15만 원 · 실부담 30만 6,500원</td></tr>
-            <tr><td>100만 원</td><td>27만 6,000원</td><td>답례품 30만 원 · 실부담 72만 4,000원</td></tr>
+            <tr><td><b>10만 원</b></td><td>10만 원 (100%)</td><td>답례품 3만 원 ·<wbr> 실부담 <b>0원</b></td></tr>
+            <tr><td><b>20만 원</b></td><td>14만 4,000원</td><td>답례품 6만 원 ·<wbr> 실부담 <b>5만 6,000원</b></td></tr>
+            <tr><td>30만 원</td><td>16만 500원</td><td>답례품 9만 원 ·<wbr> 실부담 13만 9,500원</td></tr>
+            <tr><td>50만 원</td><td>19만 3,500원</td><td>답례품 15만 원 ·<wbr> 실부담 30만 6,500원</td></tr>
+            <tr><td>100만 원</td><td>27만 6,000원</td><td>답례품 30만 원 ·<wbr> 실부담 72만 4,000원</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
         <li><b>20만 원이면 세액공제 14만 4,000원</b> — 첫 10만 원은 전액(10만 원), 이를 넘는 10만 원에만 44%가 붙어 4만 4,000원입니다. 2025년에는 20만 원을 내면 11만 6,500원을 공제받았으니 올해는 2만 7,500원 늘었습니다.</li>
         <li><b>답례품은 기부금의 30% 이내</b> — 기부 포인트로 기부 지역 답례품을 주문합니다. 유효기간은 5년입니다.</li>
-        <li><b>지방소득세 포함 숫자</b> — 조세특례제한법 조문에는 소득세 기준 110분의 100·40%·15%로 적혀 있고, 여기에 소득세 공제액의 10%인 지방소득세 감면을 더해 100%·44%·16.5%가 됩니다.</li>
+        <li><b>지방소득세 포함 숫자</b> — 조세특례제한법 조문에는 소득세 기준 110분의 100·<wbr>40%·<wbr>15%로 적혀 있고, 여기에 소득세 공제액의 10%인 지방소득세 감면을 더해 100%·<wbr>44%·<wbr>16.5%가 됩니다.</li>
       </ul>
-      <p class="note warn"><b>낼 세금이 있어야 받습니다</b> — 세액공제는 그해 종합소득산출세액 한도에서만 받습니다. 결정세액이 0원이면 공제도 0원이고, 받지 못한 공제액은 다음 해로 이월되지 않습니다. 기부자 본인 것이어야 하고, 법인·단체나 타인·가명 명의로는 기부할 수 없습니다.</p>
-      <p class="src">조세특례제한법 제58조 · 지방세특례제한법 제167조의2 · 고향사랑e음 「고향사랑기부제 안내」(공제율·답례품 30%) · 한국경제TV(2026-12-24) · 2026-12-30 확인.</p>
+      <p class="note warn"><b>낼 세금이 있어야 받습니다</b> — 세액공제는 그해 종합소득산출세액 한도에서만 받습니다. 결정세액이 0원이면 공제도 0원이고, 받지 못한 공제액은 다음 해로 이월되지 않습니다. 기부자 본인 것이어야 하고, 법인·<wbr>단체나 타인·<wbr>가명 명의로는 기부할 수 없습니다.</p>
+      <p class="src">조세특례제한법 제58조 ·<wbr> 지방세특례제한법 제167조의2 ·<wbr> 고향사랑e음 「고향사랑기부제 안내」(공제율·<wbr>답례품 30%) ·<wbr> 한국경제TV(2026-12-24) ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s3">
-      <h2><span class="num">03</span> 신청·기부 방법 — 고향사랑e음·농협 창구</h2>
+      <h2><span class="num">03</span> 신청·<wbr>기부 방법 — 고향사랑e음·<wbr>농협 창구</h2>
       <p>고향사랑기부제는 주민등록상 주소지가 아닌 지방자치단체에 개인이 기부하면 세액공제와 답례품을 주는 제도입니다. 어디로 내든 세액공제율과 답례품 30% 기준은 같습니다.</p>
       <ol class="steps">
-        <li><b>고향사랑e음 접속·본인 확인</b>고향사랑e음(ilovegohyang.go.kr) 홈페이지나 앱에서 본인 명의 휴대폰으로 인증하고, 주민등록번호 뒷자리로 주소지와 연간 잔여 한도를 확인합니다.</li>
-        <li><b>기부할 지자체 고르기</b>주민등록상 주소지의 광역·기초 지자체는 고를 수 없습니다. 예를 들어 서울 마포구에 주소를 두었다면 마포구와 서울시에는 기부할 수 없고, 다른 구나 다른 시·도는 가능합니다.</li>
-        <li><b>금액·답례품 고르기</b>개인 1인 연 2,000만 원까지 기부할 수 있습니다. 답례품은 기부금의 30% 이내에서 기부 포인트로 받습니다.</li>
-        <li><b>결제 완료</b>간편결제·계좌이체·신용카드 등으로 결제를 마칩니다. 신청서만 쓰고 결제하지 않으면 기부가 아니고, 결제하지 않은 신청은 당일 정리됩니다.</li>
-        <li><b>기부 내역 확인</b>결제 후 기부 내역에서 납부 완료를 확인합니다. 정상 완료된 기부금은 단순 변심으로 취소·환불하거나 지자체를 바꿀 수 없습니다.</li>
+        <li><b>고향사랑e음 접속·<wbr>본인 확인</b>고향사랑e음(ilovegohyang.go.kr) 홈페이지나 앱에서 본인 명의 휴대폰으로 인증하고, 주민등록번호 뒷자리로 주소지와 연간 잔여 한도를 확인합니다.</li>
+        <li><b>기부할 지자체 고르기</b>주민등록상 주소지의 광역·<wbr>기초 지자체는 고를 수 없습니다. 예를 들어 서울 마포구에 주소를 두었다면 마포구와 서울시에는 기부할 수 없고, 다른 구나 다른 시·<wbr>도는 가능합니다.</li>
+        <li><b>금액·<wbr>답례품 고르기</b>개인 1인 연 2,000만 원까지 기부할 수 있습니다. 답례품은 기부금의 30% 이내에서 기부 포인트로 받습니다.</li>
+        <li><b>결제 완료</b>간편결제·<wbr>계좌이체·<wbr>신용카드 등으로 결제를 마칩니다. 신청서만 쓰고 결제하지 않으면 기부가 아니고, 결제하지 않은 신청은 당일 정리됩니다.</li>
+        <li><b>기부 내역 확인</b>결제 후 기부 내역에서 납부 완료를 확인합니다. 정상 완료된 기부금은 단순 변심으로 취소·<wbr>환불하거나 지자체를 바꿀 수 없습니다.</li>
       </ol>
       <p class="note ok"><b>회사에 영수증을 따로 낼 필요가 없습니다</b> — 기부 정보가 국세청으로 넘어가 <a href="./yearend-tax-jan-2027.html">연말정산 간소화 서비스</a>에 자동으로 반영됩니다. 간소화 화면에는 국세인 소득세 공제분만 보입니다(10만 원 기부 → 90,909원). 지방소득세 9,090원은 최종 세액을 계산할 때 따로 공제됩니다.</p>
-      <p class="src">행정안전부 고향사랑e음 안내·FAQ(이용 시간·답례품) · 「고향사랑 기부금에 관한 법률」 · 한국경제TV(2026-12-24) · 2026-12-30 확인.</p>
+      <p class="src">행정안전부 고향사랑e음 안내·<wbr>FAQ(이용 시간·<wbr>답례품) ·<wbr> 「고향사랑 기부금에 관한 법률」 ·<wbr> 한국경제TV(2026-12-24) ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s4">
       <h2><span class="num">04</span> 2027년부터 달라지는 것 — 기부 지역별 공제율</h2>
-      <p>2026년 12월 22일 공포된 조세특례제한법 일부개정(법률 제22152호)으로 <b>2027년 1월 1일 이후 기부분부터는 기부 지역(권역)에 따라 공제율이 달라집니다</b>. 2026년 기부는 어느 지역에 내든 전국이 같은 공제율(100%·44%·16.5%)을 적용받습니다.</p>
+      <p>2026년 12월 22일 공포된 조세특례제한법 일부개정(법률 제22152호)으로 <b>2027년 1월 1일 이후 기부분부터는 기부 지역(권역)에 따라 공제율이 달라집니다</b>. 2026년 기부는 어느 지역에 내든 전국이 같은 공제율(100%·<wbr>44%·<wbr>16.5%)을 적용받습니다.</p>
       <div class="tbl-wrap">
         <table class="t3">
           <thead><tr><th scope="col">구간</th><th scope="col">2026년</th><th scope="col">2027년 기부분(지방세 포함)</th></tr></thead>
           <tbody>
             <tr><td>10만 원 이하</td><td>100%</td><td>100% (유지)</td></tr>
-            <tr><td>10만 원 초과~20만 원 이하</td><td>44%</td><td>1·2권역 44% · 3·4권역 <b>55%</b></td></tr>
-            <tr><td>20만 원 초과~2,000만 원 이하</td><td>16.5%</td><td>1~3권역 16.5% · 4권역 <b>27.5%</b></td></tr>
+            <tr><td>10만 원 초과~20만 원 이하</td><td>44%</td><td>1·<wbr>2권역 44% ·<wbr> 3·<wbr>4권역 <b>55%</b></td></tr>
+            <tr><td>20만 원 초과~2,000만 원 이하</td><td>16.5%</td><td>1~3권역 16.5% ·<wbr> 4권역 <b>27.5%</b></td></tr>
           </tbody>
         </table>
       </div>
       <ul>
         <li><b>올해가 44% 구간이 전국 공통인 마지막 해</b> — 2027년부터는 인구감소지역 등 일부 권역의 공제율이 더 올라가는 대신 일반 권역은 같습니다. 내 주소지가 어느 권역인지에 따라 공제율이 달라집니다.</li>
-        <li><b>지방소득세 감면 연장 여부 확인</b> — 55%·27.5%는 소득세 공제율에 지방소득세 10% 감면을 더한 숫자입니다. 지방소득세 감면(지방세특례제한법 제167조의2) 적용기한 연장 여부와 세부 권역은 고향사랑e음·국세청 공지를 확인하세요.</li>
+        <li><b>지방소득세 감면 연장 여부 확인</b> — 55%·<wbr>27.5%는 소득세 공제율에 지방소득세 10% 감면을 더한 숫자입니다. 지방소득세 감면(지방세특례제한법 제167조의2) 적용기한 연장 여부와 세부 권역은 고향사랑e음·<wbr>국세청 공지를 확인하세요.</li>
         <li><b>그래도 지금 내는 게 유리</b> — 20만 원까지 44% 구간을 적용받으려면 12월 31일 23시 30분 전에 결제를 마쳐야 합니다.</li>
       </ul>
-      <p class="src">조세특례제한법 일부개정(법률 제22152호, 2026-12-22 공포) · 조세특례제한법 제58조 · 지방세특례제한법 제167조의2 · 고향사랑e음 안내 · 2026-12-30 확인.</p>
+      <p class="src">조세특례제한법 일부개정(법률 제22152호, 2026-12-22 공포) ·<wbr> 조세특례제한법 제58조 ·<wbr> 지방세특례제한법 제167조의2 ·<wbr> 고향사랑e음 안내 ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 헷갈리는 점·주의</h2>
+      <h2><span class="num">05</span> 헷갈리는 점·<wbr>주의</h2>
       <ul class="check">
         <li><b>"12월 31일 자정까지 아닌가요?" — 아닙니다.</b> 고향사랑e음은 01:00~23:30만 결제할 수 있고 23:30~01:00은 점검 시간입니다. 실질 마감은 <b>12월 31일 23시 30분</b>입니다.</li>
         <li><b>"10만 원 내면 10만 원 다 돌려받나요?"</b> — 낼 세금이 있는 경우에 한해 세액공제 10만 원 전액과 답례품 최대 3만 원, 최대 13만 원 상당을 받습니다. 산출세액이 없으면 공제는 0원이고 이월되지 않습니다.</li>
         <li><b>"20만 원 내면 20만 원 다 돌려받나요?" — 아닙니다.</b> 첫 10만 원은 전액, 나머지 10만 원은 44%만 공제해 세액공제 14만 4,000원, 답례품 6만 원까지 합쳐 최대 20만 4,000원 상당입니다.</li>
-        <li><b>"주소지 지자체에도 낼 수 있나요?" — 안 됩니다.</b> 주민등록상 주소지의 광역·기초 지자체에는 기부할 수 없습니다. 고향이어도 주소지와 같으면 다른 지역으로 골라야 합니다.</li>
-        <li><b>"법인이나 가족 이름으로도 되나요?" — 개인만 됩니다.</b> 법인·단체와 타인·가명 명의는 안 되고, 세액공제는 실제로 기부한 본인에게만 적용됩니다.</li>
-        <li><b>"결제를 취소하거나 다른 지역으로 옮길 수 있나요?" — 안 됩니다.</b> 정상 완료된 기부금은 단순 변심 취소·환불, 지자체 변경, 다음 해로 넘기기가 안 되니 지역·금액·답례품을 다시 확인하고 결제하세요.</li>
+        <li><b>"주소지 지자체에도 낼 수 있나요?" — 안 됩니다.</b> 주민등록상 주소지의 광역·<wbr>기초 지자체에는 기부할 수 없습니다. 고향이어도 주소지와 같으면 다른 지역으로 골라야 합니다.</li>
+        <li><b>"법인이나 가족 이름으로도 되나요?" — 개인만 됩니다.</b> 법인·<wbr>단체와 타인·<wbr>가명 명의는 안 되고, 세액공제는 실제로 기부한 본인에게만 적용됩니다.</li>
+        <li><b>"결제를 취소하거나 다른 지역으로 옮길 수 있나요?" — 안 됩니다.</b> 정상 완료된 기부금은 단순 변심 취소·<wbr>환불, 지자체 변경, 다음 해로 넘기기가 안 되니 지역·<wbr>금액·<wbr>답례품을 다시 확인하고 결제하세요.</li>
         <li><b>"12월 31일 밤에 몰리나요?" — 그렇습니다.</b> 12월 29일에도 접속이 30분~1시간 지연됐습니다. 결제가 중간에 끊기면 기부가 완료되지 않았으니 기부 내역에서 상태를 확인하고 다시 결제하세요.</li>
       </ul>
-      <p class="note warn"><b>공제율·답례품·마감 시각은 바뀔 수 있습니다</b> — 행정안전부·고향사랑e음 공지와 플랫폼별 안내에 따라 달라질 수 있으니 결제 전 금액·지역·답례품을 다시 확인하세요.</p>
+      <p class="note warn"><b>공제율·<wbr>답례품·<wbr>마감 시각은 바뀔 수 있습니다</b> — 행정안전부·<wbr>고향사랑e음 공지와 플랫폼별 안내에 따라 달라질 수 있으니 결제 전 금액·<wbr>지역·<wbr>답례품을 다시 확인하세요.</p>
     </section>
 
     <!-- ads-slot: issue-mid-content -->
@@ -444,7 +438,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">2026년 고향사랑기부금 마감은 언제인가요?</p>
-          <p class="a">12월 31일(목) 밤 11시 30분까지 결제를 마쳐야 합니다. 고향사랑e음은 매일 01:00~23:30 운영하고 23:30~01:00은 점검 시간입니다. NH농협은행·농축협 창구는 12월 31일 영업시간 안(통상 09:00~16:00)에 신분증을 들고 가면 됩니다.</p>
+          <p class="a">12월 31일(목) 밤 11시 30분까지 결제를 마쳐야 합니다. 고향사랑e음은 매일 01:00~23:30 운영하고 23:30~01:00은 점검 시간입니다. NH농협은행·<wbr>농축협 창구는 12월 31일 영업시간 안(통상 09:00~16:00)에 신분증을 들고 가면 됩니다.</p>
         </div>
         <div class="qa">
           <p class="q">10만 원 기부하면 얼마 돌려받나요?</p>
@@ -456,7 +450,7 @@
         </div>
         <div class="qa">
           <p class="q">주민등록 주소지 지역에도 기부할 수 있나요?</p>
-          <p class="a">주민등록상 주소지의 광역·기초 지방자치단체에는 기부할 수 없습니다. 다른 시·도나 다른 시·군·구에는 기부할 수 있습니다.</p>
+          <p class="a">주민등록상 주소지의 광역·<wbr>기초 지방자치단체에는 기부할 수 없습니다. 다른 시·<wbr>도나 다른 시·<wbr>군·<wbr>구에는 기부할 수 있습니다.</p>
         </div>
         <div class="qa">
           <p class="q">12월 31일 밤 11시 30분을 넘기면 어떻게 되나요?</p>
@@ -467,20 +461,20 @@
           <p class="a">아니요. 기부 내역이 국세청 연말정산 간소화 서비스에 자동으로 반영됩니다. 화면에는 소득세 공제분만 보이고(10만 원 기부 → 90,909원), 지방소득세 9,090원은 최종 세액 계산에서 따로 공제됩니다.</p>
         </div>
       </div>
-      <p class="src">출처: 조세특례제한법 제58조 · 지방세특례제한법 제167조의2 · 「고향사랑 기부금에 관한 법률」 · 행정안전부 고향사랑e음 안내(ilovegohyang.go.kr) · 행정안전부 보도자료(2026-08-10) · 한국경제TV(2026-12-24) · SBS(2026-12-29) · 조세특례제한법 일부개정(법률 제22152호, 2026-12-22 공포) · 2026-12-30 확인.</p>
+      <p class="src">출처: 조세특례제한법 제58조 ·<wbr> 지방세특례제한법 제167조의2 ·<wbr> 「고향사랑 기부금에 관한 법률」 ·<wbr> 행정안전부 고향사랑e음 안내(ilovegohyang.go.kr) ·<wbr> 행정안전부 보도자료(2026-08-10) ·<wbr> 한국경제TV(2026-12-24) ·<wbr> SBS(2026-12-29) ·<wbr> 조세특례제한법 일부개정(법률 제22152호, 2026-12-22 공포) ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
       <a class="pv" href="./job-seeker-allowance-650k-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">구직촉진수당 월 65만원 — 2027년 1월부터</span></a>
       <a class="nx empty" href="#" tabindex="-1" aria-hidden="true"><span class="pl">다음 이슈 →</span><span class="pt">　</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·빙판 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·해동법</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·<wbr>빙판 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·<wbr>해동법</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 조세특례제한법과 행정안전부 고향사랑e음 안내를 2026-12-30 기준으로 정리한 참고 자료입니다. 세액공제는 개인의 산출세액에 따라 달라지고, 결제·마감 시각은 플랫폼 공지에 따라 달라질 수 있으니 결제 전 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 조세특례제한법과 행정안전부 고향사랑e음 안내를 2026-12-30 기준으로 정리한 참고 자료입니다. 세액공제는 개인의 산출세액에 따라 달라지고, 결제·<wbr>마감 시각은 플랫폼 공지에 따라 달라질 수 있으니 결제 전 확인하세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -488,12 +482,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -251,7 +248,7 @@
           <circle cx="476" cy="0" r="86" fill="#EDE9FE" opacity=".85"/>
           <circle cx="46" cy="146" r="58" fill="#EDE9FE" opacity=".6"/>
           <path d="M24 22h22M24 28h12" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#7C3AED">OKPICK GUIDE · JAPAN eSIM</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#7C3AED">OKPICK GUIDE ·<wbr> JAPAN eSIM</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">일본 통신 4가지 비교</text>
           <path d="M24 96h44" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
           <rect x="420" y="24" width="42" height="82" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
@@ -263,14 +260,14 @@
           <circle cx="350" cy="62" r="6" fill="#C4B5FD" opacity=".7"/>
         </svg>
       </div>
-            <p class="kicker">📶 일본 여행 · 통신 비교</p>
-      <h1>일본 여행 통신<br>eSIM·유심·포켓와이파이 비교</h1>
+            <p class="kicker">📶 일본 여행 ·<wbr> 통신 비교</p>
+      <h1>일본 여행 통신<br>eSIM·<wbr>유심·<wbr>포켓와이파이 비교</h1>
       <p class="lead">혼자 짧게 가면 eSIM, 3명 이상이면 포켓와이파이, 인증 문자가 꼭 필요하면 양쪽을 함께. 2026년 12월 가격과 '무제한' 속도 제한, 기종별 설정법까지 표로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-26 · 가격 확인 2026-12-17~22</p>
+      <p class="byline">작성·<wbr>수정 2026-12-26 ·<wbr> 가격 확인 2026-12-17~22</p>
       <div class="tags">
         <span class="tag butter">eSIM 5일 1만원대</span>
         <span class="tag mint">FUP 128kbps~1Mbps</span>
-        <span class="tag">iPhone·Galaxy 설정</span>
+        <span class="tag">iPhone·<wbr>Galaxy 설정</span>
         <span class="tag">듀얼심</span>
       </div>
       <nav class="toc" aria-label="목차">
@@ -278,22 +275,22 @@
         <a href="#s2">가격 비교</a>
         <a href="#s3">무제한 함정</a>
         <a href="#s4">기종별 설정</a>
-        <a href="#s5">듀얼심·인증문자</a>
+        <a href="#s5">듀얼심·<wbr>인증문자</a>
         <a href="#s6">체크 10</a>
       </nav>
     </header>
 
     <section id="s0">
-      <p>일본에서 데이터를 쓰는 방법은 <b>eSIM</b>, <b>실물 유심</b>, <b>포켓와이파이</b>, <b>통신 3사 로밍</b> 네 가지입니다. 혼자 짧게 가면 eSIM, 3명 이상이면 포켓와이파이, 은행·본인인증 문자와 통화가 꼭 필요하면 듀얼심이나 로밍이 답입니다. 2026년 12월 판매처 가격으로 비교해 드립니다.</p>
+      <p>일본에서 데이터를 쓰는 방법은 <b>eSIM</b>, <b>실물 유심</b>, <b>포켓와이파이</b>, <b>통신 3사 로밍</b> 네 가지입니다. 혼자 짧게 가면 eSIM, 3명 이상이면 포켓와이파이, 은행·<wbr>본인인증 문자와 통화가 꼭 필요하면 듀얼심이나 로밍이 답입니다. 2026년 12월 판매처 가격으로 비교해 드립니다.</p>
     </section>
 
     <section id="s1">
       <h2><span class="num">01</span> 한눈에 — 상황별 선택</h2>
       <div class="lcd">
-        <span><i>eSIM</i> 1인 · 짧게</span>
+        <span><i>eSIM</i> 1인 ·<wbr> 짧게</span>
         <span><i>WiFi</i> 2~4인</span>
         <span><i>USIM</i> eSIM 미지원 폰</span>
-        <span><i>ROAMING</i> 통화·인증</span>
+        <span><i>ROAMING</i> 통화·<wbr>인증</span>
       </div>
       <div class="tbl-wrap">
         <table class="t3">
@@ -302,9 +299,9 @@
           </thead>
           <tbody>
             <tr><td>혼자 또는 둘, eSIM 지원 폰</td><td>eSIM</td><td>가장 싸고 QR로 설치, 공항 카운터에 들를 일 없음</td></tr>
-            <tr><td>3명 이상, 노트북·태블릿</td><td>포켓와이파이</td><td>1대 최대 5대 연결, 요금을 나누면 1인 부담이 적음</td></tr>
-            <tr><td>eSIM 미지원 폰</td><td>실물 유심</td><td>유심 트레이 교체, 수령·반납 시간이 붙음</td></tr>
-            <tr><td>은행·본인인증·업무 통화</td><td>듀얼심 또는 로밍</td><td>한국 번호를 살려 문자·통화 수신</td></tr>
+            <tr><td>3명 이상, 노트북·<wbr>태블릿</td><td>포켓와이파이</td><td>1대 최대 5대 연결, 요금을 나누면 1인 부담이 적음</td></tr>
+            <tr><td>eSIM 미지원 폰</td><td>실물 유심</td><td>유심 트레이 교체, 수령·<wbr>반납 시간이 붙음</td></tr>
+            <tr><td>은행·<wbr>본인인증·<wbr>업무 통화</td><td>듀얼심 또는 로밍</td><td>한국 번호를 살려 문자·<wbr>통화 수신</td></tr>
           </tbody>
         </table>
       </div>
@@ -315,26 +312,26 @@
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
-            <tr><th scope="col">방식 · 상품</th><th scope="col">데이터</th><th scope="col">가격 · 수령</th></tr>
+            <tr><th scope="col">방식 ·<wbr> 상품</th><th scope="col">데이터</th><th scope="col">가격 ·<wbr> 수령</th></tr>
           </thead>
           <tbody>
-            <tr><td>eSIM · 도시락eSIM 로컬 5G 무제한 5일</td><td>무제한(FUP)</td><td>12,560원(정가 15,700원) · QR·바로설치</td></tr>
-            <tr><td>eSIM · 로컬 3GB·7일 (도코모)</td><td>3GB / 7일</td><td>7,200원 · QR</td></tr>
-            <tr><td>eSIM · Airalo 일본 5GB·7일</td><td>5GB / 7일</td><td>약 $9(약 1만 2,000원) · 앱·QR</td></tr>
-            <tr><td>유심 · 말톡 5일 매일 1GB</td><td>1GB / 일</td><td>5,800원 + 수령·배송비 3,000원</td></tr>
-            <tr><td>유심 · 말톡 5일 무제한</td><td>무제한</td><td>19,500원(소프트뱅크) · 16,000원(KDDI) + 3,000원</td></tr>
-            <tr><td>포켓와이파이 · KT 로밍 에그</td><td>매일 5GB 후 1Mbps</td><td>하루 3,300원(5일 16,500원) · 최대 5대</td></tr>
-            <tr><td>포켓와이파이 · 와이파이도시락</td><td>하루 2GB / 무제한</td><td>3,200원 / 4,900원·일 (6일째부터 2,600 / 3,900원)</td></tr>
-            <tr><td>로밍 · KT 하루종일 로밍 톡</td><td>200kbps</td><td>하루 3,300원 · 설정만</td></tr>
-            <tr><td>로밍 · KT 로밍 베이직</td><td>요금제별</td><td>하루 11,000원 · 내 번호 그대로</td></tr>
+            <tr><td>eSIM ·<wbr> 도시락eSIM 로컬 5G 무제한 5일</td><td>무제한(FUP)</td><td>12,560원(정가 15,700원) ·<wbr> QR·<wbr>바로설치</td></tr>
+            <tr><td>eSIM ·<wbr> 로컬 3GB·<wbr>7일 (도코모)</td><td>3GB / 7일</td><td>7,200원 ·<wbr> QR</td></tr>
+            <tr><td>eSIM ·<wbr> Airalo 일본 5GB·<wbr>7일</td><td>5GB / 7일</td><td>약 $9(약 1만 2,000원) ·<wbr> 앱·<wbr>QR</td></tr>
+            <tr><td>유심 ·<wbr> 말톡 5일 매일 1GB</td><td>1GB / 일</td><td>5,800원 + 수령·<wbr>배송비 3,000원</td></tr>
+            <tr><td>유심 ·<wbr> 말톡 5일 무제한</td><td>무제한</td><td>19,500원(소프트뱅크) ·<wbr> 16,000원(KDDI) + 3,000원</td></tr>
+            <tr><td>포켓와이파이 ·<wbr> KT 로밍 에그</td><td>매일 5GB 후 1Mbps</td><td>하루 3,300원(5일 16,500원) ·<wbr> 최대 5대</td></tr>
+            <tr><td>포켓와이파이 ·<wbr> 와이파이도시락</td><td>하루 2GB / 무제한</td><td>3,200원 / 4,900원·<wbr>일 (6일째부터 2,600 / 3,900원)</td></tr>
+            <tr><td>로밍 ·<wbr> KT 하루종일 로밍 톡</td><td>200kbps</td><td>하루 3,300원 ·<wbr> 설정만</td></tr>
+            <tr><td>로밍 ·<wbr> KT 로밍 베이직</td><td>요금제별</td><td>하루 11,000원 ·<wbr> 내 번호 그대로</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">판매처 공식 화면(도시락eSIM·Airalo·말톡·KT·와이파이도시락)을 2026-12-17~22에 확인한 가격이며 프로모션·환율에 따라 달라집니다. 결제 직전에 다시 확인하세요.</p>
+      <p class="src">판매처 공식 화면(도시락eSIM·<wbr>Airalo·<wbr>말톡·<wbr>KT·<wbr>와이파이도시락)을 2026-12-17~22에 확인한 가격이며 프로모션·<wbr>환율에 따라 달라집니다. 결제 직전에 다시 확인하세요.</p>
       <ul>
         <li><b>포켓와이파이 대여일</b> — 출발일과 도착일을 모두 대여일로 셉니다. 3박 4일이면 4일분입니다.</li>
-        <li><b>분실·파손 배상</b> — 포켓와이파이를 잃거나 망가뜨리면 4만~13만 원대 배상이 붙습니다. eSIM은 기기 자체가 없어요.</li>
-        <li><b>로컬망 vs 로밍망</b> — 로컬망은 특정 통신사(소프트뱅크·KDDI·도코모) 망을 직접 쓰고, 로밍망은 신호가 잡히는 현지 망을 자동으로 고릅니다. 동선이 넓으면 로밍망이 안전합니다.</li>
+        <li><b>분실·<wbr>파손 배상</b> — 포켓와이파이를 잃거나 망가뜨리면 4만~13만 원대 배상이 붙습니다. eSIM은 기기 자체가 없어요.</li>
+        <li><b>로컬망 vs 로밍망</b> — 로컬망은 특정 통신사(소프트뱅크·<wbr>KDDI·<wbr>도코모) 망을 직접 쓰고, 로밍망은 신호가 잡히는 현지 망을 자동으로 고릅니다. 동선이 넓으면 로밍망이 안전합니다.</li>
       </ul>
     </section>
 
@@ -354,7 +351,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note warn">저속에서도 지도·메신저·택시 앱은 되지만 사진 업로드·영상·노트북 테더링은 답답합니다. 초기화 기준도 한국시간 자정인 상품과 개통 후 24시간인 상품이 있어, 늦은 저녁 도착이면 24시간 기준이 유리합니다. 테더링(핫스팟)을 막아 둔 eSIM 상품도 있으니 상세 페이지에서 확인하세요.</p>
+      <p class="note warn">저속에서도 지도·<wbr>메신저·<wbr>택시 앱은 되지만 사진 업로드·<wbr>영상·<wbr>노트북 테더링은 답답합니다. 초기화 기준도 한국시간 자정인 상품과 개통 후 24시간인 상품이 있어, 늦은 저녁 도착이면 24시간 기준이 유리합니다. 테더링(핫스팟)을 막아 둔 eSIM 상품도 있으니 상세 페이지에서 확인하세요.</p>
     </section>
 
     <!-- ads-slot: guide-mid-content -->
@@ -366,18 +363,18 @@
 
     <section id="s4">
       <h2><span class="num">04</span> 기종별 설정법</h2>
-      <h3>iPhone eSIM (XS·XR 이후 한국 출시 기종)</h3>
+      <h3>iPhone eSIM (XS·<wbr>XR 이후 한국 출시 기종)</h3>
       <ol class="steps">
         <li><b>출국 전 Wi-Fi에서 설치</b>판매처에서 받은 QR 코드를 '설정 > 셀룰러 > eSIM 추가'에서 스캔합니다. 판매처 앱의 '바로설치' 버튼도 같은 역할입니다.</li>
         <li><b>일본 도착 후 회선 선택</b>'설정 > 셀룰러'에서 여행용 eSIM을 누르고 <b>데이터 로밍</b>을 켭니다.</li>
-        <li><b>데이터 회선 지정</b>'셀룰러 데이터'에서 여행용 eSIM을 선택하고, 한국 회선은 데이터 로밍을 끕니다(수신 통화·문자는 유지).</li>
+        <li><b>데이터 회선 지정</b>'셀룰러 데이터'에서 여행용 eSIM을 선택하고, 한국 회선은 데이터 로밍을 끕니다(수신 통화·<wbr>문자는 유지).</li>
         <li><b>자동 전환 끄기</b>'셀룰러 데이터 전환 허용'을 꺼 두면 한국 회선으로 데이터가 새지 않습니다.</li>
       </ol>
       <h3>Galaxy eSIM</h3>
       <ol class="steps">
         <li><b>QR 스캔</b>'설정 > 연결 > SIM 관리자 > eSIM 추가'에서 QR 코드를 스캔합니다.</li>
         <li><b>모바일 데이터 선택</b>모바일 데이터를 여행용 eSIM으로 바꾸고 데이터 로밍을 켭니다.</li>
-        <li><b>한국 SIM 정리</b>한국 SIM은 데이터를 끄고, 통화·문자 기본 SIM 설정을 확인합니다.</li>
+        <li><b>한국 SIM 정리</b>한국 SIM은 데이터를 끄고, 통화·<wbr>문자 기본 SIM 설정을 확인합니다.</li>
       </ol>
       <h3>실물 유심</h3>
       <ol class="steps">
@@ -387,22 +384,22 @@
       </ol>
       <h3>포켓와이파이</h3>
       <ol class="steps">
-        <li><b>전원 켜고 연결</b>라우터 라벨에 적힌 SSID·비밀번호로 연결합니다. 최대 5대까지 동시 연결됩니다.</li>
+        <li><b>전원 켜고 연결</b>라우터 라벨에 적힌 SSID·<wbr>비밀번호로 연결합니다. 최대 5대까지 동시 연결됩니다.</li>
         <li><b>배터리</b>연속 사용 5~9시간이라 보조배터리를 같이 챙기세요.</li>
         <li><b>반납</b>공항 카운터나 반납 봉투로 돌려줍니다. 반납을 잊으면 연체료가 붙습니다.</li>
       </ol>
-      <p class="note ok">eSIM은 <b>출국 전 Wi-Fi에서 설치·개통</b>을 끝내 두세요. 기내나 일본 도착 후에는 QR 등록이 막히거나 개통이 늦어질 수 있습니다.</p>
+      <p class="note ok">eSIM은 <b>출국 전 Wi-Fi에서 설치·<wbr>개통</b>을 끝내 두세요. 기내나 일본 도착 후에는 QR 등록이 막히거나 개통이 늦어질 수 있습니다.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 듀얼심·인증문자·데이터 사용량</h2>
+      <h2><span class="num">05</span> 듀얼심·<wbr>인증문자·<wbr>데이터 사용량</h2>
       <ul>
-        <li><b>한국 번호 살리기</b> — 한국 유심(또는 한국 eSIM)과 여행용 eSIM을 함께 켜 두면 데이터는 eSIM, 한국 번호는 문자 수신용으로 쓸 수 있습니다. 은행·쿠팡·본인인증 문자를 받아야 하면 이 조합이 편합니다.</li>
+        <li><b>한국 번호 살리기</b> — 한국 유심(또는 한국 eSIM)과 여행용 eSIM을 함께 켜 두면 데이터는 eSIM, 한국 번호는 문자 수신용으로 쓸 수 있습니다. 은행·<wbr>쿠팡·<wbr>본인인증 문자를 받아야 하면 이 조합이 편합니다.</li>
         <li><b>통화</b> — 통화는 카카오톡 보이스톡 같은 VoIP로 대신하거나, 꼭 필요할 때만 로밍 통화를 켜세요.</li>
-        <li><b>데이터 사용량</b> — 지도·번역·택시 앱 중심이면 하루 300MB~1GB면 충분합니다. 사진·영상 업로드가 많으면 하루 2~3GB 이상 보세요.</li>
-        <li><b>테더링</b> — 노트북·태블릿을 연결해야 하면 핫스팟이 허용된 상품인지 확인하세요.</li>
+        <li><b>데이터 사용량</b> — 지도·<wbr>번역·<wbr>택시 앱 중심이면 하루 300MB~1GB면 충분합니다. 사진·<wbr>영상 업로드가 많으면 하루 2~3GB 이상 보세요.</li>
+        <li><b>테더링</b> — 노트북·<wbr>태블릿을 연결해야 하면 핫스팟이 허용된 상품인지 확인하세요.</li>
       </ul>
-      <p class="note">일본 도시별 eSIM·숙소·교통·액티비티 비교는 <a href="../travel.html">여행비교</a>에서 도시를 고르면 한 화면에 나옵니다. 출발 전 준비물은 <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트</a>에서 확인하세요.</p>
+      <p class="note">일본 도시별 eSIM·<wbr>숙소·<wbr>교통·<wbr>액티비티 비교는 <a href="../travel.html">여행비교</a>에서 도시를 고르면 한 화면에 나옵니다. 출발 전 준비물은 <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트</a>에서 확인하세요.</p>
     </section>
 
     <section id="s6">
@@ -417,7 +414,7 @@
         <li>여행용 SIM만 데이터 로밍을 켰나요?</li>
         <li>한국 SIM 데이터 로밍은 꺼 두었나요?</li>
         <li>인증 문자를 받아야 하는지 확인했나요?</li>
-        <li>포켓와이파이면 수령·반납 시간과 분실 배상을 확인했나요?</li>
+        <li>포켓와이파이면 수령·<wbr>반납 시간과 분실 배상을 확인했나요?</li>
       </ul>
     </section>
 
@@ -426,7 +423,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">일본 여행 eSIM은 얼마 정도 하나요?</p>
-          <p class="a">2026년 12월 판매처 화면 기준으로 4~5일 무제한 eSIM이 1만~1만 3,000원대입니다. 예를 들어 도시락eSIM 로컬 5G 무제한 5일은 12,560원(정가 15,700원의 20% 할인가), 데이터 상품은 3GB·7일 7,200원, Airalo 일본 5GB·7일은 약 $9(약 1만 2,000원)입니다. 가격은 프로모션·환율에 따라 달라지니 결제 직전에 확인하세요.</p>
+          <p class="a">2026년 12월 판매처 화면 기준으로 4~5일 무제한 eSIM이 1만~1만 3,000원대입니다. 예를 들어 도시락eSIM 로컬 5G 무제한 5일은 12,560원(정가 15,700원의 20% 할인가), 데이터 상품은 3GB·<wbr>7일 7,200원, Airalo 일본 5GB·<wbr>7일은 약 $9(약 1만 2,000원)입니다. 가격은 프로모션·<wbr>환율에 따라 달라지니 결제 직전에 확인하세요.</p>
         </div>
         <div class="qa">
           <p class="q">아이폰 eSIM은 어떻게 설정하나요?</p>
@@ -434,11 +431,11 @@
         </div>
         <div class="qa">
           <p class="q">eSIM과 한국 유심을 같이 쓸 수 있나요?</p>
-          <p class="a">네. 한국 유심(또는 한국 eSIM)과 여행용 eSIM을 함께 켜 두는 듀얼심으로 쓰면 데이터는 여행용 eSIM으로 쓰면서 한국 번호로 오는 인증 문자를 받을 수 있습니다. 은행·본인인증·쿠팡 문자를 받아야 한다면 이 조합이 좋습니다. 수신 문자 요금은 통신사별로 확인하세요.</p>
+          <p class="a">네. 한국 유심(또는 한국 eSIM)과 여행용 eSIM을 함께 켜 두는 듀얼심으로 쓰면 데이터는 여행용 eSIM으로 쓰면서 한국 번호로 오는 인증 문자를 받을 수 있습니다. 은행·<wbr>본인인증·<wbr>쿠팡 문자를 받아야 한다면 이 조합이 좋습니다. 수신 문자 요금은 통신사별로 확인하세요.</p>
         </div>
         <div class="qa">
           <p class="q">'무제한' 상품은 정말 속도 제한이 없나요?</p>
-          <p class="a">아닙니다. 일본 통신 상품의 무제한은 대체로 하루 일정량까지 고속이고 이후 저속으로 전환되는 방식(FUP)입니다. 예를 들어 와이파이도시락 무제한은 하루 30GB 초과 시 1Mbps 이하, eSIM 무제한은 3GB/일 이후 256kbps~1Mbps, KT 에그는 매일 5GB 이후 1Mbps, KT 로밍은 5GB 이후 400kbps입니다. 지도·메신저는 되지만 사진·영상 업로드와 테더링은 어렵습니다.</p>
+          <p class="a">아닙니다. 일본 통신 상품의 무제한은 대체로 하루 일정량까지 고속이고 이후 저속으로 전환되는 방식(FUP)입니다. 예를 들어 와이파이도시락 무제한은 하루 30GB 초과 시 1Mbps 이하, eSIM 무제한은 3GB/일 이후 256kbps~1Mbps, KT 에그는 매일 5GB 이후 1Mbps, KT 로밍은 5GB 이후 400kbps입니다. 지도·<wbr>메신저는 되지만 사진·<wbr>영상 업로드와 테더링은 어렵습니다.</p>
         </div>
         <div class="qa">
           <p class="q">3명이 함께 가면 어떤 게 유리한가요?</p>
@@ -453,16 +450,16 @@
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트 — 계절별·기내 반입·면세 환급 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./japan-travel-checklist.html">일본 여행 짐 체크리스트 — 계절별·<wbr>기내 반입·<wbr>면세 환급 <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../index.html">← okpick 홈으로</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 도시락eSIM·Airalo·말톡·KT·와이파이도시락의 공식 상품 화면을 2026-12-17~22에 확인해 정리한 참고 자료입니다. 가격·프로모션·환율·통신사 정책은 자주 바뀌니 결제 직전에 판매처 화면에서 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
-      <p class="fl"><a href="../index.html">가이드 전체</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 도시락eSIM·<wbr>Airalo·<wbr>말톡·<wbr>KT·<wbr>와이파이도시락의 공식 상품 화면을 2026-12-17~22에 확인해 정리한 참고 자료입니다. 가격·<wbr>프로모션·<wbr>환율·<wbr>통신사 정책은 자주 바뀌니 결제 직전에 판매처 화면에서 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="fl"><a href="../index.html">가이드 전체</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -470,12 +467,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

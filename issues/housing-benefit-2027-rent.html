@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -254,10 +251,7 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
-  table.t4{table-layout:fixed}
-  table.t4 th:nth-child(1){width:21%} table.t4 th:nth-child(2){width:27%} table.t4 th:nth-child(3){width:52%}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
-  table.tcal th:nth-child(1){width:16%} table.tcal th:nth-child(2){width:25%} table.tcal th:nth-child(3){width:33%} table.tcal th:nth-child(4){width:26%}
 
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -278,8 +272,8 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=policy">사회·정책</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=policy">사회·<wbr>정책</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
@@ -287,16 +281,16 @@
     <a href="./bokjiro-application-pause-2026.html">🛑 복지로 신청 중단 1/4까지</a>
     <a href="./youth-monthly-rent-2027.html">🏠 청년월세 월 20만원</a>
     <a href="../subsidy.html">💰 2027 지원금 20선</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-      <p class="kicker">ISSUE 93 · 사회·정책 · 주거급여 2027</p>
+      <p class="kicker">ISSUE 93 ·<wbr> 사회·<wbr>정책 ·<wbr> 주거급여 2027</p>
       <h1>2027년 주거급여,<br>서울 1인 월세 상한 38만 1,000원</h1>
-      <p class="hook">2027년 1월 1일부터 주거급여 기준임대료가 지역·가구원 수에 따라 월 1만 2,000~5만 원 오릅니다. 서울 1인 가구 상한은 월 38만 1,000원, 선정기준(기준 중위소득 48%)은 1인 월 소득인정액 131만 3,300원입니다.</p>
-      <p class="lead">주거급여는 소득인정액이 기준 중위소득 48% 이하인 가구에 월세(임차급여)나 집수리(수선유지급여)를 지원하는 제도입니다. 2027년 기준 금액을 담은 국토교통부 고시 제2026-455호(2026년 8월 31일 제정)가 1월 1일 시행됩니다. 기준임대료는 받는 금액이 아니라 상한이고, 실제 지급액은 내 월세·보증금과 소득인정액을 넣어 계산합니다.</p>
-      <p class="byline">작성·수정 2026-12-30 · 확인 기준 2026-12-30 · okpick 이슈·브리핑</p>
+      <p class="hook">2027년 1월 1일부터 주거급여 기준임대료가 지역·<wbr>가구원 수에 따라 월 1만 2,000~5만 원 오릅니다. 서울 1인 가구 상한은 월 38만 1,000원, 선정기준(기준 중위소득 48%)은 1인 월 소득인정액 131만 3,300원입니다.</p>
+      <p class="lead">주거급여는 소득인정액이 기준 중위소득 48% 이하인 가구에 월세(임차급여)나 집수리(수선유지급여)를 지원하는 제도입니다. 2027년 기준 금액을 담은 국토교통부 고시 제2026-455호(2026년 8월 31일 제정)가 1월 1일 시행됩니다. 기준임대료는 받는 금액이 아니라 상한이고, 실제 지급액은 내 월세·<wbr>보증금과 소득인정액을 넣어 계산합니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-30 ·<wbr> 확인 기준 2026-12-30 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">주거급여 2027</span>
         <span class="tag">기준임대료 인상</span>
@@ -307,25 +301,25 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
-        <li data-n="01">2027년 1월 1일부터 주거급여 선정기준(기준 중위소득 48%)은 1인 월 1,313,300원·4인 3,326,345원으로 오르고, 기준임대료는 2026년보다 월 1만 2,000~5만 원 오릅니다.</li>
+        <li data-n="01">2027년 1월 1일부터 주거급여 선정기준(기준 중위소득 48%)은 1인 월 1,313,300원·<wbr>4인 3,326,345원으로 오르고, 기준임대료는 2026년보다 월 1만 2,000~5만 원 오릅니다.</li>
         <li data-n="02">임차급여는 실제 임차료(월세+보증금×4%÷12)와 기준임대료 중 적은 금액이 상한입니다. 소득인정액이 생계급여 선정기준을 넘으면 초과분의 30%를 자기부담분으로 뺍니다.</li>
-        <li data-n="03">신청은 주소지 읍·면·동 행정복지센터나 복지로에서 합니다. 복지로 온라인 신청은 1월 4일 오전 8시까지 멈춰 있으니 1월 신청은 그 이후에 하세요.</li>
+        <li data-n="03">신청은 주소지 읍·<wbr>면·<wbr>동 행정복지센터나 복지로에서 합니다. 복지로 온라인 신청은 1월 4일 오전 8시까지 멈춰 있으니 1월 신청은 그 이후에 하세요.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
-      <a href="#s1">한눈에 — 1월 1일부터 기준임대료·선정기준 인상</a>
+      <a href="#s1">한눈에 — 1월 1일부터 기준임대료·<wbr>선정기준 인상</a>
       <a href="#s2">급지별 기준임대료 — 서울 1인 38만 1,000원</a>
       <a href="#s3">실제 받는 금액 — 임차급여 계산 3단계</a>
-      <a href="#s4">신청 방법 — 주민센터·복지로, 1월 4일 이후</a>
-      <a href="#s5">헷갈리는 점·주의</a>
+      <a href="#s4">신청 방법 — 주민센터·<wbr>복지로, 1월 4일 이후</a>
+      <a href="#s5">헷갈리는 점·<wbr>주의</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <section id="s1">
-      <h2><span class="num">01</span> 한눈에 — 1월 1일부터 기준임대료·선정기준 인상</h2>
+      <h2><span class="num">01</span> 한눈에 — 1월 1일부터 기준임대료·<wbr>선정기준 인상</h2>
       <p>주거급여는 「주거급여법」에 따라 소득인정액이 기준 중위소득의 48% 이하인 가구에 임차료(임차급여) 또는 주택 수선비(수선유지급여)를 지원하는 제도입니다. 2027년 선정기준과 최저보장수준은 국토교통부 고시 제2026-455호(2026년 8월 31일 제정)로 정해졌고, 2027년 1월 1일부터 시행됩니다.</p>
       <div class="lcd"><span>2027.1.1<i>시행</i></span><span>서울 1인 381,000<i>기준임대료</i></span><span>4인 596,000<i>기준임대료</i></span><span>1인 131.3만<i>선정기준</i></span></div>
       <div class="tbl-wrap">
@@ -344,18 +338,18 @@
       </div>
       <ul>
         <li><b>기준 중위소득 48%</b> — 2027년 기준 중위소득(4인 6,929,885원)이 6.7% 오르면서 주거급여 선정기준도 같은 비율로 올랐습니다. 8인 이상은 7인 기준에 (7인 기준−6인 기준)을 더해 산정합니다.</li>
-        <li><b>소득인정액</b> — 월급 그대로가 아니라 소득평가액과 재산의 소득환산액을 합친 금액으로 판정합니다. 재산·부채·가구원 구성에 따라 달라집니다.</li>
+        <li><b>소득인정액</b> — 월급 그대로가 아니라 소득평가액과 재산의 소득환산액을 합친 금액으로 판정합니다. 재산·<wbr>부채·<wbr>가구원 구성에 따라 달라집니다.</li>
         <li><b>2026년에 탈락했어도</b> — 기준선이 올라 2026년 기준을 조금 넘었던 가구는 2027년에 대상이 될 수 있으니 다시 신청해 볼 만합니다.</li>
       </ul>
-      <p class="src">국토교통부 고시 제2026-455호(2026-08-31 제정, 2027-01-01 시행) · 국토교통부 고시 제2025-506호(2026년 기준) · 보건복지부 고시 제2026-157호(2027년 기준 중위소득) · 2026-12-30 확인.</p>
+      <p class="src">국토교통부 고시 제2026-455호(2026-08-31 제정, 2027-01-01 시행) ·<wbr> 국토교통부 고시 제2025-506호(2026년 기준) ·<wbr> 보건복지부 고시 제2026-157호(2027년 기준 중위소득) ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s2">
-      <h2><span class="num">02</span> 급지별 기준임대료 — 서울 1인 38만 1,000원·4인 59만 6,000원</h2>
+      <h2><span class="num">02</span> 급지별 기준임대료 — 서울 1인 38만 1,000원·<wbr>4인 59만 6,000원</h2>
       <p>임차급여의 상한이 되는 기준임대료는 거주 지역을 4개 급지로 나누고 가구원 수별로 정합니다. 2027년 값은 2026년보다 월 1만 2,000원에서 5만 원 올랐습니다(3.3~12.4% 인상).</p>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th scope="col" style="width:13%">가구원</th><th scope="col" style="width:21%">1급지<br>서울</th><th scope="col" style="width:22%">2급지<br>경기·인천</th><th scope="col" style="width:22%">3급지<br>광역·세종·특례시</th><th scope="col" style="width:22%">4급지<br>그 외</th></tr></thead>
+          <thead><tr><th scope="col">가구원</th><th scope="col">1급지<br>서울</th><th scope="col">2급지<br>경기·<wbr>인천</th><th scope="col">3급지<br>광역·<wbr>세종·<wbr>특례시</th><th scope="col">4급지<br>그 외</th></tr></thead>
           <tbody>
             <tr><td>1인</td><td><b>381,000</b></td><td>313,000</td><td>259,000</td><td>234,000</td></tr>
             <tr><td>2인</td><td><b>431,000</b></td><td>352,000</td><td>291,000</td><td>265,000</td></tr>
@@ -368,11 +362,11 @@
       </div>
       <p class="note">표의 단위는 월 원입니다. 7인 가구는 6인과 같고, 8~9인 가구는 6인 기준임대료의 10%를 더합니다. 10인 이상은 2인이 늘 때마다 같은 비율로 올립니다.</p>
       <ul>
-        <li><b>급지 구분</b> — 1급지 서울, 2급지 경기·인천, 3급지 광역시·세종시·수도권 외 특례시, 4급지 그 밖의 지역입니다. 내 주소지가 몇 급지인지는 주민센터나 마이홈포털에서 확인합니다.</li>
+        <li><b>급지 구분</b> — 1급지 서울, 2급지 경기·<wbr>인천, 3급지 광역시·<wbr>세종시·<wbr>수도권 외 특례시, 4급지 그 밖의 지역입니다. 내 주소지가 몇 급지인지는 주민센터나 마이홈포털에서 확인합니다.</li>
         <li><b>얼마나 올랐나</b> — 2026년 21만 2,000~69만 9,000원이던 기준임대료가 2027년 23만 4,000~73만 1,000원이 됐습니다. 1급지 1인은 369,000원에서 381,000원으로 1만 2,000원, 4급지 6인은 402,000원에서 452,000원으로 5만 원 올랐습니다.</li>
         <li><b>기준임대료는 상한</b> — 내 월세가 기준임대료보다 적으면 내 월세까지만 받습니다. 기준임대료를 그대로 다 받는 것이 아닙니다.</li>
       </ul>
-      <p class="src">국토교통부 고시 제2026-455호(기준임대료) · 국토교통부 고시 제2025-506호(2026년 기준임대료) · 대한민국 정책브리핑 「2027년 주거급여 지원 확대」(2026-11-30) · 2026-12-30 확인.</p>
+      <p class="src">국토교통부 고시 제2026-455호(기준임대료) ·<wbr> 국토교통부 고시 제2025-506호(2026년 기준임대료) ·<wbr> 대한민국 정책브리핑 「2027년 주거급여 지원 확대」(2026-11-30) ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s3">
@@ -394,39 +388,39 @@
           </tbody>
         </table>
       </div>
-      <p class="note">예시는 서울 1인 가구, 월세 40만 원·보증금 1,000만 원, 소득인정액 105만 원 기준입니다. 같은 조건이면 2026년에는 300,170원으로 계산됩니다.</p>
-      <h3>자가 가구는 수선유지급여 — 경보수 590만·중보수 1,095만·대보수 1,601만 원</h3>
+      <p class="note">예시는 서울 1인 가구, 월세 40만 원·<wbr>보증금 1,000만 원, 소득인정액 105만 원 기준입니다. 같은 조건이면 2026년에는 300,170원으로 계산됩니다.</p>
+      <h3>자가 가구는 수선유지급여 — 경보수 590만·<wbr>중보수 1,095만·<wbr>대보수 1,601만 원</h3>
       <p>자가 가구는 집수리를 지원하는 수선유지급여를 받습니다. 2027년 수선비용 기준은 경보수 590만 원(주기 3년), 중보수 1,095만 원(5년), 대보수 1,601만 원(7년)입니다. 소득인정액이 생계급여 선정기준 이하면 100%, 생계 기준 초과~중위 40% 이하면 90%, 40% 초과~48% 이하면 80%를 지원합니다. 육로로 갈 수 없는 도서 지역(제주 본섬 제외)은 10%를 더합니다.</p>
-      <p class="note warn"><b>이럴 땐 1만 원만 받습니다</b> — 실제 임차료가 기준임대료의 5배를 넘으면 임차급여는 1만 원입니다. 또 임대차계약이 1촌 직계혈족(부모·자녀)이나 그 배우자와 맺은 계약이면 임차급여를 인정하지 않습니다.</p>
-      <p class="src">주거급여법 제7조·제8조 · 「주거급여 실시에 관한 고시」(국토교통부 고시 제2026-379호) 제7조·제4조 · 국토교통부 고시 제2026-455호 · 2026-12-30 확인.</p>
+      <p class="note warn"><b>이럴 땐 1만 원만 받습니다</b> — 실제 임차료가 기준임대료의 5배를 넘으면 임차급여는 1만 원입니다. 또 임대차계약이 1촌 직계혈족(부모·<wbr>자녀)이나 그 배우자와 맺은 계약이면 임차급여를 인정하지 않습니다.</p>
+      <p class="src">주거급여법 제7조·<wbr>제8조 ·<wbr> 「주거급여 실시에 관한 고시」(국토교통부 고시 제2026-379호) 제7조·<wbr>제4조 ·<wbr> 국토교통부 고시 제2026-455호 ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 신청 방법 — 주민센터·복지로, 복지로는 1월 4일 8시 이후</h2>
-      <p>주거급여는 수급자로 결정되면 급여가 시작되는 달부터 받습니다(「주거급여법 시행규칙」 제3조). 매월 20일(토요일·공휴일이면 그 전날)에 들어옵니다.</p>
+      <h2><span class="num">04</span> 신청 방법 — 주민센터·<wbr>복지로, 복지로는 1월 4일 8시 이후</h2>
+      <p>주거급여는 수급자로 결정되면 급여가 시작되는 달부터 받습니다(「주거급여법 시행규칙」 제3조). 매월 20일(토요일·<wbr>공휴일이면 그 전날)에 들어옵니다.</p>
       <ol class="steps">
-        <li><b>신청</b>주소지 읍·면·동 행정복지센터를 방문하거나 복지로(온라인)에서 신청합니다. 신분증, 임대차계약서, 금융정보 등 제공 동의서를 준비합니다.</li>
-        <li><b>소득·재산 조사</b>시·군·구가 소득·재산·금융자료를 확인하고, 임차 가구는 LH(한국토지주택공사)가 주택조사를 나와 실제 거주와 임대차계약을 확인합니다.</li>
+        <li><b>신청</b>주소지 읍·<wbr>면·<wbr>동 행정복지센터를 방문하거나 복지로(온라인)에서 신청합니다. 신분증, 임대차계약서, 금융정보 등 제공 동의서를 준비합니다.</li>
+        <li><b>소득·<wbr>재산 조사</b>시·<wbr>군·<wbr>구가 소득·<wbr>재산·<wbr>금융자료를 확인하고, 임차 가구는 LH(한국토지주택공사)가 주택조사를 나와 실제 거주와 임대차계약을 확인합니다.</li>
         <li><b>결과 통지</b>신청일부터 30일 안에, 조사가 길어지면 60일 안에 서면으로 결정을 알려 줍니다.</li>
-        <li><b>지급</b>매월 20일에 임차급여가 들어옵니다. 토요일·공휴일이면 그 전날에 들어옵니다.</li>
+        <li><b>지급</b>매월 20일에 임차급여가 들어옵니다. 토요일·<wbr>공휴일이면 그 전날에 들어옵니다.</li>
       </ol>
-      <p class="note warn"><b>복지로 온라인 신청은 1월 4일 8시까지 멈춥니다</b> — 2026년 12월 30일(수) 19시부터 2027년 1월 4일(월) 8시까지 109시간 동안 복지로 온라인 신청이 중단됩니다(2027년 복지제도 연도전환 작업). 1월 신청은 4일 오전 8시 이후에 하거나, 급하면 연휴 뒤 행정복지센터를 방문하세요. 12월 31일(목) 업무시간에는 행정복지센터에서 상담·신청할 수 있습니다.</p>
+      <p class="note warn"><b>복지로 온라인 신청은 1월 4일 8시까지 멈춥니다</b> — 2026년 12월 30일(수) 19시부터 2027년 1월 4일(월) 8시까지 109시간 동안 복지로 온라인 신청이 중단됩니다(2027년 복지제도 연도전환 작업). 1월 신청은 4일 오전 8시 이후에 하거나, 급하면 연휴 뒤 행정복지센터를 방문하세요. 12월 31일(목) 업무시간에는 행정복지센터에서 상담·<wbr>신청할 수 있습니다.</p>
       <p class="note ok"><b>문의</b> — LH 주거급여 콜센터 1600-0777, 보건복지상담센터 129. 자세한 안내는 <a href="./bokjiro-application-pause-2026.html">복지로 신청 중단 소식</a>에서도 확인할 수 있습니다.</p>
-      <p class="src">주거급여법 시행규칙 제3조 · 「주거급여 실시에 관한 고시」 · 복지로 공지(2026-12-30 19시~2027-01-04 8시 신청 중단) · LH 주거급여 콜센터 안내 · 2026-12-30 확인.</p>
+      <p class="src">주거급여법 시행규칙 제3조 ·<wbr> 「주거급여 실시에 관한 고시」 ·<wbr> 복지로 공지(2026-12-30 19시~2027-01-04 8시 신청 중단) ·<wbr> LH 주거급여 콜센터 안내 ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 헷갈리는 점·주의</h2>
+      <h2><span class="num">05</span> 헷갈리는 점·<wbr>주의</h2>
       <ul class="check">
         <li><b>"기준임대료를 그대로 다 받나요?" — 아닙니다.</b> 기준임대료는 상한입니다. 실제 임차료가 더 적으면 실제 임차료까지, 소득인정액이 생계급여 기준을 넘으면 초과분의 30%를 뺀 금액을 받습니다.</li>
         <li><b>"월급이 기준보다 많으면 안 되나요?"</b> — 월급뿐 아니라 재산을 월 소득으로 환산한 소득인정액으로 봅니다. 1인 기준 월 소득인정액 1,313,300원 이하여야 합니다.</li>
-        <li><b>"부모 집에 살면 안 되나요?"</b> — 1촌 직계혈족(부모·자녀)이나 그 배우자와 맺은 임대차계약은 임차급여로 인정하지 않습니다. 부모와 따로 사는 청년은 청년 주거급여 분리지급 대상 여부를 주민센터에서 확인해 볼 수 있습니다.</li>
+        <li><b>"부모 집에 살면 안 되나요?"</b> — 1촌 직계혈족(부모·<wbr>자녀)이나 그 배우자와 맺은 임대차계약은 임차급여로 인정하지 않습니다. 부모와 따로 사는 청년은 청년 주거급여 분리지급 대상 여부를 주민센터에서 확인해 볼 수 있습니다.</li>
         <li><b>"전세도 받나요?"</b> — 임차급여는 월세뿐 아니라 보증금도 연 4%로 월세로 환산해 계산합니다. 전세는 이 환산액을 기준임대료와 비교합니다.</li>
         <li><b>"신청하면 언제부터 받나요?"</b> — 수급자로 결정되면 급여가 시작되는 달부터 받습니다. 시행규칙은 처음 결정된 달의 급여 전액을 지급하도록 정해, 12월 31일 접수와 1월 4일 접수는 한 달 치가 갈릴 수 있습니다.</li>
-        <li><b>"생계급여 대상이 아니어도 받나요?"</b> — 주거급여 선정기준은 기준 중위소득 48%로 생계(32%)·의료(40%)보다 넓습니다. 기준 이하면 생계·의료급여가 아니어도 주거급여만 받을 수 있습니다.</li>
-        <li><b>"매년 다시 신청해야 하나요?"</b> — 수급자격은 해마다 달라질 수 있습니다. 소득·재산이 바뀌면 보장기관에 알리고, 급여가 멈추거나 달라지면 주민센터에 문의하세요.</li>
+        <li><b>"생계급여 대상이 아니어도 받나요?"</b> — 주거급여 선정기준은 기준 중위소득 48%로 생계(32%)·<wbr>의료(40%)보다 넓습니다. 기준 이하면 생계·<wbr>의료급여가 아니어도 주거급여만 받을 수 있습니다.</li>
+        <li><b>"매년 다시 신청해야 하나요?"</b> — 수급자격은 해마다 달라질 수 있습니다. 소득·<wbr>재산이 바뀌면 보장기관에 알리고, 급여가 멈추거나 달라지면 주민센터에 문의하세요.</li>
       </ul>
-      <p class="note warn"><b>최종 금액은 조사 결과에 따라 달라집니다</b> — 이 글은 국토교통부 고시 제2026-455호와 「주거급여 실시에 관한 고시」를 2026-12-30 기준으로 정리한 참고 자료입니다. 내 가구의 소득인정액·급지·급여액은 주민센터 또는 LH 주거급여 콜센터(1600-0777)에서 확인하세요.</p>
+      <p class="note warn"><b>최종 금액은 조사 결과에 따라 달라집니다</b> — 이 글은 국토교통부 고시 제2026-455호와 「주거급여 실시에 관한 고시」를 2026-12-30 기준으로 정리한 참고 자료입니다. 내 가구의 소득인정액·<wbr>급지·<wbr>급여액은 주민센터 또는 LH 주거급여 콜센터(1600-0777)에서 확인하세요.</p>
     </section>
 
     <!-- ads-slot: issue-mid-content -->
@@ -441,7 +435,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">2027년 주거급여는 얼마나 오르나요?</p>
-          <p class="a">기준임대료가 2026년보다 월 1만 2,000원에서 5만 원 오릅니다. 2026년 21만 2,000~69만 9,000원이던 기준임대료는 2027년 23만 4,000~73만 1,000원이 됩니다. 선정기준도 기준 중위소득 48%로 올라 1인 1,313,300원·4인 3,326,345원입니다.</p>
+          <p class="a">기준임대료가 2026년보다 월 1만 2,000원에서 5만 원 오릅니다. 2026년 21만 2,000~69만 9,000원이던 기준임대료는 2027년 23만 4,000~73만 1,000원이 됩니다. 선정기준도 기준 중위소득 48%로 올라 1인 1,313,300원·<wbr>4인 3,326,345원입니다.</p>
         </div>
         <div class="qa">
           <p class="q">서울 1인 가구는 얼마까지 받나요?</p>
@@ -449,35 +443,35 @@
         </div>
         <div class="qa">
           <p class="q">언제부터 신청할 수 있나요?</p>
-          <p class="a">2027년 기준 금액은 1월 1일부터 시행됩니다. 신청은 주소지 읍·면·동 행정복지센터나 복지로에서 합니다. 복지로는 1월 4일 오전 8시까지 온라인 신청이 중단되니 그 이후에 이용하세요.</p>
+          <p class="a">2027년 기준 금액은 1월 1일부터 시행됩니다. 신청은 주소지 읍·<wbr>면·<wbr>동 행정복지센터나 복지로에서 합니다. 복지로는 1월 4일 오전 8시까지 온라인 신청이 중단되니 그 이후에 이용하세요.</p>
         </div>
         <div class="qa">
           <p class="q">가족 집에 월세를 내면 받을 수 있나요?</p>
-          <p class="a">1촌 직계혈족(부모·자녀)이나 그 배우자와 맺은 임대차계약은 임차급여로 인정하지 않습니다. 그 밖의 임대인과 실제로 임대차계약을 맺고 임차료를 내야 합니다.</p>
+          <p class="a">1촌 직계혈족(부모·<wbr>자녀)이나 그 배우자와 맺은 임대차계약은 임차급여로 인정하지 않습니다. 그 밖의 임대인과 실제로 임대차계약을 맺고 임차료를 내야 합니다.</p>
         </div>
         <div class="qa">
           <p class="q">소득이 조금 있는데도 받을 수 있나요?</p>
-          <p class="a">소득인정액이 기준 중위소득 48% 이하면 생계·의료급여 대상이 아니어도 주거급여를 받을 수 있습니다. 1인 1,313,300원·4인 3,326,345원 이하입니다.</p>
+          <p class="a">소득인정액이 기준 중위소득 48% 이하면 생계·<wbr>의료급여 대상이 아니어도 주거급여를 받을 수 있습니다. 1인 1,313,300원·<wbr>4인 3,326,345원 이하입니다.</p>
         </div>
         <div class="qa">
           <p class="q">지급일은 언제인가요?</p>
-          <p class="a">매월 20일입니다(토요일·공휴일이면 그 전날). 수급자로 처음 결정되면 급여가 시작되는 달의 급여는 전액 지급합니다.</p>
+          <p class="a">매월 20일입니다(토요일·<wbr>공휴일이면 그 전날). 수급자로 처음 결정되면 급여가 시작되는 달의 급여는 전액 지급합니다.</p>
         </div>
       </div>
-      <p class="src">출처: 국토교통부 고시 제2026-455호(2027년 주거급여 선정기준 및 최저보장수준) · 국토교통부 고시 제2026-379호(주거급여 실시에 관한 고시) · 국토교통부 고시 제2025-506호 · 보건복지부 고시 제2026-157호 · 주거급여법 제7조·제8조 및 시행규칙 제3조 · 대한민국 정책브리핑(2026-11-30) · LH 주거급여 콜센터 1600-0777 · 2026-12-30 확인.</p>
+      <p class="src">출처: 국토교통부 고시 제2026-455호(2027년 주거급여 선정기준 및 최저보장수준) ·<wbr> 국토교통부 고시 제2026-379호(주거급여 실시에 관한 고시) ·<wbr> 국토교통부 고시 제2025-506호 ·<wbr> 보건복지부 고시 제2026-157호 ·<wbr> 주거급여법 제7조·<wbr>제8조 및 시행규칙 제3조 ·<wbr> 대한민국 정책브리핑(2026-11-30) ·<wbr> LH 주거급여 콜센터 1600-0777 ·<wbr> 2026-12-30 확인.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
       <a class="pv" href="./hometown-donation-deadline-2026.html"><span class="pl">← 이전 이슈</span><span class="pt">고향사랑기부 — 12월 31일 23:30 마감</span></a>
       <a class="nx" href="./capital-gains-tax-2027-multi-home.html"><span class="pl">다음 이슈 →</span><span class="pt">양도세 — 다주택 중과 2년간 낮아진다</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·빙판 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·해동법</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a> · <a href="./housing-benefit-2027-rent.html">주거급여 — 2027년 기준임대료·선정기준 인상</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·<wbr>빙판 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·<wbr>해동법</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a> ·<wbr> <a href="./housing-benefit-2027-rent.html">주거급여 — 2027년 기준임대료·<wbr>선정기준 인상</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 공식 법령·고시와 부처 발표를 2026-12-30 기준으로 정리한 참고 자료입니다. 금액·요건은 개인 상황과 후속 고시·시행령에 따라 달라질 수 있으니 신청·신고 전에 공식 안내를 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 공식 법령·<wbr>고시와 부처 발표를 2026-12-30 기준으로 정리한 참고 자료입니다. 금액·<wbr>요건은 개인 상황과 후속 고시·<wbr>시행령에 따라 달라질 수 있으니 신청·<wbr>신고 전에 공식 안내를 확인하세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -485,12 +479,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

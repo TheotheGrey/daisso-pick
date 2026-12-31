@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -252,7 +249,7 @@
           <circle cx="476" cy="0" r="86" fill="#E0E7FF" opacity=".8"/>
           <circle cx="46" cy="146" r="58" fill="#E0E7FF" opacity=".6"/>
           <path d="M24 22h22M24 28h12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#4F46E5">OKPICK GUIDE · VAT JAN 2027</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#4F46E5">OKPICK GUIDE ·<wbr> VAT JAN 2027</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">부가세 확정신고</text>
           <path d="M24 96h44" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
           <rect x="396" y="24" width="78" height="92" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"/>
@@ -263,10 +260,10 @@
           <circle cx="349" cy="62" r="6" fill="#A5B4FC" opacity=".7"/>
         </svg>
       </div>
-            <p class="kicker">📊 세무 가이드 · 부가가치세 확정신고</p>
+            <p class="kicker">📊 세무 가이드 ·<wbr> 부가가치세 확정신고</p>
       <h1>2027년 1월<br>부가가치세 확정신고</h1>
-      <p class="lead">2026년 제2기(7~12월) 부가가치세 확정신고·납부 기한은 2027년 1월 25일(월)입니다. 누가 어느 기간을 신고하는지, 이번 신고에 바뀐 규정과 공제·가산세까지 한 표로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-26 · 국세청·부가가치세법 확인 2026-12-26</p>
+      <p class="lead">2026년 제2기(7~12월) 부가가치세 확정신고·<wbr>납부 기한은 2027년 1월 25일(월)입니다. 누가 어느 기간을 신고하는지, 이번 신고에 바뀐 규정과 공제·<wbr>가산세까지 한 표로 정리했습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-26 ·<wbr> 국세청·<wbr>부가가치세법 확인 2026-12-26</p>
       <div class="tags">
         <span class="tag butter">1/25 마감</span>
         <span class="tag">개인 7~12월</span>
@@ -288,7 +285,7 @@
     </header>
 
     <section id="s0">
-      <p>2026년 제2기(7~12월) 부가가치세 확정신고·납부 기한은 <b>2027년 1월 25일(월)</b>입니다. 개인 일반과세자는 2026년 7~12월 실적을, 간이과세자는 1~12월 1년치를 한 번에 신고합니다. 누가 어느 기간을 신고하는지, 이번 신고에 바뀐 규정과 공제·가산세까지 표로 정리했습니다.</p>
+      <p>2026년 제2기(7~12월) 부가가치세 확정신고·<wbr>납부 기한은 <b>2027년 1월 25일(월)</b>입니다. 개인 일반과세자는 2026년 7~12월 실적을, 간이과세자는 1~12월 1년치를 한 번에 신고합니다. 누가 어느 기간을 신고하는지, 이번 신고에 바뀐 규정과 공제·<wbr>가산세까지 표로 정리했습니다.</p>
     </section>
 
     <section id="s1">
@@ -305,14 +302,14 @@
             <tr><th scope="col">날짜</th><th scope="col">할 일</th><th scope="col">메모</th></tr>
           </thead>
           <tbody>
-            <tr><td>1월 11일(월)</td><td>12월분 월합계 세금계산서 발급·전송 마감</td><td>1월 10일이 일요일이라 다음 날로</td></tr>
-            <tr><td>1월 25일(월)</td><td>2026년 제2기 부가가치세 확정신고·납부</td><td>월요일이라 기한 연장 없음</td></tr>
-            <tr><td>2월 10일(수)</td><td>면세사업자 사업장현황신고</td><td>과세·면세 겸업자는 부가세 신고 때 면세 수입금액을 함께 신고</td></tr>
+            <tr><td>1월 11일(월)</td><td>12월분 월합계 세금계산서 발급·<wbr>전송 마감</td><td>1월 10일이 일요일이라 다음 날로</td></tr>
+            <tr><td>1월 25일(월)</td><td>2026년 제2기 부가가치세 확정신고·<wbr>납부</td><td>월요일이라 기한 연장 없음</td></tr>
+            <tr><td>2월 10일(수)</td><td>면세사업자 사업장현황신고</td><td>과세·<wbr>면세 겸업자는 부가세 신고 때 면세 수입금액을 함께 신고</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">부가가치세법 제49조는 과세기간이 끝난 뒤 25일 안에 신고·납부하도록 정합니다. 2026년 제2기 과세기간이 12월 31일에 끝나고, 2027년 1월 25일은 월요일이라 기한이 넘어가지 않습니다(국세기본법 제5조).</p>
-      <p class="src">국세청 세무일정(2027년) · 부가가치세법 제49조 · 국세기본법 제5조 · 2026-12-26 확인.</p>
+      <p class="note">부가가치세법 제49조는 과세기간이 끝난 뒤 25일 안에 신고·<wbr>납부하도록 정합니다. 2026년 제2기 과세기간이 12월 31일에 끝나고, 2027년 1월 25일은 월요일이라 기한이 넘어가지 않습니다(국세기본법 제5조).</p>
+      <p class="src">국세청 세무일정(2027년) ·<wbr> 부가가치세법 제49조 ·<wbr> 국세기본법 제5조 ·<wbr> 2026-12-26 확인.</p>
     </section>
 
     <section id="s2">
@@ -331,9 +328,9 @@
           </tbody>
         </table>
       </div>
-      <p><b>예정고지로 낸 세금이 있어도 확정신고는 따로 해야 합니다.</b> 개인 일반과세자와 직전 과세기간 공급가액 1억 5천만원 미만 법인은 예정신고 대신 직전 과세기간 납부세액의 50%를 4월·10월 예정고지서로 냅니다(부가가치세법 제48조 제3항). 예정고지 세액이 50만원 미만이면 고지 대상에서 빠지고, 휴업·사업 부진이나 조기환급을 원하면 예정신고를 직접 할 수 있습니다(이 경우 예정고지는 취소).</p>
+      <p><b>예정고지로 낸 세금이 있어도 확정신고는 따로 해야 합니다.</b> 개인 일반과세자와 직전 과세기간 공급가액 1억 5천만원 미만 법인은 예정신고 대신 직전 과세기간 납부세액의 50%를 4월·<wbr>10월 예정고지서로 냅니다(부가가치세법 제48조 제3항). 예정고지 세액이 50만원 미만이면 고지 대상에서 빠지고, 휴업·<wbr>사업 부진이나 조기환급을 원하면 예정신고를 직접 할 수 있습니다(이 경우 예정고지는 취소).</p>
       <p class="note">간이과세자는 1년을 과세기간으로 삼아 1~12월 실적을 한 번에 신고합니다. 7월 1일 기준으로 일반과세자로 바뀐 사업자, 상반기에 세금계산서를 발급한 간이과세자는 1~6월분을 이미 7월 25일까지 신고했습니다.</p>
-      <p class="src">국세청 신고납부기한 안내 · 부가가치세법 제5조·제48조·제49조.</p>
+      <p class="src">국세청 신고납부기한 안내 ·<wbr> 부가가치세법 제5조·<wbr>제48조·<wbr>제49조.</p>
     </section>
 
     <section id="s3">
@@ -344,16 +341,16 @@
             <tr><th scope="col">항목</th><th scope="col">바뀐 내용</th><th scope="col">근거</th></tr>
           </thead>
           <tbody>
-            <tr><td>무거래 세금계산서 가산세</td><td>실제 거래 없이 발급·수령하면 공급가액의 3% → 4% (2026-01-01 이후 거래분)</td><td>부가가치세법 제60조</td></tr>
+            <tr><td>무거래 세금계산서 가산세</td><td>실제 거래 없이 발급·<wbr>수령하면 공급가액의 3% → 4% (2026-01-01 이후 거래분)</td><td>부가가치세법 제60조</td></tr>
             <tr><td>현금매출명세서</td><td>미디어콘텐츠창작업(1인 미디어 창작자 등) 추가, 미제출 시 현금매출의 1% 가산세</td><td>부가가치세법 제55조</td></tr>
-            <tr><td>사업장 실재 증빙</td><td>질문·조사 때 임대차계약서, 전기·수도·통신요금 납부내역, 근로계약서, 사무실 사진 등 제출 요구 가능</td><td>부가가치세법 제74조</td></tr>
+            <tr><td>사업장 실재 증빙</td><td>질문·<wbr>조사 때 임대차계약서, 전기·<wbr>수도·<wbr>통신요금 납부내역, 근로계약서, 사무실 사진 등 제출 요구 가능</td><td>부가가치세법 제74조</td></tr>
             <tr><td>전자신고세액공제</td><td>홈택스로 직접 확정신고하면 1만원 → 5,000원</td><td>조세특례제한법 시행령 제104조의5</td></tr>
             <tr><td>고지서 납부 지연</td><td>지정납부기한을 넘기면 한 달마다 0.67% (2026-07-01 이후 경과분)</td><td>국세기본법 제47조의4</td></tr>
-            <tr><td>재활용폐자원·중고차 공제</td><td>공제 한도 계산 방식 변경, 중고차 한도 초과분은 1년간 이월 공제</td><td>조세특례제한법 제108조</td></tr>
+            <tr><td>재활용폐자원·<wbr>중고차 공제</td><td>공제 한도 계산 방식 변경, 중고차 한도 초과분은 1년간 이월 공제</td><td>조세특례제한법 제108조</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">부가가치세법 제55조·제60조·제74조, 조세특례제한법 시행령 제104조의5, 국세기본법 제47조의4 · 2026-12-26 기준 현행 규정.</p>
+      <p class="src">부가가치세법 제55조·<wbr>제60조·<wbr>제74조, 조세특례제한법 시행령 제104조의5, 국세기본법 제47조의4 ·<wbr> 2026-12-26 기준 현행 규정.</p>
     </section>
 
     <section id="s4">
@@ -364,30 +361,30 @@
             <tr><th scope="col">항목</th><th scope="col">2026년 제2기 기준</th><th scope="col">메모</th></tr>
           </thead>
           <tbody>
-            <tr><td>신용카드매출 세액공제</td><td>카드·현금영수증 매출(부가세 포함) × 1.3%, 연 1,000만원 한도</td><td>직전 연도 공급가액 10억원 이하 개인사업자(법인 제외)</td></tr>
-            <tr><td>의제매입세액공제</td><td>과세표준 2억원 이하 개인 음식점 9/109, 2억원 초과 8/108, 법인 6/106</td><td>한도는 음식점 개인 과세표준의 75%·70%·60%</td></tr>
+            <tr><td>신용카드매출 세액공제</td><td>카드·<wbr>현금영수증 매출(부가세 포함) × 1.3%, 연 1,000만원 한도</td><td>직전 연도 공급가액 10억원 이하 개인사업자(법인 제외)</td></tr>
+            <tr><td>의제매입세액공제</td><td>과세표준 2억원 이하 개인 음식점 9/109, 2억원 초과 8/108, 법인 6/106</td><td>한도는 음식점 개인 과세표준의 75%·<wbr>70%·<wbr>60%</td></tr>
             <tr><td>전자세금계산서 발급세액공제</td><td>건당 200원, 연 100만원 한도</td><td>직전 연도 공급가액 3억원 미만 개인사업자</td></tr>
             <tr><td>전자세금계산서 의무발급</td><td>직전 연도 사업장별 공급가액 8천만원 이상 개인사업자</td><td>1월 11일까지 12월분 전송</td></tr>
             <tr><td>간주임대료 이자율</td><td>연 3.1%</td><td>보증금에 대한 간주임대료</td></tr>
-            <tr><td>간이과세 기준</td><td>직전 연도 공급대가 1억 400만원 미만</td><td>부동산임대업·과세유흥장소 4,800만원</td></tr>
+            <tr><td>간이과세 기준</td><td>직전 연도 공급대가 1억 400만원 미만</td><td>부동산임대업·<wbr>과세유흥장소 4,800만원</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note"><b>예시</b> · 2026년 카드·현금영수증 매출이 2억원이면 공제액은 2억원 × 1.3% = 260만원입니다. 1기 신고에서 이미 900만원을 공제받았다면 이번 2기에는 연간 한도의 남은 100만원까지만 공제됩니다. 공제액이 납부할 세액보다 크면 넘는 부분은 환급되지 않습니다.</p>
-      <p class="src">조세특례제한법 제104조의8·제106조의7 · 부가가치세법 시행령 · 국세청 신고안내(2026-12-26 확인).</p>
+      <p class="note"><b>예시</b> ·<wbr> 2026년 카드·<wbr>현금영수증 매출이 2억원이면 공제액은 2억원 × 1.3% = 260만원입니다. 1기 신고에서 이미 900만원을 공제받았다면 이번 2기에는 연간 한도의 남은 100만원까지만 공제됩니다. 공제액이 납부할 세액보다 크면 넘는 부분은 환급되지 않습니다.</p>
+      <p class="src">조세특례제한법 제104조의8·<wbr>제106조의7 ·<wbr> 부가가치세법 시행령 ·<wbr> 국세청 신고안내(2026-12-26 확인).</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 신고 전 매출·매입 점검 포인트</h2>
+      <h2><span class="num">05</span> 신고 전 매출·<wbr>매입 점검 포인트</h2>
       <ul>
-        <li><b>카드·플랫폼 매출</b> — 수수료를 뺀 입금액이 아니라 고객이 결제한 금액(부가세 포함)이 매출입니다. 배달앱·오픈마켓 수수료는 세금계산서를 받아 매입세액으로 공제합니다.</li>
-        <li><b>중복·누락</b> — 카드매출 명세와 플랫폼 정산서에 같은 매출이 겹치지 않는지, 현금·계좌이체·지역화폐 매출이 빠지지 않았는지 확인합니다.</li>
+        <li><b>카드·<wbr>플랫폼 매출</b> — 수수료를 뺀 입금액이 아니라 고객이 결제한 금액(부가세 포함)이 매출입니다. 배달앱·<wbr>오픈마켓 수수료는 세금계산서를 받아 매입세액으로 공제합니다.</li>
+        <li><b>중복·<wbr>누락</b> — 카드매출 명세와 플랫폼 정산서에 같은 매출이 겹치지 않는지, 현금·<wbr>계좌이체·<wbr>지역화폐 매출이 빠지지 않았는지 확인합니다.</li>
         <li><b>수출(영세율)</b> — 수출실적명세서 등 첨부서류를 내지 않은 부분은 신고로 보지 않습니다.</li>
         <li><b>부동산 임대</b> — 보증금에 대한 간주임대료를 신고하고 부동산임대공급가액명세서를 제출합니다. 예: 상가 보증금 1억원 × 184일 × 3.1% ÷ 365 = 1,562,740원이 공급가액, 부가세는 156,274원입니다(간주임대료는 세금계산서 미발급).</li>
-        <li><b>공제 안 되는 매입</b> — 비영업용 소형승용차 구입·리스·유류비, 접대비(기업업무추진비), 사업과 관련 없는 지출, 토지 관련 비용, 면세사업 관련 매입.</li>
-        <li><b>준비할 자료</b> — 종이 세금계산서·계산서, 배달앱·오픈마켓·스마트스토어 정산 내역서, 현금·계좌이체 매출 내역, 홈택스에 등록되지 않은 카드 사용분·영수증.</li>
+        <li><b>공제 안 되는 매입</b> — 비영업용 소형승용차 구입·<wbr>리스·<wbr>유류비, 접대비(기업업무추진비), 사업과 관련 없는 지출, 토지 관련 비용, 면세사업 관련 매입.</li>
+        <li><b>준비할 자료</b> — 종이 세금계산서·<wbr>계산서, 배달앱·<wbr>오픈마켓·<wbr>스마트스토어 정산 내역서, 현금·<wbr>계좌이체 매출 내역, 홈택스에 등록되지 않은 카드 사용분·<wbr>영수증.</li>
       </ul>
-      <p class="note ok">홈택스에서 조회되는 전자세금계산서·사업용 신용카드·현금영수증은 <b>신고도움서비스</b>에서 미리 확인할 수 있습니다. 매입 누락이 가장 흔한 실수이니 매출-매입을 한 번에 맞춰 보세요.</p>
+      <p class="note ok">홈택스에서 조회되는 전자세금계산서·<wbr>사업용 신용카드·<wbr>현금영수증은 <b>신고도움서비스</b>에서 미리 확인할 수 있습니다. 매입 누락이 가장 흔한 실수이니 매출-매입을 한 번에 맞춰 보세요.</p>
     </section>
 
     <section id="s6">
@@ -399,7 +396,7 @@
             <tr><th scope="col">항목</th><th scope="col">변경 내용</th><th scope="col">적용</th></tr>
           </thead>
           <tbody>
-            <tr><td>신용카드매출 세액공제</td><td>1.3%·연 1,000만원을 2027-12-31까지 1년 연장</td><td>2027-01-01</td></tr>
+            <tr><td>신용카드매출 세액공제</td><td>1.3%·<wbr>연 1,000만원을 2027-12-31까지 1년 연장</td><td>2027-01-01</td></tr>
             <tr><td>의제매입 9/109</td><td>과세표준 2억원 이하 개인 음식점 우대율을 2028-12-31까지 연장</td><td>2027-01-01</td></tr>
             <tr><td>면세 범위</td><td>담배 면세 폐지, 문학관 입장 면세 추가</td><td>2027-01-01</td></tr>
             <tr><td>일반택시 부가세 경감</td><td>납부세액 경감률 99% → 94%</td><td>2027-01-01</td></tr>
@@ -408,7 +405,7 @@
           </tbody>
         </table>
       </div>
-      <p class="src">부가가치세법(법률 제22149호)·조세특례제한법(법률 제22152호) 2026-12-22 공포 · 세부 기준은 2027년 1~2월 시행령 개정 예정.</p>
+      <p class="src">부가가치세법(법률 제22149호)·<wbr>조세특례제한법(법률 제22152호) 2026-12-22 공포 ·<wbr> 세부 기준은 2027년 1~2월 시행령 개정 예정.</p>
     </section>
 
     <section id="s7">
@@ -427,22 +424,22 @@
         </table>
       </div>
       <p class="note ok">1월 25일을 놓쳤다면 <b>1주일 안에</b> 신고하세요. 2027년 1월 26일~2월 1일 사이에 기한 후 신고하면 무신고가산세의 75%를 감면받습니다(신고하는 날 기준 적용, 납부지연가산세는 별도).</p>
-      <p class="src">국세기본법 제47조의2~제48조 · 2026-12-26 기준.</p>
+      <p class="src">국세기본법 제47조의2~제48조 ·<wbr> 2026-12-26 기준.</p>
     </section>
 
     <section id="s8">
       <h2><span class="num">08</span> 신고 전 체크 8</h2>
       <ul class="check">
-        <li>12월분 세금계산서를 1월 11일까지 발급·전송했나요?</li>
+        <li>12월분 세금계산서를 1월 11일까지 발급·<wbr>전송했나요?</li>
         <li>예정고지로 낸 세액을 기납부세액으로 넣었나요?</li>
-        <li>카드·배달앱·오픈마켓 정산서 매출이 중복·누락되지 않았나요?</li>
-        <li>현금·계좌이체·지역화폐 매출을 빠짐없이 넣었나요?</li>
-        <li>매입세금계산서·카드매출전표를 홈택스에서 조회해 확인했나요?</li>
-        <li>비영업용 승용차·접대비처럼 공제 안 되는 매입을 빼냈나요?</li>
-        <li>수출 영세율·부동산임대 서류를 준비했나요?</li>
+        <li>카드·<wbr>배달앱·<wbr>오픈마켓 정산서 매출이 중복·<wbr>누락되지 않았나요?</li>
+        <li>현금·<wbr>계좌이체·<wbr>지역화폐 매출을 빠짐없이 넣었나요?</li>
+        <li>매입세금계산서·<wbr>카드매출전표를 홈택스에서 조회해 확인했나요?</li>
+        <li>비영업용 승용차·<wbr>접대비처럼 공제 안 되는 매입을 빼냈나요?</li>
+        <li>수출 영세율·<wbr>부동산임대 서류를 준비했나요?</li>
         <li>1월 25일 전에 홈택스 전자신고로 낼 수 있나요?</li>
       </ul>
-      <p class="note">월급·4대보험 변화는 <a href="./four-insurance-2027.html">2027년 4대보험료율</a>, 1월 1일부터 바뀌는 다른 제도는 <a href="./changes-2027.html">2027년 달라지는 제도</a>에서 확인하세요.</p>
+      <p class="note">월급·<wbr>4대보험 변화는 <a href="./four-insurance-2027.html">2027년 4대보험료율</a>, 1월 1일부터 바뀌는 다른 제도는 <a href="./changes-2027.html">2027년 달라지는 제도</a>에서 확인하세요.</p>
     </section>
 
     <!-- ads-slot: guide-mid-content -->
@@ -459,7 +456,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">2026년 제2기 부가가치세 확정신고 기한은 언제인가요?</p>
-          <p class="a">2027년 1월 25일(월)입니다. 부가가치세법 제49조가 과세기간이 끝난 뒤 25일 안에 신고·납부하도록 정하고 있고, 2027년 1월 25일은 월요일이라 주말·공휴일 연장이 적용되지 않습니다.</p>
+          <p class="a">2027년 1월 25일(월)입니다. 부가가치세법 제49조가 과세기간이 끝난 뒤 25일 안에 신고·<wbr>납부하도록 정하고 있고, 2027년 1월 25일은 월요일이라 주말·<wbr>공휴일 연장이 적용되지 않습니다.</p>
         </div>
         <div class="qa">
           <p class="q">개인 일반과세자는 어느 기간을 신고하나요?</p>
@@ -475,7 +472,7 @@
         </div>
         <div class="qa">
           <p class="q">신용카드매출 세액공제는 얼마나 받을 수 있나요?</p>
-          <p class="a">카드·현금영수증 매출(부가세 포함)의 1.3%, 연 1,000만원 한도입니다. 직전 연도 공급가액이 10억원 이하인 개인사업자만 대상이고 법인은 제외입니다. 공제액이 낼 세액보다 크면 넘는 부분은 환급되지 않습니다.</p>
+          <p class="a">카드·<wbr>현금영수증 매출(부가세 포함)의 1.3%, 연 1,000만원 한도입니다. 직전 연도 공급가액이 10억원 이하인 개인사업자만 대상이고 법인은 제외입니다. 공제액이 낼 세액보다 크면 넘는 부분은 환급되지 않습니다.</p>
         </div>
         <div class="qa">
           <p class="q">예정고지를 받았는데 확정신고도 해야 하나요?</p>
@@ -486,20 +483,20 @@
           <p class="a">아닙니다. 부가가치세는 공급시기가 속하는 기간의 법령을 적용하므로, 2026년 7~12월 공급분은 종전 규정대로 신고합니다. 일반택시 경감률 94%, 담배 면세 폐지 등은 2027년 1월 1일 이후 공급분부터 적용됩니다.</p>
         </div>
       </div>
-      <p>1월 1일부터 바뀌는 세금·급여 제도는 <a href="./changes-2027.html">2027년 달라지는 제도 총정리</a>, 연말정산은 <a href="./year-end-tax-2027.html">2027년 연말정산 간소화</a>에서 이어서 확인하세요.</p>
+      <p>1월 1일부터 바뀌는 세금·<wbr>급여 제도는 <a href="./changes-2027.html">2027년 달라지는 제도 총정리</a>, 연말정산은 <a href="./year-end-tax-2027.html">2027년 연말정산 간소화</a>에서 이어서 확인하세요.</p>
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./four-insurance-2027.html">2027년 4대보험료율 — 국민연금 10%·건강보험 동결·장기요양 13.90% <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./four-insurance-2027.html">2027년 4대보험료율 — 국민연금 10%·<wbr>건강보험 동결·<wbr>장기요양 13.90% <span class="arrow">→</span></a>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../index.html">← okpick 홈으로</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 국세청 세무일정·신고납부기한 안내와 부가가치세법·조세특례제한법·국세기본법(2026-12-22 공포분 포함)을 2026-12-26 기준으로 확인해 정리한 참고 자료이며 세무 자문이 아닙니다. 신고 전 관할 세무서·세무대리인과 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
-      <p class="fl"><a href="../index.html">가이드 전체</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 국세청 세무일정·<wbr>신고납부기한 안내와 부가가치세법·<wbr>조세특례제한법·<wbr>국세기본법(2026-12-22 공포분 포함)을 2026-12-26 기준으로 확인해 정리한 참고 자료이며 세무 자문이 아닙니다. 신고 전 관할 세무서·<wbr>세무대리인과 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="fl"><a href="../index.html">가이드 전체</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -507,12 +504,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

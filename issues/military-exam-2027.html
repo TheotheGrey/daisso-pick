@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -271,23 +268,23 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=policy">사회·정책</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=policy">사회·<wbr>정책</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
     <a href="../guides/changes-2027.html">🔁 2027 달라지는 제도</a>
     <a href="../index.html">🏠 okpick 홈</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 58 · 사회·정책 · 병역</p>
-      <h1>2008년생 병역판정검사,<br>1월 7일 오전 10시부터 원하는 날짜·장소 선착순 선택</h1>
+            <p class="kicker">ISSUE 58 ·<wbr> 사회·<wbr>정책 ·<wbr> 병역</p>
+      <h1>2008년생 병역판정검사,<br>1월 7일 오전 10시부터 원하는 날짜·<wbr>장소 선착순 선택</h1>
       <p class="hook">2008년생과 검사를 미룬 사람은 2027년 1월 7일(목) 오전 10시부터 병무청 누리집에서 2027년도 병역판정검사 날짜와 장소를 직접 고릅니다. 2028년 입영을 원하면 19세 검사를 건너뛰는 ‘20세 검사 후 입영’도 신청할 수 있어요.</p>
       <p class="lead">병무청은 2026년 12월 14일 보도자료로 2027년도 병역판정검사 일자 및 장소 본인선택 신청 계획을 발표했습니다. 2027년 검사는 1월 13일(수)부터 12월 23일(목)까지 진행되고, 신청은 1월 7일(목) 오전 10시에 열립니다. 2008년생 가운데 2028년 입영을 원하는 사람은 15,000명 한도로 ‘20세 검사 후 입영’ 제도를 새로 신청할 수 있습니다.</p>
-      <p class="byline">작성·수정 2026-12-27 · 확인 기준 2026-12-27 · okpick 이슈·브리핑</p>
+      <p class="byline">작성·<wbr>수정 2026-12-27 ·<wbr> 확인 기준 2026-12-27 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">2027 병역판정검사</span>
         <span class="tag">1월 7일 10시</span>
@@ -297,56 +294,56 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
-        <li data-n="01">2027년도 병역판정검사는 2027년 1월 13일부터 12월 23일까지 시행되고, 대상은 19세가 되는 2008년생과 검사를 연기 중인 사람 등입니다. 일자·장소 본인선택은 2027년 1월 7일(목) 오전 10시부터 병무청 누리집·모바일 앱에서 받습니다.</li>
-        <li data-n="02">본인선택은 희망 검사일 하루 전까지 신청할 수 있지만 날마다 인원이 정해져 선착순 마감됩니다. 공동인증서나 간편인증(e-병무지갑·민간인증서)으로 본인 확인이 필요합니다.</li>
+        <li data-n="01">2027년도 병역판정검사는 2027년 1월 13일부터 12월 23일까지 시행되고, 대상은 19세가 되는 2008년생과 검사를 연기 중인 사람 등입니다. 일자·<wbr>장소 본인선택은 2027년 1월 7일(목) 오전 10시부터 병무청 누리집·<wbr>모바일 앱에서 받습니다.</li>
+        <li data-n="02">본인선택은 희망 검사일 하루 전까지 신청할 수 있지만 날마다 인원이 정해져 선착순 마감됩니다. 공동인증서나 간편인증(e-병무지갑·<wbr>민간인증서)으로 본인 확인이 필요합니다.</li>
         <li data-n="03">2008년생 가운데 2028년 입영을 원하는 사람은 ‘20세 검사 후 입영’으로 2028년도 검사와 입영 희망월(2028년 4~12월)을 한 번에 신청할 수 있습니다. 정원은 15,000명이고 19세 본인선택과 중복 신청은 안 됩니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
-        <a href="#s1">2027 검사 일정·신청</a>
+        <a href="#s1">2027 검사 일정·<wbr>신청</a>
         <a href="#s2">20세 검사 후 입영</a>
         <a href="#s3">1분 확인 순서</a>
-        <a href="#s4">함정·주의점</a>
+        <a href="#s4">함정·<wbr>주의점</a>
         <a href="#s5">해당 안 될 때</a>
         <a href="#faq">FAQ</a>
     </nav>
 
     <section id="s1">
       <h2><span class="num">01</span> 한눈에 — 2027년도 병역판정검사 일정</h2>
-      <p>병무청은 2026년 12월 14일 2027년도 병역판정검사 일자·장소 본인선택 신청을 2027년 1월 7일(목) 오전 10시부터 받는다고 밝혔습니다. 2027년 검사는 1월 13일(수)부터 12월 23일(목)까지 진행됩니다.</p>
+      <p>병무청은 2026년 12월 14일 2027년도 병역판정검사 일자·<wbr>장소 본인선택 신청을 2027년 1월 7일(목) 오전 10시부터 받는다고 밝혔습니다. 2027년 검사는 1월 13일(수)부터 12월 23일(목)까지 진행됩니다.</p>
       <div class="tbl-wrap">
         <table class="t3">
           <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
           <tbody>
             <tr><td>검사 대상</td><td>19세가 되는 2008년생, 병역판정검사를 연기 중인 2007년 이전 출생자 등</td></tr>
-            <tr><td>검사 기간</td><td>2027년 1월 13일(수) ~ 12월 23일(목), 주말·공휴일 제외</td></tr>
+            <tr><td>검사 기간</td><td>2027년 1월 13일(수) ~ 12월 23일(목), 주말·<wbr>공휴일 제외</td></tr>
             <tr><td>본인선택 신청 시작</td><td>2027년 1월 7일(목) 오전 10시</td></tr>
             <tr><td>신청 마감</td><td>검사 희망일 하루 전까지(공석 선착순)</td></tr>
-            <tr><td>신청 방법</td><td>병무청 누리집(www.mma.go.kr) 또는 모바일 앱, 간편인증(e-병무지갑·민간인증서) 또는 공동인증서</td></tr>
+            <tr><td>신청 방법</td><td>병무청 누리집(www.mma.go.kr) 또는 모바일 앱, 간편인증(e-병무지갑·<wbr>민간인증서) 또는 공동인증서</td></tr>
             <tr><td>‘20세 검사 후 입영’</td><td>2008년생 중 2028년 입영 희망자 15,000명, 2027년 1월 7일 10시부터</td></tr>
           </tbody>
         </table>
       </div>
       <p>본인선택은 검사를 원하는 사람이 날짜와 장소를 직접 정하는 제도입니다. 날마다 검사 인원이 정해져 있어 원하는 날짜를 고르려면 신청을 서둘러야 합니다. 학교 재학이나 대학입시 준비를 이유로 검사를 다음 해로 연기할 수는 없습니다.</p>
       <p class="note">병역판정검사 대상자에게는 병무청이 검사 일정을 직권으로 통지하기도 합니다. 본인선택을 하지 않아도 검사를 받을 수 있지만, 원하는 시기를 고르려면 1월 7일 신청이 필요합니다.</p>
-      <p class="src">병무청 보도자료 「2027년도 병역판정검사 일자 및 장소 본인선택 신청」(2026-12-14) · 한라대학교 예비군대대 공지(2026-12-18) · 병무청 누리집.</p>
+      <p class="src">병무청 보도자료 「2027년도 병역판정검사 일자 및 장소 본인선택 신청」(2026-12-14) ·<wbr> 한라대학교 예비군대대 공지(2026-12-18) ·<wbr> 병무청 누리집.</p>
     </section>
 
     <section id="s2">
       <h2><span class="num">02</span> 새로 생긴 ‘20세 검사 후 입영’ — 2008년생 15,000명</h2>
       <p>2008년생 가운데 2028년에 입영하려는 사람은 2027년(19세) 병역판정검사를 받지 않고 2028년(20세)에 검사를 받은 뒤 같은 해 입영하는 ‘20세 검사 후 입영’을 신청할 수 있습니다. 2027년도 본인선택 신청 때 함께 선택하는 방식입니다.</p>
       <ul>
-        <li><b>인원</b> — 15,000명. 월별·관할 지방병무청별 선착순 마감입니다.</li>
+        <li><b>인원</b> — 15,000명. 월별·<wbr>관할 지방병무청별 선착순 마감입니다.</li>
         <li><b>일정</b> — 2028년도 병역판정검사는 입영 희망월 3개월 전에 받습니다. 입영 희망월은 2028년 4월부터 12월까지 중에 고릅니다.</li>
         <li><b>현역 판정 시</b> — 입영 전 입영판정검사 없이 2028년도 검사 한 번으로 신청한 입영 희망월에 현역병으로 입영합니다.</li>
         <li><b>4급 보충역이면</b> — 사회복무요원 소집 대상이 되고, 신청한 입영 희망월에 바로 소집되는 것이 아니라 지역별 소집 순서에 따라 따로 통지됩니다. 병역법 제65조제8항에 따라 현역복무를 희망하면 기존 희망월에 현역병 입영이 가능합니다.</li>
-        <li><b>검사 날짜·장소</b> — 병무청이 희망월 범위 안에서 직권으로 정해 통지합니다. 통지된 날짜가 어렵다면 검사일 하루 전 오후 6시까지 다른 날짜로 변경을 신청할 수 있습니다.</li>
+        <li><b>검사 날짜·<wbr>장소</b> — 병무청이 희망월 범위 안에서 직권으로 정해 통지합니다. 통지된 날짜가 어렵다면 검사일 하루 전 오후 6시까지 다른 날짜로 변경을 신청할 수 있습니다.</li>
       </ul>
       <p class="note warn"><b>‘19세 병역판정검사’와 ‘20세 검사 후 입영’은 중복 신청이 안 됩니다.</b> 두 제도 중 하나만 고를 수 있습니다.</p>
-      <p class="src">병무청 보도자료(2026-12-14) · 부산지방병무청 공지 「2027년도 병역판정검사 ‘20세 검사 후 입영’ 신청 안내」(2026-12-17) · 병역법 제65조제8항.</p>
+      <p class="src">병무청 보도자료(2026-12-14) ·<wbr> 부산지방병무청 공지 「2027년도 병역판정검사 ‘20세 검사 후 입영’ 신청 안내」(2026-12-17) ·<wbr> 병역법 제65조제8항.</p>
     </section>
 
     <section id="s3">
@@ -354,21 +351,21 @@
       <ol class="steps">
         <li><b>본인이 2008년생인지, 검사를 미뤘는지 확인</b>2027년 검사 대상은 19세가 되는 2008년생과 연기 중인 2007년 이전 출생자 등입니다.</li>
         <li><b>2027년 검사와 2028년 입영 중 언제 할지 정하기</b>2027년에 입영할 계획이면 19세 본인선택을, 2028년에 입영할 계획이면 ‘20세 검사 후 입영’을 고릅니다. 둘 중 하나만 신청합니다.</li>
-        <li><b>1월 7일 오전 10시에 접속 준비</b>병무청 누리집이나 모바일 앱에서 간편인증(e-병무지갑·민간인증서) 또는 공동인증서로 본인 확인을 미리 해 둡니다.</li>
+        <li><b>1월 7일 오전 10시에 접속 준비</b>병무청 누리집이나 모바일 앱에서 간편인증(e-병무지갑·<wbr>민간인증서) 또는 공동인증서로 본인 확인을 미리 해 둡니다.</li>
         <li><b>민원신청 → 병역판정검사 메뉴에서 선택</b>‘19세 병역판정검사 일자 및 장소 본인선택’ 또는 ‘20세 검사 후 입영’을 선택합니다.<br>20세 검사 후 입영은 신청 사유에서 ‘20세 검사 후 입영 희망’을 고르고 신청합니다.</li>
-        <li><b>통지받은 일정 확인</b>검사 일자·입영일자는 병무청이 희망월 범위 안에서 정해 통지합니다. 일정이 바뀌면 병역판정검사 희망월 범위 안에서 일자 변경을 신청합니다.</li>
+        <li><b>통지받은 일정 확인</b>검사 일자·<wbr>입영일자는 병무청이 희망월 범위 안에서 정해 통지합니다. 일정이 바뀌면 병역판정검사 희망월 범위 안에서 일자 변경을 신청합니다.</li>
       </ol>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 놓치기 쉬운 함정·주의점</h2>
+      <h2><span class="num">04</span> 놓치기 쉬운 함정·<wbr>주의점</h2>
       <ul class="check">
-        <li><b>선착순입니다.</b> 본인선택은 신청 순서대로 공석이 배정되고 마감됩니다. 원하는 날짜·장소가 있으면 1월 7일 오전 10시 직후에 신청하는 편이 안전합니다.</li>
-        <li><b>배우자·부모가 대신 신청할 수 없습니다.</b> 본인 명의 간편인증·공동인증서로 본인이 확인해야 합니다.</li>
-        <li><b>‘20세 검사 후 입영’도 선착순입니다.</b> 관할 병무청별·월별 정원이 따로 있어 원하는 입영월이 일찍 닫힐 수 있습니다.</li>
+        <li><b>선착순입니다.</b> 본인선택은 신청 순서대로 공석이 배정되고 마감됩니다. 원하는 날짜·<wbr>장소가 있으면 1월 7일 오전 10시 직후에 신청하는 편이 안전합니다.</li>
+        <li><b>배우자·<wbr>부모가 대신 신청할 수 없습니다.</b> 본인 명의 간편인증·<wbr>공동인증서로 본인이 확인해야 합니다.</li>
+        <li><b>‘20세 검사 후 입영’도 선착순입니다.</b> 관할 병무청별·<wbr>월별 정원이 따로 있어 원하는 입영월이 일찍 닫힐 수 있습니다.</li>
         <li><b>4급은 희망월에 소집되지 않습니다.</b> 사회복무요원 소집 대상은 지역별 소집 순서에 따라 따로 통지됩니다. 현역복무를 원하면 별도로 신청해야 합니다.</li>
         <li><b>검사 날짜 변경도 미리 신청해야 합니다.</b> 직권 통지된 날짜가 어렵다면 검사일 하루 전 오후 6시까지 사전 신청한 희망월 범위 안에서 일자 변경을 신청합니다.</li>
-        <li><b>연기 사유로 다음 해로 넘길 수 없습니다.</b> 학교 재학·입시 준비 등을 이유로 검사를 다음 해로 연기할 수 없다는 점이 병무청 공지에 명시돼 있습니다.</li>
+        <li><b>연기 사유로 다음 해로 넘길 수 없습니다.</b> 학교 재학·<wbr>입시 준비 등을 이유로 검사를 다음 해로 연기할 수 없다는 점이 병무청 공지에 명시돼 있습니다.</li>
       </ul>
       <p class="note warn"><b>2008년생은 2027년 검사 대상입니다.</b> 2027년에 검사받지 않더라도 무단으로 넘기지 말고, 2028년 입영을 원한다면 ‘20세 검사 후 입영’을 신청해 일정을 확정하세요.</p>
     </section>
@@ -379,9 +376,9 @@
         <li><b>2007년 이전 출생자라면</b> — 검사를 연기 중인 사람이 대상입니다. 연기 사유와 만료일을 병무청에서 확인하세요.</li>
         <li><b>2027년에 입영하려는 2008년생이라면</b> — ‘20세 검사 후 입영’이 아니라 19세 본인선택으로 2027년 검사 일정을 잡습니다.</li>
         <li><b>2028년 입영을 원하지만 ‘20세 검사 후 입영’ 정원이 마감됐다면</b> — 2027년 본인선택으로 검사만 먼저 받고, 입영 시기는 병무청 입영 일정 상담으로 확인합니다.</li>
-        <li><b>검사 결과가 7급 재신체검사·처분보류라면</b> — 검사 종료 시점과 결과에 따라 입영월이 변경될 수 있습니다.</li>
+        <li><b>검사 결과가 7급 재신체검사·<wbr>처분보류라면</b> — 검사 종료 시점과 결과에 따라 입영월이 변경될 수 있습니다.</li>
       </ul>
-      <p class="src">병무청(2026-12-14·2026-12-17) · 병무청 누리집 · 한라대학교 공지(2026-12-18) · 2026-12-27 확인. 개별 검사 일정은 거주지 관할 지방병무청에 확인하세요.</p>
+      <p class="src">병무청(2026-12-14·<wbr>2026-12-17) ·<wbr> 병무청 누리집 ·<wbr> 한라대학교 공지(2026-12-18) ·<wbr> 2026-12-27 확인. 개별 검사 일정은 거주지 관할 지방병무청에 확인하세요.</p>
     </section>
 
 
@@ -413,20 +410,20 @@
           <p class="a">아니요. 중복 신청은 금지됩니다. 2027년에 입영할지, 2028년에 입영할지 정해 하나만 신청하세요.</p>
         </div>
       </div>
-      <p class="src">출처: 병무청 보도자료 「2027년도 병역판정검사 일자 및 장소 본인선택 신청」(2026-12-14) · 부산지방병무청 공지 「2027년도 병역판정검사 ‘20세 검사 후 입영’ 신청 안내」(2026-12-17) · 한라대학교 공지(2026-12-18) · 병역법 제65조제8항 · 기준일 2026-12-27.</p>
+      <p class="src">출처: 병무청 보도자료 「2027년도 병역판정검사 일자 및 장소 본인선택 신청」(2026-12-14) ·<wbr> 부산지방병무청 공지 「2027년도 병역판정검사 ‘20세 검사 후 입영’ 신청 안내」(2026-12-17) ·<wbr> 한라대학교 공지(2026-12-18) ·<wbr> 병역법 제65조제8항 ·<wbr> 기준일 2026-12-27.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
-      <a class="pv" href="./land-permit-zone-jan-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</span></a>
+      <a class="pv" href="./land-permit-zone-jan-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</span></a>
       <a class="nx" href="./animal-protection-law-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">동물보호법 개정 2027년 10월 28일 시행</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
       <p class="disc">이 글은 병무청 공지와 발표를 2026년 12월 27일 기준으로 정리한 참고 자료입니다. 검사 일정과 입영 처분은 개인별 상황에 따라 달라질 수 있으니 거주지 관할 지방병무청에 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -434,12 +431,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

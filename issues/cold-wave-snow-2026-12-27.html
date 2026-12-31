@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -271,8 +268,8 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=policy">사회·정책</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=policy">사회·<wbr>정책</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
@@ -283,11 +280,11 @@
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 01 · 사회·정책 · 날씨</p>
+            <p class="kicker">ISSUE 01 ·<wbr> 사회·<wbr>정책 ·<wbr> 날씨</p>
       <h1>오늘 아침 영하 16도,<br>오후부터 수도권 최대 7㎝ 눈</h1>
-      <p class="hook">12월 27일 일요일, 서울 아침 영하 12도·오후부터 눈. 내 지역 적설과 빙판길 시간대를 1분 안에 확인하세요.</p>
-      <p class="lead">기상청은 12월 27일 전국 아침 최저기온이 영하 16도에서 영하 4도까지 떨어지고, 오후부터 수도권과 강원 내륙·산지 등에 눈이 내리겠다고 예보했습니다. 27~28일 예상 적설은 서울·인천·경기와 강원 내륙·산지 2~7㎝, 전북·전남 서해안과 제주 산지는 5~15㎝(많은 곳 20㎝ 이상)입니다.</p>
-      <p class="byline">작성·수정 2026-12-27 · 확인 기준 2026-12-27 00:55 · okpick 이슈·브리핑</p>
+      <p class="hook">12월 27일 일요일, 서울 아침 영하 12도·<wbr>오후부터 눈. 내 지역 적설과 빙판길 시간대를 1분 안에 확인하세요.</p>
+      <p class="lead">기상청은 12월 27일 전국 아침 최저기온이 영하 16도에서 영하 4도까지 떨어지고, 오후부터 수도권과 강원 내륙·<wbr>산지 등에 눈이 내리겠다고 예보했습니다. 27~28일 예상 적설은 서울·<wbr>인천·<wbr>경기와 강원 내륙·<wbr>산지 2~7㎝, 전북·<wbr>전남 서해안과 제주 산지는 5~15㎝(많은 곳 20㎝ 이상)입니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-27 ·<wbr> 확인 기준 2026-12-27 00:55 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">12월 27일 날씨</span>
         <span class="tag">한파특보</span>
@@ -297,19 +294,19 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
         <li data-n="01">12월 27일 아침 최저기온은 영하 16도에서 영하 4도, 낮 최고는 영하 4도에서 3도로 전국이 매우 춥겠습니다.</li>
-        <li data-n="02">오후부터 28일 아침 사이 서울·인천·경기 등에 2~7㎝, 전북·전남 서해안과 제주 산지는 5~15㎝(많은 곳 20㎝ 이상)의 눈이 예상됩니다.</li>
-        <li data-n="03">빙판길·도로 살얼음, 강풍에 따른 시설물 피해, 수도관 동파에 주의가 필요합니다. 28일은 기온이 평년 수준으로 올라가겠습니다.</li>
+        <li data-n="02">오후부터 28일 아침 사이 서울·<wbr>인천·<wbr>경기 등에 2~7㎝, 전북·<wbr>전남 서해안과 제주 산지는 5~15㎝(많은 곳 20㎝ 이상)의 눈이 예상됩니다.</li>
+        <li data-n="03">빙판길·<wbr>도로 살얼음, 강풍에 따른 시설물 피해, 수도관 동파에 주의가 필요합니다. 28일은 기온이 평년 수준으로 올라가겠습니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
         <a href="#s1">오늘 기온</a>
-        <a href="#s2">적설·시간대</a>
+        <a href="#s2">적설·<wbr>시간대</a>
         <a href="#s3">1분 확인 순서</a>
-        <a href="#s4">함정·주의점</a>
+        <a href="#s4">함정·<wbr>주의점</a>
         <a href="#s5">해당 안 될 때</a>
         <a href="#faq">FAQ</a>
     </nav>
@@ -319,12 +316,12 @@
       <p>북서쪽에서 내려온 찬 공기의 영향으로 전국 대부분 지역에 한파특보가 발효됐습니다. 26~27일 아침 기온은 25일보다 약 10도 낮고, 바람도 강하게 불어 체감온도는 기온보다 더 낮습니다.</p>
       <div class="tbl-wrap">
         <table class="t3">
-          <thead><tr><th scope="col">지역</th><th scope="col">아침 최저 ~ 낮 최고</th><th scope="col">하늘·강수</th></tr></thead>
+          <thead><tr><th scope="col">지역</th><th scope="col">아침 최저 ~ 낮 최고</th><th scope="col">하늘·<wbr>강수</th></tr></thead>
           <tbody>
             <tr><td>서울</td><td>-12 ~ -3℃</td><td>맑음 → 오후 흐리고 눈(60%)</td></tr>
-            <tr><td>인천·수원</td><td>-11 ~ -2℃</td><td>맑음 → 오후 눈(60%)</td></tr>
+            <tr><td>인천·<wbr>수원</td><td>-11 ~ -2℃</td><td>맑음 → 오후 눈(60%)</td></tr>
             <tr><td>춘천</td><td>-14 ~ -4℃</td><td>맑음 → 오후 눈(80%)</td></tr>
-            <tr><td>대전·세종</td><td>-11 ~ 0℃</td><td>맑음 → 오후 가끔 눈(60%)</td></tr>
+            <tr><td>대전·<wbr>세종</td><td>-11 ~ 0℃</td><td>맑음 → 오후 가끔 눈(60%)</td></tr>
             <tr><td>전주</td><td>-9 ~ 1℃</td><td>맑음 → 오후 비/눈(60%)</td></tr>
             <tr><td>광주</td><td>-8 ~ 2℃</td><td>구름많고 한때 눈(60%)</td></tr>
             <tr><td>대구</td><td>-10 ~ 2℃</td><td>맑음</td></tr>
@@ -333,7 +330,7 @@
           </tbody>
         </table>
       </div>
-      <p class="src">기상청 예보 통보문(2026-12-26 17:00) · 연합뉴스 12월 27일 지역별 날씨 전망(2026-12-26 09:00) · 2026-12-27 00:55 확인. 시점에 따라 바뀔 수 있어 기상청 최신 특보를 확인하세요.</p>
+      <p class="src">기상청 예보 통보문(2026-12-26 17:00) ·<wbr> 연합뉴스 12월 27일 지역별 날씨 전망(2026-12-26 09:00) ·<wbr> 2026-12-27 00:55 확인. 시점에 따라 바뀔 수 있어 기상청 최신 특보를 확인하세요.</p>
     </section>
 
     <section id="s2">
@@ -342,39 +339,39 @@
         <table class="t3">
           <thead><tr><th scope="col">지역</th><th scope="col">예상 적설</th><th scope="col">비고</th></tr></thead>
           <tbody>
-            <tr><td>서울·인천·경기</td><td>2~7㎝</td><td>수도권, 서해5도 1~5㎝</td></tr>
-            <tr><td>강원 내륙·산지</td><td>2~7㎝</td><td>27일 늦은 밤~28일 이른 새벽 시간당 1~3㎝</td></tr>
-            <tr><td>충남 남부 서해안</td><td>2~7㎝(많은 곳 10㎝ 이상)</td><td>충남 북부 내륙·충북 북부 1~3㎝</td></tr>
-            <tr><td>전북·전남광주 서해안·중부 내륙</td><td>5~15㎝(많은 곳 20㎝ 이상)</td><td>전북 남부 내륙·서부 남해안 2~7㎝</td></tr>
-            <tr><td>울릉도·독도</td><td>2~7㎝</td><td>26일 밤까지 시간당 3~5㎝</td></tr>
-            <tr><td>경북 내륙·북동 산지·경남 서부 내륙</td><td>1㎝ 안팎</td><td>—</td></tr>
-            <tr><td>제주 중산간·산지</td><td>5~15㎝(많은 곳 20㎝ 이상)</td><td>해안 2~7㎝</td></tr>
+            <tr><td>서울·<wbr>인천·<wbr>경기</td><td>2~7㎝</td><td>수도권, 서해5도 1~5㎝</td></tr>
+            <tr><td>강원 내륙·<wbr>산지</td><td>2~7㎝</td><td>27일 늦은 밤~28일 이른 새벽 시간당 1~3㎝</td></tr>
+            <tr><td>충남 남부 서해안</td><td>2~7㎝(많은 곳 10㎝ 이상)</td><td>충남 북부 내륙·<wbr>충북 북부 1~3㎝</td></tr>
+            <tr><td>전북·<wbr>전남광주 서해안·<wbr>중부 내륙</td><td>5~15㎝(많은 곳 20㎝ 이상)</td><td>전북 남부 내륙·<wbr>서부 남해안 2~7㎝</td></tr>
+            <tr><td>울릉도·<wbr>독도</td><td>2~7㎝</td><td>26일 밤까지 시간당 3~5㎝</td></tr>
+            <tr><td>경북 내륙·<wbr>북동 산지·<wbr>경남 서부 내륙</td><td>1㎝ 안팎</td><td>—</td></tr>
+            <tr><td>제주 중산간·<wbr>산지</td><td>5~15㎝(많은 곳 20㎝ 이상)</td><td>해안 2~7㎝</td></tr>
           </tbody>
         </table>
       </div>
-      <p>눈이 가장 강하게 쏟아지는 시간대는 <b>전라 서해안과 제주 산지의 27일 새벽까지(시간당 3~5㎝)</b>입니다. 서울·인천·경기 서부는 27일 늦은 오후부터 28일 늦은 새벽, 경기 북동부는 27일 저녁부터 28일 이른 새벽, 강원 중·북부 내륙·산지는 27일 늦은 밤부터 28일 이른 새벽 사이 시간당 1~3㎝의 눈이 예상됩니다.</p>
-      <p class="note">서울 눈 시작 시각은 기상청 26일 17시 예보 기준 인천·경기 서해안 낮 12~15시, 서울·인천·경기도 오후 15~18시부터 28일 아침 06~09시 사이입니다.</p>
-      <p class="src">기상청 특보 통보문 제12-126호(2026-12-26 04:40) · 기상청 예보 통보문(2026-12-26 17:00) · 뉴시스(2026-12-27 00:02) · 파이낸셜뉴스(2026-12-27 00:02).</p>
+      <p>눈이 가장 강하게 쏟아지는 시간대는 <b>전라 서해안과 제주 산지의 27일 새벽까지(시간당 3~5㎝)</b>입니다. 서울·<wbr>인천·<wbr>경기 서부는 27일 늦은 오후부터 28일 늦은 새벽, 경기 북동부는 27일 저녁부터 28일 이른 새벽, 강원 중·<wbr>북부 내륙·<wbr>산지는 27일 늦은 밤부터 28일 이른 새벽 사이 시간당 1~3㎝의 눈이 예상됩니다.</p>
+      <p class="note">서울 눈 시작 시각은 기상청 26일 17시 예보 기준 인천·<wbr>경기 서해안 낮 12~15시, 서울·<wbr>인천·<wbr>경기도 오후 15~18시부터 28일 아침 06~09시 사이입니다.</p>
+      <p class="src">기상청 특보 통보문 제12-126호(2026-12-26 04:40) ·<wbr> 기상청 예보 통보문(2026-12-26 17:00) ·<wbr> 뉴시스(2026-12-27 00:02) ·<wbr> 파이낸셜뉴스(2026-12-27 00:02).</p>
     </section>
 
     <section id="s3">
       <h2><span class="num">03</span> 1분 만에 확인하는 순서</h2>
       <ol class="steps">
-        <li><b>기상청 날씨누리에서 내 시·군·구 특보부터 확인</b>한파·대설·강풍 특보가 걸린 지역인지 봅니다. 전국 대부분 지역에 한파특보가 발효 중입니다.</li>
-        <li><b>외출·귀가 시간을 오후 3~6시 전으로 조정</b>서울·수도권은 오후 15~18시부터 눈이 시작돼 늦은 오후에 강해집니다.</li>
-        <li><b>운전 경로 확인</b>교량·고가도로·터널 입출구, 그늘진 도로·골목·경사로는 빙판과 살얼음이 먼저 생깁니다. 감속·안전거리 확보가 필요합니다.</li>
-        <li><b>수도계량기·노출 수도관 보온 점검</b>기상청은 수도계량기와 노출 수도관, 보일러 보온 상태를 점검하고 동파에 대비하라고 안내합니다.</li>
-        <li><b>한파 건강·화재 대비</b>노약자와 어린이는 야외활동을 자제하고, 난로·전기장판 사용 시 화재 예방에 유의합니다.</li>
+        <li><b>기상청 날씨누리에서 내 시·<wbr>군·<wbr>구 특보부터 확인</b>한파·<wbr>대설·<wbr>강풍 특보가 걸린 지역인지 봅니다. 전국 대부분 지역에 한파특보가 발효 중입니다.</li>
+        <li><b>외출·<wbr>귀가 시간을 오후 3~6시 전으로 조정</b>서울·<wbr>수도권은 오후 15~18시부터 눈이 시작돼 늦은 오후에 강해집니다.</li>
+        <li><b>운전 경로 확인</b>교량·<wbr>고가도로·<wbr>터널 입출구, 그늘진 도로·<wbr>골목·<wbr>경사로는 빙판과 살얼음이 먼저 생깁니다. 감속·<wbr>안전거리 확보가 필요합니다.</li>
+        <li><b>수도계량기·<wbr>노출 수도관 보온 점검</b>기상청은 수도계량기와 노출 수도관, 보일러 보온 상태를 점검하고 동파에 대비하라고 안내합니다.</li>
+        <li><b>한파 건강·<wbr>화재 대비</b>노약자와 어린이는 야외활동을 자제하고, 난로·<wbr>전기장판 사용 시 화재 예방에 유의합니다.</li>
       </ol>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 놓치기 쉬운 함정·주의점</h2>
+      <h2><span class="num">04</span> 놓치기 쉬운 함정·<wbr>주의점</h2>
       <ul class="check">
         <li>체감온도는 기온보다 더 낮습니다. 강풍으로 순간풍속 70㎞/h(산지 90㎞/h) 이상이 부는 곳이 있습니다.</li>
-        <li>비닐하우스·축사·약한 구조물 붕괴에 대비해야 합니다(전라권·제주·울릉도·독도 중심).</li>
+        <li>비닐하우스·<wbr>축사·<wbr>약한 구조물 붕괴에 대비해야 합니다(전라권·<wbr>제주·<wbr>울릉도·<wbr>독도 중심).</li>
         <li>눈이 그친 뒤에도 녹은 눈이 얼어 빙판길과 도로 살얼음이 남습니다. 보행자도 미끄럼에 주의합니다.</li>
-        <li>항공·여객선 결항 가능성이 있어 출발 전 항공사·선사 공지를 확인하는 편이 안전합니다.</li>
+        <li>항공·<wbr>여객선 결항 가능성이 있어 출발 전 항공사·<wbr>선사 공지를 확인하는 편이 안전합니다.</li>
         <li>28일(월)은 아침 영하 8도~영하 2도, 낮 1~9도로 평년 수준을 회복하겠지만 1월 1일 무렵 다시 기온이 급하강할 전망입니다.</li>
       </ul>
       <p class="note warn"><b>등산은 자제하세요.</b> 기상청은 많은 눈으로 고립 가능성이 있어 사전에 교통 상황을 확인하고, 차량 이용 시 월동장비를 준비하라고 당부했습니다.</p>
@@ -383,10 +380,10 @@
     <section id="s5">
       <h2><span class="num">05</span> 해당 안 될 때 확인할 것</h2>
       <ul>
-        <li><b>우리 지역에 특보가 없다면</b> — 특보가 없어도 국지성 눈·빙판길은 생길 수 있어 시·군·구 단위 예보를 다시 확인합니다.</li>
-        <li><b>제주·울릉도·독도로 이동하는 날이라면</b> — 제주는 27일 밤까지 비 또는 눈, 울릉도·독도는 26일 밤까지 시간당 3~5㎝의 강한 눈이 예상돼 항공·뱃길 일정을 미리 확인합니다.</li>
-        <li><b>수도관이 얼었을 때</b> — 50℃ 이상 뜨거운 물·토치·헤어드라이어 등 화기는 화재·파손 위험으로 피하고, 미지근한 물부터 천천히 녹여 주세요. 동파가 심하면 관할 지자체 수도사업소에 연락합니다.</li>
-        <li><b>야외 행사·작업이라면</b> — 추운 시간대 옥외 작업을 최소화하고 보온 조치와 따뜻한 장소를 확보합니다.</li>
+        <li><b>우리 지역에 특보가 없다면</b> — 특보가 없어도 국지성 눈·<wbr>빙판길은 생길 수 있어 시·<wbr>군·<wbr>구 단위 예보를 다시 확인합니다.</li>
+        <li><b>제주·<wbr>울릉도·<wbr>독도로 이동하는 날이라면</b> — 제주는 27일 밤까지 비 또는 눈, 울릉도·<wbr>독도는 26일 밤까지 시간당 3~5㎝의 강한 눈이 예상돼 항공·<wbr>뱃길 일정을 미리 확인합니다.</li>
+        <li><b>수도관이 얼었을 때</b> — 50℃ 이상 뜨거운 물·<wbr>토치·<wbr>헤어드라이어 등 화기는 화재·<wbr>파손 위험으로 피하고, 미지근한 물부터 천천히 녹여 주세요. 동파가 심하면 관할 지자체 수도사업소에 연락합니다.</li>
+        <li><b>야외 행사·<wbr>작업이라면</b> — 추운 시간대 옥외 작업을 최소화하고 보온 조치와 따뜻한 장소를 확보합니다.</li>
       </ul>
       <p class="src">미세먼지는 전 권역이 '좋음' 수준으로 예보됐습니다(bnt뉴스 2026-12-26).</p>
     </section>
@@ -405,11 +402,11 @@
       <div class="faq">
         <div class="qa">
           <p class="q">서울은 오늘 몇 도인가요?</p>
-          <p class="a">27일 서울 아침 최저 영하 12도, 낮 최고 영하 3도이고 오후부터 눈이 내리겠습니다(강수확률 60%). 서울·인천·경기 서부는 오후 늦은 시간과 28일 늦은 새벽 사이 시간당 1~3㎝의 눈이 내릴 수 있습니다.</p>
+          <p class="a">27일 서울 아침 최저 영하 12도, 낮 최고 영하 3도이고 오후부터 눈이 내리겠습니다(강수확률 60%). 서울·<wbr>인천·<wbr>경기 서부는 오후 늦은 시간과 28일 늦은 새벽 사이 시간당 1~3㎝의 눈이 내릴 수 있습니다.</p>
         </div>
         <div class="qa">
           <p class="q">수도권에 눈은 얼마나 오나요?</p>
-          <p class="a">27~28일 사이 서울·인천·경기 2~7㎝, 강원 내륙·산지 2~7㎝가 예상됩니다(기상청 12월 26일 17시 예보). 전북·전남 서해안과 제주 산지는 5~15㎝, 많은 곳은 20㎝ 이상입니다.</p>
+          <p class="a">27~28일 사이 서울·<wbr>인천·<wbr>경기 2~7㎝, 강원 내륙·<wbr>산지 2~7㎝가 예상됩니다(기상청 12월 26일 17시 예보). 전북·<wbr>전남 서해안과 제주 산지는 5~15㎝, 많은 곳은 20㎝ 이상입니다.</p>
         </div>
         <div class="qa">
           <p class="q">이번 추위는 언제 풀리나요?</p>
@@ -417,23 +414,23 @@
         </div>
         <div class="qa">
           <p class="q">눈길에 차를 꼭 운전해야 한다면?</p>
-          <p class="a">감속 운행과 안전거리 확보, 교량·고가도로·터널 입출구의 살얼음 주의, 월동장비 준비, 출발 전 교통 상황 확인이 필요합니다. 많은 눈이 내리는 지역에서는 고립 가능성에도 대비해야 합니다.</p>
+          <p class="a">감속 운행과 안전거리 확보, 교량·<wbr>고가도로·<wbr>터널 입출구의 살얼음 주의, 월동장비 준비, 출발 전 교통 상황 확인이 필요합니다. 많은 눈이 내리는 지역에서는 고립 가능성에도 대비해야 합니다.</p>
         </div>
       </div>
-      <p class="src">출처: 기상청 특보 통보문 제12-126호(2026-12-26 04:40) · 기상청 예보 통보문(2026-12-26 17:00) · 연합뉴스(2026-12-26) · 뉴시스·파이낸셜뉴스(2026-12-27 00:02) · YTN(2026-12-27 00:04) · bnt뉴스(2026-12-26) · 기준일 2026-12-27 00:55. 날씨 예보는 변동될 수 있으므로 기상청 날씨누리의 최신 특보를 확인하세요.</p>
+      <p class="src">출처: 기상청 특보 통보문 제12-126호(2026-12-26 04:40) ·<wbr> 기상청 예보 통보문(2026-12-26 17:00) ·<wbr> 연합뉴스(2026-12-26) ·<wbr> 뉴시스·<wbr>파이낸셜뉴스(2026-12-27 00:02) ·<wbr> YTN(2026-12-27 00:04) ·<wbr> bnt뉴스(2026-12-26) ·<wbr> 기준일 2026-12-27 00:55. 날씨 예보는 변동될 수 있으므로 기상청 날씨누리의 최신 특보를 확인하세요.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
       <a class="pv empty" href="#" tabindex="-1" aria-hidden="true"><span class="pl">← 이전 이슈</span><span class="pt">　</span></a>
       <a class="nx" href="./child-benefit-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">아이맞이지원금 1,000만원</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 기상청 특보·예보 통보문과 12월 26~27일 보도를 2026년 12월 27일 0시 55분 기준으로 확인해 정리한 날씨 브리핑입니다. 예보는 이후 바뀔 수 있으며, 실제 대피·안전 판단은 관할 지자체와 기상청 안내를 따르세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 기상청 특보·<wbr>예보 통보문과 12월 26~27일 보도를 2026년 12월 27일 0시 55분 기준으로 확인해 정리한 날씨 브리핑입니다. 예보는 이후 바뀔 수 있으며, 실제 대피·<wbr>안전 판단은 관할 지자체와 기상청 안내를 따르세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -441,12 +438,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

@@ -75,14 +75,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -121,7 +119,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -147,7 +145,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -226,7 +223,7 @@
           <circle cx="476" cy="0" r="86" fill="#CCFBF1" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#CCFBF1" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#0D9488" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0D9488">OKPICK GUIDE · BATHROOM</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0D9488">OKPICK GUIDE ·<wbr> BATHROOM</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">매일 3분 루틴</text>
           <path d="M24 96h44" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
           <path d="M394 26h38a16 16 0 0 1 16 16v16" fill="none" stroke="#0D9488" stroke-width="3.4" stroke-linecap="round"/>
@@ -239,10 +236,10 @@
     <circle cx="374" cy="40" r="9" fill="#5EEAD4" opacity=".55"/>
         </svg>
       </div>
-            <p class="kicker">🚿 okpick · 욕실 관리 가이드</p>
-      <h1>욕실 물때·곰팡이 방지 루틴: <br>매일 3분, 주 1회, 월 1회</h1>
+            <p class="kicker">🚿 okpick ·<wbr> 욕실 관리 가이드</p>
+      <h1>욕실 물때·<wbr>곰팡이 방지 루틴: <br>매일 3분, 주 1회, 월 1회</h1>
       <p class="lead">욕실 청소를 했는데도 며칠 만에 거울과 수전이 뿌예지고 실리콘에 검은 점이 생긴다면, 세게 닦는 것보다 물기가 머무는 시간을 줄이는 것이 먼저입니다.</p>
-      <p class="byline">작성·수정 2026-12-23</p>
+      <p class="byline">작성·<wbr>수정 2026-12-23</p>
       <div class="tags">
         <span class="tag butter">매일 3분</span>
         <span class="tag mint">주 1회 물때</span>
@@ -270,12 +267,12 @@
             <tr><th scope="col">구분</th><th scope="col">원인</th><th scope="col">쓰는 세제</th></tr>
           </thead>
           <tbody>
-            <tr><td>하얀 얼룩</td><td>물속 미네랄이 마르며 남은 것 · 비누 성분이 엉겨 붙기도 함</td><td>구연산 같은 산성 세정제</td></tr>
-            <tr><td>검거나 분홍빛 얼룩</td><td>곰팡이나 세균막일 가능성</td><td>욕실용 세정제·염소계 제품</td></tr>
+            <tr><td>하얀 얼룩</td><td>물속 미네랄이 마르며 남은 것 ·<wbr> 비누 성분이 엉겨 붙기도 함</td><td>구연산 같은 산성 세정제</td></tr>
+            <tr><td>검거나 분홍빛 얼룩</td><td>곰팡이나 세균막일 가능성</td><td>욕실용 세정제·<wbr>염소계 제품</td></tr>
           </tbody>
         </table>
       </div>
-      <p>거울·수전의 하얀 얼룩은 주로 물속 미네랄이 마르며 남은 것이고, 여기에 비누 성분이 엉겨 붙기도 합니다. 구연산 같은 산성 세정제가 효과적입니다. 검거나 분홍빛을 띠는 얼룩은 곰팡이나 세균막일 가능성이 있어 욕실용 세정제나 염소계 제품이 필요합니다. 원인이 다르니 세제도 나눠 써야 합니다.</p>
+      <p>거울·<wbr>수전의 하얀 얼룩은 주로 물속 미네랄이 마르며 남은 것이고, 여기에 비누 성분이 엉겨 붙기도 합니다. 구연산 같은 산성 세정제가 효과적입니다. 검거나 분홍빛을 띠는 얼룩은 곰팡이나 세균막일 가능성이 있어 욕실용 세정제나 염소계 제품이 필요합니다. 원인이 다르니 세제도 나눠 써야 합니다.</p>
     </section>
 
     <section id="s2">
@@ -309,12 +306,12 @@
     <section id="s5">
       <h2><span class="num">05</span> 안전 수칙</h2>
       <ul class="check">
-        <li>염소계 제품은 구연산·식초 등 산성 제품이나 다른 세정제와 절대 섞지 마세요.</li>
+        <li>염소계 제품은 구연산·<wbr>식초 등 산성 제품이나 다른 세정제와 절대 섞지 마세요.</li>
         <li>같은 날 쓴다면 앞의 제품을 완전히 헹궈야 합니다.</li>
         <li>문을 열고 환풍기를 켠 상태에서 장갑과 보안경을 착용하세요.</li>
         <li>눈이 따갑거나 숨이 불편하면 바로 밖으로 나오세요.</li>
       </ul>
-      <p class="note warn"><b>주의:</b> 염소계 제품은 구연산·식초 등 산성 제품이나 다른 세정제와 절대 섞지 마세요.</p>
+      <p class="note warn"><b>주의:</b> 염소계 제품은 구연산·<wbr>식초 등 산성 제품이나 다른 세정제와 절대 섞지 마세요.</p>
     </section>
 
     <section id="s6">
@@ -324,21 +321,21 @@
     </section>
 
     <nav class="next" aria-label="욕실 관리 생활용품">
-      <span class="nl">SHOPPING LIGHT · 쇼핑등대</span>
+      <span class="nl">SHOPPING LIGHT ·<wbr> 쇼핑등대</span>
       <a href="../lighthouse.html#bath">욕실 관리에 필요한 생활용품 보기 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
-      <a href="./washer-tub-cleaning.html">세탁조 청소 주기와 방법: 통돌이·드럼 냄새 없애는 순서 <span class="arrow">→</span></a>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
+      <a href="./washer-tub-cleaning.html">세탁조 청소 주기와 방법: 통돌이·<wbr>드럼 냄새 없애는 순서 <span class="arrow">→</span></a>
     </nav>
 
     <a class="back-lg" href="../lighthouse.html">← 쇼핑등대 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 가정에서 흔히 쓰는 욕실 물때·곰팡이 관리 방법을 정리한 참고 자료입니다. 욕실 자재와 환기 환경에 따라 달라질 수 있습니다.</p>
-      <p class="fl"><a href="../lighthouse.html">쇼핑등대</a> · <a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 가정에서 흔히 쓰는 욕실 물때·<wbr>곰팡이 관리 방법을 정리한 참고 자료입니다. 욕실 자재와 환기 환경에 따라 달라질 수 있습니다.</p>
+      <p class="fl"><a href="../lighthouse.html">쇼핑등대</a> ·<wbr> <a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -346,12 +343,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

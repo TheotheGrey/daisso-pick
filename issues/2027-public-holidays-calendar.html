@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -254,10 +251,7 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
-  table.t4{table-layout:fixed}
-  table.t4 th:nth-child(1){width:21%} table.t4 th:nth-child(2){width:27%} table.t4 th:nth-child(3){width:52%}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
-  table.tcal th:nth-child(1){width:16%} table.tcal th:nth-child(2){width:25%} table.tcal th:nth-child(3){width:33%} table.tcal th:nth-child(4){width:26%}
 
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -278,24 +272,24 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=policy">사회·정책</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=policy">사회·<wbr>정책</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
     <a href="./year-end-finance-calendar-2026.html">📅 연말연시 금융 달력</a>
     <a href="./year-end-deadlines-2026.html">💰 12월 31일 마감 돈 4가지</a>
     <a href="./2027-first-sunrise-time-spots.html">🌅 2027 첫 해돋이 일출 시간</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 87 · 사회·정책 · 2027년 공휴일</p>
+            <p class="kicker">ISSUE 87 ·<wbr> 사회·<wbr>정책 ·<wbr> 2027년 공휴일</p>
       <h1>2027년 공휴일 총정리,<br>설 연휴는 2월 6~9일 나흘</h1>
       <p class="hook">2027년은 1월 1~3일 3일 연휴로 시작하고, 설날 연휴가 2월 6~9일 나흘로 가장 깁니다. 대체공휴일 7일을 포함한 공휴일 24일과 3일 이상 연휴 10번을 우주항공청 2027년 월력요항 기준으로 한 장에 정리했습니다.</p>
-      <p class="lead">2027년 달력에서 가장 긴 연휴는 설날인 2월 6일(토)부터 2월 9일(화)까지 나흘입니다. 설날 당일 2월 7일이 일요일과 겹쳐 2월 9일이 대체공휴일이 됐고, 새해는 1월 1일(금)부터 3일(일)까지, 추석은 9월 14일(화)부터 16일(목)까지입니다. 우주항공청이 6월 29일 발표한 「2027년 월력요항」과 「관공서의 공휴일에 관한 규정」을 기준으로 공휴일·대체공휴일·연휴를 날짜별로 정리했습니다. 임시공휴일은 정부가 정하면 따로 달라질 수 있습니다.</p>
-      <p class="byline">작성·수정 2026-12-29 · 확인 기준 2026-12-29 · okpick 이슈·브리핑</p>
+      <p class="lead">2027년 달력에서 가장 긴 연휴는 설날인 2월 6일(토)부터 2월 9일(화)까지 나흘입니다. 설날 당일 2월 7일이 일요일과 겹쳐 2월 9일이 대체공휴일이 됐고, 새해는 1월 1일(금)부터 3일(일)까지, 추석은 9월 14일(화)부터 16일(목)까지입니다. 우주항공청이 6월 29일 발표한 「2027년 월력요항」과 「관공서의 공휴일에 관한 규정」을 기준으로 공휴일·<wbr>대체공휴일·<wbr>연휴를 날짜별로 정리했습니다. 임시공휴일은 정부가 정하면 따로 달라질 수 있습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-29 ·<wbr> 확인 기준 2026-12-29 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">2027년 공휴일</span>
         <span class="tag">2027 대체공휴일</span>
@@ -306,7 +300,7 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
         <li data-n="01">우주항공청 「2027년 월력요항」 기준 2027년 관공서 공휴일은 72일이고, 주 5일제 직장인의 휴일은 119일입니다. 3일 이상 이어지는 연휴는 모두 10번입니다.</li>
         <li data-n="02">가장 긴 연휴는 설날 2월 6일(토)~2월 9일(화) 나흘입니다. 설날 당일 2월 7일이 일요일과 겹쳐 2월 9일이 대체공휴일이 됐고, 추석은 9월 14일(화)~16일(목) 사흘입니다.</li>
@@ -319,24 +313,24 @@
         <a href="#s2">대체공휴일 7일 — 언제 생기나</a>
         <a href="#s3">3일 이상 연휴 10번</a>
         <a href="#s4">연차 붙여 5~10일 만들기</a>
-        <a href="#s5">헷갈리는 점·주의</a>
+        <a href="#s5">헷갈리는 점·<wbr>주의</a>
         <a href="#faq">FAQ</a>
     </nav>
 
     <section id="s1">
-      <h2><span class="num">01</span> 2027년 공휴일 한눈에 — 24일·대체공휴일 7일</h2>
-      <p>우주항공청이 6월 29일 발표한 「2027년 월력요항」 기준으로 2027년 관공서 공휴일은 <b>72일</b>, 주 5일제 직장인의 휴일은 <b>119일</b>입니다. 공휴일로 지정된 날짜만 세면 24일(평일 15일·토요일 5일·일요일 4일)이고, 이 가운데 대체공휴일이 7일입니다.</p>
+      <h2><span class="num">01</span> 2027년 공휴일 한눈에 — 24일·<wbr>대체공휴일 7일</h2>
+      <p>우주항공청이 6월 29일 발표한 「2027년 월력요항」 기준으로 2027년 관공서 공휴일은 <b>72일</b>, 주 5일제 직장인의 휴일은 <b>119일</b>입니다. 공휴일로 지정된 날짜만 세면 24일(평일 15일·<wbr>토요일 5일·<wbr>일요일 4일)이고, 이 가운데 대체공휴일이 7일입니다.</p>
       <div class="lcd"><span>공휴일 72일<i>2027</i></span><span>휴일 119일<i>주5일제</i></span><span>대체공휴일 7일<i>대체</i></span><span>3일 연휴 10번<i>연휴</i></span></div>
       <div class="tbl-wrap">
         <table class="t3">
           <thead><tr><th scope="col">날짜(요일)</th><th scope="col">공휴일</th><th scope="col">비고</th></tr></thead>
           <tbody>
-            <tr><td><b>1.1(금)</b></td><td>1월 1일(신정)</td><td>대체공휴일 없음 · 1/1~3 연휴</td></tr>
+            <tr><td><b>1.1(금)</b></td><td>1월 1일(신정)</td><td>대체공휴일 없음 ·<wbr> 1/1~3 연휴</td></tr>
             <tr><td><b>2.6(토)</b></td><td>설날 전날</td><td>설 연휴 시작</td></tr>
             <tr><td>2.7(일)</td><td>설날</td><td>일요일과 겹침</td></tr>
             <tr><td>2.8(월)</td><td>설날 다음 날</td><td>설 연휴</td></tr>
             <tr><td><b>2.9(화)</b></td><td>대체공휴일(설날)</td><td>2/7 일요일 → 다음 첫 비공휴일</td></tr>
-            <tr><td><b>3.1(월)</b></td><td>3·1절</td><td>2/27~3/1 연휴</td></tr>
+            <tr><td><b>3.1(월)</b></td><td>3·<wbr>1절</td><td>2/27~3/1 연휴</td></tr>
             <tr><td>5.1(토)</td><td>노동절</td><td>토요일과 겹침</td></tr>
             <tr><td><b>5.3(월)</b></td><td>대체공휴일(노동절)</td><td>5/1~3 연휴</td></tr>
             <tr><td><b>5.5(수)</b></td><td>어린이날</td><td>평일</td></tr>
@@ -358,20 +352,20 @@
           </tbody>
         </table>
       </div>
-      <p class="note"><b>한 줄 요약</b> — 2027년은 <b>1월 1~3일</b> 3일 연휴로 시작해, <b>설날이 2월 6~9일 나흘</b>로 가장 깁니다. 추석은 9월 14~16일 사흘이고, 2월 말·5월·7월·8월·10월 두 번·12월에도 3일 연휴가 있습니다.</p>
-      <p class="src">우주항공청 「2027년 월력요항」 보도자료(2026-06-29) · 「관공서의 공휴일에 관한 규정」(대통령령 제36290호) 제2조 · 2026-12-29 확인. 임시공휴일은 정부가 수시로 지정하므로 그때마다 달라질 수 있습니다.</p>
+      <p class="note"><b>한 줄 요약</b> — 2027년은 <b>1월 1~3일</b> 3일 연휴로 시작해, <b>설날이 2월 6~9일 나흘</b>로 가장 깁니다. 추석은 9월 14~16일 사흘이고, 2월 말·<wbr>5월·<wbr>7월·<wbr>8월·<wbr>10월 두 번·<wbr>12월에도 3일 연휴가 있습니다.</p>
+      <p class="src">우주항공청 「2027년 월력요항」 보도자료(2026-06-29) ·<wbr> 「관공서의 공휴일에 관한 규정」(대통령령 제36290호) 제2조 ·<wbr> 2026-12-29 확인. 임시공휴일은 정부가 수시로 지정하므로 그때마다 달라질 수 있습니다.</p>
     </section>
 
     <section id="s2">
       <h2><span class="num">02</span> 대체공휴일은 7일 — 언제 생기나</h2>
-      <p>2027년 대체공휴일은 <b>2월 9일(화)·5월 3일(월)·7월 19일(월)·8월 16일(월)·10월 4일(월)·10월 11일(월)·12월 27일(월)</b> 모두 7일입니다. 규칙은 「관공서의 공휴일에 관한 규정」 제3조에 있습니다.</p>
+      <p>2027년 대체공휴일은 <b>2월 9일(화)·<wbr>5월 3일(월)·<wbr>7월 19일(월)·<wbr>8월 16일(월)·<wbr>10월 4일(월)·<wbr>10월 11일(월)·<wbr>12월 27일(월)</b> 모두 7일입니다. 규칙은 「관공서의 공휴일에 관한 규정」 제3조에 있습니다.</p>
       <div class="tbl-wrap">
         <table class="t3">
           <thead><tr><th scope="col">구분</th><th scope="col">공휴일</th><th scope="col">대체공휴일이 생기는 조건</th></tr></thead>
           <tbody>
-            <tr><td><b>토·일 겹침</b></td><td>국경일(3·1절·제헌절·광복절·개천절·한글날), 부처님 오신 날, 노동절, 어린이날, 기독탄신일</td><td>토요일이나 일요일과 겹치면 다음 첫 비공휴일</td></tr>
-            <tr><td><b>일요일 겹침</b></td><td>설날 연휴(전날·당일·다음 날), 추석 연휴</td><td>일요일과 겹치면 다음 첫 비공휴일(토요일 겹침은 해당 없음)</td></tr>
-            <tr><td><b>대체 없음</b></td><td>1월 1일, 현충일</td><td>토·일과 겹쳐도 대체공휴일이 생기지 않음</td></tr>
+            <tr><td><b>토·<wbr>일 겹침</b></td><td>국경일(3·<wbr>1절·<wbr>제헌절·<wbr>광복절·<wbr>개천절·<wbr>한글날), 부처님 오신 날, 노동절, 어린이날, 기독탄신일</td><td>토요일이나 일요일과 겹치면 다음 첫 비공휴일</td></tr>
+            <tr><td><b>일요일 겹침</b></td><td>설날 연휴(전날·<wbr>당일·<wbr>다음 날), 추석 연휴</td><td>일요일과 겹치면 다음 첫 비공휴일(토요일 겹침은 해당 없음)</td></tr>
+            <tr><td><b>대체 없음</b></td><td>1월 1일, 현충일</td><td>토·<wbr>일과 겹쳐도 대체공휴일이 생기지 않음</td></tr>
           </tbody>
         </table>
       </div>
@@ -380,72 +374,72 @@
         <li><b>5월 3일</b> — 노동절(5월 1일)이 토요일, 5월 2일이 일요일이라 다음 날인 5월 3일(월)이 대체공휴일입니다.</li>
         <li><b>7월 19일</b> — 제헌절(7월 17일)이 토요일이라 7월 19일(월)이 대체공휴일입니다(7월 18일은 일요일).</li>
         <li><b>8월 16일</b> — 광복절(8월 15일)이 일요일이라 8월 16일(월)이 대체공휴일입니다.</li>
-        <li><b>10월 4일·11일</b> — 개천절(10월 3일)이 일요일, 한글날(10월 9일)이 토요일이라 각각 10월 4일(월)·10월 11일(월)이 대체공휴일입니다.</li>
+        <li><b>10월 4일·<wbr>11일</b> — 개천절(10월 3일)이 일요일, 한글날(10월 9일)이 토요일이라 각각 10월 4일(월)·<wbr>10월 11일(월)이 대체공휴일입니다.</li>
         <li><b>12월 27일</b> — 기독탄신일(12월 25일)이 토요일이라 12월 27일(월)이 대체공휴일입니다.</li>
       </ul>
       <p class="note warn"><b>현충일은 대체공휴일이 없습니다.</b> 2027년 현충일 6월 6일은 일요일이지만, 1월 1일과 함께 대체공휴일 대상에서 빠져 있습니다. 6월 7일(월)은 평일입니다.</p>
-      <p class="src">「관공서의 공휴일에 관한 규정」(대통령령 제36290호) 제3조 · 우주항공청 「2027년 월력요항」(2026-06-29) · 한국천문연구원 특일 정보 · 2026-12-29 확인.</p>
+      <p class="src">「관공서의 공휴일에 관한 규정」(대통령령 제36290호) 제3조 ·<wbr> 우주항공청 「2027년 월력요항」(2026-06-29) ·<wbr> 한국천문연구원 특일 정보 ·<wbr> 2026-12-29 확인.</p>
     </section>
 
     <section id="s3">
       <h2><span class="num">03</span> 3일 이상 연휴 10번 — 날짜별 정리</h2>
-      <p>주 5일제 기관 기준으로 토·일요일까지 3일 이상 이어지는 연휴는 2027년에 <b>모두 10번</b>입니다. 가장 긴 연휴는 설날 나흘이고, 나머지 9번은 모두 사흘입니다.</p>
+      <p>주 5일제 기관 기준으로 토·<wbr>일요일까지 3일 이상 이어지는 연휴는 2027년에 <b>모두 10번</b>입니다. 가장 긴 연휴는 설날 나흘이고, 나머지 9번은 모두 사흘입니다.</p>
       <div class="tbl-wrap">
         <table class="t3">
-          <thead><tr><th scope="col">연휴 기간</th><th scope="col">일수·공휴일</th><th scope="col">메모</th></tr></thead>
+          <thead><tr><th scope="col">연휴 기간</th><th scope="col">일수·<wbr>공휴일</th><th scope="col">메모</th></tr></thead>
           <tbody>
-            <tr><td><b>1.1(금)~1.3(일)</b></td><td>3일 · 1월 1일</td><td>새해 첫 연휴</td></tr>
-            <tr><td><b>2.6(토)~2.9(화)</b></td><td><b>4일</b> · 설날 연휴·대체</td><td>2027년 가장 긴 연휴</td></tr>
-            <tr><td><b>2.27(토)~3.1(월)</b></td><td>3일 · 3·1절</td><td>—</td></tr>
-            <tr><td><b>5.1(토)~5.3(월)</b></td><td>3일 · 노동절·대체</td><td>5.5(수) 어린이날과 별도</td></tr>
-            <tr><td><b>7.17(토)~7.19(월)</b></td><td>3일 · 제헌절·대체</td><td>—</td></tr>
-            <tr><td><b>8.14(토)~8.16(월)</b></td><td>3일 · 광복절·대체</td><td>—</td></tr>
-            <tr><td><b>9.14(화)~9.16(목)</b></td><td>3일 · 추석 연휴</td><td>추석 당일 9.15(수)</td></tr>
-            <tr><td><b>10.2(토)~10.4(월)</b></td><td>3일 · 개천절·대체</td><td>—</td></tr>
-            <tr><td><b>10.9(토)~10.11(월)</b></td><td>3일 · 한글날·대체</td><td>—</td></tr>
-            <tr><td><b>12.25(토)~12.27(월)</b></td><td>3일 · 기독탄신일·대체</td><td>—</td></tr>
+            <tr><td><b>1.1(금)~1.3(일)</b></td><td>3일 ·<wbr> 1월 1일</td><td>새해 첫 연휴</td></tr>
+            <tr><td><b>2.6(토)~2.9(화)</b></td><td><b>4일</b> ·<wbr> 설날 연휴·<wbr>대체</td><td>2027년 가장 긴 연휴</td></tr>
+            <tr><td><b>2.27(토)~3.1(월)</b></td><td>3일 ·<wbr> 3·<wbr>1절</td><td>—</td></tr>
+            <tr><td><b>5.1(토)~5.3(월)</b></td><td>3일 ·<wbr> 노동절·<wbr>대체</td><td>5.5(수) 어린이날과 별도</td></tr>
+            <tr><td><b>7.17(토)~7.19(월)</b></td><td>3일 ·<wbr> 제헌절·<wbr>대체</td><td>—</td></tr>
+            <tr><td><b>8.14(토)~8.16(월)</b></td><td>3일 ·<wbr> 광복절·<wbr>대체</td><td>—</td></tr>
+            <tr><td><b>9.14(화)~9.16(목)</b></td><td>3일 ·<wbr> 추석 연휴</td><td>추석 당일 9.15(수)</td></tr>
+            <tr><td><b>10.2(토)~10.4(월)</b></td><td>3일 ·<wbr> 개천절·<wbr>대체</td><td>—</td></tr>
+            <tr><td><b>10.9(토)~10.11(월)</b></td><td>3일 ·<wbr> 한글날·<wbr>대체</td><td>—</td></tr>
+            <tr><td><b>12.25(토)~12.27(월)</b></td><td>3일 ·<wbr> 기독탄신일·<wbr>대체</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
-      <p>전통 명절과 절기도 함께 기억해 두면 좋습니다. 2027년 <b>설날은 2월 7일(일)</b>, 정월대보름은 2월 21일(일), 한식은 4월 6일(화), 단오는 6월 9일(수), 초복은 7월 20일(화), 중복은 7월 30일(금), 말복은 8월 9일(월), 칠석은 8월 8일(일), <b>추석은 9월 15일(수)</b>입니다. 설날·추석 연휴만 공휴일이고 나머지는 달력에 표시되는 절기입니다.</p>
-      <p class="src">우주항공청 「2027년 월력요항」 보도자료(2026-06-29) · 연합뉴스(2026-06-29) · 2026-12-29 확인.</p>
+      <p>전통 명절과 절기도 함께 기억해 두면 좋습니다. 2027년 <b>설날은 2월 7일(일)</b>, 정월대보름은 2월 21일(일), 한식은 4월 6일(화), 단오는 6월 9일(수), 초복은 7월 20일(화), 중복은 7월 30일(금), 말복은 8월 9일(월), 칠석은 8월 8일(일), <b>추석은 9월 15일(수)</b>입니다. 설날·<wbr>추석 연휴만 공휴일이고 나머지는 달력에 표시되는 절기입니다.</p>
+      <p class="src">우주항공청 「2027년 월력요항」 보도자료(2026-06-29) ·<wbr> 연합뉴스(2026-06-29) ·<wbr> 2026-12-29 확인.</p>
     </section>
 
     <section id="s4">
       <h2><span class="num">04</span> 연차 하루 붙여 4~10일 만들기</h2>
-      <p>공휴일과 주말 사이에 남는 평일 하루를 연차로 붙이면 연휴가 길어집니다. 아래는 2027년 달력으로 단순 계산한 예시입니다(회사 연차 규정·근무형태에 따라 다름).</p>
+      <p>공휴일과 주말 사이에 남는 평일 하루를 연차로 붙이면 연휴가 길어집니다. 아래는 2027년 달력으로 단순 계산한 예시입니다(회사 연차 규정·<wbr>근무형태에 따라 다름).</p>
       <div class="tbl-wrap">
         <table class="t3">
           <thead><tr><th scope="col">연차 쓰는 날</th><th scope="col">이어지는 공휴일</th><th scope="col">붙이면 쉬는 날</th></tr></thead>
           <tbody>
-            <tr><td>1일 · 12.31(목)</td><td>1.1~1.3</td><td>12.31~1.3 · 4일</td></tr>
-            <tr><td>4일 · 12.28~31</td><td>1.1~1.3</td><td>12.28~1.3 · 7일</td></tr>
-            <tr><td>1일 · 2.5(금)</td><td>2.6~2.9 설날</td><td>2.5~2.9 · 5일</td></tr>
-            <tr><td>1일 · 2.10(수)</td><td>2.6~2.9 설날</td><td>2.6~2.10 · 5일</td></tr>
-            <tr><td>1일 · 2.26(금)</td><td>2.27~3.1 삼일절</td><td>2.26~3.1 · 4일</td></tr>
-            <tr><td>1일 · 5.4(화)</td><td>5.1~5.3, 5.5 어린이날</td><td>5.1~5.5 · 5일</td></tr>
-            <tr><td>1일 · 9.13(월)</td><td>9.14~9.16 추석</td><td>9.11~9.16 · 6일</td></tr>
-            <tr><td>1일 · 9.17(금)</td><td>9.14~9.16 추석</td><td>9.14~9.19 · 6일</td></tr>
-            <tr><td>4일 · 10.5~10.8</td><td>10.2~4, 10.9~11</td><td>10.2~10.11 · 10일</td></tr>
+            <tr><td>1일 ·<wbr> 12.31(목)</td><td>1.1~1.3</td><td>12.31~1.3 ·<wbr> 4일</td></tr>
+            <tr><td>4일 ·<wbr> 12.28~31</td><td>1.1~1.3</td><td>12.28~1.3 ·<wbr> 7일</td></tr>
+            <tr><td>1일 ·<wbr> 2.5(금)</td><td>2.6~2.9 설날</td><td>2.5~2.9 ·<wbr> 5일</td></tr>
+            <tr><td>1일 ·<wbr> 2.10(수)</td><td>2.6~2.9 설날</td><td>2.6~2.10 ·<wbr> 5일</td></tr>
+            <tr><td>1일 ·<wbr> 2.26(금)</td><td>2.27~3.1 삼일절</td><td>2.26~3.1 ·<wbr> 4일</td></tr>
+            <tr><td>1일 ·<wbr> 5.4(화)</td><td>5.1~5.3, 5.5 어린이날</td><td>5.1~5.5 ·<wbr> 5일</td></tr>
+            <tr><td>1일 ·<wbr> 9.13(월)</td><td>9.14~9.16 추석</td><td>9.11~9.16 ·<wbr> 6일</td></tr>
+            <tr><td>1일 ·<wbr> 9.17(금)</td><td>9.14~9.16 추석</td><td>9.14~9.19 ·<wbr> 6일</td></tr>
+            <tr><td>4일 ·<wbr> 10.5~10.8</td><td>10.2~4, 10.9~11</td><td>10.2~10.11 ·<wbr> 10일</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note ok"><b>눈여겨볼 조합</b> — 5월 4일(화) 하루만 연차를 내면 5월 1일(토)부터 5일(수) 어린이날까지 <b>5일</b>을 쉴 수 있고, 추석에는 9월 13일(월)이나 17일(금) 하루로 <b>6일</b>, 10월에는 5~8일 나흘로 <b>10일</b>이 됩니다. 연차 사용은 회사 규정과 업무 일정을 먼저 확인하세요.</p>
-      <p class="src">우주항공청 「2027년 월력요항」(2026-06-29)의 공휴일·요일을 기준으로 계산한 예시 · 2026-12-29 확인.</p>
+      <p class="src">우주항공청 「2027년 월력요항」(2026-06-29)의 공휴일·<wbr>요일을 기준으로 계산한 예시 ·<wbr> 2026-12-29 확인.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 헷갈리는 점·주의</h2>
+      <h2><span class="num">05</span> 헷갈리는 점·<wbr>주의</h2>
       <ul class="check">
-        <li><b>"설 연휴 첫날이 토요일인데 대체공휴일이 또 있나요?" — 아닙니다.</b> 설·추석 연휴는 일요일과 겹칠 때만 대체공휴일이 생깁니다. 2027년에는 설날 당일(2월 7일)이 일요일이라 2월 9일(화)이 대체공휴일이고, 2월 6일(토) 몫의 대체공휴일은 따로 없습니다.</li>
+        <li><b>"설 연휴 첫날이 토요일인데 대체공휴일이 또 있나요?" — 아닙니다.</b> 설·<wbr>추석 연휴는 일요일과 겹칠 때만 대체공휴일이 생깁니다. 2027년에는 설날 당일(2월 7일)이 일요일이라 2월 9일(화)이 대체공휴일이고, 2월 6일(토) 몫의 대체공휴일은 따로 없습니다.</li>
         <li><b>"현충일이 일요일이니 월요일에 쉬나요?" — 아닙니다.</b> 1월 1일과 현충일은 대체공휴일 대상이 아닙니다. 6월 6일(일)만 공휴일이고 6월 7일(월)은 평일입니다.</li>
-        <li><b>"노동절·제헌절은 원래 공휴일이 아니었는데요"</b> — 「관공서의 공휴일에 관한 규정」 개정(대통령령 제36290호)으로 2026년부터 관공서 공휴일에 들어갔습니다. 2027년에는 노동절 5월 1일(토)이 5월 3일(월)로, 제헌절 7월 17일(토)이 7월 19일(월)로 대체됩니다.</li>
+        <li><b>"노동절·<wbr>제헌절은 원래 공휴일이 아니었는데요"</b> — 「관공서의 공휴일에 관한 규정」 개정(대통령령 제36290호)으로 2026년부터 관공서 공휴일에 들어갔습니다. 2027년에는 노동절 5월 1일(토)이 5월 3일(월)로, 제헌절 7월 17일(토)이 7월 19일(월)로 대체됩니다.</li>
         <li><b>"2027년 임시공휴일도 있나요?"</b> — 임시공휴일은 정부가 국무회의를 거쳐 수시로 지정합니다. 2026년 12월 29일 기준으로 2027년 임시공휴일 지정 발표는 없습니다. 정해지면 이 글의 날짜도 달라집니다.</li>
-        <li><b>"회사·학교·가게도 다 쉬나요?"</b> — 공휴일은 관공서와 은행 영업점 창구의 휴무 기준입니다. 회사·학교·가게 휴무는 각 기관의 규정과 일정에 따릅니다.</li>
-        <li><b>"12월 31일은 공휴일인가요?"</b> — 아닙니다. 12월 31일(목)은 공휴일이 아니라 은행·관공서는 정상 영업하고 증시만 쉽니다. 연말 결제·영업시간은 <a href="./year-end-finance-calendar-2026.html">ISSUE 86</a>에 정리했습니다.</li>
-        <li><b>"12월 31일까지 끝내야 하는 돈은?"</b> — 에너지바우처·문화누리카드·연금저축 등 12월 31일 마감 항목은 <a href="./year-end-deadlines-2026.html">ISSUE 13</a>을 함께 확인하세요.</li>
+        <li><b>"회사·<wbr>학교·<wbr>가게도 다 쉬나요?"</b> — 공휴일은 관공서와 은행 영업점 창구의 휴무 기준입니다. 회사·<wbr>학교·<wbr>가게 휴무는 각 기관의 규정과 일정에 따릅니다.</li>
+        <li><b>"12월 31일은 공휴일인가요?"</b> — 아닙니다. 12월 31일(목)은 공휴일이 아니라 은행·<wbr>관공서는 정상 영업하고 증시만 쉽니다. 연말 결제·<wbr>영업시간은 <a href="./year-end-finance-calendar-2026.html">ISSUE 86</a>에 정리했습니다.</li>
+        <li><b>"12월 31일까지 끝내야 하는 돈은?"</b> — 에너지바우처·<wbr>문화누리카드·<wbr>연금저축 등 12월 31일 마감 항목은 <a href="./year-end-deadlines-2026.html">ISSUE 13</a>을 함께 확인하세요.</li>
       </ul>
-      <p class="note warn"><b>날짜를 확정하기 전에</b> 임시공휴일 지정, 기관별 휴무·업무 일정, 여행·숙소 예약 취소 규정은 달라질 수 있습니다. 우주항공청 월력요항과 한국천문연구원 달력 자료, 각 기관 공지를 함께 확인하세요.</p>
+      <p class="note warn"><b>날짜를 확정하기 전에</b> 임시공휴일 지정, 기관별 휴무·<wbr>업무 일정, 여행·<wbr>숙소 예약 취소 규정은 달라질 수 있습니다. 우주항공청 월력요항과 한국천문연구원 달력 자료, 각 기관 공지를 함께 확인하세요.</p>
     </section>
 
     <!-- ads-slot: issue-mid-content -->
@@ -461,7 +455,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">2027년 공휴일은 모두 며칠인가요?</p>
-          <p class="a">우주항공청 「2027년 월력요항」 기준으로 관공서 공휴일은 72일이고, 토요일 52일을 더한 주 5일제 기관의 휴일은 119일입니다. 공휴일·대체공휴일 날짜만 세면 24일(평일 15일·토요일 5일·일요일 4일)이고, 이 가운데 대체공휴일이 7일입니다.</p>
+          <p class="a">우주항공청 「2027년 월력요항」 기준으로 관공서 공휴일은 72일이고, 토요일 52일을 더한 주 5일제 기관의 휴일은 119일입니다. 공휴일·<wbr>대체공휴일 날짜만 세면 24일(평일 15일·<wbr>토요일 5일·<wbr>일요일 4일)이고, 이 가운데 대체공휴일이 7일입니다.</p>
         </div>
         <div class="qa">
           <p class="q">2027년 설날 연휴는 언제인가요?</p>
@@ -476,7 +470,7 @@
           <p class="a">예. 「관공서의 공휴일에 관한 규정」 제3조상 1월 1일과 현충일은 대체공휴일 대상이 아닙니다. 2027년 현충일 6월 6일은 일요일이고 6월 7일(월)은 평일입니다.</p>
         </div>
         <div class="qa">
-          <p class="q">2027년에도 노동절·제헌절이 공휴일인가요?</p>
+          <p class="q">2027년에도 노동절·<wbr>제헌절이 공휴일인가요?</p>
           <p class="a">예. 2026년부터 관공서 공휴일에 포함됐습니다. 2027년 노동절 5월 1일(토)은 5월 3일(월)로, 제헌절 7월 17일(토)은 7월 19일(월)로 대체공휴일이 정해집니다.</p>
         </div>
         <div class="qa">
@@ -484,20 +478,20 @@
           <p class="a">2026년 12월 29일 기준으로 정해진 2027년 임시공휴일은 없습니다. 임시공휴일은 정부가 국무회의를 거쳐 수시로 지정하므로, 정해지면 날짜와 연휴가 달라질 수 있습니다.</p>
         </div>
       </div>
-      <p class="src">출처: 우주항공청 「2027년 월력요항」 보도자료(2026-06-29, kasa.go.kr) · 「관공서의 공휴일에 관한 규정」(대통령령 제36290호) 제2조·제3조 · 한국천문연구원 천문우주지식정보 특일 정보 · 연합뉴스(2026-06-29) · 2026-12-29 확인.</p>
+      <p class="src">출처: 우주항공청 「2027년 월력요항」 보도자료(2026-06-29, kasa.go.kr) ·<wbr> 「관공서의 공휴일에 관한 규정」(대통령령 제36290호) 제2조·<wbr>제3조 ·<wbr> 한국천문연구원 천문우주지식정보 특일 정보 ·<wbr> 연합뉴스(2026-06-29) ·<wbr> 2026-12-29 확인.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
-      <a class="pv" href="./year-end-finance-calendar-2026.html"><span class="pl">← 이전 이슈</span><span class="pt">연말연시 금융 달력 — 증시 휴장·은행·카드값</span></a>
-      <a class="nx" href="./bosingak-new-year-bell-2026.html"><span class="pl">다음 이슈 →</span><span class="pt">제야의 종 — 보신각·지하철 새벽 2시 연장</span></a>
+      <a class="pv" href="./year-end-finance-calendar-2026.html"><span class="pl">← 이전 이슈</span><span class="pt">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</span></a>
+      <a class="nx" href="./bosingak-new-year-bell-2026.html"><span class="pl">다음 이슈 →</span><span class="pt">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·빙판 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·해동법</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·<wbr>빙판 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·<wbr>해동법</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 우주항공청 「2027년 월력요항」과 「관공서의 공휴일에 관한 규정」을 기준으로 2027년 공휴일·대체공휴일·연휴를 정리한 참고 자료입니다. 임시공휴일 지정, 회사·학교 휴무, 기관별 업무 일정은 달라질 수 있으니 일정을 잡기 전에 해당 기관 공지를 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 우주항공청 「2027년 월력요항」과 「관공서의 공휴일에 관한 규정」을 기준으로 2027년 공휴일·<wbr>대체공휴일·<wbr>연휴를 정리한 참고 자료입니다. 임시공휴일 지정, 회사·<wbr>학교 휴무, 기관별 업무 일정은 달라질 수 있으니 일정을 잡기 전에 해당 기관 공지를 확인하세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -505,12 +499,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

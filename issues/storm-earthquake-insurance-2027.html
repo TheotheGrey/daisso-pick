@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -254,10 +251,7 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
-  table.t4{table-layout:fixed}
-  table.t4 th:nth-child(1){width:21%} table.t4 th:nth-child(2){width:27%} table.t4 th:nth-child(3){width:52%}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
-  table.tcal th:nth-child(1){width:16%} table.tcal th:nth-child(2){width:25%} table.tcal th:nth-child(3){width:33%} table.tcal th:nth-child(4){width:26%}
 
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -279,125 +273,125 @@
 
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=economy">경제·생활</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=economy">경제·<wbr>생활</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
-    <a href="./cold-wave-snow-2026-12-27.html">❄️ 한파·수도권 7㎝ 눈</a>
+    <a href="./cold-wave-snow-2026-12-27.html">❄️ 한파·<wbr>수도권 7㎝ 눈</a>
     <a href="./water-pipe-freeze-prevent-2027.html">🚰 수도계량기 동파 예방</a>
     <a href="./2027-medical-labor-changes.html">🏥 2027년 1월 생활 제도 6가지</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-      <p class="kicker">ISSUE 97 · 경제·생활 · 풍수해·지진재해보험</p>
+      <p class="kicker">ISSUE 97 ·<wbr> 경제·<wbr>생활 ·<wbr> 풍수해·<wbr>지진재해보험</p>
       <h1>풍수해보험 주택 보험금<br>8,000만 → 1억 원</h1>
-      <p class="hook">2027년 1월 1일부터 풍수해·지진재해보험의 80㎡ 단독주택 정액형 최대 보험금이 8,000만 원에서 1억 원으로 오릅니다. 대문·담장과 전통시장 가게 밖 상품도 특약으로 보장합니다.</p>
-      <p class="lead">행정안전부는 2026년 12월 28일 '2027년 풍수해·지진재해보험 제도 개선안'을 확정하고 2027년 1월 1일부터 시행한다고 밝혔습니다. 정부가 보험료의 55~100%를 지원하는 정책보험으로, 이번 개선은 보장한도를 올리고 그동안 빠져 있던 대문·담장과 전통시장 가게 밖 상품까지 보장 범위를 넓혔습니다.</p>
-      <p class="byline">작성·수정 2026-12-31 · 확인 기준 2026-12-31 · okpick 이슈·브리핑</p>
+      <p class="hook">2027년 1월 1일부터 풍수해·<wbr>지진재해보험의 80㎡ 단독주택 정액형 최대 보험금이 8,000만 원에서 1억 원으로 오릅니다. 대문·<wbr>담장과 전통시장 가게 밖 상품도 특약으로 보장합니다.</p>
+      <p class="lead">행정안전부는 2026년 12월 28일 '2027년 풍수해·<wbr>지진재해보험 제도 개선안'을 확정하고 2027년 1월 1일부터 시행한다고 밝혔습니다. 정부가 보험료의 55~100%를 지원하는 정책보험으로, 이번 개선은 보장한도를 올리고 그동안 빠져 있던 대문·<wbr>담장과 전통시장 가게 밖 상품까지 보장 범위를 넓혔습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-31 ·<wbr> 확인 기준 2026-12-31 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">풍수해보험 2027</span>
         <span class="tag">지진재해보험 보험금 1억</span>
-        <span class="tag">단독주택 대문·담장</span>
+        <span class="tag">단독주택 대문·<wbr>담장</span>
         <span class="tag">전통시장 적치물</span>
         <span class="tag">풍수해보험 보험료 지원</span>
       </div>
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
         <li data-n="01">2027년 1월 1일부터 주택 정액형 상품의 보장한도가 25% 올라, 80㎡ 단독주택 건물 피해 기준 최대 보험금이 8,000만 원에서 1억 원이 됩니다.</li>
-        <li data-n="02">단독주택 대문·담장 등 부속물을 보상하는 특약이 새로 생기고 주택 정액형도 온라인으로 가입할 수 있습니다. 소상공인은 전통시장 적치물 특약과 목적물별 보장한도 자율 배분이 적용됩니다.</li>
-        <li data-n="03">풍수해·지진재해보험은 태풍·홍수·호우·대설·지진 등을 보상하고 정부가 보험료의 55~100%를 지원하는 정책보험입니다. 온실 상품은 농작물재해보험으로 일원화됩니다.</li>
+        <li data-n="02">단독주택 대문·<wbr>담장 등 부속물을 보상하는 특약이 새로 생기고 주택 정액형도 온라인으로 가입할 수 있습니다. 소상공인은 전통시장 적치물 특약과 목적물별 보장한도 자율 배분이 적용됩니다.</li>
+        <li data-n="03">풍수해·<wbr>지진재해보험은 태풍·<wbr>홍수·<wbr>호우·<wbr>대설·<wbr>지진 등을 보상하고 정부가 보험료의 55~100%를 지원하는 정책보험입니다. 온실 상품은 농작물재해보험으로 일원화됩니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
       <a href="#s1">한눈에 — 무엇이 바뀌나</a>
-      <a href="#s2">주택 — 1억 원·대문·담장·온라인 가입</a>
-      <a href="#s3">소상공인 — 적치물·한도 자율 배분</a>
-      <a href="#s4">가입·보험료 — 55~100% 지원</a>
-      <a href="#s5">헷갈리는 점·주의</a>
+      <a href="#s2">주택 — 1억 원·<wbr>대문·<wbr>담장·<wbr>온라인 가입</a>
+      <a href="#s3">소상공인 — 적치물·<wbr>한도 자율 배분</a>
+      <a href="#s4">가입·<wbr>보험료 — 55~100% 지원</a>
+      <a href="#s5">헷갈리는 점·<wbr>주의</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <section id="s1">
-      <h2><span class="num">01</span> 한눈에 — 주택 보장 25%↑, 대문·담장·전통시장 적치물까지</h2>
-      <p>행정안전부는 풍수해·지진재해보험심의회 심의를 거쳐 확정한 '2027년 풍수해·지진재해보험 제도 개선안'을 2027년 1월 1일부터 시행합니다. 보장 범위가 넓어지고 가입 방법도 간편해집니다.</p>
-      <div class="lcd"><span>2027.1.1<i>시행</i></span><span>8,000만→1억<i>80㎡ 단독주택</i></span><span>55~100%<i>보험료 지원</i></span><span>대설·지진<i>보상 대상</i></span></div>
+      <h2><span class="num">01</span> 한눈에 — 주택 보장 25%↑, 대문·<wbr>담장·<wbr>전통시장 적치물까지</h2>
+      <p>행정안전부는 풍수해·<wbr>지진재해보험심의회 심의를 거쳐 확정한 '2027년 풍수해·<wbr>지진재해보험 제도 개선안'을 2027년 1월 1일부터 시행합니다. 보장 범위가 넓어지고 가입 방법도 간편해집니다.</p>
+      <div class="lcd"><span>2027.1.1<i>시행</i></span><span>8,000만→1억<i>80㎡ 단독주택</i></span><span>55~100%<i>보험료 지원</i></span><span>대설·<wbr>지진<i>보상 대상</i></span></div>
       <div class="tbl-wrap">
         <table class="t3">
           <thead><tr><th scope="col">구분</th><th scope="col">2026년까지</th><th scope="col">2027년 1월 1일부터</th></tr></thead>
           <tbody>
             <tr><td>주택 최대 보험금</td><td>8,000만 원</td><td><b>1억 원</b> (25% 상향)</td></tr>
-            <tr><td>단독주택 부속물</td><td>보장 안 됨</td><td>대문·담장 특약 신설</td></tr>
+            <tr><td>단독주택 부속물</td><td>보장 안 됨</td><td>대문·<wbr>담장 특약 신설</td></tr>
             <tr><td>주택 정액형 가입</td><td>오프라인</td><td>온라인 다이렉트 가능</td></tr>
             <tr><td>전통시장 적치물</td><td>건물 내부 재고만</td><td>적치물 보장 특약 신설</td></tr>
             <tr><td>소상공인 한도</td><td>각 5,000만 원</td><td>총 한도 안에서 자율 배분</td></tr>
-            <tr><td>온실</td><td>풍수해·지진재해보험</td><td>농작물재해보험으로 일원화</td></tr>
+            <tr><td>온실</td><td>풍수해·<wbr>지진재해보험</td><td>농작물재해보험으로 일원화</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note">주택 최대 보험금은 80㎡ 단독주택 건물 피해 기준 정액형 상품 기준입니다.</p>
-      <p class="src">행정안전부 보도자료 「2027년 달라지는 풍수해·지진재해보험, 보장은 더 강화하고 사각지대는 더 줄인다」(2026-12-28) · 2026-12-31 확인.</p>
+      <p class="src">행정안전부 보도자료 「2027년 달라지는 풍수해·<wbr>지진재해보험, 보장은 더 강화하고 사각지대는 더 줄인다」(2026-12-28) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s2">
-      <h2><span class="num">02</span> 주택 — 최대 1억 원, 대문·담장까지, 온라인으로 가입</h2>
+      <h2><span class="num">02</span> 주택 — 최대 1억 원, 대문·<wbr>담장까지, 온라인으로 가입</h2>
       <p>주택 상품 가운데 정액형 상품의 피해 보장한도를 25% 올립니다. 80㎡ 단독주택의 건물 피해를 기준으로 연간 최대 지급 가능한 보험금이 8,000만 원에서 1억 원으로 늘어납니다.</p>
       <ul>
         <li><b>단독주택 부속물 특약 신설</b> — 그동안 정액형 상품에서 보장하지 않았던 대문, 담장 등 단독주택 건물 부속물의 손해를 특약으로 보상받습니다.</li>
-        <li><b>주택 정액형도 온라인 가입</b> — 비대면 다이렉트 상품 판매 시스템을 구축해 기존 소상공인 상가·공장, 주택 실손형에 이어 주택 정액형도 온라인으로 간편하게 가입할 수 있습니다.</li>
+        <li><b>주택 정액형도 온라인 가입</b> — 비대면 다이렉트 상품 판매 시스템을 구축해 기존 소상공인 상가·<wbr>공장, 주택 실손형에 이어 주택 정액형도 온라인으로 간편하게 가입할 수 있습니다.</li>
         <li><b>대상 재해</b> — 태풍, 홍수, 호우, 강풍, 풍랑, 해일, 대설, 지진, 지진해일입니다.</li>
         <li><b>보험료 수준</b> — 행안부가 제시한 예시로 80㎡ 주택의 연간 보험료는 2만 원 정도입니다. 실제 보험료는 가입 물건과 지역, 계층별 지원율에 따라 달라집니다.</li>
       </ul>
-      <p class="note ok"><b>겨울 대설도 보상</b> — 풍수해·지진재해보험은 여름 호우·태풍뿐 아니라 겨울 대설로 인한 건물 피해도 보상합니다. 행안부는 겨울 대설과 다가올 여름철 호우·태풍에 대비해 미리 가입하라고 당부했습니다.</p>
-      <p class="src">행정안전부 보도자료(2026-12-28) · 연합뉴스(2026-12-28) · 2026-12-31 확인.</p>
+      <p class="note ok"><b>겨울 대설도 보상</b> — 풍수해·<wbr>지진재해보험은 여름 호우·<wbr>태풍뿐 아니라 겨울 대설로 인한 건물 피해도 보상합니다. 행안부는 겨울 대설과 다가올 여름철 호우·<wbr>태풍에 대비해 미리 가입하라고 당부했습니다.</p>
+      <p class="src">행정안전부 보도자료(2026-12-28) ·<wbr> 연합뉴스(2026-12-28) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s3">
       <h2><span class="num">03</span> 소상공인 — 전통시장 적치물 특약, 목적물별 한도 자율 배분</h2>
-      <p>건물 밖에 가판대를 두고 물건을 파는 전통시장 영업 방식을 반영해 '전통시장 적치물 보장 특약'을 새로 만듭니다. 기존에는 소상공인 상가·공장의 재고자산이 건물 안에 있을 때만 보상했지만, 이제 특약에 가입하면 적치물 경계선 안의 재고자산 피해도 보상받습니다.</p>
+      <p>건물 밖에 가판대를 두고 물건을 파는 전통시장 영업 방식을 반영해 '전통시장 적치물 보장 특약'을 새로 만듭니다. 기존에는 소상공인 상가·<wbr>공장의 재고자산이 건물 안에 있을 때만 보상했지만, 이제 특약에 가입하면 적치물 경계선 안의 재고자산 피해도 보상받습니다.</p>
       <div class="duo">
         <div class="card">
           <h3>목적물별 한도 자율 배분</h3>
-          <p>기존에는 건물·시설·집기·기계 등 목적물마다 5,000만 원으로 한도가 제한됐습니다. 2027년부터는 총 보장한도(상가 1억 원, 공장 1억 5,000만 원) 안에서 가입자가 목적물별 한도를 자유롭게 배분합니다. 재고자산은 5,000만 원을 따로 설정합니다.</p>
+          <p>기존에는 건물·<wbr>시설·<wbr>집기·<wbr>기계 등 목적물마다 5,000만 원으로 한도가 제한됐습니다. 2027년부터는 총 보장한도(상가 1억 원, 공장 1억 5,000만 원) 안에서 가입자가 목적물별 한도를 자유롭게 배분합니다. 재고자산은 5,000만 원을 따로 설정합니다.</p>
         </div>
         <div class="card">
           <h3>자산 가치에 맞춘 보장</h3>
-          <p>건물보다 기계의 자산 가치가 높다면 건물 한도를 낮추고 기계 한도를 높이는 식으로 선택할 수 있습니다. 상가·공장 모두 같은 방식이 적용됩니다.</p>
+          <p>건물보다 기계의 자산 가치가 높다면 건물 한도를 낮추고 기계 한도를 높이는 식으로 선택할 수 있습니다. 상가·<wbr>공장 모두 같은 방식이 적용됩니다.</p>
         </div>
       </div>
-      <p class="src">행정안전부 보도자료(2026-12-28) · 2026-12-31 확인.</p>
+      <p class="src">행정안전부 보도자료(2026-12-28) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s4">
-      <h2><span class="num">04</span> 가입·보험료 — 정부가 55~100% 지원, 보험사에서 가입</h2>
-      <p>풍수해·지진재해보험은 행정안전부가 관장하고 민영보험사가 판매하는 정책보험입니다. 정부와 지자체가 보험료의 55~100%를 지원합니다.</p>
+      <h2><span class="num">04</span> 가입·<wbr>보험료 — 정부가 55~100% 지원, 보험사에서 가입</h2>
+      <p>풍수해·<wbr>지진재해보험은 행정안전부가 관장하고 민영보험사가 판매하는 정책보험입니다. 정부와 지자체가 보험료의 55~100%를 지원합니다.</p>
       <ol class="steps">
-        <li><b>대상 확인</b>주택(세입자 동산 포함), 소상공인 상가·공장이 대상입니다. 온실은 2027년부터 농작물재해보험으로 일원화됩니다.</li>
-        <li><b>보험료 지원율 확인</b>주택은 일반 55% 이상, 차상위계층·기초생활수급자 등은 더 높게, 재해취약지역 저소득층(기초생활수급자·차상위계층·한부모가족)은 100%까지 지원합니다. 소상공인 상가·공장은 55% 이상이고 지자체가 더 지원할 수 있습니다.</li>
-        <li><b>보험사·지자체에 가입</b>DB손해보험·현대해상·삼성화재·KB손해보험·NH농협손해보험·한화손해보험·메리츠화재 등 보험사에 개별 가입하거나, 시·군·구 재난관리부서·행정복지센터를 통한 단체가입(주택)을 이용합니다. 2027년부터 주택 정액형도 온라인 가입이 가능합니다.</li>
-        <li><b>특약 확인 후 가입</b>대문·담장은 '단독주택 부속물 특약', 전통시장 가게 밖 상품은 '전통시장 적치물 보장 특약'에 가입해야 보상됩니다.</li>
+        <li><b>대상 확인</b>주택(세입자 동산 포함), 소상공인 상가·<wbr>공장이 대상입니다. 온실은 2027년부터 농작물재해보험으로 일원화됩니다.</li>
+        <li><b>보험료 지원율 확인</b>주택은 일반 55% 이상, 차상위계층·<wbr>기초생활수급자 등은 더 높게, 재해취약지역 저소득층(기초생활수급자·<wbr>차상위계층·<wbr>한부모가족)은 100%까지 지원합니다. 소상공인 상가·<wbr>공장은 55% 이상이고 지자체가 더 지원할 수 있습니다.</li>
+        <li><b>보험사·<wbr>지자체에 가입</b>DB손해보험·<wbr>현대해상·<wbr>삼성화재·<wbr>KB손해보험·<wbr>NH농협손해보험·<wbr>한화손해보험·<wbr>메리츠화재 등 보험사에 개별 가입하거나, 시·<wbr>군·<wbr>구 재난관리부서·<wbr>행정복지센터를 통한 단체가입(주택)을 이용합니다. 2027년부터 주택 정액형도 온라인 가입이 가능합니다.</li>
+        <li><b>특약 확인 후 가입</b>대문·<wbr>담장은 '단독주택 부속물 특약', 전통시장 가게 밖 상품은 '전통시장 적치물 보장 특약'에 가입해야 보상됩니다.</li>
       </ol>
-      <p class="src">행정안전부 「풍수해·지진재해보험 운영」 안내 · 정부24 「풍수해·지진재해보험료 지원」 · 행정안전부 보도자료(2026-12-28) · 2026-12-31 확인.</p>
+      <p class="src">행정안전부 「풍수해·<wbr>지진재해보험 운영」 안내 ·<wbr> 정부24 「풍수해·<wbr>지진재해보험료 지원」 ·<wbr> 행정안전부 보도자료(2026-12-28) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 헷갈리는 점·주의</h2>
+      <h2><span class="num">05</span> 헷갈리는 점·<wbr>주의</h2>
       <ul class="check">
-        <li><b>"대문·담장도 자동으로 보상?" — 아닙니다.</b> '단독주택 부속물 특약'에 가입해야 대문·담장 등 부속물 손해를 보상받습니다.</li>
+        <li><b>"대문·<wbr>담장도 자동으로 보상?" — 아닙니다.</b> '단독주택 부속물 특약'에 가입해야 대문·<wbr>담장 등 부속물 손해를 보상받습니다.</li>
         <li><b>"전통시장 가게 앞 물건도?"</b> '전통시장 적치물 보장 특약'에 가입하면 적치물 경계선 안의 재고자산 피해를 보상받습니다.</li>
-        <li><b>"온실은 풍수해보험?" — 아닙니다.</b> 2027년부터 풍수해·지진재해보험의 온실 상품은 판매를 중단하고 농림축산식품부 농작물재해보험으로 일원화됩니다.</li>
+        <li><b>"온실은 풍수해보험?" — 아닙니다.</b> 2027년부터 풍수해·<wbr>지진재해보험의 온실 상품은 판매를 중단하고 농림축산식품부 농작물재해보험으로 일원화됩니다.</li>
         <li><b>"세입자도 가입?"</b> 주택 세입자는 동산(가재도구)을 보장받습니다. 세입자 가입은 관할 지자체를 통해 단체가입으로 합니다.</li>
         <li><b>"최대 보험금 1억은 모든 주택?"</b> 80㎡ 단독주택 건물 피해 기준 정액형 상품의 최대 보험금입니다. 면적과 상품에 따라 달라집니다.</li>
-        <li><b>"보험료가 2만 원?"</b> 행안부가 제시한 80㎡ 주택 예시입니다. 물건·지역·계층별 지원율에 따라 실제 자부담은 달라집니다.</li>
-        <li><b>"기존 가입자는?"</b> 갱신·신규 가입 시 달라진 보장·특약을 가입 보험사나 지자체에서 확인하세요.</li>
+        <li><b>"보험료가 2만 원?"</b> 행안부가 제시한 80㎡ 주택 예시입니다. 물건·<wbr>지역·<wbr>계층별 지원율에 따라 실제 자부담은 달라집니다.</li>
+        <li><b>"기존 가입자는?"</b> 갱신·<wbr>신규 가입 시 달라진 보장·<wbr>특약을 가입 보험사나 지자체에서 확인하세요.</li>
       </ul>
-      <p class="note warn"><b>공식 확인</b> — 이 글은 2026년 12월 28일 행정안전부가 발표한 「2027년 풍수해·지진재해보험 제도 개선안」을 2026-12-31 기준으로 정리한 참고 자료입니다. 실제 보험료·보험금은 물건과 상품에 따라 다르니 가입 전에 보험사나 지자체에 확인하세요.</p>
+      <p class="note warn"><b>공식 확인</b> — 이 글은 2026년 12월 28일 행정안전부가 발표한 「2027년 풍수해·<wbr>지진재해보험 제도 개선안」을 2026-12-31 기준으로 정리한 참고 자료입니다. 실제 보험료·<wbr>보험금은 물건과 상품에 따라 다르니 가입 전에 보험사나 지자체에 확인하세요.</p>
     </section>
 
     <!-- ads-slot: issue-mid-content -->
@@ -411,7 +405,7 @@
       <h2><span class="num">06</span> 자주 묻는 질문</h2>
       <div class="faq">
         <div class="qa">
-          <p class="q">2027년 풍수해·지진재해보험은 무엇이 달라지나요?</p>
+          <p class="q">2027년 풍수해·<wbr>지진재해보험은 무엇이 달라지나요?</p>
           <p class="a">주택 정액형 상품 보장한도 25% 상향(80㎡ 단독주택 최대 8,000만 원 → 1억 원), 단독주택 부속물 특약 신설, 주택 정액형 온라인 가입, 전통시장 적치물 보장 특약, 소상공인 목적물별 보장한도 자율 배분, 온실 상품은 농작물재해보험으로 일원화입니다.</p>
         </div>
         <div class="qa">
@@ -420,35 +414,35 @@
         </div>
         <div class="qa">
           <p class="q">보험료 지원은 얼마나 되나요?</p>
-          <p class="a">주택은 일반 55% 이상, 차상위계층·기초생활수급자 등은 더 높은 비율, 재해취약지역 저소득층은 100%까지 지원합니다. 소상공인 상가·공장은 55% 이상이고 지자체 추가 지원이 있을 수 있습니다.</p>
+          <p class="a">주택은 일반 55% 이상, 차상위계층·<wbr>기초생활수급자 등은 더 높은 비율, 재해취약지역 저소득층은 100%까지 지원합니다. 소상공인 상가·<wbr>공장은 55% 이상이고 지자체 추가 지원이 있을 수 있습니다.</p>
         </div>
         <div class="qa">
           <p class="q">어디서 가입하나요?</p>
-          <p class="a">DB손해보험·현대해상·삼성화재·KB손해보험·NH농협손해보험·한화손해보험·메리츠화재 등 보험사에 개별 가입하거나, 시·군·구 재난관리부서·행정복지센터를 통한 단체가입(주택)을 이용합니다. 2027년부터 주택 정액형도 온라인 가입이 가능합니다.</p>
+          <p class="a">DB손해보험·<wbr>현대해상·<wbr>삼성화재·<wbr>KB손해보험·<wbr>NH농협손해보험·<wbr>한화손해보험·<wbr>메리츠화재 등 보험사에 개별 가입하거나, 시·<wbr>군·<wbr>구 재난관리부서·<wbr>행정복지센터를 통한 단체가입(주택)을 이용합니다. 2027년부터 주택 정액형도 온라인 가입이 가능합니다.</p>
         </div>
         <div class="qa">
-          <p class="q">대문·담장도 보상되나요?</p>
-          <p class="a">단독주택 부속물 특약에 가입하면 대문·담장 등 단독주택 건물 부속물 손해를 보상받습니다.</p>
+          <p class="q">대문·<wbr>담장도 보상되나요?</p>
+          <p class="a">단독주택 부속물 특약에 가입하면 대문·<wbr>담장 등 단독주택 건물 부속물 손해를 보상받습니다.</p>
         </div>
         <div class="qa">
           <p class="q">온실은 어떻게 하나요?</p>
-          <p class="a">2027년부터 풍수해·지진재해보험의 온실 상품은 판매를 중단하고, 농림축산식품부 농작물재해보험이 온실과 농작물 피해를 함께 보장합니다.</p>
+          <p class="a">2027년부터 풍수해·<wbr>지진재해보험의 온실 상품은 판매를 중단하고, 농림축산식품부 농작물재해보험이 온실과 농작물 피해를 함께 보장합니다.</p>
         </div>
       </div>
-      <p class="src">출처: 행정안전부 보도자료 「2027년 달라지는 풍수해·지진재해보험, 보장은 더 강화하고 사각지대는 더 줄인다」(2026-12-28) · 행정안전부 「풍수해·지진재해보험 운영」 · 정부24 「풍수해·지진재해보험료 지원」 · 2026-12-31 확인.</p>
+      <p class="src">출처: 행정안전부 보도자료 「2027년 달라지는 풍수해·<wbr>지진재해보험, 보장은 더 강화하고 사각지대는 더 줄인다」(2026-12-28) ·<wbr> 행정안전부 「풍수해·<wbr>지진재해보험 운영」 ·<wbr> 정부24 「풍수해·<wbr>지진재해보험료 지원」 ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
-      <a class="pv" href="./smallbiz-policy-fund-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">소상공인 정책자금, 1월 4일 대리대출·1월 11일 직접대출</span></a>
-      <a class="nx" href="./welfare-application-improvement-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">1월 21일부터 아동수당·부모급여 신청 없이</span></a>
+      <a class="pv" href="./smallbiz-policy-fund-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">소상공인 정책자금, 1월 4일 대리대출·<wbr>1월 11일 직접대출</span></a>
+      <a class="nx" href="./welfare-application-improvement-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">1월 21일부터 아동수당·<wbr>부모급여 신청 없이</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·빙판 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·해동법</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a> · <a href="./housing-benefit-2027-rent.html">주거급여 — 2027년 기준임대료·선정기준 인상</a> · <a href="./capital-gains-tax-2027-multi-home.html">양도세 — 다주택 중과 한시 완화·1주택 공제 2,500만</a> · <a href="./sme-youth-tax-exemption-2027.html">중소기업 취업자 소득세 감면 — 청년 90%·최대 10년</a> · <a href="./smallbiz-policy-fund-2027.html">소상공인 정책자금 — 1월 4일 대리대출·1월 11일 직접대출</a> · <a href="./storm-earthquake-insurance-2027.html">풍수해·지진재해보험 — 주택 보험금 1억·대문·담장</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·<wbr>빙판 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·<wbr>해동법</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a> ·<wbr> <a href="./housing-benefit-2027-rent.html">주거급여 — 2027년 기준임대료·<wbr>선정기준 인상</a> ·<wbr> <a href="./capital-gains-tax-2027-multi-home.html">양도세 — 다주택 중과 한시 완화·<wbr>1주택 공제 2,500만</a> ·<wbr> <a href="./sme-youth-tax-exemption-2027.html">중소기업 취업자 소득세 감면 — 청년 90%·<wbr>최대 10년</a> ·<wbr> <a href="./smallbiz-policy-fund-2027.html">소상공인 정책자금 — 1월 4일 대리대출·<wbr>1월 11일 직접대출</a> ·<wbr> <a href="./storm-earthquake-insurance-2027.html">풍수해·<wbr>지진재해보험 — 주택 보험금 1억·<wbr>대문·<wbr>담장</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 공식 법령·고시와 부처 발표를 2026-12-31 기준으로 정리한 참고 자료입니다. 금액·요건은 개인 상황과 후속 고시·시행령에 따라 달라질 수 있으니 신청·신고 전에 공식 안내를 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 공식 법령·<wbr>고시와 부처 발표를 2026-12-31 기준으로 정리한 참고 자료입니다. 금액·<wbr>요건은 개인 상황과 후속 고시·<wbr>시행령에 따라 달라질 수 있으니 신청·<wbr>신고 전에 공식 안내를 확인하세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -456,12 +450,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

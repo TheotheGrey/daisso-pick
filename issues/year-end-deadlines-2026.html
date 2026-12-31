@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -271,8 +268,8 @@
 <div class="wrap">
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=deals">할인·혜택</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=deals">할인·<wbr>혜택</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
@@ -283,11 +280,11 @@
 
   <article class="sheet">
     <header>
-            <p class="kicker">ISSUE 13 · 할인·혜택 · 연말 마감</p>
-      <h1>12월 31일 지나면 0원,<br>에너지바우처·문화누리카드·연금저축</h1>
+            <p class="kicker">ISSUE 13 ·<wbr> 할인·<wbr>혜택 ·<wbr> 연말 마감</p>
+      <h1>12월 31일 지나면 0원,<br>에너지바우처·<wbr>문화누리카드·<wbr>연금저축</h1>
       <p class="hook">에너지바우처 최대 70만원, 문화누리카드 15만원, 연금저축 세액공제 최대 148만 5,000원. 마감은 모두 12월 31일입니다.</p>
-      <p class="lead">2026년이 닷새 남았습니다. 에너지바우처 신청, 문화누리카드 잔액 사용, 소상공인 경영안정 바우처, 고효율가전 구매비용, 고향사랑기부·연금저축 세액공제 등 12월 31일을 넘기면 되돌릴 수 없는 혜택을 한 곳에 모았습니다.</p>
-      <p class="byline">작성·수정 2026-12-27 · 확인 기준 2026-12-27 · okpick 이슈·브리핑</p>
+      <p class="lead">2026년이 닷새 남았습니다. 에너지바우처 신청, 문화누리카드 잔액 사용, 소상공인 경영안정 바우처, 고효율가전 구매비용, 고향사랑기부·<wbr>연금저축 세액공제 등 12월 31일을 넘기면 되돌릴 수 없는 혜택을 한 곳에 모았습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-27 ·<wbr> 확인 기준 2026-12-27 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">12월 31일 마감</span>
         <span class="tag">에너지바우처</span>
@@ -297,18 +294,18 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
         <li data-n="01">에너지바우처는 12월 31일까지 신청해야 1인 295,200원~4인 이상 701,300원을 받고, 사용은 2027년 5월 31일까지입니다.</li>
         <li data-n="02">문화누리카드 잔액은 12월 31일 23시 59분에 소멸하고, 소상공인 경영안정 바우처(25만원)는 12월 31일 18시까지 신청해야 합니다.</li>
-        <li data-n="03">고향사랑기부·연금저축·IRP 납입도 12월 31일까지 마쳐야 2026년 귀속 세액공제를 받습니다. 국가건강검진·스케일링·고효율가전 신청도 연말에 닫힙니다.</li>
+        <li data-n="03">고향사랑기부·<wbr>연금저축·<wbr>IRP 납입도 12월 31일까지 마쳐야 2026년 귀속 세액공제를 받습니다. 국가건강검진·<wbr>스케일링·<wbr>고효율가전 신청도 연말에 닫힙니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
         <a href="#s1">마감 한눈에</a>
         <a href="#s2">1분 확인 순서</a>
-        <a href="#s3">함정·주의점</a>
+        <a href="#s3">함정·<wbr>주의점</a>
         <a href="#s4">해당 안 될 때</a>
         <a href="#s5">혜택 자세히</a>
         <a href="#faq">FAQ</a>
@@ -321,36 +318,36 @@
           <thead><tr><th scope="col">혜택</th><th scope="col">마감</th><th scope="col">핵심 내용</th></tr></thead>
           <tbody>
             <tr><td>에너지바우처</td><td>12/31 신청 (사용 2027-05-31)</td><td>1인 295,200원 ~ 4인 이상 701,300원</td></tr>
-            <tr><td>문화누리카드</td><td>12/31 23:59 사용</td><td>1인 15만원(청소년·준고령 16만원) 잔액 소멸</td></tr>
+            <tr><td>문화누리카드</td><td>12/31 23:59 사용</td><td>1인 15만원(청소년·<wbr>준고령 16만원) 잔액 소멸</td></tr>
             <tr><td>소상공인 경영안정 바우처</td><td>12/31 18:00 신청 (사용 2027-02-26)</td><td>1개사당 25만원</td></tr>
-            <tr><td>고효율가전 구매비용</td><td>12/31 신청</td><td>구매비 30%·가구당 누적 30만원(30% 유형)</td></tr>
+            <tr><td>고효율가전 구매비용</td><td>12/31 신청</td><td>구매비 30%·<wbr>가구당 누적 30만원(30% 유형)</td></tr>
             <tr><td>고향사랑기부</td><td>12/31 기부</td><td>10만원 전액 등 세액공제 + 답례품 30%</td></tr>
-            <tr><td>연금저축·IRP</td><td>12/31 입금</td><td>합산 900만원 세액공제, 최대 148만 5,000원</td></tr>
+            <tr><td>연금저축·<wbr>IRP</td><td>12/31 입금</td><td>합산 900만원 세액공제, 최대 148만 5,000원</td></tr>
             <tr><td>국가건강검진</td><td>12/31 수검</td><td>2026년 짝수 해 출생자 등</td></tr>
             <tr><td>스케일링</td><td>12/31</td><td>만 19세 이상 연 1회 건강보험 적용</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">한국에너지공단·에너지바우처 누리집 · 문화체육관광부·한국문화예술위원회(2026-12-21) · 중소벤처기업부 공고 제2026-673호(2026-12-15) · 한국전력공사(2026-11-24) · 지방세·소득세 관련 법령.</p>
+      <p class="src">한국에너지공단·<wbr>에너지바우처 누리집 ·<wbr> 문화체육관광부·<wbr>한국문화예술위원회(2026-12-21) ·<wbr> 중소벤처기업부 공고 제2026-673호(2026-12-15) ·<wbr> 한국전력공사(2026-11-24) ·<wbr> 지방세·<wbr>소득세 관련 법령.</p>
     </section>
 
     <section id="s2">
-      <h2><span class="num">02</span> 1분 만에 확인·신청하는 순서</h2>
+      <h2><span class="num">02</span> 1분 만에 확인·<wbr>신청하는 순서</h2>
       <ol class="steps">
-        <li><b>에너지바우처 대상인지 확인</b>복지로 또는 주민등록상 거주지 읍·면·동 행정복지센터에서 12월 31일까지 신청합니다. 지난해 수급자이고 자격 변동이 없으면 자동 신청됩니다. 문의 1600-3190.</li>
-        <li><b>문화누리카드 잔액 쓰기</b>문화누리카드 누리집·앱, 고객지원센터(1544-3412)에서 잔액을 확인하고 가맹점에서 12월 31일 23시 59분까지 사용합니다.</li>
+        <li><b>에너지바우처 대상인지 확인</b>복지로 또는 주민등록상 거주지 읍·<wbr>면·<wbr>동 행정복지센터에서 12월 31일까지 신청합니다. 지난해 수급자이고 자격 변동이 없으면 자동 신청됩니다. 문의 1600-3190.</li>
+        <li><b>문화누리카드 잔액 쓰기</b>문화누리카드 누리집·<wbr>앱, 고객지원센터(1544-3412)에서 잔액을 확인하고 가맹점에서 12월 31일 23시 59분까지 사용합니다.</li>
         <li><b>소상공인은 12월 31일 18시 전 신청</b>소상공인24 또는 '소상공인경영안정바우처.kr'에서 신청합니다. 2027년 2월 26일까지 사용합니다.</li>
-        <li><b>세액공제는 12월 31일까지 입금</b>고향사랑e음·농협은행 창구에서 고향사랑기부, 증권사·은행에서 연금저축·IRP 납입을 마칩니다.</li>
-        <li><b>고효율가전·건강검진 마무리</b>한전 에너지마켓플레이스(en-ter.co.kr)에서 고효율가전 신청을 마치고, 검진기관에 연말 예약이 몰리므로 바로 확인합니다.</li>
+        <li><b>세액공제는 12월 31일까지 입금</b>고향사랑e음·<wbr>농협은행 창구에서 고향사랑기부, 증권사·<wbr>은행에서 연금저축·<wbr>IRP 납입을 마칩니다.</li>
+        <li><b>고효율가전·<wbr>건강검진 마무리</b>한전 에너지마켓플레이스(en-ter.co.kr)에서 고효율가전 신청을 마치고, 검진기관에 연말 예약이 몰리므로 바로 확인합니다.</li>
       </ol>
     </section>
 
     <section id="s3">
-      <h2><span class="num">03</span> 놓치기 쉬운 함정·주의점</h2>
+      <h2><span class="num">03</span> 놓치기 쉬운 함정·<wbr>주의점</h2>
       <ul class="check">
-        <li><b>문화누리카드 결제 취소</b> — 12월 말에 결제를 취소하면 환불이 해를 넘겨 소멸할 수 있습니다. 특히 12월 20일 이후에는 취소·교환에 신중해야 합니다.</li>
+        <li><b>문화누리카드 결제 취소</b> — 12월 말에 결제를 취소하면 환불이 해를 넘겨 소멸할 수 있습니다. 특히 12월 20일 이후에는 취소·<wbr>교환에 신중해야 합니다.</li>
         <li><b>문화누리카드 자동재충전</b> — 2027년 자동재충전은 올해 5만원 이상 사용 조건입니다. 내년에도 받으려면 올해 5만원 이상 써야 합니다.</li>
-        <li><b>고효율가전 15% 유형</b> — 다자녀·대가족·출산 가구의 15% 지원은 기금예산 소진으로 신규 접수가 종료됐습니다. 30% 유형(기초·차상위·장애인 등)만 접수 중입니다.</li>
+        <li><b>고효율가전 15% 유형</b> — 다자녀·<wbr>대가족·<wbr>출산 가구의 15% 지원은 기금예산 소진으로 신규 접수가 종료됐습니다. 30% 유형(기초·<wbr>차상위·<wbr>장애인 등)만 접수 중입니다.</li>
         <li><b>고효율가전 한도</b> — 가구당 30만원 한도는 과거 수령액까지 합친 누적 한도입니다. 공급가액 기준으로 계산하며 부가세 포함 금액의 30%가 아닙니다.</li>
         <li><b>에너지바우처 사용기한</b> — 신청은 12월 31일이지만 사용은 2027년 5월 31일까지이며, 기한 내 쓰지 않은 금액은 소멸합니다.</li>
       </ul>
@@ -359,27 +356,27 @@
     <section id="s4">
       <h2><span class="num">04</span> 해당 안 될 때 확인할 것</h2>
       <ul>
-        <li><b>세금을 낼 게 없다면</b> — 고향사랑기부·연금저축 세액공제는 낼 세금이 없으면 환급받을 금액도 없습니다. 다만 고향사랑기부는 답례품(기부금의 30%)은 받을 수 있습니다.</li>
+        <li><b>세금을 낼 게 없다면</b> — 고향사랑기부·<wbr>연금저축 세액공제는 낼 세금이 없으면 환급받을 금액도 없습니다. 다만 고향사랑기부는 답례품(기부금의 30%)은 받을 수 있습니다.</li>
         <li><b>소상공인 바우처 대상이 아니라면</b> — 2025년 기준 연 매출 0원 초과 1억 400만원 미만이고 영업 중인 소상공인이 대상입니다.</li>
-        <li><b>1월로 이어지는 할인·접수</b> — 자동차세 연납(1월 16일~2월 1일, 실효 4.58%), 청년미래적금 비수도권 25% 소급 신청(1월 8일 18시), 연말정산 간소화 서비스(1월 15일 개통)가 이어집니다.</li>
+        <li><b>1월로 이어지는 할인·<wbr>접수</b> — 자동차세 연납(1월 16일~2월 1일, 실효 4.58%), 청년미래적금 비수도권 25% 소급 신청(1월 8일 18시), 연말정산 간소화 서비스(1월 15일 개통)가 이어집니다.</li>
         <li><b>건강검진 대상이 궁금하다면</b> — 일반건강검진은 2년에 한 번, 2026년에는 짝수 해 출생자가 대상입니다. 국민건강보험공단(1577-1000)에서 확인합니다.</li>
       </ul>
       <p class="src">2026-12-27 기준 확인. 각 제도의 세부 조건은 소관 기관 공고를 확인하세요.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 혜택 자세히 — 대상·금액·방법</h2>
+      <h2><span class="num">05</span> 혜택 자세히 — 대상·<wbr>금액·<wbr>방법</h2>
       <h3>에너지바우처 — 12/31 신청</h3>
-      <p>생계·의료·주거·교육급여 수급가구 가운데 본인이나 세대원이 노인(1961년 12월 31일 이전 출생), 7세 이하 취학 전 영유아, 장애인, 임산부, 중증·희귀·중증난치질환자, 한부모가족, 소년소녀가정, 만 19세 미만 자녀 2명 이상 다자녀 가구에 해당하면 신청할 수 있습니다. 1인 295,200원, 2인 407,500원, 3인 532,700원, 4인 이상 701,300원입니다. 등유·LPG를 쓰는 가구는 14만 7,000원을 더해 4인 이상 최대 84만 8,300원까지 받을 수 있습니다. 전기·도시가스·지역난방 요금 차감(가상카드) 또는 국민행복카드(등유·LPG·연탄 등) 중 하나를 고릅니다.</p>
+      <p>생계·<wbr>의료·<wbr>주거·<wbr>교육급여 수급가구 가운데 본인이나 세대원이 노인(1961년 12월 31일 이전 출생), 7세 이하 취학 전 영유아, 장애인, 임산부, 중증·<wbr>희귀·<wbr>중증난치질환자, 한부모가족, 소년소녀가정, 만 19세 미만 자녀 2명 이상 다자녀 가구에 해당하면 신청할 수 있습니다. 1인 295,200원, 2인 407,500원, 3인 532,700원, 4인 이상 701,300원입니다. 등유·<wbr>LPG를 쓰는 가구는 14만 7,000원을 더해 4인 이상 최대 84만 8,300원까지 받을 수 있습니다. 전기·<wbr>도시가스·<wbr>지역난방 요금 차감(가상카드) 또는 국민행복카드(등유·<wbr>LPG·<wbr>연탄 등) 중 하나를 고릅니다.</p>
       <h3>문화누리카드 — 12/31 23:59 사용</h3>
-      <p>6세 이상(2020년 12월 31일 이전 출생) 기초생활수급자·법정 차상위계층이 대상입니다. 2026년 지원금은 1인 15만원, 청소년(13~18세)과 준고령(60~64세)은 1만원을 더한 16만원입니다. 2026년 신규 발급·재충전은 11월 30일 끝났고, 남은 잔액은 국고로 자동 반납됩니다.</p>
+      <p>6세 이상(2020년 12월 31일 이전 출생) 기초생활수급자·<wbr>법정 차상위계층이 대상입니다. 2026년 지원금은 1인 15만원, 청소년(13~18세)과 준고령(60~64세)은 1만원을 더한 16만원입니다. 2026년 신규 발급·<wbr>재충전은 11월 30일 끝났고, 남은 잔액은 국고로 자동 반납됩니다.</p>
       <h3>소상공인 경영안정 바우처 — 12/31 18:00 신청</h3>
-      <p>2025년 연 매출 0원 초과 1억 400만원 미만 영업 중인 소상공인에게 25만원 한도 바우처를 줍니다. 전기·가스·수도 등 공과금, 4대보험료, 통신비, 차량 연료비, 전통시장 화재공제료 등에 쓸 수 있습니다. 2026년 사업을 끝으로 2027년에는 중단됩니다.</p>
+      <p>2025년 연 매출 0원 초과 1억 400만원 미만 영업 중인 소상공인에게 25만원 한도 바우처를 줍니다. 전기·<wbr>가스·<wbr>수도 등 공과금, 4대보험료, 통신비, 차량 연료비, 전통시장 화재공제료 등에 쓸 수 있습니다. 2026년 사업을 끝으로 2027년에는 중단됩니다.</p>
       <h3>고향사랑기부 — 12/31 기부</h3>
       <p>주민등록상 거주지가 아닌 지자체에 기부하면 10만원까지 전액, 10만~20만원은 44%, 20만원 초과분은 16.5%를 세액공제하고 기부금의 30% 상당 답례품을 받습니다. 연간 한도는 2,000만원입니다.</p>
-      <h3>연금저축·IRP — 12/31 입금</h3>
+      <h3>연금저축·<wbr>IRP — 12/31 입금</h3>
       <p>연금저축 600만원, IRP 납입액을 합쳐 900만원까지 세액공제됩니다. 공제율은 총급여 5,500만원 이하 15%, 초과 12%이고, 지방소득세 10%를 더하면 실제 환급률은 16.5%와 13.2%입니다. 900만원을 채우면 최대 148만 5,000원이 결정세액에서 빠집니다.</p>
-      <p class="src">한국에너지공단 · 문화누리카드 누리집 · 중소벤처기업부 · 한국전력공사 · 국세청·행정안전부 안내 기준.</p>
+      <p class="src">한국에너지공단 ·<wbr> 문화누리카드 누리집 ·<wbr> 중소벤처기업부 ·<wbr> 한국전력공사 ·<wbr> 국세청·<wbr>행정안전부 안내 기준.</p>
     </section>
 
 
@@ -396,7 +393,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">에너지바우처는 얼마나 받을 수 있나요?</p>
-          <p class="a">가구원 수에 따라 1인 295,200원, 2인 407,500원, 3인 532,700원, 4인 이상 701,300원입니다. 등유·LPG를 쓰는 가구는 14만 7,000원이 더해져 4인 이상 최대 84만 8,300원입니다. 신청은 12월 31일까지, 사용은 2027년 5월 31일까지입니다.</p>
+          <p class="a">가구원 수에 따라 1인 295,200원, 2인 407,500원, 3인 532,700원, 4인 이상 701,300원입니다. 등유·<wbr>LPG를 쓰는 가구는 14만 7,000원이 더해져 4인 이상 최대 84만 8,300원입니다. 신청은 12월 31일까지, 사용은 2027년 5월 31일까지입니다.</p>
         </div>
         <div class="qa">
           <p class="q">문화누리카드 잔액은 언제 사라지나요?</p>
@@ -411,20 +408,20 @@
           <p class="a">연금저축 600만원과 IRP를 합쳐 900만원까지 세액공제됩니다. 총급여 5,500만원 이하이면 최대 148만 5,000원, 초과이면 최대 118만 8,000원입니다. 12월 31일까지 돈이 들어와 있어야 2026년 귀속 공제 대상이 됩니다.</p>
         </div>
       </div>
-      <p class="src">출처: 한국에너지공단·에너지바우처 누리집(2026) · 문화체육관광부·한국문화예술위원회(2026-12-21, 2026-02-02) · 중소벤처기업부 공고 제2026-673호(2026-12-15) · 한국전력공사(2026-11-24) · 소득세법·조세특례제한법 · 기준일 2026-12-27.</p>
+      <p class="src">출처: 한국에너지공단·<wbr>에너지바우처 누리집(2026) ·<wbr> 문화체육관광부·<wbr>한국문화예술위원회(2026-12-21, 2026-02-02) ·<wbr> 중소벤처기업부 공고 제2026-673호(2026-12-15) ·<wbr> 한국전력공사(2026-11-24) ·<wbr> 소득세법·<wbr>조세특례제한법 ·<wbr> 기준일 2026-12-27.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
       <a class="pv" href="./korea-data-breach-dec-2026.html"><span class="pl">← 이전 이슈</span><span class="pt">12월 개인정보 유출</span></a>
       <a class="nx" href="./car-tax-prepay-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">자동차세 연납 4.58%</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 아침 3~6시 시간당 1~3㎝ 눈, 출근길 살얼음 사고 막는 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">영하 12도 아침, 수도 계량기 얼기 전에 확인할 3곳</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 회계연도가 끝나는 해의 지원금·세금 공제를 2026년 12월 27일 기준으로 정리한 참고 자료이며 세무 자문이 아닙니다. 예산 소진 시 조기 종료될 수 있으니 신청 전 기관 공지와 고객센터를 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 회계연도가 끝나는 해의 지원금·<wbr>세금 공제를 2026년 12월 27일 기준으로 정리한 참고 자료이며 세무 자문이 아닙니다. 예산 소진 시 조기 종료될 수 있으니 신청 전 기관 공지와 고객센터를 확인하세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -432,12 +429,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

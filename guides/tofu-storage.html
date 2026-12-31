@@ -75,14 +75,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -121,7 +119,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -147,7 +145,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -226,7 +223,7 @@
           <circle cx="476" cy="0" r="86" fill="#D1FAE5" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#D1FAE5" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#059669" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#059669">OKPICK GUIDE · TOFU</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#059669">OKPICK GUIDE ·<wbr> TOFU</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">남은 두부, 물 교체</text>
           <path d="M24 96h44" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
           <path d="M404 56 424 26h70l-20 30z" fill="#D1FAE5" stroke="#059669" stroke-width="3" stroke-linejoin="round"/>
@@ -238,10 +235,10 @@
     <circle cx="384" cy="112" r="4" fill="#059669" opacity=".35"/>
         </svg>
       </div>
-            <p class="kicker">🧊 오늘뭐먹지 · 두부 보관 가이드</p>
+            <p class="kicker">🧊 오늘뭐먹지 ·<wbr> 두부 보관 가이드</p>
       <h1>남은 두부 보관법과<br>며칠 가는지 정리</h1>
       <p class="lead">두부는 개봉하는 순간부터 시간이 갑니다. 남은 두부를 물에 담가 두면 얼마나 갈까요? 물 교체 주기와 냉동법, 상한 두부 구별법을 차근차근 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-22</p>
+      <p class="byline">작성·<wbr>수정 2026-12-22</p>
       <div class="tags">
         <span class="tag butter">개봉 후 2~3일</span>
         <span class="tag mint">물 갈면 3~5일</span>
@@ -270,14 +267,14 @@
             <tr><th scope="col">상태</th><th scope="col">보관 기간</th><th scope="col">주의</th></tr>
           </thead>
           <tbody>
-            <tr><td>개봉 전</td><td>소비기한까지 · 냉장</td><td>포장이 부풀었으면 먹지 않기</td></tr>
+            <tr><td>개봉 전</td><td>소비기한까지 ·<wbr> 냉장</td><td>포장이 부풀었으면 먹지 않기</td></tr>
             <tr><td>개봉 후 그대로</td><td>냉장 2~3일</td><td>물기를 빼고 밀폐해 보관</td></tr>
             <tr><td>개봉 후 물에 담가</td><td>냉장 3~5일</td><td>물을 매일 갈아 주기</td></tr>
             <tr><td>냉동 두부</td><td>1~2개월</td><td>해동하면 식감이 달라짐</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">기간은 냉장고 온도와 손질 상태에 따라 달라집니다. 날짜를 적어 두고, 냄새·미끌거림·신맛 중 하나라도 이상하면 기간과 상관없이 버리세요.</p>
+      <p class="note">기간은 냉장고 온도와 손질 상태에 따라 달라집니다. 날짜를 적어 두고, 냄새·<wbr>미끌거림·<wbr>신맛 중 하나라도 이상하면 기간과 상관없이 버리세요.</p>
     </section>
 
     <section id="s2">
@@ -303,11 +300,11 @@
       <ul>
         <li>물기를 키친타월로 꼭 짜고 한입 크기로 썰거나 손으로 으깨요.</li>
         <li>지퍼백에 납작하게 펴 담고 공기를 뺀 뒤 날짜를 적어 <b>1~2개월</b> 안에 써요.</li>
-        <li>해동하면 수분이 빠지며 스펀지처럼 쫄깃해져요. 찌개·조림·만둣속·다진 요리에 잘 어울리고, 부침·순두부처럼 부드러운 식감이 필요한 요리에는 맞지 않아요.</li>
+        <li>해동하면 수분이 빠지며 스펀지처럼 쫄깃해져요. 찌개·<wbr>조림·<wbr>만둣속·<wbr>다진 요리에 잘 어울리고, 부침·<wbr>순두부처럼 부드러운 식감이 필요한 요리에는 맞지 않아요.</li>
         <li>해동은 냉장실에서 천천히, 급하면 봉지째 물에 담가요. 한 번 녹인 두부는 다시 얼리지 마세요.</li>
         <li>덜어 쓰고 남은 두부는 다시 랩으로 꼭 싸서 냉장고에 넣어요. 공기와 닿으면 겉면이 마릅니다.</li>
       </ul>
-      <p class="note"><a href="./fridge-storage.html">냉장·냉동 보관 기간 정리</a>에서 두부 외 재료의 보관 기간도 함께 확인할 수 있어요. 냉동 두부를 활용한 찌개·조림 양은 <a href="./seasoning-ratio.html">자취 양념 황금비율</a>을 참고하세요.</p>
+      <p class="note"><a href="./fridge-storage.html">냉장·<wbr>냉동 보관 기간 정리</a>에서 두부 외 재료의 보관 기간도 함께 확인할 수 있어요. 냉동 두부를 활용한 찌개·<wbr>조림 양은 <a href="./seasoning-ratio.html">자취 양념 황금비율</a>을 참고하세요.</p>
     </section>
 
     <section id="s4">
@@ -319,10 +316,10 @@
           </thead>
           <tbody>
             <tr><td>겉면</td><td>하얗고 매끈함</td><td>미끌미끌하고 끈적임</td></tr>
-            <tr><td>냄새</td><td>콩 냄새만 남</td><td>신 냄새·시큼한 냄새</td></tr>
+            <tr><td>냄새</td><td>콩 냄새만 남</td><td>신 냄새·<wbr>시큼한 냄새</td></tr>
             <tr><td>국물</td><td>맑음</td><td>부옇게 변하고 거품이 뜸</td></tr>
             <tr><td>색</td><td>흰색</td><td>노랗거나 분홍빛이 돎</td></tr>
-            <tr><td>맛</td><td>담백함</td><td>쓴맛·신맛이 남</td></tr>
+            <tr><td>맛</td><td>담백함</td><td>쓴맛·<wbr>신맛이 남</td></tr>
           </tbody>
         </table>
       </div>
@@ -337,7 +334,7 @@
         <li>개봉일을 적어 두었나요?</li>
         <li>먹기 전 냄새와 미끌거림을 확인했나요?</li>
         <li>남을 것 같으면 한입 크기로 썰어 얼렸나요?</li>
-        <li>냉동 두부는 찌개·조림에 쓰고 있나요?</li>
+        <li>냉동 두부는 찌개·<wbr>조림에 쓰고 있나요?</li>
       </ul>
     </section>
 
@@ -358,7 +355,7 @@
         </div>
         <div class="qa">
           <p class="q">얼린 두부가 스펀지처럼 구멍이 났어요.</p>
-          <p class="a">정상이에요. 수분이 빠지며 생긴 구멍이라 찌개·조림에 넣으면 국물을 잘 흡수합니다.</p>
+          <p class="a">정상이에요. 수분이 빠지며 생긴 구멍이라 찌개·<wbr>조림에 넣으면 국물을 잘 흡수합니다.</p>
         </div>
         <div class="qa">
           <p class="q">냄새가 약할 때는 어떻게 확인하나요?</p>
@@ -369,16 +366,16 @@
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
       <a href="./green-onion-freeze.html">대파 냉동보관과 용도별 손질법 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../recipe.html">← 오늘뭐먹지로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 가정에서 흔히 쓰는 두부 보관 기준을 정리한 참고 자료입니다. 두부의 실제 보관 기간은 구매 시점·포장 상태·냉장고 온도에 따라 달라질 수 있습니다.</p>
-      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> · <a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 가정에서 흔히 쓰는 두부 보관 기준을 정리한 참고 자료입니다. 두부의 실제 보관 기간은 구매 시점·<wbr>포장 상태·<wbr>냉장고 온도에 따라 달라질 수 있습니다.</p>
+      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> ·<wbr> <a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -386,12 +383,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

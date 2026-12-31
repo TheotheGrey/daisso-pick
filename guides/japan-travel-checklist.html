@@ -82,14 +82,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -128,7 +126,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -154,7 +152,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -251,7 +248,7 @@
           <circle cx="476" cy="0" r="86" fill="#DBEAFE" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#DBEAFE" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#2563EB">OKPICK GUIDE · JAPAN</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#2563EB">OKPICK GUIDE ·<wbr> JAPAN</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">일본 여행 짐 20</text>
           <path d="M24 96h44" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
           <rect x="410" y="30" width="62" height="86" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
@@ -263,34 +260,34 @@
           <circle cx="350" cy="62" r="6" fill="#7DD3FC" opacity=".6"/>
         </svg>
       </div>
-            <p class="kicker">🧳 여행비교 · 일본 여행 준비 가이드</p>
-      <h1>일본 여행 짐 체크리스트<br>계절별·기내 반입·결제까지</h1>
-      <p class="lead">여권·eSIM·돼지코는 기본, 계절마다 달라지는 옷차림과 2026년 11월부터 바뀐 면세 환급 방식까지. 출발 전에 하나씩 지워 나가는 짐 목록으로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-25 · 요금·규정 확인 2026-12-25</p>
+            <p class="kicker">🧳 여행비교 ·<wbr> 일본 여행 준비 가이드</p>
+      <h1>일본 여행 짐 체크리스트<br>계절별·<wbr>기내 반입·<wbr>결제까지</h1>
+      <p class="lead">여권·<wbr>eSIM·<wbr>돼지코는 기본, 계절마다 달라지는 옷차림과 2026년 11월부터 바뀐 면세 환급 방식까지. 출발 전에 하나씩 지워 나가는 짐 목록으로 정리했습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-25 ·<wbr> 요금·<wbr>규정 확인 2026-12-25</p>
       <div class="tags">
-        <span class="tag butter">타입 A · 100V</span>
+        <span class="tag butter">타입 A ·<wbr> 100V</span>
         <span class="tag mint">기내 100ml</span>
         <span class="tag">eSIM</span>
         <span class="tag">Visit Japan Web</span>
       </div>
       <nav class="toc" aria-label="목차">
         <a href="#s1">계절 옷차림</a>
-        <a href="#s2">서류·앱</a>
-        <a href="#s3">전자·기내 규정</a>
+        <a href="#s2">서류·<wbr>앱</a>
+        <a href="#s3">전자·<wbr>기내 규정</a>
         <a href="#s4">면세 환급 2026</a>
         <a href="#s5">짐 체크 20</a>
       </nav>
     </header>
 
     <section id="s0">
-      <p>일본은 비행기로 2시간 안팎, 무비자 체류 90일입니다. 짐은 가볍게 챙겨도 되지만 <b>100V 타입 A 어댑터</b>, <b>기내 100ml 액체·보조배터리 규정</b>, <b>Visit Japan Web</b>, 그리고 2026년 11월 1일부터 바뀐 <b>면세 환급 절차</b>는 공항에서 다시 줄 서기 전에 미리 챙겨야 합니다.</p>
+      <p>일본은 비행기로 2시간 안팎, 무비자 체류 90일입니다. 짐은 가볍게 챙겨도 되지만 <b>100V 타입 A 어댑터</b>, <b>기내 100ml 액체·<wbr>보조배터리 규정</b>, <b>Visit Japan Web</b>, 그리고 2026년 11월 1일부터 바뀐 <b>면세 환급 절차</b>는 공항에서 다시 줄 서기 전에 미리 챙겨야 합니다.</p>
     </section>
 
     <section id="s1">
       <h2><span class="num">01</span> 계절별 옷차림 — 도쿄 월별 평년기온부터</h2>
       <div class="lcd">
         <span><i>MAR–MAY</i> 봄 14→24°C</span>
-        <span><i>JUN–AUG</i> 장마·더위 26→31°C</span>
+        <span><i>JUN–AUG</i> 장마·<wbr>더위 26→31°C</span>
         <span><i>DEC–FEB</i> 겨울 12→10°C</span>
       </div>
       <div class="tbl-wrap">
@@ -299,52 +296,52 @@
             <tr><th scope="col">월</th><th scope="col">평균 최고 / 최저</th><th scope="col">챙길 것</th></tr>
           </thead>
           <tbody>
-            <tr><td>1월</td><td>9.8°C / 1.2°C</td><td>다운·목도리·장갑, 실내는 얇게</td></tr>
+            <tr><td>1월</td><td>9.8°C / 1.2°C</td><td>다운·<wbr>목도리·<wbr>장갑, 실내는 얇게</td></tr>
             <tr><td>2월</td><td>10.9°C / 2.1°C</td><td>겨울 코트, 핫팩</td></tr>
-            <tr><td>3월</td><td>14.2°C / 5.0°C</td><td>아침·저녁 쌀쌀, 재킷</td></tr>
+            <tr><td>3월</td><td>14.2°C / 5.0°C</td><td>아침·<wbr>저녁 쌀쌀, 재킷</td></tr>
             <tr><td>4월</td><td>19.4°C / 9.8°C</td><td>벚꽃 시즌, 얇은 겹옷</td></tr>
             <tr><td>5월</td><td>23.6°C / 14.6°C</td><td>반팔 + 가디건</td></tr>
             <tr><td>6월</td><td>26.1°C / 18.5°C</td><td>장마 시작, 접이식 우산</td></tr>
-            <tr><td>7월</td><td>29.9°C / 22.4°C</td><td>반팔, 손수건·보냉 물병</td></tr>
+            <tr><td>7월</td><td>29.9°C / 22.4°C</td><td>반팔, 손수건·<wbr>보냉 물병</td></tr>
             <tr><td>8월</td><td>31.3°C / 23.5°C</td><td>가장 더움, 태풍 시즌 주의</td></tr>
             <tr><td>9월</td><td>27.5°C / 20.3°C</td><td>늦여름, 후반은 선선</td></tr>
             <tr><td>10월</td><td>22.0°C / 14.8°C</td><td>일교차, 얇은 패딩</td></tr>
-            <tr><td>11월</td><td>16.7°C / 8.8°C</td><td>재킷·니트</td></tr>
+            <tr><td>11월</td><td>16.7°C / 8.8°C</td><td>재킷·<wbr>니트</td></tr>
             <tr><td>12월</td><td>12.0°C / 3.8°C</td><td>코트, 목도리</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">도쿄 평년값(일본 기상청 1991~2020년, 도쿄역 관측소) · 평년값은 30년 평균이라 해마다 다릅니다.</p>
+      <p class="src">도쿄 평년값(일본 기상청 1991~2020년, 도쿄역 관측소) ·<wbr> 평년값은 30년 평균이라 해마다 다릅니다.</p>
       <ul>
-        <li><b>홋카이도·눈 오는 지역</b> — 삿포로 1월 평균기온은 −3.2°C(같은 기상청 평년값). 방수·미끄럼 방지 신발, 두꺼운 장갑을 챙기세요.</li>
-        <li><b>장마·태풍</b> — 도쿄 기준 6월 중순~7월 중순이 장마, 8~9월은 태풍이 자주 옵니다. 접이식 우산과 방수 신발 커버가 있으면 편해요.</li>
-        <li><b>실내는 따뜻하고 건조</b> — 겨울 난방이 세서 립밤·핸드크림, 얇은 안쪽 옷을 챙기면 좋습니다.</li>
+        <li><b>홋카이도·<wbr>눈 오는 지역</b> — 삿포로 1월 평균기온은 −3.2°C(같은 기상청 평년값). 방수·<wbr>미끄럼 방지 신발, 두꺼운 장갑을 챙기세요.</li>
+        <li><b>장마·<wbr>태풍</b> — 도쿄 기준 6월 중순~7월 중순이 장마, 8~9월은 태풍이 자주 옵니다. 접이식 우산과 방수 신발 커버가 있으면 편해요.</li>
+        <li><b>실내는 따뜻하고 건조</b> — 겨울 난방이 세서 립밤·<wbr>핸드크림, 얇은 안쪽 옷을 챙기면 좋습니다.</li>
         <li><b>많이 걷는 일정</b> — 하루 1만 보 이상 걷는 날이 많아 푹신한 운동화가 가장 중요합니다.</li>
       </ul>
     </section>
 
     <section id="s2">
-      <h2><span class="num">02</span> 출발 전에 끝내야 하는 서류·앱</h2>
+      <h2><span class="num">02</span> 출발 전에 끝내야 하는 서류·<wbr>앱</h2>
       <div class="tbl-wrap">
         <table class="t3">
           <thead>
             <tr><th scope="col">준비물</th><th scope="col">기준</th><th scope="col">메모</th></tr>
           </thead>
           <tbody>
-            <tr><td>여권</td><td>유효기간 6개월 이상 권장</td><td>무비자 체류 90일 · 사진 한 장 찍어 두기</td></tr>
-            <tr><td>Visit Japan Web</td><td>출국 전 등록</td><td>입국심사·세관신고 QR 통합 · PC 등록 후 스마트폰으로 표시</td></tr>
-            <tr><td>eSIM·로밍</td><td>출국 전 설치·개통</td><td>기내에서는 설치가 안 될 수 있음</td></tr>
-            <tr><td>예약 확인서</td><td>오프라인 저장</td><td>항공권·숙소·입장권</td></tr>
-            <tr><td>결제 수단</td><td>엔화 현금 + 해외결제 카드</td><td>IC 카드(Suica·PASMO)는 도착 후 발매기에서</td></tr>
+            <tr><td>여권</td><td>유효기간 6개월 이상 권장</td><td>무비자 체류 90일 ·<wbr> 사진 한 장 찍어 두기</td></tr>
+            <tr><td>Visit Japan Web</td><td>출국 전 등록</td><td>입국심사·<wbr>세관신고 QR 통합 ·<wbr> PC 등록 후 스마트폰으로 표시</td></tr>
+            <tr><td>eSIM·<wbr>로밍</td><td>출국 전 설치·<wbr>개통</td><td>기내에서는 설치가 안 될 수 있음</td></tr>
+            <tr><td>예약 확인서</td><td>오프라인 저장</td><td>항공권·<wbr>숙소·<wbr>입장권</td></tr>
+            <tr><td>결제 수단</td><td>엔화 현금 + 해외결제 카드</td><td>IC 카드(Suica·<wbr>PASMO)는 도착 후 발매기에서</td></tr>
             <tr><td>여행자보험</td><td>선택이지만 권장</td><td>증서 PDF를 휴대폰에 저장</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note ok">Visit Japan Web는 <b>필수는 아니지만</b> 미리 등록하면 공항에서 심사·세관 신고를 QR 하나로 처리합니다. 세관 신고만 종이로 쓰고 싶어도 입국심사 QR은 있어 편해요.</p>
+      <p class="note ok">Visit Japan Web는 <b>필수는 아니지만</b> 미리 등록하면 공항에서 심사·<wbr>세관 신고를 QR 하나로 처리합니다. 세관 신고만 종이로 쓰고 싶어도 입국심사 QR은 있어 편해요.</p>
     </section>
 
     <section id="s3">
-      <h2><span class="num">03</span> 전자·충전·기내 반입 규정</h2>
+      <h2><span class="num">03</span> 전자·<wbr>충전·<wbr>기내 반입 규정</h2>
       <div class="lcd">
         <span><i>VOLT</i> 100V</span>
         <span><i>PLUG</i> 타입 A (2핀)</span>
@@ -352,11 +349,11 @@
         <span><i>BATTERY</i> 기내 반입만</span>
       </div>
       <ul>
-        <li><b>변환 플러그</b> — 일본은 100V·타입 A라 한국의 220V 돼지코(C·F)가 그대로 꽂히지 않습니다. 휴대폰·노트북 충전기는 어댑터 라벨에 100~240V라고 적혀 있어 변환 플러그만 끼우면 됩니다.</li>
-        <li><b>220V 전용 가전은 주의</b> — 드라이어·전기포트처럼 220V 전용으로 만든 제품은 변환 플러그만으로 동작하지 않습니다. 호텔 비품이나 110V 겸용 제품을 쓰세요.</li>
+        <li><b>변환 플러그</b> — 일본은 100V·<wbr>타입 A라 한국의 220V 돼지코(C·<wbr>F)가 그대로 꽂히지 않습니다. 휴대폰·<wbr>노트북 충전기는 어댑터 라벨에 100~240V라고 적혀 있어 변환 플러그만 끼우면 됩니다.</li>
+        <li><b>220V 전용 가전은 주의</b> — 드라이어·<wbr>전기포트처럼 220V 전용으로 만든 제품은 변환 플러그만으로 동작하지 않습니다. 호텔 비품이나 110V 겸용 제품을 쓰세요.</li>
         <li><b>보조배터리</b> — 기내 반입만 가능하고 위탁 수하물은 금지입니다. 용량표시(Wh)가 있어야 하며, 기내에서 선반 대신 몸에 지니라는 항공사도 늘고 있어요.</li>
         <li><b>액체류</b> — 100ml 이하 용기에 담긴 것만, 1인 1개 투명 지퍼백(1L 이하)에 넣어 기내 반입. 큰 세면용품은 위탁 수하물로.</li>
-        <li><b>충전기·케이블</b> — 위탁 가방 속에 넣지 말고 기내 가방에. 기내 좌석 전원이 있어도 짧은 케이블이 편합니다.</li>
+        <li><b>충전기·<wbr>케이블</b> — 위탁 가방 속에 넣지 말고 기내 가방에. 기내 좌석 전원이 있어도 짧은 케이블이 편합니다.</li>
       </ul>
     </section>
 
@@ -371,9 +368,9 @@
       <h2><span class="num">04</span> 2026년 11월 1일부터 면세 환급은 '리펀드' 방식</h2>
       <ol class="steps">
         <li><b>매장에서 세금 포함 가격으로 결제</b>2026년 11월 1일 구매분부터 예전처럼 세금을 빼고 사는 방식이 아닙니다. 면세점에서 세금 포함 가격으로 사고, 환급 정보를 등록해 둡니다.</li>
-        <li><b>조건 확인</b>1개 점포·1일 구매액 5,000엔(세전) 이상, 구매일로부터 90일 안에 출국해야 합니다. 금·백금괴는 제외요.</li>
+        <li><b>조건 확인</b>1개 점포·<wbr>1일 구매액 5,000엔(세전) 이상, 구매일로부터 90일 안에 출국해야 합니다. 금·<wbr>백금괴는 제외요.</li>
         <li><b>출국 당일, 짐을 부치기 전에 세관 확인</b>국제선 출발 로비의 세금환급 키오스크에 여권을 스캔합니다. 녹색이면 절차 완료, 빨간색이면 세관 검사대로 가서 물품을 보여 주세요.</li>
-        <li><b>환급 수령</b>세관 확인 후 매장·환급 사업자 안내에 따라 환급받습니다. 나리타·하네다·간사이·주부·후쿠오카·신치토세·나하 공항은 국제선 출발 로비 지정 Wi-Fi에서 Visit Japan Web으로 온라인 확인도 됩니다.</li>
+        <li><b>환급 수령</b>세관 확인 후 매장·<wbr>환급 사업자 안내에 따라 환급받습니다. 나리타·<wbr>하네다·<wbr>간사이·<wbr>주부·<wbr>후쿠오카·<wbr>신치토세·<wbr>나하 공항은 국제선 출발 로비 지정 Wi-Fi에서 Visit Japan Web으로 온라인 확인도 됩니다.</li>
       </ol>
       <p class="note warn"><b>주의:</b> 수하물을 위탁한 뒤에는 세관 확인을 할 수 없습니다. 영수증 단위로 확인하므로 한 품목이라도 빠지면 그 영수증 전체가 환급 대상에서 빠지고, 일본 안에서 먹거나 쓴 소비재는 환급받을 수 없습니다.</p>
     </section>
@@ -384,25 +381,25 @@
         <li>여권 — 유효기간 6개월 이상 확인했나요?</li>
         <li>Visit Japan Web QR — 등록하고 스크린샷을 저장했나요?</li>
         <li>eSIM 설치 또는 로밍 신청을 끝냈나요?</li>
-        <li>항공권·숙소·입장권 확인서를 오프라인 저장했나요?</li>
+        <li>항공권·<wbr>숙소·<wbr>입장권 확인서를 오프라인 저장했나요?</li>
         <li>여행자보험 증서를 휴대폰에 넣었나요?</li>
         <li>변환 플러그(타입 A)를 챙겼나요?</li>
-        <li>보조배터리·충전기·케이블을 기내 가방에 넣었나요?</li>
+        <li>보조배터리·<wbr>충전기·<wbr>케이블을 기내 가방에 넣었나요?</li>
         <li>100ml 이하 세면용품을 투명 지퍼백에 담았나요?</li>
-        <li>상비약(진통제·소화제·밴드)을 챙겼나요?</li>
+        <li>상비약(진통제·<wbr>소화제·<wbr>밴드)을 챙겼나요?</li>
         <li>엔화 현금과 해외결제 카드를 준비했나요?</li>
-        <li>Suica·PASMO를 살 현금(또는 휴대폰 IC 카드)을 생각해 두었나요?</li>
+        <li>Suica·<wbr>PASMO를 살 현금(또는 휴대폰 IC 카드)을 생각해 두었나요?</li>
         <li>계절 옷과 얇은 레이어를 입고 갈 옷과 나눠 쌌나요?</li>
         <li>하루 종일 걸어도 편한 신발을 골랐나요?</li>
-        <li>접이식 우산을 챙겼나요? (장마·태풍철 필수)</li>
-        <li>겨울이면 장갑·목도리·핫팩</li>
-        <li>여름이면 손수건·보냉 물병·선크림</li>
-        <li>립밤·핸드크림 — 실내 난방이 건조해요</li>
-        <li>속옷·양말은 박수+1일분</li>
+        <li>접이식 우산을 챙겼나요? (장마·<wbr>태풍철 필수)</li>
+        <li>겨울이면 장갑·<wbr>목도리·<wbr>핫팩</li>
+        <li>여름이면 손수건·<wbr>보냉 물병·<wbr>선크림</li>
+        <li>립밤·<wbr>핸드크림 — 실내 난방이 건조해요</li>
+        <li>속옷·<wbr>양말은 박수+1일분</li>
         <li>접이식 가방 — 짐이 늘어날 때</li>
         <li>면세 영수증과 구매 내역을 한곳에 모아 두었나요?</li>
       </ul>
-      <p class="note">일본 도시별 항공권·숙소·eSIM·액티비티 비교는 <a href="../travel.html">여행비교</a>에서 도시를 고르면 한 화면에 나옵니다.</p>
+      <p class="note">일본 도시별 항공권·<wbr>숙소·<wbr>eSIM·<wbr>액티비티 비교는 <a href="../travel.html">여행비교</a>에서 도시를 고르면 한 화면에 나옵니다.</p>
     </section>
 
     <section id="faq">
@@ -410,7 +407,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">일본에서도 돼지코 어댑터가 필요한가요?</p>
-          <p class="a">필요합니다. 일본은 100V·타입 A(2핀 평평한 플러그)라 한국의 220V 돼지코(C·F)가 그대로 꽂히지 않습니다. 변환 플러그 하나면 휴대폰 충전기·노트북 어댑터는 그대로 쓸 수 있지만, 220V 전용 가전(드라이어·전기포트 등)은 변환 플러그만으로는 동작하지 않습니다.</p>
+          <p class="a">필요합니다. 일본은 100V·<wbr>타입 A(2핀 평평한 플러그)라 한국의 220V 돼지코(C·<wbr>F)가 그대로 꽂히지 않습니다. 변환 플러그 하나면 휴대폰 충전기·<wbr>노트북 어댑터는 그대로 쓸 수 있지만, 220V 전용 가전(드라이어·<wbr>전기포트 등)은 변환 플러그만으로는 동작하지 않습니다.</p>
         </div>
         <div class="qa">
           <p class="q">보조배터리는 어디에 넣어야 하나요?</p>
@@ -429,20 +426,20 @@
           <p class="a">출국 전에 설치와 개통을 끝내 두세요. eSIM QR 코드는 보통 한 번만 등록되고, 기내에서는 통신이 안 돼 개통이 안 될 수 있습니다. 일본 도착 후 바로 데이터가 필요하면 출발 전에 미리 받아 두는 쪽이 안전합니다.</p>
         </div>
       </div>
-      <p>일본 도시별 eSIM·숙소·교통은 <a href="../travel.html">여행비교</a>에서, 오사카 공항 이동은 <a href="./osaka-rapit-guide.html">난카이 라피트 타는 법</a>, 도쿄 지하철은 <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스 비교</a>에서 이어서 볼 수 있어요.</p>
+      <p>일본 도시별 eSIM·<wbr>숙소·<wbr>교통은 <a href="../travel.html">여행비교</a>에서, 오사카 공항 이동은 <a href="./osaka-rapit-guide.html">난카이 라피트 타는 법</a>, 도쿄 지하철은 <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스 비교</a>에서 이어서 볼 수 있어요.</p>
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
       <a href="./osaka-rapit-guide.html">오사카 난카이 라피트 타는 법과 요금 비교 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../travel.html">← 여행비교로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 일본 기상청 평년값(1991~2020), 일본 세관·JNTO의 면세 제도 안내, 난카이 전철·공항 공식 안내를 2026-12-25 기준으로 정리한 참고 자료입니다. 규정과 요금은 바뀔 수 있으니 출발 전 공식 페이지에서 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
-      <p class="fl"><a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 일본 기상청 평년값(1991~2020), 일본 세관·<wbr>JNTO의 면세 제도 안내, 난카이 전철·<wbr>공항 공식 안내를 2026-12-25 기준으로 정리한 참고 자료입니다. 규정과 요금은 바뀔 수 있으니 출발 전 공식 페이지에서 확인하세요. 가이드 본문에는 제휴 링크가 없습니다.</p>
+      <p class="fl"><a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -450,12 +447,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

@@ -75,14 +75,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -121,7 +119,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -147,7 +145,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -226,7 +223,7 @@
           <circle cx="476" cy="0" r="86" fill="#FFEDD5" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#FFEDD5" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#EA580C" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#EA580C">OKPICK GUIDE · FROZEN RICE</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#EA580C">OKPICK GUIDE ·<wbr> FROZEN RICE</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">납작하게 얼려 데우기</text>
           <path d="M24 96h44" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
           <path d="M392 66h116c0 30-22 52-58 52s-58-22-58-52Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="3" stroke-linejoin="round"/>
@@ -236,14 +233,14 @@
     <circle cx="366" cy="34" r="9" fill="#FFEDD5"/>
         </svg>
       </div>
-            <p class="kicker">🍚 오늘뭐먹지 · 냉동밥 가이드</p>
+            <p class="kicker">🍚 오늘뭐먹지 ·<wbr> 냉동밥 가이드</p>
       <h1>밥 냉동 보관과<br>맛있게 해동하는 법</h1>
       <p class="lead">밥은 한 번에 지어 1인분씩 얼려 두면 가장 빠른 한 끼가 됩니다. 냉동 보관 기간과 납작하게 얼리는 법, 전자레인지 출력별 해동 시간, 마르지 않게 데우는 팁을 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-22</p>
+      <p class="byline">작성·<wbr>수정 2026-12-22</p>
       <div class="tags">
         <span class="tag butter">냉장 1~2일</span>
         <span class="tag mint">냉동 2~4주</span>
-        <span class="tag">700W·1000W 시간표</span>
+        <span class="tag">700W·<wbr>1000W 시간표</span>
       </div>
       <nav class="toc" aria-label="목차">
         <a href="#s1">보관 기간</a>
@@ -268,14 +265,14 @@
             <tr><th scope="col">상태</th><th scope="col">기간</th><th scope="col">팁</th></tr>
           </thead>
           <tbody>
-            <tr><td>갓 지은 밥</td><td>2시간 안에 냉장·냉동</td><td>한 김만 식혀서 옮기기</td></tr>
+            <tr><td>갓 지은 밥</td><td>2시간 안에 냉장·<wbr>냉동</td><td>한 김만 식혀서 옮기기</td></tr>
             <tr><td>냉장 밥</td><td>1~2일 (최대 3일)</td><td>밀폐 용기에 담아 보관</td></tr>
             <tr><td>냉동 밥</td><td>2~4주</td><td>1인분씩 납작하게 얼리기</td></tr>
             <tr><td>해동한 밥</td><td>바로 먹기</td><td>다시 얼리지 않기</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">보관 기간은 <a href="./fridge-storage.html">냉장·냉동 보관 기간 정리</a>의 밥 항목과 같은 기준입니다.</p>
+      <p class="note">보관 기간은 <a href="./fridge-storage.html">냉장·<wbr>냉동 보관 기간 정리</a>의 밥 항목과 같은 기준입니다.</p>
     </section>
 
     <section id="s2">
@@ -312,7 +309,7 @@
         </table>
       </div>
       <p class="note">출력과 밥의 수분, 용기에 따라 시간이 달라져요. 30초~1분 단위로 확인하며 데우고, 위아래를 한 번 뒤집어 주면 고루 따뜻해집니다. 용기째 돌릴 때는 내열 용기인지 확인하세요.</p>
-      <p>다른 음식의 시간·온도는 <a href="./microwave-time.html">전자레인지·에어프라이어 시간 가이드</a>에 정리해 두었어요.</p>
+      <p>다른 음식의 시간·<wbr>온도는 <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어 시간 가이드</a>에 정리해 두었어요.</p>
     </section>
 
     <section id="s4">
@@ -323,13 +320,13 @@
         <li>데운 뒤 뚜껑을 덮고 30초~1분 뜸 들이면 속까지 고루 따뜻해져요.</li>
         <li>볶음밥을 만들 때는 해동 없이 <b>차가운 상태 그대로</b> 팬에 넣어 볶으세요.</li>
       </ul>
-      <p class="note warn">껍질째 계란이나 밀봉한 용기는 전자레인지에서 터질 수 있어요. 계란 요리 안전 수칙은 <a href="./egg-shelf-life.html">계란 보관·상함 구별법</a>에서 확인해 주세요.</p>
+      <p class="note warn">껍질째 계란이나 밀봉한 용기는 전자레인지에서 터질 수 있어요. 계란 요리 안전 수칙은 <a href="./egg-shelf-life.html">계란 보관·<wbr>상함 구별법</a>에서 확인해 주세요.</p>
     </section>
 
     <section id="s5">
       <h2><span class="num">05</span> 냉동밥 체크리스트</h2>
       <ul class="check">
-        <li>먹고 남은 밥은 2시간 안에 냉장·냉동으로 옮겼나요?</li>
+        <li>먹고 남은 밥은 2시간 안에 냉장·<wbr>냉동으로 옮겼나요?</li>
         <li>1인분씩 납작하게 펴서 얼렸나요?</li>
         <li>랩을 꼭 감싸 공기를 뺐나요?</li>
         <li>날짜를 적고 2~4주 안에 먹었나요?</li>
@@ -366,16 +363,16 @@
     </section>
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
       <a href="./essential-seasonings.html">자취 필수 양념 우선순위와 소량 구매 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../recipe.html">← 오늘뭐먹지로 돌아가기</a>
 
     <footer class="foot">
       <p class="disc">이 가이드는 가정에서 흔히 쓰는 밥 보관 기준을 정리한 참고 자료입니다. 조리 기기 출력과 밥의 수분에 따라 시간이 달라질 수 있습니다.</p>
-      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> · <a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> ·<wbr> <a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -383,12 +380,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

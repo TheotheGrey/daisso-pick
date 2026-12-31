@@ -81,14 +81,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -127,7 +125,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -153,7 +151,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -250,7 +247,7 @@
           <circle cx="476" cy="0" r="86" fill="#FEF3C7" opacity=".8"/>
           <circle cx="46" cy="146" r="58" fill="#FEF3C7" opacity=".6"/>
           <path d="M24 22h22M24 28h12" stroke="#D97706" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#D97706">OKPICK GUIDE · KOREA FESTIVALS</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#D97706">OKPICK GUIDE ·<wbr> KOREA FESTIVALS</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">13 festivals, 4 seasons</text>
           <path d="M24 96h44" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
           <path d="M410 106V58M440 106V38M470 106V66" stroke="#D97706" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
@@ -261,10 +258,10 @@
           <circle cx="350" cy="62" r="6" fill="#FCD34D" opacity=".7"/>
         </svg>
       </div>
-            <p class="kicker">🎏 TRAVEL COMPARE · KOREA FESTIVALS</p>
+            <p class="kicker">🎏 TRAVEL COMPARE ·<wbr> KOREA FESTIVALS</p>
       <h1>Best Korean Seasonal Festivals,<br>by season</h1>
       <p class="lead">Thirteen Korean festivals worth planning a trip around, sorted by season. Dates shift every year, so each entry says roughly when it usually falls — check the official site before you book.</p>
-      <p class="byline">Written & updated 2026-12-25 · based on the Travel Compare festival calendar</p>
+      <p class="byline">Written & updated 2026-12-25 ·<wbr> based on the Travel Compare festival calendar</p>
       <div class="tags">
         <span class="tag butter">13 festivals</span>
         <span class="tag mint">4 seasons</span>
@@ -292,7 +289,7 @@
             <tr><th scope="col">Festival</th><th scope="col">Where</th><th scope="col">Typically around</th></tr>
           </thead>
           <tbody>
-            <tr><td>Jinhae Gunhangje Cherry Blossom Festival</td><td><a href="../travel.html#city-busan">Jinhae, Changwon</a> · Gyeongsangnam-do</td><td>Late March – early April</td></tr>
+            <tr><td>Jinhae Gunhangje Cherry Blossom Festival</td><td><a href="../travel.html#city-busan">Jinhae, Changwon</a> ·<wbr> Gyeongsangnam-do</td><td>Late March – early April</td></tr>
             <tr><td>Yeouido Spring Flower Festival</td><td><a href="../travel.html#city-seoul">Yeouido, Seoul</a></td><td>April</td></tr>
             <tr><td>Jeju Canola Flower Festival</td><td><a href="../travel.html#city-jeju">Jeju</a></td><td>March – April</td></tr>
           </tbody>
@@ -314,9 +311,9 @@
             <tr><th scope="col">Festival</th><th scope="col">Where</th><th scope="col">Typically around</th></tr>
           </thead>
           <tbody>
-            <tr><td>Boryeong Mud Festival</td><td>Daecheon Beach, Boryeong · Chungcheongnam-do</td><td>July – August</td></tr>
+            <tr><td>Boryeong Mud Festival</td><td>Daecheon Beach, Boryeong ·<wbr> Chungcheongnam-do</td><td>July – August</td></tr>
             <tr><td>Daegu Chimac Festival</td><td><a href="../travel.html#city-gyeongju">Daegu</a></td><td>July</td></tr>
-            <tr><td>Busan Sea Festival</td><td><a href="../travel.html#city-busan">Haeundae · Gwangalli, Busan</a></td><td>August</td></tr>
+            <tr><td>Busan Sea Festival</td><td><a href="../travel.html#city-busan">Haeundae ·<wbr> Gwangalli, Busan</a></td><td>August</td></tr>
           </tbody>
         </table>
       </div>
@@ -336,9 +333,9 @@
             <tr><th scope="col">Festival</th><th scope="col">Where</th><th scope="col">Typically around</th></tr>
           </thead>
           <tbody>
-            <tr><td>Jinju Namgang Yudeung Lantern Festival</td><td><a href="../travel.html#city-busan">Jinju</a> · Gyeongsangnam-do</td><td>October</td></tr>
-            <tr><td>Andong Mask Dance Festival</td><td><a href="../travel.html#city-gyeongju">Andong</a> · Gyeongsangbuk-do</td><td>September – October</td></tr>
-            <tr><td>Gangneung Coffee Festival</td><td><a href="../travel.html#city-gangneung">Gangneung</a> · Gangwon</td><td>October</td></tr>
+            <tr><td>Jinju Namgang Yudeung Lantern Festival</td><td><a href="../travel.html#city-busan">Jinju</a> ·<wbr> Gyeongsangnam-do</td><td>October</td></tr>
+            <tr><td>Andong Mask Dance Festival</td><td><a href="../travel.html#city-gyeongju">Andong</a> ·<wbr> Gyeongsangbuk-do</td><td>September – October</td></tr>
+            <tr><td>Gangneung Coffee Festival</td><td><a href="../travel.html#city-gangneung">Gangneung</a> ·<wbr> Gangwon</td><td>October</td></tr>
             <tr><td>Busan Fireworks Festival</td><td><a href="../travel.html#city-busan">Gwangalli Beach, Busan</a></td><td>October – November</td></tr>
           </tbody>
         </table>
@@ -359,9 +356,9 @@
             <tr><th scope="col">Festival</th><th scope="col">Where</th><th scope="col">Typically around</th></tr>
           </thead>
           <tbody>
-            <tr><td>Seoul Lantern Festival · Gwanghwamun Market</td><td><a href="../travel.html#city-seoul">Seoul</a></td><td>December – January</td></tr>
-            <tr><td>Hwacheon Sancheoneo Ice Festival</td><td><a href="../travel.html#city-sokcho">Hwacheon</a> · Gangwon</td><td>January – February</td></tr>
-            <tr><td>Taebaeksan Snow Festival</td><td><a href="../travel.html#city-gangneung">Taebaek</a> · Gangwon</td><td>January – February</td></tr>
+            <tr><td>Seoul Lantern Festival ·<wbr> Gwanghwamun Market</td><td><a href="../travel.html#city-seoul">Seoul</a></td><td>December – January</td></tr>
+            <tr><td>Hwacheon Sancheoneo Ice Festival</td><td><a href="../travel.html#city-sokcho">Hwacheon</a> ·<wbr> Gangwon</td><td>January – February</td></tr>
+            <tr><td>Taebaeksan Snow Festival</td><td><a href="../travel.html#city-gangneung">Taebaek</a> ·<wbr> Gangwon</td><td>January – February</td></tr>
           </tbody>
         </table>
       </div>
@@ -418,16 +415,16 @@
     </section>
 
     <nav class="next" aria-label="Next guide">
-      <span class="nl">NEXT GUIDE · NEXT</span>
+      <span class="nl">NEXT GUIDE ·<wbr> NEXT</span>
       <a href="./korea-packing-checklist.html">Korea Travel Packing Checklist — Seasons, Plugs, T-money & eSIM <span class="arrow">→</span></a>
-      <p class="next-list">All guides · <a href="./korea-packing-checklist.html">Korea Packing Checklist</a> · <a href="./korea-seasonal-festivals.html">Korean Seasonal Festivals</a> · <a href="../travel.html#packing">Packing checklist tool</a> · <a href="../travel.html#festivals">Festival calendar</a></p>
+      <p class="next-list">All guides ·<wbr> <a href="./korea-packing-checklist.html">Korea Packing Checklist</a> ·<wbr> <a href="./korea-seasonal-festivals.html">Korean Seasonal Festivals</a> ·<wbr> <a href="../travel.html#packing">Packing checklist tool</a> ·<wbr> <a href="../travel.html#festivals">Festival calendar</a></p>
     </nav>
 
     <a class="back-lg" href="../travel.html">← Back to Travel Compare</a>
 
     <footer class="foot">
       <p class="disc">This guide is based on the 13 festivals listed in okpick's Travel Compare calendar, checked 2026-12-25. Dates shown are typical timing only — Korean festivals announce exact dates each year and can shift by weeks. Confirm on the organiser's official site before booking. No affiliate links appear in this guide.</p>
-      <p class="fl"><a href="../travel.html">Travel Compare</a> · <a href="../../about.html">About</a> · <a href="../../privacy.html">Privacy</a></p>
+      <p class="fl"><a href="../travel.html">Travel Compare</a> ·<wbr> <a href="../../about.html">About</a> ·<wbr> <a href="../../privacy.html">Privacy</a></p>
     </footer>
   </article>
 </div>
@@ -435,10 +432,10 @@
 <footer class="ok-foot" aria-label="okpick.me site information">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="Site information">
-      <a href="../../about.html">About</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../../about.html">About</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../../index.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
     <p class="ok-foot-disc">okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice. We may earn a small commission when you buy through an affiliate link — the price stays the same.</p>

@@ -89,14 +89,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -135,7 +133,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -161,7 +159,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -254,10 +251,7 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
-  table.t4{table-layout:fixed}
-  table.t4 th:nth-child(1){width:21%} table.t4 th:nth-child(2){width:27%} table.t4 th:nth-child(3){width:52%}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
-  table.tcal th:nth-child(1){width:16%} table.tcal th:nth-child(2){width:25%} table.tcal th:nth-child(3){width:33%} table.tcal th:nth-child(4){width:26%}
 
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -279,24 +273,24 @@
 
   <nav class="crumb" aria-label="브레드크럼">
     <a href="../index.html">홈</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html">이슈·브리핑</a><span class="sep" aria-hidden="true">›</span>
-    <a href="../issues.html?cat=policy">사회·정책</a>
+    <a href="../issues.html">이슈·<wbr>브리핑</a><span class="sep" aria-hidden="true">›</span>
+    <a href="../issues.html?cat=policy">사회·<wbr>정책</a>
   </nav>
   <nav class="xtools" aria-label="관련 도구">
     <span class="xl">RELATED</span>
     <a href="./child-allowance-10-2027.html">👶 아동수당 10세 미만 확대</a>
     <a href="./child-benefit-2027.html">💵 아이맞이지원금 1,000만원</a>
     <a href="./bokjiro-application-pause-2026.html">🔧 복지로 신청 중단 1/4 8시</a>
-    <a href="../issues.html">📰 이슈·브리핑 전체</a>
+    <a href="../issues.html">📰 이슈·<wbr>브리핑 전체</a>
   </nav>
 
   <article class="sheet">
     <header>
-      <p class="kicker">ISSUE 98 · 사회·정책 · 복지급여 신청주의 개선 6법</p>
-      <h1>아동수당·부모급여<br>신청 없이 1월 21일부터</h1>
-      <p class="hook">2027년 1월 21일부터 아동수당·부모급여·첫만남이용권은 따로 신청하지 않아도 출생한 달부터 지급됩니다. 기초연금·장애인연금은 신청한 것으로 보고, 위기가구는 담당 공무원이 직권으로 신청합니다.</p>
-      <p class="lead">보건복지부는 2026년 10월 1일 국회 본회의를 통과해 10월 20일 공포된 '복지급여 신청주의 개선 6법'이 공포 후 3개월이 지난 2027년 1월 21일 시행된다고 밝혔습니다. 그동안은 제도를 몰라 신청하지 못하면 수급권이 있어도 받지 못했는데, 국가·지자체가 가진 정보로 수급 자격이 확인되면 별도 신청 없이 조사·지급하는 '적극적 복지'로 방향이 바뀝니다.</p>
-      <p class="byline">작성·수정 2026-12-31 · 확인 기준 2026-12-31 · okpick 이슈·브리핑</p>
+      <p class="kicker">ISSUE 98 ·<wbr> 사회·<wbr>정책 ·<wbr> 복지급여 신청주의 개선 6법</p>
+      <h1>아동수당·<wbr>부모급여<br>신청 없이 1월 21일부터</h1>
+      <p class="hook">2027년 1월 21일부터 아동수당·<wbr>부모급여·<wbr>첫만남이용권은 따로 신청하지 않아도 출생한 달부터 지급됩니다. 기초연금·<wbr>장애인연금은 신청한 것으로 보고, 위기가구는 담당 공무원이 직권으로 신청합니다.</p>
+      <p class="lead">보건복지부는 2026년 10월 1일 국회 본회의를 통과해 10월 20일 공포된 '복지급여 신청주의 개선 6법'이 공포 후 3개월이 지난 2027년 1월 21일 시행된다고 밝혔습니다. 그동안은 제도를 몰라 신청하지 못하면 수급권이 있어도 받지 못했는데, 국가·<wbr>지자체가 가진 정보로 수급 자격이 확인되면 별도 신청 없이 조사·<wbr>지급하는 '적극적 복지'로 방향이 바뀝니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-31 ·<wbr> 확인 기준 2026-12-31 ·<wbr> okpick 이슈·<wbr>브리핑</p>
       <div class="tags">
         <span class="tag butter">신청주의 개선 6법</span>
         <span class="tag">아동수당 자동 지급</span>
@@ -307,86 +301,86 @@
     </header>
 
     <div class="summary" aria-label="3줄 핵심 요약">
-      <p class="sl">3줄 핵심 요약 · SUMMARY</p>
+      <p class="sl">3줄 핵심 요약 ·<wbr> SUMMARY</p>
       <ol>
-        <li data-n="01">'복지급여 신청주의 개선 6법'이 2027년 1월 21일 시행됩니다. 아동수당·부모급여·첫만남이용권은 신청 절차가 사라지고, 출생신고 자료로 수급권을 확인해 출생한 달부터 지급합니다.</li>
-        <li data-n="02">장애인연금을 받던 사람이 65세가 되면 기초연금은 신청한 것으로 간주하고, 생계·의료급여를 받는 18세 이상 중증장애인은 장애인연금 신청을 간주합니다. 위기 상황이면 담당 공무원이 동의 없이 생계급여 등을 직권 신청합니다.</li>
+        <li data-n="01">'복지급여 신청주의 개선 6법'이 2027년 1월 21일 시행됩니다. 아동수당·<wbr>부모급여·<wbr>첫만남이용권은 신청 절차가 사라지고, 출생신고 자료로 수급권을 확인해 출생한 달부터 지급합니다.</li>
+        <li data-n="02">장애인연금을 받던 사람이 65세가 되면 기초연금은 신청한 것으로 간주하고, 생계·<wbr>의료급여를 받는 18세 이상 중증장애인은 장애인연금 신청을 간주합니다. 위기 상황이면 담당 공무원이 동의 없이 생계급여 등을 직권 신청합니다.</li>
         <li data-n="03">시행은 2027년 1월 21일 이후 출생한 아동부터 적용됩니다. 1월 1~20일 출생아는 종전처럼 직접 신청해야 하고, 이미 아동수당을 받고 있는 아동은 다시 신청하지 않아도 됩니다.</li>
       </ol>
     </div>
 
     <nav class="toc" aria-label="목차">
       <a href="#s1">한눈에 — 1월 21일, 무엇이 바뀌나</a>
-      <a href="#s2">아동수당·부모급여 — 신청 없이 출생한 달부터</a>
-      <a href="#s3">기초연금·장애인연금 — 신청 간주</a>
+      <a href="#s2">아동수당·<wbr>부모급여 — 신청 없이 출생한 달부터</a>
+      <a href="#s3">기초연금·<wbr>장애인연금 — 신청 간주</a>
       <a href="#s4">위기가구 — 공무원이 직권 신청</a>
-      <a href="#s5">헷갈리는 점·주의</a>
+      <a href="#s5">헷갈리는 점·<wbr>주의</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <section id="s1">
       <h2><span class="num">01</span> 한눈에 — 1월 21일, 신청에서 자동으로</h2>
       <p>'복지급여 신청주의 개선 6법'은 사회보장기본법, 사회보장급여법, 아동수당법, 기초연금법, 장애인연금법, 국민기초생활보장법 6개 법률의 개정안입니다. 2026년 10월 1일 국회 본회의를 통과해 10월 20일 공포됐고, 공포 후 3개월이 지난 2027년 1월 21일 시행됩니다.</p>
-      <div class="lcd"><span>2027.1.21<i>시행</i></span><span>6법<i>2026.10.20 공포</i></span><span>출생한 달<i>아동수당·부모급여</i></span><span>직권신청<i>위기가구</i></span></div>
+      <div class="lcd"><span>2027.1.21<i>시행</i></span><span>6법<i>2026.10.20 공포</i></span><span>출생한 달<i>아동수당·<wbr>부모급여</i></span><span>직권신청<i>위기가구</i></span></div>
       <div class="tbl-wrap">
         <table class="t4">
           <thead><tr><th scope="col">방식</th><th scope="col">대상 급여</th><th scope="col">달라지는 점</th></tr></thead>
           <tbody>
-            <tr><td>자동 지급</td><td>아동수당·부모급여·첫만남이용권</td><td>신청 절차를 폐지합니다. 출생신고 자료 등으로 수급권을 확인해 지급하고, 아동수당·부모급여는 출생한 달부터 드립니다. 첫만남이용권은 재량 지급에서 의무 지급으로 바뀝니다.</td></tr>
+            <tr><td>자동 지급</td><td>아동수당·<wbr>부모급여·<wbr>첫만남이용권</td><td>신청 절차를 폐지합니다. 출생신고 자료 등으로 수급권을 확인해 지급하고, 아동수당·<wbr>부모급여는 출생한 달부터 드립니다. 첫만남이용권은 재량 지급에서 의무 지급으로 바뀝니다.</td></tr>
             <tr><td>신청 간주</td><td>기초연금</td><td>장애인연금 수급권자가 65세에 도래하면 기초연금을 신청한 것으로 봅니다.</td></tr>
-            <tr><td>신청 간주</td><td>장애인연금</td><td>생계·의료급여를 수급하는 18세 이상 중증장애인 등은 장애인연금을 신청한 것으로 봅니다.</td></tr>
+            <tr><td>신청 간주</td><td>장애인연금</td><td>생계·<wbr>의료급여를 수급하는 18세 이상 중증장애인 등은 장애인연금을 신청한 것으로 봅니다.</td></tr>
             <tr><td>직권 신청</td><td>생계급여 등</td><td>자살시도자, 긴급지원 후에도 위기 상황이 해소되지 않은 사람 등 생계유지가 곤란하면 담당 공무원이 동의 없이 신청합니다.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="src">보건복지부 보도자료 「위기 상황에 처한 가구, 담당 공무원이 직접 직권신청해 신속 보호」(2026-10-01) · 아동수당법(법률 제22101호, 2026-10-20 공포, 2027-01-21 시행) · 2026-12-31 확인.</p>
+      <p class="src">보건복지부 보도자료 「위기 상황에 처한 가구, 담당 공무원이 직접 직권신청해 신속 보호」(2026-10-01) ·<wbr> 아동수당법(법률 제22101호, 2026-10-20 공포, 2027-01-21 시행) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s2">
-      <h2><span class="num">02</span> 아동수당·부모급여·첫만남이용권 — 신청 없이 출생한 달부터</h2>
-      <p>아동수당·부모급여·첫만남이용권은 아이가 태어나면 국민 모두가 받을 수 있는 보편급여입니다. 이번 개정으로 아동수당법에서 신청 절차가 사라지고, 국가와 지방자치단체가 출생신고 자료 등으로 수급권 발생을 확인해 지급하는 방식으로 바뀝니다. 보호자가 받기를 원하지 않으면 지급하지 않을 수 있습니다.</p>
+      <h2><span class="num">02</span> 아동수당·<wbr>부모급여·<wbr>첫만남이용권 — 신청 없이 출생한 달부터</h2>
+      <p>아동수당·<wbr>부모급여·<wbr>첫만남이용권은 아이가 태어나면 국민 모두가 받을 수 있는 보편급여입니다. 이번 개정으로 아동수당법에서 신청 절차가 사라지고, 국가와 지방자치단체가 출생신고 자료 등으로 수급권 발생을 확인해 지급하는 방식으로 바뀝니다. 보호자가 받기를 원하지 않으면 지급하지 않을 수 있습니다.</p>
       <ul>
-        <li><b>지급 시기</b> — 아동수당은 '신청한 달'에서 '출생한 달'로 바뀝니다. 지급을 결정하기 전의 아동수당·부모급여는 최초 지급 때 한꺼번에 지급합니다. 예를 들어 2월에 태어난 아이가 5월에 지급 결정되면 2월분부터 받습니다.</li>
+        <li><b>지급 시기</b> — 아동수당은 '신청한 달'에서 '출생한 달'로 바뀝니다. 지급을 결정하기 전의 아동수당·<wbr>부모급여는 최초 지급 때 한꺼번에 지급합니다. 예를 들어 2월에 태어난 아이가 5월에 지급 결정되면 2월분부터 받습니다.</li>
         <li><b>첫만남이용권</b> — 재량 지급에서 의무 지급으로 바뀝니다. 시행 당시 출생일부터 2년이 지나지 않았고 아직 신청하지 않은 아동에게도 개정 규정을 적용합니다(아동수당법 부칙 제2조).</li>
         <li><b>보호자가 할 일</b> — 출생신고를 받은 지자체가 급여 안내와 지급 계좌 확인 동의서 등 필요한 자료를 요청하면 확인해 주면 됩니다.</li>
         <li><b>적용 대상</b> — 2027년 1월 21일 이후 출생한 아동부터 적용합니다. 1월 1~20일 출생아는 종전 규정에 따라 직접 신청해야 합니다(출생일을 포함한 60일 이내 신청 시 출생한 달부터 소급).</li>
       </ul>
       <p class="note ok"><b>이미 받고 있으면 다시 신청하지 않아도 됩니다</b> — 아동수당은 2027년부터 만 10세 미만까지 확대됩니다. 대상 연령과 지급 기준은 ISSUE 41 '아동수당 10세 미만' 글에서 확인하세요.</p>
-      <p class="src">보건복지부 보도자료(2026-10-01) · 아동수당법(법률 제22101호, 2026-10-20 공포) · 보건복지부 「복지급여 신청주의 개선 6법」 시행 안내(2026-12) · 2026-12-31 확인.</p>
+      <p class="src">보건복지부 보도자료(2026-10-01) ·<wbr> 아동수당법(법률 제22101호, 2026-10-20 공포) ·<wbr> 보건복지부 「복지급여 신청주의 개선 6법」 시행 안내(2026-12) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s3">
-      <h2><span class="num">03</span> 기초연금·장애인연금 — 신청한 것으로 간주</h2>
-      <p>기초연금과 장애인연금은 소득·재산 조사를 거쳐 대상에게만 주는 선별급여입니다. 정부는 국가·지자체가 가진 정보를 활용해 수급 자격이 확인되는 사람은 별도 신청 없이 조사해 지급할 수 있게 했습니다.</p>
+      <h2><span class="num">03</span> 기초연금·<wbr>장애인연금 — 신청한 것으로 간주</h2>
+      <p>기초연금과 장애인연금은 소득·<wbr>재산 조사를 거쳐 대상에게만 주는 선별급여입니다. 정부는 국가·<wbr>지자체가 가진 정보를 활용해 수급 자격이 확인되는 사람은 별도 신청 없이 조사해 지급할 수 있게 했습니다.</p>
       <div class="zones">
         <div class="zone"><span class="zname">기초연금</span><p>장애인연금 수급권자가 65세에 도래하면 기초연금을 신청한 것으로 간주합니다. 그동안은 장애인연금의 기초급여가 기초연금으로 전환돼도 따로 신청하지 않으면 기초연금을 받지 못했습니다.</p></div>
-        <div class="zone"><span class="zname">장애인연금①</span><p>생계·의료급여를 수급하는 18세 이상 중증장애인 등은 장애인연금을 신청한 것으로 간주합니다.</p></div>
-        <div class="zone"><span class="zname">장애인연금②</span><p>기초·장애인연금 수급희망 이력관리 대상자 가운데 장애인연금 수급 가능성이 확인되면 장애인연금을 신청한 것으로 간주합니다.</p></div>
+        <div class="zone"><span class="zname">장애인연금①</span><p>생계·<wbr>의료급여를 수급하는 18세 이상 중증장애인 등은 장애인연금을 신청한 것으로 간주합니다.</p></div>
+        <div class="zone"><span class="zname">장애인연금②</span><p>기초·<wbr>장애인연금 수급희망 이력관리 대상자 가운데 장애인연금 수급 가능성이 확인되면 장애인연금을 신청한 것으로 간주합니다.</p></div>
       </div>
-      <p class="note warn"><b>신청 간주는 자동 지급이 아닙니다</b> — 신청을 한 것으로 보고 소득·재산 조사를 거쳐 지급을 결정합니다. 지금 필요한 급여가 있다면 시행일을 기다리지 말고 기존처럼 복지로나 주소지 행정복지센터에서 신청하는 것이 빠릅니다.</p>
-      <p class="src">보건복지부 보도자료(2026-10-01) · 기초연금법·장애인연금법 개정(2026-10-20 공포, 2027-01-21 시행) · 2026-12-31 확인.</p>
+      <p class="note warn"><b>신청 간주는 자동 지급이 아닙니다</b> — 신청을 한 것으로 보고 소득·<wbr>재산 조사를 거쳐 지급을 결정합니다. 지금 필요한 급여가 있다면 시행일을 기다리지 말고 기존처럼 복지로나 주소지 행정복지센터에서 신청하는 것이 빠릅니다.</p>
+      <p class="src">보건복지부 보도자료(2026-10-01) ·<wbr> 기초연금법·<wbr>장애인연금법 개정(2026-10-20 공포, 2027-01-21 시행) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s4">
       <h2><span class="num">04</span> 위기가구 — 담당 공무원이 동의 없이 직권 신청</h2>
-      <p>그동안 담당 공무원은 지원 대상자가 심신미약·심신상실인 경우 등 극히 예외적인 경우에만 동의 없이 직권 신청할 수 있었고, 금융재산 등을 조사하지 않는 복지급여만 직권 신청할 수 있었습니다. 이번 개정으로 위기 상황에 처한 가구를 더 넓게 보호할 수 있게 됐습니다.</p>
+      <p>그동안 담당 공무원은 지원 대상자가 심신미약·<wbr>심신상실인 경우 등 극히 예외적인 경우에만 동의 없이 직권 신청할 수 있었고, 금융재산 등을 조사하지 않는 복지급여만 직권 신청할 수 있었습니다. 이번 개정으로 위기 상황에 처한 가구를 더 넓게 보호할 수 있게 됐습니다.</p>
       <ol class="steps">
         <li><b>직권 신청 대상</b>자살시도자, 긴급지원을 받고도 위기 상황이 해소되지 않은 사람 등 위기 상황에 처해 생계유지가 곤란한 사람입니다.</li>
         <li><b>동의 없이 신청</b>담당 공무원이 동의 없이 생계급여 등 복지급여를 직권 신청할 수 있습니다.</li>
-        <li><b>예외적인 정보 조사</b>위기 상황으로 생계유지가 곤란한 경우에만 예외적으로 동의 없이 금융·신용·보험정보를 조사할 수 있고, 개인정보 침해를 최소화하도록 소득·재산 조사 절차를 따로 마련합니다.</li>
-        <li><b>공무원 면책·포상</b>직권 신청을 적극적으로 수행한 공무원에게 면책과 포상 등 혜택을 줄 수 있는 법적 근거를 마련했습니다.</li>
+        <li><b>예외적인 정보 조사</b>위기 상황으로 생계유지가 곤란한 경우에만 예외적으로 동의 없이 금융·<wbr>신용·<wbr>보험정보를 조사할 수 있고, 개인정보 침해를 최소화하도록 소득·<wbr>재산 조사 절차를 따로 마련합니다.</li>
+        <li><b>공무원 면책·<wbr>포상</b>직권 신청을 적극적으로 수행한 공무원에게 면책과 포상 등 혜택을 줄 수 있는 법적 근거를 마련했습니다.</li>
       </ol>
-      <p class="src">보건복지부 보도자료(2026-10-01) · 사회보장급여법·국민기초생활보장법 개정(2026-10-20 공포, 2027-01-21 시행) · 2026-12-31 확인.</p>
+      <p class="src">보건복지부 보도자료(2026-10-01) ·<wbr> 사회보장급여법·<wbr>국민기초생활보장법 개정(2026-10-20 공포, 2027-01-21 시행) ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <section id="s5">
-      <h2><span class="num">05</span> 헷갈리는 점·주의</h2>
+      <h2><span class="num">05</span> 헷갈리는 점·<wbr>주의</h2>
       <ul class="check">
         <li><b>"1월 1일에 태어난 아이도 신청 없이 받나요?" — 아닙니다.</b> 시행일인 1월 21일 이후 출생한 아동부터 적용합니다. 1월 1~20일 출생아는 종전 규정에 따라 직접 신청해야 합니다.</li>
         <li><b>"이미 아동수당을 받고 있으면?"</b> 다시 신청하지 않아도 됩니다.</li>
         <li><b>"첫만남이용권을 아직 신청하지 않았으면?"</b> 시행 당시 출생일부터 2년이 지나지 않았고 아직 신청하지 않은 아동도 개정 규정이 적용됩니다.</li>
         <li><b>"자동 지급이면 아무것도 안 해도 되나요?"</b> 출생신고 후 지자체가 지급 계좌 확인 등을 요청하면 확인해 주어야 합니다. 보호자가 원하지 않으면 지급하지 않습니다.</li>
-        <li><b>"기초연금은 신청 안 해도 되나요?"</b> 장애인연금 수급자가 65세가 되는 경우 등 신청이 간주되는 경우에 한합니다. 그 밖에는 기존처럼 신청해야 하고, 간주도 소득·재산 조사 후 지급이 결정됩니다.</li>
+        <li><b>"기초연금은 신청 안 해도 되나요?"</b> 장애인연금 수급자가 65세가 되는 경우 등 신청이 간주되는 경우에 한합니다. 그 밖에는 기존처럼 신청해야 하고, 간주도 소득·<wbr>재산 조사 후 지급이 결정됩니다.</li>
         <li><b>"지금 신청해야 하는데 복지로?"</b> 복지로 온라인 신청은 2027년 1월 4일 오전 8시까지 중단됩니다(ISSUE 90). 그동안은 행정복지센터를 방문하세요.</li>
         <li><b>"기초연금 38만 원?"</b> 2027년 1~3월은 종전 기준(월 최대 34만 9,700원)이고, 4월 인상은 법 통과 후 적용 목표입니다(ISSUE 44).</li>
       </ul>
@@ -405,7 +399,7 @@
       <div class="faq">
         <div class="qa">
           <p class="q">2027년 1월 21일부터 무엇이 달라지나요?</p>
-          <p class="a">아동수당·부모급여·첫만남이용권은 신청 없이 출생한 달부터 지급되고, 기초연금·장애인연금은 일부 경우 신청한 것으로 간주하며, 위기가구는 담당 공무원이 직권 신청합니다.</p>
+          <p class="a">아동수당·<wbr>부모급여·<wbr>첫만남이용권은 신청 없이 출생한 달부터 지급되고, 기초연금·<wbr>장애인연금은 일부 경우 신청한 것으로 간주하며, 위기가구는 담당 공무원이 직권 신청합니다.</p>
         </div>
         <div class="qa">
           <p class="q">1월에 태어난 아이는 언제부터 적용되나요?</p>
@@ -417,31 +411,31 @@
         </div>
         <div class="qa">
           <p class="q">부모급여도 신청 안 해도 되나요?</p>
-          <p class="a">네. 아동수당·부모급여·첫만남이용권 모두 신청 절차가 폐지됩니다. 출생신고 후 지자체가 계좌 등 필요한 정보를 확인하면 출생한 달부터 지급합니다.</p>
+          <p class="a">네. 아동수당·<wbr>부모급여·<wbr>첫만남이용권 모두 신청 절차가 폐지됩니다. 출생신고 후 지자체가 계좌 등 필요한 정보를 확인하면 출생한 달부터 지급합니다.</p>
         </div>
         <div class="qa">
           <p class="q">기초연금은 신청하지 않아도 받을 수 있나요?</p>
-          <p class="a">장애인연금을 받던 사람이 65세가 되면 기초연금을 신청한 것으로 봅니다. 생계·의료급여를 받는 18세 이상 중증장애인은 장애인연금을 신청한 것으로 봅니다. 다만 소득·재산 조사 후 지급이 결정됩니다.</p>
+          <p class="a">장애인연금을 받던 사람이 65세가 되면 기초연금을 신청한 것으로 봅니다. 생계·<wbr>의료급여를 받는 18세 이상 중증장애인은 장애인연금을 신청한 것으로 봅니다. 다만 소득·<wbr>재산 조사 후 지급이 결정됩니다.</p>
         </div>
         <div class="qa">
           <p class="q">위기가구는 어떻게 신청되나요?</p>
           <p class="a">자살시도자, 긴급지원 후에도 위기 상황이 해소되지 않은 사람 등 생계유지가 곤란한 경우 담당 공무원이 동의 없이 생계급여 등을 직권 신청할 수 있습니다.</p>
         </div>
       </div>
-      <p class="src">출처: 보건복지부 보도자료 「위기 상황에 처한 가구, 담당 공무원이 직접 직권신청해 신속 보호」(2026-10-01) · 아동수당법(법률 제22101호, 2026-10-20 공포) · 기초연금법·장애인연금법·사회보장기본법·사회보장급여법·국민기초생활보장법 개정 · 2026-12-31 확인.</p>
+      <p class="src">출처: 보건복지부 보도자료 「위기 상황에 처한 가구, 담당 공무원이 직접 직권신청해 신속 보호」(2026-10-01) ·<wbr> 아동수당법(법률 제22101호, 2026-10-20 공포) ·<wbr> 기초연금법·<wbr>장애인연금법·<wbr>사회보장기본법·<wbr>사회보장급여법·<wbr>국민기초생활보장법 개정 ·<wbr> 2026-12-31 확인.</p>
     </section>
 
     <nav class="prevnext" aria-label="이전·다음 이슈">
-      <a class="pv" href="./storm-earthquake-insurance-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">풍수해보험 주택 보험금 1억 원·대문·담장</span></a>
+      <a class="pv" href="./storm-earthquake-insurance-2027.html"><span class="pl">← 이전 이슈</span><span class="pt">풍수해보험 주택 보험금 1억 원·<wbr>대문·<wbr>담장</span></a>
       <a class="nx" href="./registration-license-tax-jan-2027.html"><span class="pl">다음 이슈 →</span><span class="pt">등록면허세 — 1월 16일~2월 1일, 종별 세액</span></a>
     </nav>
-    <p class="inext-links">이슈·브리핑 전체 · <a href="./cold-wave-snow-2026-12-27.html">한파·수도권 7㎝ 눈</a> · <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> · <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> · <a href="./2027-medical-labor-changes.html">1월 병원비·고용보험</a> · <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> · <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> · <a href="./base-rate-jan-2027.html">기준금리 3.25%·금통위</a> · <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> · <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> · <a href="./chipflation-2026.html">칩플레이션</a> · <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> · <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> · <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> · <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> · <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·주휴수당</a> · <a href="./median-income-2027.html">기준중위소득 6.7%·생계급여</a> · <a href="./pension-credit-2027.html">군 복무·출산 크레딧 확대</a> · <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> · <a href="./kpass-moduui-card-2027.html">K-패스 2027·소득공제 폐지</a> · <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> · <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·월 8,320원</a> · <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> · <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> · <a href="./tax-changes-2027.html">월세 공제 1,400만·프리랜서 2.2%</a> · <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> · <a href="./seoul-housing-dec-2026.html">서울 집값 하락·전셋값 97주↑</a> · <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> · <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> · <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> · <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> · <a href="./youth-monthly-rent-2027.html">청년월세 274만원·월 20만원</a> · <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> · <a href="./business-support-jan-2027.html">1월 사업자 지원·정책자금</a> · <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> · <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> · <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> · <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> · <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> · <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> · <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> · <a href="./dsr-income-2027.html">DSR 소득 계산 2·3년 평균으로</a> · <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> · <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·4월 38만</a> · <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> · <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> · <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> · <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> · <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> · <a href="./youtube-ott-price-2027.html">유튜브·OTT 구독료 1월 시한</a> · <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> · <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> · <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> · <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> · <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> · <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> · <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·경기 12곳 6개월 연장</a> · <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> · <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> · <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> · <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> · <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> · <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> · <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> · <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> · <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> · <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·5세대 전환</a> · <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·기준 5,000만원</a> · <a href="./ci-separation-2027.html">주민번호·CI 분리보관 1월 1일 의무</a> · <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> · <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> · <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> · <a href="./education-benefit-2027.html">2027 교육급여 초 51만·중 71만·고 94만원</a> · <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> · <a href="./ev-toll-discount-2027.html">전기·수소차 통행료 감면 2027년 20%로 축소</a> · <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·빙판 5가지</a> · <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·해동법</a> · <a href="./ai-plan-discount-guide-2027.html">ChatGPT·클로드·제미나이 무료·할인 총정리</a> · <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> · <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·저작권 체크</a> · <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> · <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·1월 11일 신청</a> · <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> · <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> · <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> · <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·은행·카드값</a> · <a href="./2027-public-holidays-calendar.html">2027 공휴일·대체공휴일 — 설 연휴 2/6~9</a> · <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·지하철 새벽 2시 연장</a> · <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> · <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> · <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> · <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a> · <a href="./housing-benefit-2027-rent.html">주거급여 — 2027년 기준임대료·선정기준 인상</a> · <a href="./capital-gains-tax-2027-multi-home.html">양도세 — 다주택 중과 한시 완화·1주택 공제 2,500만</a> · <a href="./sme-youth-tax-exemption-2027.html">중소기업 취업자 소득세 감면 — 청년 90%·최대 10년</a> · <a href="./smallbiz-policy-fund-2027.html">소상공인 정책자금 — 1월 4일 대리대출·1월 11일 직접대출</a> · <a href="./storm-earthquake-insurance-2027.html">풍수해·지진재해보험 — 주택 보험금 1억·대문·담장</a> · <a href="./welfare-application-improvement-2027.html">복지급여 신청주의 개선 6법 — 1월 21일, 신청 없이 지급</a> · <a href="./registration-license-tax-jan-2027.html">등록면허세 — 1월 16일~2월 1일, 종별 4,500~67,500원</a> · <a href="./youth-job-leap-2027.html">청년일자리도약장려금 — 비수도권 2년 1,800만 원·수도권 480만</a> · <a href="./national-univ-free-tuition-2027.html">지방국립대 전액 장학금 — 30개교·등록금 0원</a></p>
+    <p class="inext-links">이슈·<wbr>브리핑 전체 ·<wbr> <a href="./cold-wave-snow-2026-12-27.html">한파·<wbr>수도권 7㎝ 눈</a> ·<wbr> <a href="./child-benefit-2027.html">아이맞이지원금 1,000만원</a> ·<wbr> <a href="./korean-air-asiana-mileage.html">아시아나 마일리지 전환</a> ·<wbr> <a href="./2027-medical-labor-changes.html">1월 병원비·<wbr>고용보험</a> ·<wbr> <a href="./public-institution-relocation-2nd.html">공공기관 174곳 이전</a> ·<wbr> <a href="./jeonse-loan-rule-2027.html">전세대출 1주택자 규제</a> ·<wbr> <a href="./base-rate-jan-2027.html">기준금리 3.25%·<wbr>금통위</a> ·<wbr> <a href="./eco-car-tax-2027.html">하이브리드 감면 종료</a> ·<wbr> <a href="./earned-income-tax-credit-2027.html">근로장려금 2027</a> ·<wbr> <a href="./chipflation-2026.html">칩플레이션</a> ·<wbr> <a href="./ai-agent-december-2026.html">12월 AI 빅3 업데이트</a> ·<wbr> <a href="./korea-data-breach-dec-2026.html">12월 개인정보 유출</a> ·<wbr> <a href="./year-end-deadlines-2026.html">12월 31일 마감 혜택</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 4.58%</a> ·<wbr> <a href="./youth-future-savings-2027.html">청년미래적금 25% 소급</a> ·<wbr> <a href="./minimum-wage-10700-2027.html">최저임금 10,700원·<wbr>주휴수당</a> ·<wbr> <a href="./median-income-2027.html">기준중위소득 6.7%·<wbr>생계급여</a> ·<wbr> <a href="./pension-credit-2027.html">군 복무·<wbr>출산 크레딧 확대</a> ·<wbr> <a href="./jeongsi-application-2027.html">정시 원서접수 1월 4~7일</a> ·<wbr> <a href="./kpass-moduui-card-2027.html">K-패스 2027·<wbr>소득공제 폐지</a> ·<wbr> <a href="./senior-implant-2027.html">무치악 임플란트 건강보험</a> ·<wbr> <a href="./four-insurance-2027-jan.html">4대보험 1월 인상·<wbr>월 8,320원</a> ·<wbr> <a href="./yearend-tax-jan-2027.html">연말정산 간소화 1월 15일</a> ·<wbr> <a href="./vat-return-jan-2027.html">부가세 확정신고 1월 25일</a> ·<wbr> <a href="./tax-changes-2027.html">월세 공제 1,400만·<wbr>프리랜서 2.2%</a> ·<wbr> <a href="./productive-isa-2027.html">생산적금융 ISA 1월 시행</a> ·<wbr> <a href="./seoul-housing-dec-2026.html">서울 집값 하락·<wbr>전셋값 97주↑</a> ·<wbr> <a href="./ai-basic-law-guideline-jan-2027.html">AI 기본법 계도기간 1월 22일</a> ·<wbr> <a href="./galaxy-december-patch-2026.html">갤럭시 12월 보안 패치 97건</a> ·<wbr> <a href="./android-developer-verification-2027.html">1월 27일 개발자 확인 앱 차단</a> ·<wbr> <a href="./ios-27-3-1-security-update.html">iOS 27.3.1 긴급 업데이트</a> ·<wbr> <a href="./youth-monthly-rent-2027.html">청년월세 274만원·<wbr>월 20만원</a> ·<wbr> <a href="./national-scholarship-2027-1.html">국가장학금 1월 7일 18시 마감</a> ·<wbr> <a href="./business-support-jan-2027.html">1월 사업자 지원·<wbr>정책자금</a> ·<wbr> <a href="./national-tomorrow-card-2027.html">국민내일배움카드 300~500만원</a> ·<wbr> <a href="./remodeling-consent-70-2027.html">리모델링 동의율 75%→70%</a> ·<wbr> <a href="./housing-pension-rent-trust-2027.html">수도권 집 임대하고 지방 이주, 주택연금 유지</a> ·<wbr> <a href="./dog-meat-ban-2027.html">개 식용 종식 2월 7일</a> ·<wbr> <a href="./driving-law-2027.html">2027 도로교통법 3대 변화</a> ·<wbr> <a href="./safe-workplace-reward-2027.html">안전일터 포상금 최대 500만원</a> ·<wbr> <a href="./child-allowance-10-2027.html">아동수당 10세까지 확대</a> ·<wbr> <a href="./dsr-income-2027.html">DSR 소득 계산 2·<wbr>3년 평균으로</a> ·<wbr> <a href="./fuel-tax-jan-2027.html">유류세 인하 1월 31일까지</a> ·<wbr> <a href="./basic-pension-2027-jan.html">기초연금 1월 34만 9,700원·<wbr>4월 38만</a> ·<wbr> <a href="./health-dependent-2027.html">건강보험 피부양자 기준 2027</a> ·<wbr> <a href="./icl-repayment-2027.html">ICL 상환기준소득 3,240만원</a> ·<wbr> <a href="./cash-receipt-144-2027.html">현금영수증 의무발행 144개 업종</a> ·<wbr> <a href="./ces-2027.html">CES 2027 1월 6~9일 개막</a> ·<wbr> <a href="./overseas-mall-agent-2027.html">해외직구 국내대리인 1월 21일</a> ·<wbr> <a href="./youtube-ott-price-2027.html">유튜브·<wbr>OTT 구독료 1월 시한</a> ·<wbr> <a href="./best-plan-notice-2027.html">통신 최적요금제 안내 1월</a> ·<wbr> <a href="./onnuri-digital-2027.html">디지털 온누리상품권 2027 혜택</a> ·<wbr> <a href="./forest-card-2027.html">산림복지서비스이용권 1월 7일 마감</a> ·<wbr> <a href="./seoul-youth-ai-2027.html">서울 청년 AI 성장권 1월 4~29일</a> ·<wbr> <a href="./health-checkup-2027.html">2027 국가건강검진 홀수년생</a> ·<wbr> <a href="./living-expense-account-2027.html">생계비계좌 분리송금 1월 1일 시행</a> ·<wbr> <a href="./land-permit-zone-jan-2027.html">토지거래허가구역 서울 전역·<wbr>경기 12곳 6개월 연장</a> ·<wbr> <a href="./military-exam-2027.html">2027 병역판정검사 1월 7일 10시 신청 시작</a> ·<wbr> <a href="./animal-protection-law-2027.html">동물보호법 개정 2027년 10월 28일 시행</a> ·<wbr> <a href="./half-day-leave-2027.html">시간단위 연차(반차) 2027년 6월 10일 시행</a> ·<wbr> <a href="./longterm-care-home-2027.html">장기요양 재가급여 한도 1등급 289만원</a> ·<wbr> <a href="./comprehensive-property-tax-2027.html">종부세 1세대 1주택 실거주 공제 14억</a> ·<wbr> <a href="./capital-exit-tax-relief-2027.html">수도권 집 팔고 지방 이주 양도세 감면</a> ·<wbr> <a href="./crypto-tax-2029.html">가상자산 과세 2029년으로 2년 유예</a> ·<wbr> <a href="./youth-first-pension-2027.html">청년 생애 첫 연금보험료 4만 1,000원 지원</a> ·<wbr> <a href="./youth-irp-credit-2027.html">청년 IRP 세액공제 15%로 인상</a> ·<wbr> <a href="./indemnity-insurance-2027.html">실손보험 해외 3개월 사전중지·<wbr>5세대 전환</a> ·<wbr> <a href="./ev-subsidy-2027.html">2027 전기차 보조금 43만대·<wbr>기준 5,000만원</a> ·<wbr> <a href="./ci-separation-2027.html">주민번호·<wbr>CI 분리보관 1월 1일 의무</a> ·<wbr> <a href="./exynos-2700-2026.html">삼성 엑시노스 2700 양산 공개, AI 33%↑</a> ·<wbr> <a href="./ai-training-privacy-2027.html">개인정보 AI 학습 특례 2027년 3월 9일 시행</a> ·<wbr> <a href="./marriage-grant-100-2027.html">혼인지원금 100만원 2027년 혼인신고부터</a> ·<wbr> <a href="./education-benefit-2027.html">2027 교육급여 초 51만·<wbr>중 71만·<wbr>고 94만원</a> ·<wbr> <a href="./sports-voucher-2027.html">2027 스포츠강좌이용권 1월부터 월 10.5만원</a> ·<wbr> <a href="./ev-toll-discount-2027.html">전기·<wbr>수소차 통행료 감면 2027년 20%로 축소</a> ·<wbr> <a href="./black-ice-commute-2027.html">월요일 출근길 살얼음·<wbr>빙판 5가지</a> ·<wbr> <a href="./water-pipe-freeze-prevent-2027.html">한파 수도계량기 동파 예방·<wbr>해동법</a> ·<wbr> <a href="./ai-plan-discount-guide-2027.html">ChatGPT·<wbr>클로드·<wbr>제미나이 무료·<wbr>할인 총정리</a> ·<wbr> <a href="./ai-choose-tool-guide-2027.html">ChatGPT vs 클로드 vs 제미나이 상황별 선택법</a> ·<wbr> <a href="./ai-work-prompts-privacy-2027.html">직장인 AI 프롬프트 5개 + 개인정보·<wbr>저작권 체크</a> ·<wbr> <a href="./dec28-apply-start-120-scholarship.html">12월 28일 신청 시작 120만원 3가지 팩트체크</a> ·<wbr> <a href="./jeongeup-relief-fund-2027.html">정읍시 민생지원금 1인 30만·<wbr>1월 11일 신청</a> ·<wbr> <a href="./fukuoka-travel-ban-factcheck.html">후쿠오카 여행 금지? 외교부 경보 팩트체크</a> ·<wbr> <a href="./2027-first-sunrise-time-spots.html">2027 첫 해돋이 명소별 일출 시간</a> ·<wbr> <a href="./ai-life-prompts-newyear-2027.html">새해 계획 AI 생활 프롬프트 5개</a> ·<wbr> <a href="./year-end-finance-calendar-2026.html">연말연시 금융 달력 — 증시 휴장·<wbr>은행·<wbr>카드값</a> ·<wbr> <a href="./2027-public-holidays-calendar.html">2027 공휴일·<wbr>대체공휴일 — 설 연휴 2/6~9</a> ·<wbr> <a href="./bosingak-new-year-bell-2026.html">제야의 종 — 보신각·<wbr>지하철 새벽 2시 연장</a> ·<wbr> <a href="./powerbank-carry-on-100wh-2027.html">보조배터리 기내 반입 — 100Wh 초과 금지</a> ·<wbr> <a href="./bokjiro-application-pause-2026.html">복지로 온라인 신청 — 12/30 19시~1/4 8시 중단</a> ·<wbr> <a href="./job-seeker-allowance-650k-2027.html">구직촉진수당 월 65만원 — 2027년 1월부터</a> ·<wbr> <a href="./hometown-donation-deadline-2026.html">고향사랑기부 — 12월 31일 23:30 마감</a> ·<wbr> <a href="./housing-benefit-2027-rent.html">주거급여 — 2027년 기준임대료·<wbr>선정기준 인상</a> ·<wbr> <a href="./capital-gains-tax-2027-multi-home.html">양도세 — 다주택 중과 한시 완화·<wbr>1주택 공제 2,500만</a> ·<wbr> <a href="./sme-youth-tax-exemption-2027.html">중소기업 취업자 소득세 감면 — 청년 90%·<wbr>최대 10년</a> ·<wbr> <a href="./smallbiz-policy-fund-2027.html">소상공인 정책자금 — 1월 4일 대리대출·<wbr>1월 11일 직접대출</a> ·<wbr> <a href="./storm-earthquake-insurance-2027.html">풍수해·<wbr>지진재해보험 — 주택 보험금 1억·<wbr>대문·<wbr>담장</a> ·<wbr> <a href="./welfare-application-improvement-2027.html">복지급여 신청주의 개선 6법 — 1월 21일, 신청 없이 지급</a> ·<wbr> <a href="./registration-license-tax-jan-2027.html">등록면허세 — 1월 16일~2월 1일, 종별 4,500~67,500원</a> ·<wbr> <a href="./youth-job-leap-2027.html">청년일자리도약장려금 — 비수도권 2년 1,800만 원·<wbr>수도권 480만</a> ·<wbr> <a href="./national-univ-free-tuition-2027.html">지방국립대 전액 장학금 — 30개교·<wbr>등록금 0원</a></p>
 
-    <a class="back-lg" href="../issues.html">← 이슈·브리핑 전체 보기</a>
+    <a class="back-lg" href="../issues.html">← 이슈·<wbr>브리핑 전체 보기</a>
 
     <footer class="foot">
-      <p class="disc">이 글은 공식 법령·고시와 부처 발표를 2026-12-31 기준으로 정리한 참고 자료입니다. 금액·요건은 개인 상황과 후속 고시·시행령에 따라 달라질 수 있으니 신청·신고 전에 공식 안내를 확인하세요.</p>
-      <p class="fl"><a href="../issues.html">이슈·브리핑</a> · <a href="../index.html">okpick 홈</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 글은 공식 법령·<wbr>고시와 부처 발표를 2026-12-31 기준으로 정리한 참고 자료입니다. 금액·<wbr>요건은 개인 상황과 후속 고시·<wbr>시행령에 따라 달라질 수 있으니 신청·<wbr>신고 전에 공식 안내를 확인하세요.</p>
+      <p class="fl"><a href="../issues.html">이슈·<wbr>브리핑</a> ·<wbr> <a href="../index.html">okpick 홈</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -449,12 +443,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>

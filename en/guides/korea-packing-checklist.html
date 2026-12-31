@@ -81,14 +81,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -127,7 +125,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -153,7 +151,6 @@
 
 
   .byline{margin:0 0 10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--soft)}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   /* ── 모노 미니멀 (정석 고딕) 팔레트 ── */
   :root{
     color-scheme:light;
@@ -250,7 +247,7 @@
           <circle cx="476" cy="0" r="86" fill="#CCFBF1" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#CCFBF1" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#0D9488" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0D9488">OKPICK GUIDE · KOREA PACKING</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0D9488">OKPICK GUIDE ·<wbr> KOREA PACKING</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">Korea packing 20</text>
           <path d="M24 96h44" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
           <rect x="410" y="30" width="62" height="86" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
@@ -262,12 +259,12 @@
           <circle cx="350" cy="62" r="6" fill="#5EEAD4" opacity=".7"/>
         </svg>
       </div>
-            <p class="kicker">🧳 TRAVEL COMPARE · KOREA PACKING GUIDE</p>
+            <p class="kicker">🧳 TRAVEL COMPARE ·<wbr> KOREA PACKING GUIDE</p>
       <h1>Korea Travel Packing Checklist</h1>
       <p class="lead">Seoul swings from a –5.5°C average low in January to a 30°C average high in August, and every wall socket is Type C/F at 220V. Here is what to pack by season, plus the cards, apps and forms that save time at Incheon.</p>
-      <p class="byline">Written & updated 2026-12-25 · fares and rules checked 2026-12-25</p>
+      <p class="byline">Written & updated 2026-12-25 ·<wbr> fares and rules checked 2026-12-25</p>
       <div class="tags">
-        <span class="tag butter">Type C/F · 220V</span>
+        <span class="tag butter">Type C/F ·<wbr> 220V</span>
         <span class="tag mint">T-money ₩3,000–5,000</span>
         <span class="tag">K-ETA exempt to 31 Dec 2027</span>
         <span class="tag">Checked 2026-12-25</span>
@@ -333,7 +330,7 @@
           <tbody>
             <tr><td>Passport</td><td>6+ months validity</td><td>Visa-free up to 90 days for eligible nationalities</td></tr>
             <tr><td>K-ETA</td><td>Temporary exemption to 31 Dec 2027</td><td>For eligible countries — check k-eta.go.kr</td></tr>
-            <tr><td>e-Arrival card</td><td>Free, online</td><td>e-arrivalcard.go.kr · from 3 days before arrival · valid 72 hours</td></tr>
+            <tr><td>e-Arrival card</td><td>Free, online</td><td>e-arrivalcard.go.kr ·<wbr> from 3 days before arrival ·<wbr> valid 72 hours</td></tr>
             <tr><td>Bookings</td><td>Saved offline</td><td>Flight, hotel, tickets</td></tr>
             <tr><td>Insurance</td><td>Optional but advised</td><td>Keep the PDF on your phone</td></tr>
             <tr><td>Apps</td><td>Install before arrival</td><td>Naver Map, Kakao Map, Papago (translation)</td></tr>
@@ -368,7 +365,7 @@
           </thead>
           <tbody>
             <tr><td>T-money</td><td>Card ₩3,000–5,000 + top-up</td><td>Buy at a convenience store or station machine; top up with cash. Seoul subway ₩1,550 (10 km), bus ₩1,500. Free transfers within 30 min (60 min 21:00–07:00), up to 4</td></tr>
-            <tr><td>Climate Card (short-term)</td><td>1-day ₩5,000 · 2-day ₩8,000 · 3-day ₩10,000 · 5-day ₩15,000 · 7-day ₩20,000 (+ ₩3,000 card)</td><td>Unlimited Seoul subway + Seoul-licensed buses. Since 1 Oct 2026 it is Seoul-only, with a drop-off exception at Incheon Airport T1/T2. No advance top-up — the day you top up is day 1</td></tr>
+            <tr><td>Climate Card (short-term)</td><td>1-day ₩5,000 ·<wbr> 2-day ₩8,000 ·<wbr> 3-day ₩10,000 ·<wbr> 5-day ₩15,000 ·<wbr> 7-day ₩20,000 (+ ₩3,000 card)</td><td>Unlimited Seoul subway + Seoul-licensed buses. Since 1 Oct 2026 it is Seoul-only, with a drop-off exception at Incheon Airport T1/T2. No advance top-up — the day you top up is day 1</td></tr>
             <tr><td>Single-ride ticket</td><td>₩1,650 (10 km)</td><td>Plus a ₩500 deposit you get back from a refund machine</td></tr>
           </tbody>
         </table>
@@ -387,9 +384,9 @@
         </table>
       </div>
       <ul>
-        <li><b>The 30-day Climate Card ended on 1 Oct 2026.</b> Only the 1·2·3·5·7-day short-term passes remain for visitors.</li>
+        <li><b>The 30-day Climate Card ended on 1 Oct 2026.</b> Only the 1·<wbr>2·<wbr>3·<wbr>5·<wbr>7-day short-term passes remain for visitors.</li>
         <li><b>Where the pass does not work</b> — the Shinbundang Line, GTX, red express buses, airport limousine buses, buses licensed outside Seoul, taxis and Ttareungi bikes. Riding from a valid station to Incheon Airport T1/T2 is the one airport exception.</li>
-        <li><b>Buying it</b> — new machines on Seoul Metro Lines 1–8 sell and load the short-term pass with an overseas Visa/Mastercard (about a 3.7% service fee); 9·Ui-Sinseol·Sillim line cards are at nearby convenience stores. iPhone users and most foreign visitors need the physical card.</li>
+        <li><b>Buying it</b> — new machines on Seoul Metro Lines 1–8 sell and load the short-term pass with an overseas Visa/Mastercard (about a 3.7% service fee); 9·<wbr>Ui-Sinseol·<wbr>Sillim line cards are at nearby convenience stores. iPhone users and most foreign visitors need the physical card.</li>
         <li><b>Tax refunds</b> — spend ₩15,000 or more in one purchase at a tax-free shop and show your passport. Immediate refunds are capped at under ₩1,000,000 per purchase and ₩5,000,000 per trip; goods must leave Korea within 3 months.</li>
       </ul>
     </section>
@@ -466,16 +463,16 @@
     </section>
 
     <nav class="next" aria-label="Next guide">
-      <span class="nl">NEXT GUIDE · NEXT</span>
+      <span class="nl">NEXT GUIDE ·<wbr> NEXT</span>
       <a href="./korea-seasonal-festivals.html">Best Korean Seasonal Festivals, by season <span class="arrow">→</span></a>
-      <p class="next-list">All guides · <a href="./korea-packing-checklist.html">Korea Packing Checklist</a> · <a href="./korea-seasonal-festivals.html">Korean Seasonal Festivals</a> · <a href="../travel.html#packing">Packing checklist tool</a> · <a href="../travel.html#festivals">Festival calendar</a></p>
+      <p class="next-list">All guides ·<wbr> <a href="./korea-packing-checklist.html">Korea Packing Checklist</a> ·<wbr> <a href="./korea-seasonal-festivals.html">Korean Seasonal Festivals</a> ·<wbr> <a href="../travel.html#packing">Packing checklist tool</a> ·<wbr> <a href="../travel.html#festivals">Festival calendar</a></p>
     </nav>
 
     <a class="back-lg" href="../travel.html">← Back to Travel Compare</a>
 
     <footer class="foot">
       <p class="disc">This guide compiles WMO/KMA 1991–2020 climate normals for Seoul, Korea Immigration Service notices (K-ETA, e-Arrival card), Seoul Metropolitan Government transit fares and Climate Card rules, KTO tax refund guidance and Korea Customs Service as checked on 2026-12-25. Fares and rules can change — confirm on official sites before you travel. No affiliate links appear in this guide.</p>
-      <p class="fl"><a href="../travel.html">Travel Compare</a> · <a href="../../about.html">About</a> · <a href="../../privacy.html">Privacy</a></p>
+      <p class="fl"><a href="../travel.html">Travel Compare</a> ·<wbr> <a href="../../about.html">About</a> ·<wbr> <a href="../../privacy.html">Privacy</a></p>
     </footer>
   </article>
 </div>
@@ -483,10 +480,10 @@
 <footer class="ok-foot" aria-label="okpick.me site information">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="Site information">
-      <a href="../../about.html">About</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../../about.html">About</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../../privacy.html">Privacy</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">Contact</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../../about.html#affiliate">Affiliate disclosure</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../../index.html" hreflang="ko" lang="ko">한국어</a>
     </nav>
     <p class="ok-foot-disc">okpick.me takes part in Coupang Partners, Naver Shopping Connect and Linkprice. We may earn a small commission when you buy through an affiliate link — the price stays the same.</p>

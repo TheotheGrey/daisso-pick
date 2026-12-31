@@ -75,14 +75,12 @@
   .lcd span{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;background:var(--lcd);color:var(--butter);border:2px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:800;box-shadow:0 2px 0 var(--shadow)}
   .lcd span i{font-style:normal;color:rgba(255,244,222,.58);font-size:9px;letter-spacing:.8px}
   .tbl-wrap{margin:8px 0 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:fixed}
-  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:7px 6px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
-  td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
+  table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5;letter-spacing:-.3px;table-layout:auto}
+  th{background:var(--butter);color:var(--on-accent);font-weight:900;text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);font-size:10.5px;letter-spacing:-.2px}
+  td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:600;word-break:keep-all}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:nth-child(even) td{background:var(--zebra)}
   td:first-child{font-weight:900}
-  .t20 th:nth-child(1){width:24%} .t20 th:nth-child(2){width:37%} .t20 th:nth-child(3){width:39%}
-  .t3 th:nth-child(1){width:22%} .t3 th:nth-child(2){width:40%} .t3 th:nth-child(3){width:38%}
   .note{margin:10px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--butter);border-radius:10px;font-size:12px;line-height:1.65;font-weight:700;word-break:keep-all}
   .note.warn{border-left-color:var(--coral)}
   .note.ok{border-left-color:var(--mint)}
@@ -121,7 +119,7 @@
     .sheet{padding:16px 11px 18px}
     h1{font-size:22px}
     table{font-size:10.5px}
-    td,th{padding:6px 5px}
+    td,th{padding:7px 6px}
   }
   /* ── okpick 공통 상단 바 · 푸터 (v2 · 모노 미니멀) ── */
   .ok-top{background:#FFFFFF;color:#111111;border-bottom:1px solid #E5E5E5;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;margin:0;padding:0}
@@ -223,7 +221,7 @@
           <circle cx="476" cy="0" r="86" fill="#DBEAFE" opacity=".7"/>
           <circle cx="46" cy="146" r="58" fill="#DBEAFE" opacity=".55"/>
           <path d="M24 22h22M24 28h12" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0284C7">OKPICK GUIDE · STORAGE</text>
+          <text x="24" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#0284C7">OKPICK GUIDE ·<wbr> STORAGE</text>
           <text x="24" y="78" font-family="'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#111111">20재료, 한 장에</text>
           <path d="M24 96h44" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
           <rect x="406" y="14" width="68" height="110" rx="15" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
@@ -236,10 +234,10 @@
     <path d="M360 112h34M360 120h22" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" opacity=".28"/>
         </svg>
       </div>
-            <p class="kicker">🧊 오늘뭐먹지 · 식재료 보관 가이드</p>
-      <h1>냉장·냉동 식재료<br>보관 기간 완전 가이드</h1>
-      <p class="lead">냉장고에 넣어 두면 다 안전할까요? 핵심 20재료의 냉장·냉동 기간과 소분법, 상한 음식 구별법을 표 하나로 정리했습니다.</p>
-      <p class="byline">작성·수정 2026-12-22</p>
+            <p class="kicker">🧊 오늘뭐먹지 ·<wbr> 식재료 보관 가이드</p>
+      <h1>냉장·<wbr>냉동 식재료<br>보관 기간 완전 가이드</h1>
+      <p class="lead">냉장고에 넣어 두면 다 안전할까요? 핵심 20재료의 냉장·<wbr>냉동 기간과 소분법, 상한 음식 구별법을 표 하나로 정리했습니다.</p>
+      <p class="byline">작성·<wbr>수정 2026-12-22</p>
       <div class="tags">
         <span class="tag butter">핵심 20재료</span>
         <span class="tag mint">냉장 0~5°C</span>
@@ -262,7 +260,7 @@
     </section>
 
     <section id="s1">
-      <h2><span class="num">01</span> 냉장·냉동, 숫자부터 기억하기</h2>
+      <h2><span class="num">01</span> 냉장·<wbr>냉동, 숫자부터 기억하기</h2>
       <div class="lcd">
         <span><i>CHILL</i> 0~5°C</span>
         <span><i>FREEZE</i> -18°C 이하</span>
@@ -271,7 +269,7 @@
       <ul>
         <li><b>냉장 0~5°C</b>는 미생물 번식을 늦추는 온도입니다. 5°C를 넘으면 부패 속도가 눈에 띄게 빨라지고, 문을 여닫는 문 쪽은 온도 변화가 특히 큽니다.</li>
         <li><b>냉동 -18°C 이하</b>는 미생물 활동을 거의 멈추지만, 지방이 산화되고 수분이 빠져나가 맛과 식감이 조금씩 떨어집니다. 냉동은 저장일 뿐, 영원한 보관이 아닙니다.</li>
-        <li>우유·계란·두부처럼 변질에 민감한 식품은 <b>문 쪽이 아니라 냉장실 안쪽</b>에 두세요.</li>
+        <li>우유·<wbr>계란·<wbr>두부처럼 변질에 민감한 식품은 <b>문 쪽이 아니라 냉장실 안쪽</b>에 두세요.</li>
         <li>뜨거운 음식은 한 김만 식혀 밀폐 용기에 담아 넣습니다. 뜨거운 채 넣으면 냉기 손실과 김으로 변질이 빨라집니다.</li>
       </ul>
     </section>
@@ -286,52 +284,52 @@
           <tbody>
             <tr><td>계란</td><td>3~5주 (껍질째, 안쪽)</td><td>깨서 소분 3개월</td></tr>
             <tr><td>김치</td><td>1개월 내 (익으면 2~3주)</td><td>찌개용 1개월 (식감↓)</td></tr>
-            <tr><td>대파</td><td>통 2~3주 · 송송 1~2주</td><td>송송 썰어 1~2개월</td></tr>
+            <tr><td>대파</td><td>통 2~3주 ·<wbr> 송송 1~2주</td><td>송송 썰어 1~2개월</td></tr>
             <tr><td>양파</td><td>1~2개월 (자른 것 3~4일)</td><td>다져서 1~2개월</td></tr>
             <tr><td>두부</td><td>개봉 2~3일 (물 갈면 3~5일)</td><td>1~2개월 (수분 제거)</td></tr>
             <tr><td>우유</td><td>개봉 후 3~5일</td><td>불가 (분리됨)</td></tr>
             <tr><td>삼겹살</td><td>2~3일</td><td>2~3개월</td></tr>
-            <tr><td>닭가슴살</td><td>생 1~2일 · 익힌 것 3~4일</td><td>생 3~6개월 · 익힌 것 1개월</td></tr>
-            <tr><td>어묵</td><td>개봉 전 1~2주 · 개봉 후 3~4일</td><td>1~3개월</td></tr>
+            <tr><td>닭가슴살</td><td>생 1~2일 ·<wbr> 익힌 것 3~4일</td><td>생 3~6개월 ·<wbr> 익힌 것 1개월</td></tr>
+            <tr><td>어묵</td><td>개봉 전 1~2주 ·<wbr> 개봉 후 3~4일</td><td>1~3개월</td></tr>
             <tr><td>떡</td><td>떡볶이떡 3~5일</td><td>1~2개월</td></tr>
             <tr><td>만두</td><td>2~3일</td><td>2~3개월</td></tr>
             <tr><td>밥</td><td>1~2일 (최대 3일)</td><td>2~4주</td></tr>
             <tr><td>소고기</td><td>3~5일</td><td>3~6개월</td></tr>
             <tr><td>다짐육</td><td>1~2일</td><td>2~3개월</td></tr>
             <tr><td>버섯</td><td>3~7일</td><td>익혀서 1개월</td></tr>
-            <tr><td>상추·쌈채소</td><td>3~5일</td><td>불가</td></tr>
+            <tr><td>상추·<wbr>쌈채소</td><td>3~5일</td><td>불가</td></tr>
             <tr><td>애호박</td><td>1~2주</td><td>1개월 (식감↓)</td></tr>
             <tr><td>슬라이스 치즈</td><td>개봉 후 5~7일</td><td>1~2개월</td></tr>
-            <tr><td>햄·베이컨</td><td>개봉 후 3~5일</td><td>1~2개월</td></tr>
-            <tr><td>멸치·건새우</td><td>밀폐 1~2개월</td><td>3~6개월</td></tr>
+            <tr><td>햄·<wbr>베이컨</td><td>개봉 후 3~5일</td><td>1~2개월</td></tr>
+            <tr><td>멸치·<wbr>건새우</td><td>밀폐 1~2개월</td><td>3~6개월</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">표의 기간은 <b>개봉·손질 상태, 냉장고 성능, 계절</b>에 따라 달라집니다. 날짜를 적어 두고, 냄새·색·점액 중 하나라도 이상하면 기간과 상관없이 버리는 쪽을 택하세요.</p>
+      <p class="note">표의 기간은 <b>개봉·<wbr>손질 상태, 냉장고 성능, 계절</b>에 따라 달라집니다. 날짜를 적어 두고, 냄새·<wbr>색·<wbr>점액 중 하나라도 이상하면 기간과 상관없이 버리는 쪽을 택하세요.</p>
 
       <h3>재료별 한 줄 팁</h3>
       <ul>
         <li><b>계란</b> — 사용 전에 흐르는 물에 씻지 말고 조리 직전에 씻으세요. 껍질의 보호막이 벗겨지면 상하기 쉬워집니다.</li>
         <li><b>대파</b> — 씻지 말고 흙만 털어 키친타월이나 신문지에 말아 냉장하세요. 냉동은 송송 썰어 밀폐합니다.</li>
-        <li><b>두부</b> — 개봉 후 남은 건 물을 매일 갈아 주고 3~5일 안에 드세요. 냉동 두부는 해동하면 스펀지처럼 수분이 빠져 찌개·조림용에 좋습니다.</li>
+        <li><b>두부</b> — 개봉 후 남은 건 물을 매일 갈아 주고 3~5일 안에 드세요. 냉동 두부는 해동하면 스펀지처럼 수분이 빠져 찌개·<wbr>조림용에 좋습니다.</li>
         <li><b>떡</b> — 냉장에서 굳었으면 미지근한 물에 10~20분 담가 말랑하게 되살립니다.</li>
         <li><b>버섯</b> — 물에 씻지 말고 마른 행주로 닦아 종이봉투나 키친타월에 감싸 보관하세요.</li>
         <li><b>만두</b> — 해동하면 껍질이 붙어 터지므로 냉동 상태 그대로 조리합니다.</li>
         <li><b>밥</b> — 한 김 식힌 뒤 1인분씩 랩에 납작하게 싸서 얼리면 해동도 빠릅니다.</li>
-        <li><b>멸치·건새우</b> — 냄새가 옮기 쉬워 지퍼백에 밀봉해 냉동실 깊숙이 둡니다.</li>
+        <li><b>멸치·<wbr>건새우</b> — 냄새가 옮기 쉬워 지퍼백에 밀봉해 냉동실 깊숙이 둡니다.</li>
       </ul>
     </section>
 
     <section id="s3">
       <h2><span class="num">03</span> 냉장고 선반 배치</h2>
       <div class="zones">
-        <div class="zone"><span class="zname">상단 선반</span><p>익힌 반찬·국·가공식품. 밀폐 용기에 담아 위에서 아래로 국물이 떨어지지 않게.</p></div>
-        <div class="zone"><span class="zname">중간 선반</span><p>계란·두부·유제품. 온도 변화가 적은 안쪽에 두고 개봉일을 메모.</p></div>
-        <div class="zone"><span class="zname">하단 선반</span><p>생고기·생선·조개류. 접시나 밀폐 용기에 받쳐 맨 아래에. 국물이 다른 재료에 닿지 않게.</p></div>
-        <div class="zone"><span class="zname">채소칸</span><p>상추·과일·대파. 씻지 않은 채 키친타월과 함께 넣어 습도를 유지.</p></div>
-        <div class="zone"><span class="zname">문 쪽</span><p>양념·음료·병 제품. 온도 변화가 큰 자리라 우유·계란·두부는 피하기.</p></div>
+        <div class="zone"><span class="zname">상단 선반</span><p>익힌 반찬·<wbr>국·<wbr>가공식품. 밀폐 용기에 담아 위에서 아래로 국물이 떨어지지 않게.</p></div>
+        <div class="zone"><span class="zname">중간 선반</span><p>계란·<wbr>두부·<wbr>유제품. 온도 변화가 적은 안쪽에 두고 개봉일을 메모.</p></div>
+        <div class="zone"><span class="zname">하단 선반</span><p>생고기·<wbr>생선·<wbr>조개류. 접시나 밀폐 용기에 받쳐 맨 아래에. 국물이 다른 재료에 닿지 않게.</p></div>
+        <div class="zone"><span class="zname">채소칸</span><p>상추·<wbr>과일·<wbr>대파. 씻지 않은 채 키친타월과 함께 넣어 습도를 유지.</p></div>
+        <div class="zone"><span class="zname">문 쪽</span><p>양념·<wbr>음료·<wbr>병 제품. 온도 변화가 큰 자리라 우유·<wbr>계란·<wbr>두부는 피하기.</p></div>
       </div>
-      <p class="note ok">냉동실은 <b>안쪽</b>에 오래 보관할 고기·만두, <b>문 쪽</b>에 빙과·얼음처럼 자주 꺼내는 것을 둡니다. 지퍼백은 납작하게 펴서 세로로 세우면 공간도 덜 차지합니다.</p>
+      <p class="note ok">냉동실은 <b>안쪽</b>에 오래 보관할 고기·<wbr>만두, <b>문 쪽</b>에 빙과·<wbr>얼음처럼 자주 꺼내는 것을 둡니다. 지퍼백은 납작하게 펴서 세로로 세우면 공간도 덜 차지합니다.</p>
     </section>
 
     <section id="s4">
@@ -362,29 +360,29 @@
           </thead>
           <tbody>
             <tr><td>계란</td><td>흔들면 소리가 나거나 물에 반 이상 둥둥 뜸</td><td>깼을 때 노른자가 흐트러지고 냄새가 날 때</td></tr>
-            <tr><td>우유</td><td>신맛·만두김 냄새, 흔들면 덩어리짐</td><td>개봉 후 5일이 지났거나 응고됐을 때</td></tr>
-            <tr><td>고기</td><td>표면이 미끌미끌하거나 회색·초록빛</td><td>비린내·암모니아 냄새가 올라올 때</td></tr>
+            <tr><td>우유</td><td>신맛·<wbr>만두김 냄새, 흔들면 덩어리짐</td><td>개봉 후 5일이 지났거나 응고됐을 때</td></tr>
+            <tr><td>고기</td><td>표면이 미끌미끌하거나 회색·<wbr>초록빛</td><td>비린내·<wbr>암모니아 냄새가 올라올 때</td></tr>
             <tr><td>두부</td><td>만졌을 때 미끄러지고 끈적임</td><td>신맛이 나거나 국물이 부옇게 변했을 때</td></tr>
             <tr><td>김치</td><td>하얀 막은 이스트라 걷어내면 되지만</td><td>검은 곰팡이나 쉰 냄새가 날 때</td></tr>
-            <tr><td>채소·버섯</td><td>버섯의 하얀 솜털은 균사일 수 있음</td><td>녹아 검게 미끄러지거나 곰팡이가 폈을 때</td></tr>
-            <tr><td>밥·빵</td><td>밥이 끈적이고 신 냄새</td><td>빵에 곰팡이가 보이면 그대로 버림</td></tr>
+            <tr><td>채소·<wbr>버섯</td><td>버섯의 하얀 솜털은 균사일 수 있음</td><td>녹아 검게 미끄러지거나 곰팡이가 폈을 때</td></tr>
+            <tr><td>밥·<wbr>빵</td><td>밥이 끈적이고 신 냄새</td><td>빵에 곰팡이가 보이면 그대로 버림</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note warn"><b>기억할 것:</b> 냄새·색·점액 셋 중 하나라도 이상하면 버리는 게 답입니다. 곰팡이는 눈에 보이는 부분만 걷어내도 뿌리와 독소가 남아 있을 수 있어요.</p>
+      <p class="note warn"><b>기억할 것:</b> 냄새·<wbr>색·<wbr>점액 셋 중 하나라도 이상하면 버리는 게 답입니다. 곰팡이는 눈에 보이는 부분만 걷어내도 뿌리와 독소가 남아 있을 수 있어요.</p>
     </section>
 
     <section id="s6">
       <h2><span class="num">06</span> 일주일 냉장고 점검 체크리스트</h2>
       <ul class="check">
         <li>이번 주 먹을 것을 앞쪽에 배치했나요?</li>
-        <li>개봉한 우유·두부·어묵에 개봉일을 적었나요?</li>
-        <li>채소칸에서 물러진 잎·썩은 부분을 골라냈나요?</li>
+        <li>개봉한 우유·<wbr>두부·<wbr>어묵에 개봉일을 적었나요?</li>
+        <li>채소칸에서 물러진 잎·<wbr>썩은 부분을 골라냈나요?</li>
         <li>남은 반찬은 3일 안에 먹었나요?</li>
-        <li>냉동실에 3개월 넘은 고기·만두가 있나요? (이번 주에 먹기)</li>
+        <li>냉동실에 3개월 넘은 고기·<wbr>만두가 있나요? (이번 주에 먹기)</li>
         <li>냉동실 온도는 -18°C 이하인가요?</li>
         <li>냉장실 문이 완전히 닫히나요? (고무패킹에 이물 확인)</li>
-        <li>냄새 흡수제·베이킹소다는 2~3개월마다 바꿨나요?</li>
+        <li>냄새 흡수제·<wbr>베이킹소다는 2~3개월마다 바꿨나요?</li>
       </ul>
     </section>
 
@@ -393,11 +391,11 @@
       <div class="faq">
         <div class="qa">
           <p class="q">냉동하면 유통기한이 없어지나요?</p>
-          <p class="a">아니요. -18°C에서 미생물 번식은 거의 멈추지만 지방 산화와 수분 손실로 맛이 변합니다. 고기·생선은 3~6개월, 밥은 2~4주처럼 권장 기간 안에 드세요.</p>
+          <p class="a">아니요. -18°C에서 미생물 번식은 거의 멈추지만 지방 산화와 수분 손실로 맛이 변합니다. 고기·<wbr>생선은 3~6개월, 밥은 2~4주처럼 권장 기간 안에 드세요.</p>
         </div>
         <div class="qa">
           <p class="q">계란은 씻어서 넣으면 안 되나요?</p>
-          <p class="a">껍질의 보호막이 벗겨져 상하기 쉬워집니다. 껍질째 보관하고 조리 직전에 씻으세요. 반숙·완숙 모두 깨서 조리하는 게 원칙입니다.</p>
+          <p class="a">껍질의 보호막이 벗겨져 상하기 쉬워집니다. 껍질째 보관하고 조리 직전에 씻으세요. 반숙·<wbr>완숙 모두 깨서 조리하는 게 원칙입니다.</p>
         </div>
         <div class="qa">
           <p class="q">따뜻한 밥은 식혀서 넣어야 하나요?</p>
@@ -412,16 +410,16 @@
 
 
     <nav class="next" aria-label="다음 가이드">
-      <span class="nl">NEXT GUIDE · 다음 가이드</span>
+      <span class="nl">NEXT GUIDE ·<wbr> 다음 가이드</span>
       <a href="./seasoning-ratio.html">자취 필수 양념 황금비율 치트시트 <span class="arrow">→</span></a>
-      <p class="next-list">전체 가이드 · <a href="./fridge-storage.html">보관 기간</a> · <a href="./seasoning-ratio.html">양념 비율</a> · <a href="./microwave-time.html">전자레인지·에어프라이어</a> · <a href="./egg-shelf-life.html">계란 보관</a> · <a href="./tofu-storage.html">두부 보관</a> · <a href="./green-onion-freeze.html">대파 냉동</a> · <a href="./frozen-rice-reheat.html">냉동밥 해동</a> · <a href="./essential-seasonings.html">자취 양념</a> · <a href="./washer-tub-cleaning.html">세탁조 청소</a> · <a href="./bathroom-mold-routine.html">욕실 물때·곰팡이</a> · <a href="./japan-travel-checklist.html">일본 여행 짐</a> · <a href="./osaka-rapit-guide.html">난카이 라피트</a> · <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> · <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> · <a href="./winter-heating-bill-saving.html">겨울 난방비</a> · <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> · <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> · <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> · <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> · <a href="./changes-2027.html">2027 달라지는 제도</a> · <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> · <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> · <a href="./four-insurance-2027.html">2027 4대보험료</a> · <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
+      <p class="next-list">전체 가이드 ·<wbr> <a href="./fridge-storage.html">보관 기간</a> ·<wbr> <a href="./seasoning-ratio.html">양념 비율</a> ·<wbr> <a href="./microwave-time.html">전자레인지·<wbr>에어프라이어</a> ·<wbr> <a href="./egg-shelf-life.html">계란 보관</a> ·<wbr> <a href="./tofu-storage.html">두부 보관</a> ·<wbr> <a href="./green-onion-freeze.html">대파 냉동</a> ·<wbr> <a href="./frozen-rice-reheat.html">냉동밥 해동</a> ·<wbr> <a href="./essential-seasonings.html">자취 양념</a> ·<wbr> <a href="./washer-tub-cleaning.html">세탁조 청소</a> ·<wbr> <a href="./bathroom-mold-routine.html">욕실 물때·<wbr>곰팡이</a> ·<wbr> <a href="./japan-travel-checklist.html">일본 여행 짐</a> ·<wbr> <a href="./osaka-rapit-guide.html">난카이 라피트</a> ·<wbr> <a href="./tokyo-subway-pass-guide.html">도쿄 지하철 패스</a> ·<wbr> <a href="./yearend-tax-2026-final.html">연말정산 마지막 체크</a> ·<wbr> <a href="./winter-heating-bill-saving.html">겨울 난방비</a> ·<wbr> <a href="./car-tax-prepay-2027.html">자동차세 연납 2027</a> ·<wbr> <a href="./yearend-hometown-donation-2026.html">고향사랑기부</a> ·<wbr> <a href="./jeonju-day-trip-course.html">전주 한옥마을</a> ·<wbr> <a href="./japan-esim-comparison-2027.html">일본 eSIM 비교</a> ·<wbr> <a href="./changes-2027.html">2027 달라지는 제도</a> ·<wbr> <a href="./year-end-tax-2027.html">연말정산 간소화 2027</a> ·<wbr> <a href="./vat-jan-2027.html">1월 부가세 확정신고</a> ·<wbr> <a href="./four-insurance-2027.html">2027 4대보험료</a> ·<wbr> <a href="./minimum-wage-2027.html">2027 최저임금</a></p>
     </nav>
 
     <a class="back-lg" href="../recipe.html">← 오늘뭐먹지로 돌아가기</a>
 
     <footer class="foot">
-      <p class="disc">이 가이드는 가정에서 흔히 쓰는 보관 기준을 정리한 참고 자료입니다. 식품의 실제 보관 기간은 구매 시점·포장 상태·냉장고 온도에 따라 달라질 수 있습니다.</p>
-      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> · <a href="../travel.html">여행비교</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+      <p class="disc">이 가이드는 가정에서 흔히 쓰는 보관 기준을 정리한 참고 자료입니다. 식품의 실제 보관 기간은 구매 시점·<wbr>포장 상태·<wbr>냉장고 온도에 따라 달라질 수 있습니다.</p>
+      <p class="fl"><a href="../recipe.html">오늘뭐먹지</a> ·<wbr> <a href="../travel.html">여행비교</a> ·<wbr> <a href="../about.html">소개</a> ·<wbr> <a href="../privacy.html">개인정보처리방침</a></p>
     </footer>
   </article>
 </div>
@@ -429,12 +427,12 @@
 <footer class="ok-foot" aria-label="okpick.me 사이트 정보">
   <div class="ok-foot-in">
     <nav class="ok-foot-nav" aria-label="사이트 안내">
-      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="../about.html">소개</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·<wbr></span>
+      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·<wbr></span>
       <a href="../about.html#affiliate">제휴 고지</a>
     </nav>
-    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
+    <p class="ok-foot-disc">okpick.me는 쿠팡 파트너스·<wbr>네이버 쇼핑 커넥트·<wbr>링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다.</p>
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>
