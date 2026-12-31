@@ -19,7 +19,12 @@
       "수도권 2~7㎝",
       "빙판길 주의"
     ],
-    "url": "https://okpick.me/issues/cold-wave-snow-2026-12-27.html"
+    "url": "https://okpick.me/issues/cold-wave-snow-2026-12-27.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "02",
@@ -41,7 +46,12 @@
       "2027년 7월 시행",
       "청년 첫 연금보험료"
     ],
-    "url": "https://okpick.me/issues/child-benefit-2027.html"
+    "url": "https://okpick.me/issues/child-benefit-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "03",
@@ -63,7 +73,12 @@
       "스카이패스 전환",
       "12월 31일 소멸"
     ],
-    "url": "https://okpick.me/issues/korean-air-asiana-mileage.html"
+    "url": "https://okpick.me/issues/korean-air-asiana-mileage.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "04",
@@ -85,7 +100,12 @@
       "비대면진료 제도화",
       "종이팩 분리배출"
     ],
-    "url": "https://okpick.me/issues/2027-medical-labor-changes.html"
+    "url": "https://okpick.me/issues/2027-medical-labor-changes.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "05",
@@ -107,7 +127,12 @@
       "농협 전북",
       "2027년 하반기"
     ],
-    "url": "https://okpick.me/issues/public-institution-relocation-2nd.html"
+    "url": "https://okpick.me/issues/public-institution-relocation-2nd.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "06",
@@ -129,7 +154,12 @@
       "2027년 1월 1일",
       "12월 31일 마감"
     ],
-    "url": "https://okpick.me/issues/jeonse-loan-rule-2027.html"
+    "url": "https://okpick.me/issues/jeonse-loan-rule-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "07",
@@ -151,7 +181,12 @@
       "연준 1월 인상",
       "원달러 1,337원"
     ],
-    "url": "https://okpick.me/issues/base-rate-jan-2027.html"
+    "url": "https://okpick.me/issues/base-rate-jan-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "08",
@@ -173,7 +208,12 @@
       "12월 31일 반출 기준",
       "2027년 시행"
     ],
-    "url": "https://okpick.me/issues/eco-car-tax-2027.html"
+    "url": "https://okpick.me/issues/eco-car-tax-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "09",
@@ -195,7 +235,12 @@
       "최대 360만원",
       "2027년 9월 신청"
     ],
-    "url": "https://okpick.me/issues/earned-income-tax-credit-2027.html"
+    "url": "https://okpick.me/issues/earned-income-tax-credit-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "10",
@@ -217,7 +262,12 @@
       "D램 가격",
       "AI 데이터센터"
     ],
-    "url": "https://okpick.me/issues/chipflation-2026.html"
+    "url": "https://okpick.me/issues/chipflation-2026.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "11",
@@ -239,7 +289,12 @@
       "클로드 소넷 5.6",
       "12월 AI 업데이트"
     ],
-    "url": "https://okpick.me/issues/ai-agent-december-2026.html"
+    "url": "https://okpick.me/issues/ai-agent-december-2026.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "12",
@@ -261,7 +316,12 @@
       "AI 해킹",
       "개인정보 유출 1508건"
     ],
-    "url": "https://okpick.me/issues/korea-data-breach-dec-2026.html"
+    "url": "https://okpick.me/issues/korea-data-breach-dec-2026.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "13",
@@ -283,7 +343,12 @@
       "문화누리카드",
       "연금저축 900만원"
     ],
-    "url": "https://okpick.me/issues/year-end-deadlines-2026.html"
+    "url": "https://okpick.me/issues/year-end-deadlines-2026.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "14",
@@ -305,7 +370,12 @@
       "실효 4.58%",
       "위택스"
     ],
-    "url": "https://okpick.me/issues/car-tax-prepay-2027.html"
+    "url": "https://okpick.me/issues/car-tax-prepay-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "15",
@@ -327,7 +397,12 @@
       "1월 8일 18시 마감",
       "정부기여금 15%"
     ],
-    "url": "https://okpick.me/issues/youth-future-savings-2027.html"
+    "url": "https://okpick.me/issues/youth-future-savings-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "16",
@@ -349,7 +424,12 @@
       "주휴수당 42,800원",
       "월 2,236,300원"
     ],
-    "url": "https://okpick.me/issues/minimum-wage-10700-2027.html"
+    "url": "https://okpick.me/issues/minimum-wage-10700-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "17",
@@ -371,7 +451,12 @@
       "1월 20일 지급",
       "주거급여"
     ],
-    "url": "https://okpick.me/issues/median-income-2027.html"
+    "url": "https://okpick.me/issues/median-income-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "18",
@@ -393,7 +478,12 @@
       "월 연금 3만 8,620원",
       "2027년 1월 1일"
     ],
-    "url": "https://okpick.me/issues/pension-credit-2027.html"
+    "url": "https://okpick.me/issues/pension-credit-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "19",
@@ -415,7 +505,12 @@
       "마감 3시간 전 경쟁률",
       "장애 연장 기준"
     ],
-    "url": "https://okpick.me/issues/jeongsi-application-2027.html"
+    "url": "https://okpick.me/issues/jeongsi-application-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "20",
@@ -437,7 +532,12 @@
       "청소년 30% 신설",
       "예산 8,720억"
     ],
-    "url": "https://okpick.me/issues/kpass-moduui-card-2027.html"
+    "url": "https://okpick.me/issues/kpass-moduui-card-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "21",
@@ -459,7 +559,12 @@
       "본인부담 30%",
       "2027년 1월 시행"
     ],
-    "url": "https://okpick.me/issues/senior-implant-2027.html"
+    "url": "https://okpick.me/issues/senior-implant-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "22",
@@ -481,7 +586,12 @@
       "장기요양 13.90%",
       "월급 300만원 8,320원"
     ],
-    "url": "https://okpick.me/issues/four-insurance-2027-jan.html"
+    "url": "https://okpick.me/issues/four-insurance-2027-jan.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "23",
@@ -503,7 +613,12 @@
       "중도퇴사 합산",
       "부양가족 100만원"
     ],
-    "url": "https://okpick.me/issues/yearend-tax-jan-2027.html"
+    "url": "https://okpick.me/issues/yearend-tax-jan-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "24",
@@ -525,7 +640,12 @@
       "간이과세자 4,800만원",
       "납부지연 0.022%"
     ],
-    "url": "https://okpick.me/issues/vat-return-jan-2027.html"
+    "url": "https://okpick.me/issues/vat-return-jan-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "25",
@@ -547,7 +667,12 @@
       "프리랜서 2.2%",
       "부양가족 300만원"
     ],
-    "url": "https://okpick.me/issues/tax-changes-2027.html"
+    "url": "https://okpick.me/issues/tax-changes-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "26",
@@ -569,7 +694,12 @@
       "연 2,000만·총 2억",
       "청년 10% 소득공제"
     ],
-    "url": "https://okpick.me/issues/productive-isa-2027.html"
+    "url": "https://okpick.me/issues/productive-isa-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "27",
@@ -591,7 +721,12 @@
       "기준금리 3.25%",
       "2027년 1월 대출"
     ],
-    "url": "https://okpick.me/issues/seoul-housing-dec-2026.html"
+    "url": "https://okpick.me/issues/seoul-housing-dec-2026.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "28",
@@ -613,7 +748,12 @@
       "AI 생성물 표시",
       "과태료 3,000만원"
     ],
-    "url": "https://okpick.me/issues/ai-basic-law-guideline-jan-2027.html"
+    "url": "https://okpick.me/issues/ai-basic-law-guideline-jan-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "29",
@@ -635,7 +775,12 @@
       "S23~S26",
       "생체 인증 우회"
     ],
-    "url": "https://okpick.me/issues/galaxy-december-patch-2026.html"
+    "url": "https://okpick.me/issues/galaxy-december-patch-2026.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "30",
@@ -657,7 +802,12 @@
       "갤럭시 스토어",
       "미검증 앱 차단"
     ],
-    "url": "https://okpick.me/issues/android-developer-verification-2027.html"
+    "url": "https://okpick.me/issues/android-developer-verification-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "31",
@@ -679,7 +829,12 @@
       "아이폰 11 이후",
       "CVE-2026-145459"
     ],
-    "url": "https://okpick.me/issues/ios-27-3-1-security-update.html"
+    "url": "https://okpick.me/issues/ios-27-3-1-security-update.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "32",
@@ -701,7 +856,12 @@
       "24개월·최대 480만원",
       "2027년 3월 신청"
     ],
-    "url": "https://okpick.me/issues/youth-monthly-rent-2027.html"
+    "url": "https://okpick.me/issues/youth-monthly-rent-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "33",
@@ -723,7 +883,12 @@
       "지원구간 5단계",
       "가구원 동의 1월 14일"
     ],
-    "url": "https://okpick.me/issues/national-scholarship-2027-1.html"
+    "url": "https://okpick.me/issues/national-scholarship-2027-1.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "34",
@@ -745,7 +910,12 @@
       "로봇 자동화 1월 21일",
       "건강돌봄비 10만원 신설"
     ],
-    "url": "https://okpick.me/issues/business-support-jan-2027.html"
+    "url": "https://okpick.me/issues/business-support-jan-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "35",
@@ -767,7 +937,12 @@
       "5년 유효기간",
       "장려금 상한 삭제 예고"
     ],
-    "url": "https://okpick.me/issues/national-tomorrow-card-2027.html"
+    "url": "https://okpick.me/issues/national-tomorrow-card-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "36",
@@ -789,7 +964,12 @@
       "동별 50% 유지",
       "주택법 시행령"
     ],
-    "url": "https://okpick.me/issues/remodeling-consent-70-2027.html"
+    "url": "https://okpick.me/issues/remodeling-consent-70-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "37",
@@ -811,7 +991,12 @@
       "2027년 1월 1일 시행",
       "월 133만원 더"
     ],
-    "url": "https://okpick.me/issues/housing-pension-rent-trust-2027.html"
+    "url": "https://okpick.me/issues/housing-pension-rent-trust-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "38",
@@ -833,7 +1018,12 @@
       "도살 3년 이하 징역",
       "잔여견 5,200마리"
     ],
-    "url": "https://okpick.me/issues/dog-meat-ban-2027.html"
+    "url": "https://okpick.me/issues/dog-meat-ban-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "39",
@@ -855,7 +1045,12 @@
       "음주운전 조장 처벌",
       "4월 14일·6월 3일"
     ],
-    "url": "https://okpick.me/issues/driving-law-2027.html"
+    "url": "https://okpick.me/issues/driving-law-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "40",
@@ -877,7 +1072,12 @@
       "최대 500만원",
       "누적 5,000만원"
     ],
-    "url": "https://okpick.me/issues/safe-workplace-reward-2027.html"
+    "url": "https://okpick.me/issues/safe-workplace-reward-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "41",
@@ -899,7 +1099,12 @@
       "매월 10만원",
       "1월 21일 신청 폐지"
     ],
-    "url": "https://okpick.me/issues/child-allowance-10-2027.html"
+    "url": "https://okpick.me/issues/child-allowance-10-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "42",
@@ -921,7 +1126,12 @@
       "소득상승률 20%·30%",
       "대출 한도"
     ],
-    "url": "https://okpick.me/issues/dsr-income-2027.html"
+    "url": "https://okpick.me/issues/dsr-income-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "43",
@@ -943,7 +1153,12 @@
       "휘발유 ℓ당 122원",
       "경유 ℓ당 145원"
     ],
-    "url": "https://okpick.me/issues/fuel-tax-jan-2027.html"
+    "url": "https://okpick.me/issues/fuel-tax-jan-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "44",
@@ -965,7 +1180,12 @@
       "1월 25일 지급",
       "12월 29일 본회의"
     ],
-    "url": "https://okpick.me/issues/basic-pension-2027-jan.html"
+    "url": "https://okpick.me/issues/basic-pension-2027-jan.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "45",
@@ -987,7 +1207,12 @@
       "국민연금 월 167만원",
       "재산세 과세표준 5.4억"
     ],
-    "url": "https://okpick.me/issues/health-dependent-2027.html"
+    "url": "https://okpick.me/issues/health-dependent-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "46",
@@ -1009,7 +1234,12 @@
       "의무상환 20%",
       "2027년 1월"
     ],
-    "url": "https://okpick.me/issues/icl-repayment-2027.html"
+    "url": "https://okpick.me/issues/icl-repayment-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "47",
@@ -1031,7 +1261,12 @@
       "하숙·놀이방",
       "10만원 이상"
     ],
-    "url": "https://okpick.me/issues/cash-receipt-144-2027.html"
+    "url": "https://okpick.me/issues/cash-receipt-144-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "48",
@@ -1053,7 +1288,12 @@
       "Next Starts Here",
       "휴머노이드·피지컬 AI"
     ],
-    "url": "https://okpick.me/issues/ces-2027.html"
+    "url": "https://okpick.me/issues/ces-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "49",
@@ -1075,7 +1315,12 @@
       "매출 1조·MAU 100만",
       "한국어 상담"
     ],
-    "url": "https://okpick.me/issues/overseas-mall-agent-2027.html"
+    "url": "https://okpick.me/issues/overseas-mall-agent-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "50",
@@ -1097,7 +1342,12 @@
       "티빙·웨이브 유지 의무 종료",
       "2027년 1월"
     ],
-    "url": "https://okpick.me/issues/youtube-ott-price-2027.html"
+    "url": "https://okpick.me/issues/youtube-ott-price-2027.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "51",
@@ -1119,7 +1369,12 @@
       "통신 3사 후불요금제",
       "요금제 변경"
     ],
-    "url": "https://okpick.me/issues/best-plan-notice-2027.html"
+    "url": "https://okpick.me/issues/best-plan-notice-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "52",
@@ -1141,7 +1396,12 @@
       "전통시장 10%",
       "명절 최대 15%"
     ],
-    "url": "https://okpick.me/issues/onnuri-digital-2027.html"
+    "url": "https://okpick.me/issues/onnuri-digital-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "53",
@@ -1163,7 +1423,12 @@
       "1인 10만원",
       "상반기 6만 1,600명"
     ],
-    "url": "https://okpick.me/issues/forest-card-2027.html"
+    "url": "https://okpick.me/issues/forest-card-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "54",
@@ -1185,7 +1450,12 @@
       "19~29세 50만명",
       "유료 AI 1년 무료"
     ],
-    "url": "https://okpick.me/issues/seoul-youth-ai-2027.html"
+    "url": "https://okpick.me/issues/seoul-youth-ai-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "55",
@@ -1207,7 +1477,12 @@
       "1월 1일~12월 31일",
       "검진대상 조회"
     ],
-    "url": "https://okpick.me/issues/health-checkup-2027.html"
+    "url": "https://okpick.me/issues/health-checkup-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "56",
@@ -1229,7 +1504,12 @@
       "2027년 1월 1일",
       "250만원 압류 금지"
     ],
-    "url": "https://okpick.me/issues/living-expense-account-2027.html"
+    "url": "https://okpick.me/issues/living-expense-account-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "57",
@@ -1251,7 +1531,12 @@
       "서울 25개 구",
       "경기 12곳"
     ],
-    "url": "https://okpick.me/issues/land-permit-zone-jan-2027.html"
+    "url": "https://okpick.me/issues/land-permit-zone-jan-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "58",
@@ -1273,7 +1558,12 @@
       "2008년생",
       "20세 검사 후 입영"
     ],
-    "url": "https://okpick.me/issues/military-exam-2027.html"
+    "url": "https://okpick.me/issues/military-exam-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "59",
@@ -1295,7 +1585,12 @@
       "동물사육금지명령",
       "맹견사육허가 갱신"
     ],
-    "url": "https://okpick.me/issues/animal-protection-law-2027.html"
+    "url": "https://okpick.me/issues/animal-protection-law-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "60",
@@ -1317,7 +1612,12 @@
       "2027년 6월 10일",
       "연차 불이익 금지"
     ],
-    "url": "https://okpick.me/issues/half-day-leave-2027.html"
+    "url": "https://okpick.me/issues/half-day-leave-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "61",
@@ -1339,7 +1639,12 @@
       "1등급 289만 1,400원",
       "방문요양 48회"
     ],
-    "url": "https://okpick.me/issues/longterm-care-home-2027.html"
+    "url": "https://okpick.me/issues/longterm-care-home-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "62",
@@ -1361,7 +1666,12 @@
       "실거주",
       "세액공제 800만원"
     ],
-    "url": "https://okpick.me/issues/comprehensive-property-tax-2027.html"
+    "url": "https://okpick.me/issues/comprehensive-property-tax-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "63",
@@ -1383,7 +1693,12 @@
       "60세 이상 50%",
       "최대 5억원"
     ],
-    "url": "https://okpick.me/issues/capital-exit-tax-relief-2027.html"
+    "url": "https://okpick.me/issues/capital-exit-tax-relief-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "64",
@@ -1405,7 +1720,12 @@
       "3년 손실 이월공제",
       "2026-12-22 공포"
     ],
-    "url": "https://okpick.me/issues/crypto-tax-2029.html"
+    "url": "https://okpick.me/issues/crypto-tax-2029.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "65",
@@ -1427,7 +1747,12 @@
       "4만 1,000원",
       "2027년 1월 1일"
     ],
-    "url": "https://okpick.me/issues/youth-first-pension-2027.html"
+    "url": "https://okpick.me/issues/youth-first-pension-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "66",
@@ -1449,7 +1774,12 @@
       "2027년 1월 1일",
       "퇴직연금계좌"
     ],
-    "url": "https://okpick.me/issues/youth-irp-credit-2027.html"
+    "url": "https://okpick.me/issues/youth-irp-credit-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "67",
@@ -1471,7 +1801,12 @@
       "5세대 전환 50%",
       "2027년 5월 22일"
     ],
-    "url": "https://okpick.me/issues/indemnity-insurance-2027.html"
+    "url": "https://okpick.me/issues/indemnity-insurance-2027.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "68",
@@ -1493,7 +1828,12 @@
       "5,000만원 미만 100%",
       "전환지원금 2월"
     ],
-    "url": "https://okpick.me/issues/ev-subsidy-2027.html"
+    "url": "https://okpick.me/issues/ev-subsidy-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "69",
@@ -1515,7 +1855,12 @@
       "정보보호 공시 확대",
       "주민등록번호"
     ],
-    "url": "https://okpick.me/issues/ci-separation-2027.html"
+    "url": "https://okpick.me/issues/ci-separation-2027.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "70",
@@ -1537,7 +1882,12 @@
       "NPU 33% 향상",
       "갤럭시 S27 미발표"
     ],
-    "url": "https://okpick.me/issues/exynos-2700-2026.html"
+    "url": "https://okpick.me/issues/exynos-2700-2026.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "71",
@@ -1559,7 +1909,12 @@
       "개인정보보호위원회 심의",
       "위험요인평가"
     ],
-    "url": "https://okpick.me/issues/ai-training-privacy-2027.html"
+    "url": "https://okpick.me/issues/ai-training-privacy-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "72",
@@ -1581,7 +1936,12 @@
       "1인 50만원",
       "2027년 하반기 신청"
     ],
-    "url": "https://okpick.me/issues/marriage-grant-100-2027.html"
+    "url": "https://okpick.me/issues/marriage-grant-100-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "73",
@@ -1603,7 +1963,12 @@
       "고 94만 5,000원",
       "중위소득 50%"
     ],
-    "url": "https://okpick.me/issues/education-benefit-2027.html"
+    "url": "https://okpick.me/issues/education-benefit-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "74",
@@ -1625,7 +1990,12 @@
       "연 126만원",
       "온라인 결제 필수"
     ],
-    "url": "https://okpick.me/issues/sports-voucher-2027.html"
+    "url": "https://okpick.me/issues/sports-voucher-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "75",
@@ -1647,7 +2017,12 @@
       "하이패스 할인코드",
       "2027년 12월 31일"
     ],
-    "url": "https://okpick.me/issues/ev-toll-discount-2027.html"
+    "url": "https://okpick.me/issues/ev-toll-discount-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "76",
@@ -1669,7 +2044,12 @@
       "출근길 안전운전",
       "수도권 2~7㎝ 눈"
     ],
-    "url": "https://okpick.me/issues/black-ice-commute-2027.html"
+    "url": "https://okpick.me/issues/black-ice-commute-2027.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "77",
@@ -1691,7 +2071,12 @@
       "수도관 해동",
       "한파"
     ],
-    "url": "https://okpick.me/issues/water-pipe-freeze-prevent-2027.html"
+    "url": "https://okpick.me/issues/water-pipe-freeze-prevent-2027.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "78",
@@ -1713,7 +2098,12 @@
       "제미나이 무료",
       "AI 구독료 절약"
     ],
-    "url": "https://okpick.me/issues/ai-plan-discount-guide-2027.html"
+    "url": "https://okpick.me/issues/ai-plan-discount-guide-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "79",
@@ -1735,7 +2125,12 @@
       "직장인 AI",
       "AI 프롬프트"
     ],
-    "url": "https://okpick.me/issues/ai-choose-tool-guide-2027.html"
+    "url": "https://okpick.me/issues/ai-choose-tool-guide-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "80",
@@ -1757,7 +2152,12 @@
       "개인정보",
       "AI 기본법 표시"
     ],
-    "url": "https://okpick.me/issues/ai-work-prompts-privacy-2027.html"
+    "url": "https://okpick.me/issues/ai-work-prompts-privacy-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "81",
@@ -1780,7 +2180,12 @@
       "LH 신혼·신생아 매입임대",
       "120만원 지원금"
     ],
-    "url": "https://okpick.me/issues/dec28-apply-start-120-scholarship.html"
+    "url": "https://okpick.me/issues/dec28-apply-start-120-scholarship.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "82",
@@ -1803,7 +2208,12 @@
       "1인당 30만원",
       "5부제 · 선불카드"
     ],
-    "url": "https://okpick.me/issues/jeongeup-relief-fund-2027.html"
+    "url": "https://okpick.me/issues/jeongeup-relief-fund-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "voucher",
+    "subgunLabel": "할인·바우처"
   },
   {
     "no": "83",
@@ -1826,7 +2236,12 @@
       "홋카이도 지진",
       "여행경보 팩트체크"
     ],
-    "url": "https://okpick.me/issues/fukuoka-travel-ban-factcheck.html"
+    "url": "https://okpick.me/issues/fukuoka-travel-ban-factcheck.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "84",
@@ -1849,7 +2264,12 @@
       "호미곶·정동진 일출",
       "한파·교통통제 확인처"
     ],
-    "url": "https://okpick.me/issues/2027-first-sunrise-time-spots.html"
+    "url": "https://okpick.me/issues/2027-first-sunrise-time-spots.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "85",
@@ -1872,7 +2292,12 @@
       "냉장고 일주일 메뉴",
       "안 쓰는 구독 점검"
     ],
-    "url": "https://okpick.me/issues/ai-life-prompts-newyear-2027.html"
+    "url": "https://okpick.me/issues/ai-life-prompts-newyear-2027.html",
+    "hub": "issue",
+    "cat6": "tech",
+    "cat6Label": "테크·AI",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "86",
@@ -1895,7 +2320,12 @@
       "카드값 1월 4일 출금",
       "연말 결제일"
     ],
-    "url": "https://okpick.me/issues/year-end-finance-calendar-2026.html"
+    "url": "https://okpick.me/issues/year-end-finance-calendar-2026.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "87",
@@ -1918,7 +2348,12 @@
       "추석 9월 14~16일",
       "3일 연휴 10번"
     ],
-    "url": "https://okpick.me/issues/2027-public-holidays-calendar.html"
+    "url": "https://okpick.me/issues/2027-public-holidays-calendar.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "88",
@@ -1941,7 +2376,12 @@
       "종각역 무정차",
       "종로 도로 통제"
     ],
-    "url": "https://okpick.me/issues/bosingak-new-year-bell-2026.html"
+    "url": "https://okpick.me/issues/bosingak-new-year-bell-2026.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "89",
@@ -1964,7 +2404,12 @@
       "보조배터리 1인 2개",
       "기내 반입 규정"
     ],
-    "url": "https://okpick.me/issues/powerbank-carry-on-100wh-2027.html"
+    "url": "https://okpick.me/issues/powerbank-carry-on-100wh-2027.html",
+    "hub": "issue",
+    "cat6": "life",
+    "cat6Label": "생활·트렌드",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "90",
@@ -1987,7 +2432,12 @@
       "사회보장정보시스템 연도전환",
       "복지급여 신청"
     ],
-    "url": "https://okpick.me/issues/bokjiro-application-pause-2026.html"
+    "url": "https://okpick.me/issues/bokjiro-application-pause-2026.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "91",
@@ -2010,7 +2460,12 @@
       "구직촉진수당 인상",
       "K-유스개런티"
     ],
-    "url": "https://okpick.me/issues/job-seeker-allowance-650k-2027.html"
+    "url": "https://okpick.me/issues/job-seeker-allowance-650k-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "92",
@@ -2033,7 +2488,12 @@
       "10만원 전액 공제",
       "20만원 44%"
     ],
-    "url": "https://okpick.me/issues/hometown-donation-deadline-2026.html"
+    "url": "https://okpick.me/issues/hometown-donation-deadline-2026.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "93",
@@ -2056,7 +2516,12 @@
       "임차급여 계산",
       "주거급여 신청"
     ],
-    "url": "https://okpick.me/issues/housing-benefit-2027-rent.html"
+    "url": "https://okpick.me/issues/housing-benefit-2027-rent.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "94",
@@ -2079,7 +2544,12 @@
       "장기거주 1주택",
       "소득세법 개정 2027"
     ],
-    "url": "https://okpick.me/issues/capital-gains-tax-2027-multi-home.html"
+    "url": "https://okpick.me/issues/capital-gains-tax-2027-multi-home.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "95",
@@ -2102,7 +2572,12 @@
       "중소기업 취업 청년",
       "2027 세법 개정"
     ],
-    "url": "https://okpick.me/issues/sme-youth-tax-exemption-2027.html"
+    "url": "https://okpick.me/issues/sme-youth-tax-exemption-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "tax",
+    "subgunLabel": "세금·감면"
   },
   {
     "no": "96",
@@ -2125,7 +2600,12 @@
       "신용취약자금 1조",
       "소상공인 이차보전 2조"
     ],
-    "url": "https://okpick.me/issues/smallbiz-policy-fund-2027.html"
+    "url": "https://okpick.me/issues/smallbiz-policy-fund-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "97",
@@ -2148,7 +2628,12 @@
       "전통시장 적치물",
       "풍수해보험 보험료 지원"
     ],
-    "url": "https://okpick.me/issues/storm-earthquake-insurance-2027.html"
+    "url": "https://okpick.me/issues/storm-earthquake-insurance-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "98",
@@ -2171,7 +2656,12 @@
       "기초연금 신청 간주",
       "복지급여 직권신청"
     ],
-    "url": "https://okpick.me/issues/welfare-application-improvement-2027.html"
+    "url": "https://okpick.me/issues/welfare-application-improvement-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "welfare",
+    "subgunLabel": "복지·급여"
   },
   {
     "no": "99",
@@ -2194,7 +2684,12 @@
       "면허 종별 세액표",
       "위택스 지방세"
     ],
-    "url": "https://okpick.me/issues/registration-license-tax-jan-2027.html"
+    "url": "https://okpick.me/issues/registration-license-tax-jan-2027.html",
+    "hub": "issue",
+    "cat6": "economy",
+    "cat6Label": "경제·증시",
+    "subgun": null,
+    "subgunLabel": null
   },
   {
     "no": "100",
@@ -2217,7 +2712,12 @@
       "채용 기업 720만 원",
       "고용24 신청"
     ],
-    "url": "https://okpick.me/issues/youth-job-leap-2027.html"
+    "url": "https://okpick.me/issues/youth-job-leap-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
   },
   {
     "no": "101",
@@ -2240,6 +2740,95 @@
       "국가장학금 1월 7일",
       "지역인재장학금 확대"
     ],
-    "url": "https://okpick.me/issues/national-univ-free-tuition-2027.html"
+    "url": "https://okpick.me/issues/national-univ-free-tuition-2027.html",
+    "hub": "subsidy",
+    "cat6": null,
+    "cat6Label": null,
+    "subgun": "incentive",
+    "subgunLabel": "장려금·학자금"
+  },
+  {
+    "no": "102",
+    "slug": "2026-drama-awards-kpop-newyear",
+    "category": "celeb",
+    "categoryLabel": "화제·연예",
+    "date": "2027-01-01",
+    "title": "2026 연기대상 3사 — MBC 지성·SBS 소지섭·KBS 남궁민·장혁 공동 대상",
+    "hookTitle": "지성·소지섭·남궁민·장혁…2026 연기대상 3사 주인공 한눈에",
+    "hook": "2026 MBC 연기대상은 지성, SBS는 소지섭, KBS는 남궁민·장혁 공동 대상입니다. 남궁민은 지상파 3사 연기대상을 모두 석권했고, 1월에는 핑클 22년 만의 완전체 방송과 아이유 정규 6집이 기다립니다.",
+    "summary": [
+      "MBC는 지성('판사 이한영'), SBS는 소지섭('김부장'), KBS는 남궁민('결혼의 완성')과 장혁('문무')이 공동 대상입니다. 남궁민은 고두심 이후 26년 만에 지상파 3사 연기대상을 모두 받은 배우가 됐습니다.",
+      "지성은 2015년 '킬미, 힐미' 이후 11년 만의 MBC 대상이고, 소지섭은 1997년 데뷔작 '모델'을 한 SBS에서 30년 만에 첫 SBS 대상을 받았습니다. 장혁은 '추노' 이후 16년 만의 두 번째 KBS 대상입니다.",
+      "새해 1월에는 핑클 완전체 리얼리티 '핑클컴퍼니'가 1월 15일 오후 8시 30분 KBS 2TV에서 첫 방송합니다. 아이유는 1월 4일 정규 6집 '언노운 퍼슨'을 내고 6년 만에 지상파 음악방송에 출연합니다."
+    ],
+    "tags": [
+      "2026 연기대상",
+      "MBC 지성",
+      "SBS 소지섭",
+      "KBS 남궁민·장혁",
+      "핑클컴퍼니 1월 15일"
+    ],
+    "url": "https://okpick.me/issues/2026-drama-awards-kpop-newyear.html",
+    "hub": "issue",
+    "cat6": "celeb",
+    "cat6Label": "화제·연예",
+    "subgun": null,
+    "subgunLabel": null
+  },
+  {
+    "no": "103",
+    "slug": "dome-stadium-busan-incheon-2026",
+    "category": "sports",
+    "categoryLabel": "스포츠",
+    "date": "2027-01-01",
+    "title": "부산 북항·인천 문학에 돔구장 — 4만 석 대규모, 2034년 준공 목표",
+    "hookTitle": "부산 북항 4만 석·인천 문학 2만 석 돔구장 — 2034년 준공 목표",
+    "hook": "문화체육관광부가 12월 31일 스포츠·공연 복합형 돔구장 후보지로 부산 북항과 인천 문학경기장 일원을 선정했습니다. 부산은 4만 석 이상 대규모(롯데 자이언츠 홈구장), 인천은 2만~4만 석 미만 중규모이고 2031년 착공·2034년 준공이 목표입니다.",
+    "summary": [
+      "문화체육관광부가 12월 31일 돔구장 건립 후보지 공모 결과를 발표했습니다. 대규모 후보지는 부산 북항 재개발 1단계 사업지(동구 초량동 1262), 중규모 후보지는 인천 문학경기장 일원(미추홀구 매소홀로 618)입니다.",
+      "부산은 4만 석 이상·5만 명 이상을 수용하는 대규모 돔구장으로 롯데 자이언츠 홈구장으로 쓰고 비시즌과 장기 원정 기간에는 대형 공연을 유치합니다. 인천은 2만 석 이상 4만 석 미만 중규모입니다.",
+      "2027년 건립 기본구상을 마련해 예비타당성조사를 신청하고, 2029~2030년 설계를 거쳐 2031년 착공·2034년 준공이 목표입니다. 최종 건립은 예비타당성조사 결과에 따라 달라질 수 있습니다."
+    ],
+    "tags": [
+      "돔구장 후보지",
+      "부산 북항 4만 석",
+      "인천 문학경기장",
+      "롯데 자이언츠 홈구장",
+      "2034년 준공 목표"
+    ],
+    "url": "https://okpick.me/issues/dome-stadium-busan-incheon-2026.html",
+    "hub": "issue",
+    "cat6": "sports",
+    "cat6Label": "스포츠",
+    "subgun": null,
+    "subgunLabel": null
+  },
+  {
+    "no": "104",
+    "slug": "sunset-bills-national-assembly-2026",
+    "category": "society",
+    "categoryLabel": "사건·사회",
+    "date": "2027-01-01",
+    "title": "일몰 4시간 앞두고 지방세법·지방세기본법 통과 — 지방주거복지세 신설",
+    "hookTitle": "일몰 4시간 전 극적 타결 — 지방세법·지방세기본법 국회 통과, 지방주거복지세 신설",
+    "hook": "12월 31일 국회 본회의에서 지방세법·지방세기본법 개정안이 가결됐습니다. 담배소비세분 지방교육세(2025년 기준 1조 5,000억 원)가 폐지돼 지방주거복지세와 소방분 지역자원시설세로 50대 50 배분됩니다. 일몰법안 8건 가운데 5건은 처리됐고 3건은 1월로 미뤄졌습니다.",
+    "summary": [
+      "12월 31일 국회 본회의에서 지방세법·지방세기본법 개정안이 가결됐습니다. 사흘간 이어진 국민의힘 필리버스터는 31일 오후 7시 48분께 중단됐고, 국민의힘 의원들은 표결에 참여하지 않았습니다.",
+      "담배소비세분 지방교육세(2025년 기준 1조 5,000억 원)가 폐지되고 세원이 지방주거복지세와 소방분 지역자원시설세로 전환돼 2029년 12월 31일까지 50대 50으로 배분됩니다. 세무조사 방해 과태료 상한은 500만 원에서 5,000만 원으로 오릅니다.",
+      "29일 통과한 3건(청년고용촉진특별법·예금자보호법·지방세특례제한법)을 포함해 일몰법안 8건 가운데 5건이 처리됐습니다. 기금관리기본법·세종시특별법·지방교육재정교부금법 3건은 내년 1월 처리로 미뤄졌습니다."
+    ],
+    "tags": [
+      "일몰법안 국회 통과",
+      "지방주거복지세 신설",
+      "담배소비세분 지방교육세 폐지",
+      "지방세법 12월 31일",
+      "소방분 지역자원시설세"
+    ],
+    "url": "https://okpick.me/issues/sunset-bills-national-assembly-2026.html",
+    "hub": "issue",
+    "cat6": "society",
+    "cat6Label": "사건·사회",
+    "subgun": null,
+    "subgunLabel": null
   }
 ]
