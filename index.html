@@ -129,6 +129,16 @@
   .alllink:hover,.alllink:focus-visible{filter:brightness(1.18)}
   .alllink.ghost{background:#FFFFFF;color:var(--ink);border:1.5px solid var(--ink)}
 
+  /* AI 프롬프트 창고 진입 */
+  .promo{margin-top:10px;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#FFFFFF;box-shadow:3px 3px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .promo:hover,.promo:focus-visible{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);outline:none}
+  .promo:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+  .promo .pi{flex:none;width:36px;height:36px;border-radius:9px;background:var(--ink);display:grid;place-items:center;font-size:18px;line-height:1}
+  .promo .pt2{flex:1;min-width:0}
+  .promo .pt2 b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);line-height:1.3}
+  .promo .pt2 span{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.45;letter-spacing:-0.01em;word-break:keep-all}
+  .promo .pa{flex:none;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink)}
+
   /* 쿠팡 파트너스 배너 (실제 위젯 · 공정위 문구 포함) */
   .cp-banner{margin-top:14px;padding:9px 9px 9px;border:1.5px solid var(--ink);border-radius:12px;background:var(--dark);box-shadow:3px 3px 0 rgba(15,17,21,.28)}
   .cp-banner .cp-disc{margin:0 0 8px;padding:0 2px;background:none;color:var(--lime);font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;text-align:center;word-break:keep-all}
@@ -352,6 +362,12 @@
         </a>
       </div>
     </section>
+
+    <a class="promo" href="./prompts.html" aria-label="AI 프롬프트 창고 — 실전 프롬프트 20선 보기">
+      <span class="pi" aria-hidden="true">🧠</span>
+      <span class="pt2"><b>AI 프롬프트 창고</b><span>업무·보고·글쓰기·돈·여행·살림 실전 프롬프트 20선 — 복사해서 바로 쓰고, 내 프롬프트도 자랑하기</span></span>
+      <span class="pa" aria-hidden="true">→</span>
+    </a>
 
     <section class="sec" id="guides" aria-labelledby="guides-h">
       <div class="sec-head">
