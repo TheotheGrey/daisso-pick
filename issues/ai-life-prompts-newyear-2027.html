@@ -250,6 +250,11 @@
   .pbox .pl{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:1.1px;color:var(--soft)}
   .pbox .pt{margin:0;padding:9px 10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;font-size:11.5px;line-height:1.65;font-weight:600;white-space:pre-wrap;word-break:break-word}
   .pbox .ps{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);font-weight:600;word-break:keep-all}
+  .pbox .phd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+  .pbox .phd .pl{margin:0;flex:1 1 auto;min-width:0}
+  .pbox .pcp{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:34px;padding:0 12px;background:#FFFFFF;border:1.5px solid #D4D4D4;border-radius:8px;color:#111111;font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .pbox .pcp:hover,.pbox .pcp:focus-visible{border-color:#111111}
+  .pbox .pcp.is-done,.pbox .pcp.is-done:hover{background:#111111;border-color:#111111;color:#C8FF3E}
   @media (max-width:350px){.prevnext{grid-template-columns:1fr}.prevnext a.nx{text-align:left}.prevnext a.nx .pt{align-self:flex-start}}
 
 </style>
@@ -337,7 +342,10 @@
       <h2><span class="num">02</span> 그대로 복붙 — 프롬프트 전문 5개</h2>
       <p>[ ] 부분만 내 상황으로 바꿔 붙여 넣으세요. 숫자·<wbr>날짜·<wbr>이름은 내가 적은 그대로 유지하라고 적는 것이 핵심입니다.</p>
       <div class="pbox">
-        <p class="pl">PROMPT 01 ·<wbr> 1월 일정 정리</p>
+        <div class="phd">
+          <p class="pl">PROMPT 01 ·<wbr> 1월 일정 정리</p>
+          <button type="button" class="pcp" aria-label="프롬프트 복사">복사</button>
+        </div>
         <p class="pt">너는 내 일정을 정리하는 비서야.
 아래 1월 일정을 날짜순 표로 정리해 줘.
 
@@ -352,7 +360,10 @@
         <p class="ps">메모에 없는 날짜·<wbr>시간이 나오면 잘라 내세요. 요일은 직접 한 번 더 확인합니다.</p>
       </div>
       <div class="pbox">
-        <p class="pl">PROMPT 02 ·<wbr> 연말정산 서류 체크</p>
+        <div class="phd">
+          <p class="pl">PROMPT 02 ·<wbr> 연말정산 서류 체크</p>
+          <button type="button" class="pcp" aria-label="프롬프트 복사">복사</button>
+        </div>
         <p class="pt">너는 연말정산 준비를 돕는 세무 보조야.
 2026년 귀속 연말정산에 챙길 서류 체크리스트를 만들어 줘.
 
@@ -368,7 +379,10 @@
         <p class="ps">세율·<wbr>한도·<wbr>대상은 AI 답을 그대로 쓰지 말고 홈택스·<wbr>국세청 공지로 확인하세요.</p>
       </div>
       <div class="pbox">
-        <p class="pl">PROMPT 03 ·<wbr> 냉장고 일주일 메뉴</p>
+        <div class="phd">
+          <p class="pl">PROMPT 03 ·<wbr> 냉장고 일주일 메뉴</p>
+          <button type="button" class="pcp" aria-label="프롬프트 복사">복사</button>
+        </div>
         <p class="pt">너는 우리 집 냉장고만 써서 일주일 메뉴를 짜 주는 요리 도우미야.
 아래 재료로 5일 저녁 메뉴와 장보기 목록을 짜 줘.
 
@@ -382,7 +396,10 @@
         <p class="ps">알레르기·<wbr>못 먹는 재료가 있다면 [조건]에 한 줄로 적어 두세요.</p>
       </div>
       <div class="pbox">
-        <p class="pl">PROMPT 04 ·<wbr> 안 쓰는 구독 점검</p>
+        <div class="phd">
+          <p class="pl">PROMPT 04 ·<wbr> 안 쓰는 구독 점검</p>
+          <button type="button" class="pcp" aria-label="프롬프트 복사">복사</button>
+        </div>
         <p class="pt">너는 내 구독·<wbr>정기결제를 점검하는 가계부 도우미야.
 아래 결제 내역을 보고 안 쓰는 구독만 골라 표로 정리해 줘.
 
@@ -397,7 +414,10 @@
         <p class="ps">카드번호·<wbr>계좌번호는 지우고 서비스 이름과 요금만 적으세요.</p>
       </div>
       <div class="pbox">
-        <p class="pl">PROMPT 05 ·<wbr> 새해 목표 주간 행동화</p>
+        <div class="phd">
+          <p class="pl">PROMPT 05 ·<wbr> 새해 목표 주간 행동화</p>
+          <button type="button" class="pcp" aria-label="프롬프트 복사">복사</button>
+        </div>
         <p class="pt">너는 나를 이번 주 안에 한 걸음 움직이게 하는 코치야.
 아래 새해 목표를 이번 주에 할 수 있는 작은 행동으로 쪼개 줘.
 
@@ -505,6 +525,54 @@
     <p class="ok-foot-copy">© 2026 okpick.me</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  function legacyCopy(text){
+    return new Promise(function(resolve,reject){
+      var ta=document.createElement("textarea");
+      ta.value=text;
+      ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="0"; ta.style.left="-9999px";
+      ta.style.opacity="0"; ta.style.fontSize="16px";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0,ta.value.length); }catch(e){}
+      var ok=false;
+      try{ ok=document.execCommand("copy"); }catch(e){ ok=false; }
+      document.body.removeChild(ta);
+      if(ok) resolve(); else reject(new Error("execCommand failed"));
+    });
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  document.addEventListener("click",function(e){
+    var btn=e.target&&e.target.closest?e.target.closest(".pcp"):null;
+    if(!btn) return;
+    var box=btn.closest(".pbox");
+    var p=box?box.querySelector(".pt"):null;
+    if(!p) return;
+    var text=p.textContent.replace(/\s+$/,"");
+    if(!text) return;
+    var orig=btn.getAttribute("data-lbl")||btn.textContent;
+    btn.setAttribute("data-lbl",orig);
+    copyText(text).then(function(){
+      btn.classList.add("is-done");
+      btn.textContent="복사됨 ✓";
+      clearTimeout(btn._cpT);
+      btn._cpT=setTimeout(function(){ btn.classList.remove("is-done"); btn.textContent=orig; },1800);
+    }).catch(function(){
+      btn.textContent="복사 실패";
+      clearTimeout(btn._cpT);
+      btn._cpT=setTimeout(function(){ btn.textContent=orig; },1800);
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
