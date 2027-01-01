@@ -1,6 +1,6 @@
 # okpick.me
 
-> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 613종), 쇼핑등대(생활필수템 252종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 전국 현지인 맛집 지도(8권역 맛집 1,000곳), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 2027 기준 중위소득 계산기·지원금 20선, 생활·여행 가이드 24편, 이슈·브리핑 52편과 지원금·정책 브리핑 52편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 613종), 쇼핑등대(생활필수템 252종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 전국 현지인 맛집 지도(8권역 맛집 1,000곳), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 2027 기준 중위소득 계산기·지원금 20선, 생활·여행 가이드 24편, 이슈·브리핑 55편과 지원금·정책 브리핑 52편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
 
 ## 무료 도구
 
@@ -40,7 +40,7 @@
 - [2027년 4대보험료율](https://okpick.me/guides/four-insurance-2027.html): 국민연금 9.5%→10%(근로자·사업주 각 5.0%), 건강보험료율 7.19% 동결(근로자 3.595%), 장기요양 건보료의 13.14%→13.90%(0.9994%), 고용보험 2.0% 인상안은 시행령 공포 전. 월급별 국민연금·장기요양 인상액과 월 300만원 +8,320원 계산.
 - [2027년 최저임금 10,700원](https://okpick.me/guides/minimum-wage-2027.html): 시급 10,700원(+3.7%), 월 환산 2,236,300원(209시간), 주휴수당 85,600원(주 40시간)·주 15시간 미만 미지급, 수습 90%(9,630원), 산입·비산입 임금, 4대보험 공제 후 실수령액 약 197만 4,000원 계산 예시.
 
-## 이슈·브리핑 (52편 · 화제·연예·사건·사회·경제·증시·테크·AI·스포츠·생활·트렌드 · 2027-01-01 기준 확인)
+## 이슈·브리핑 (55편 · 화제·연예·사건·사회·경제·증시·테크·AI·스포츠·생활·트렌드 · 2027-01-02 기준 확인)
 
 - [12월 27일 최강 한파·수도권 최대 7㎝ 눈 — 아침 최저 영하 16도](https://okpick.me/issues/cold-wave-snow-2026-12-27.html): 12월 27일 아침 최저 영하 16~영하 4도, 서울·인천·경기 2~7㎝·전북·전남 서해안 최대 20㎝ 이상 눈, 빙판길·동파 주의.
 - [통합 대한항공 아시아나 마일리지 — 10년 별도 운영·전환 1:0.82·12월 31일 소멸](https://okpick.me/issues/korean-air-asiana-mileage.html): 12월 17일 통합 대한항공 출범. 아시아나 마일리지 10년 별도 운영, 스카이패스 전환 탑승 1:1·제휴 1:0.82, 12월 31일 만료분 1월 1일 0시 소멸.
@@ -94,7 +94,10 @@
 - [2026 연기대상 3사 — MBC 지성·SBS 소지섭·KBS 남궁민·장혁 공동 대상](https://okpick.me/issues/2026-drama-awards-kpop-newyear.html): 2026 MBC 연기대상은 지성, SBS는 소지섭, KBS는 남궁민·장혁 공동 대상입니다. 남궁민은 지상파 3사 연기대상을 모두 석권했고, 1월에는 핑클 22년 만의 완전체 방송과 아이유 정규 6집이 기다립니다.
 - [부산 북항·인천 문학에 돔구장 — 4만 석 대규모, 2034년 준공 목표](https://okpick.me/issues/dome-stadium-busan-incheon-2026.html): 문화체육관광부가 12월 31일 스포츠·공연 복합형 돔구장 후보지로 부산 북항과 인천 문학경기장 일원을 선정했습니다. 부산은 4만 석 이상 대규모(롯데 자이언츠 홈구장), 인천은 2만~4만 석 미만 중규모이고 2031년 착공·2034년 준공이 목표입니다.
 - [일몰 4시간 앞두고 지방세법·지방세기본법 통과 — 지방주거복지세 신설](https://okpick.me/issues/sunset-bills-national-assembly-2026.html): 12월 31일 국회 본회의에서 지방세법·지방세기본법 개정안이 가결됐습니다. 담배소비세분 지방교육세(2025년 기준 1조 5,000억 원)가 폐지돼 지방주거복지세와 소방분 지역자원시설세로 50대 50 배분됩니다. 일몰법안 8건 가운데 5건은 처리됐고 3건은 1월로 미뤄졌습니다.
-- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 화제·연예 1편, 사건·사회 13편, 경제·증시 14편, 테크·AI 13편, 스포츠 1편, 생활·트렌드 10편. 검색창·카테고리 필터·최신순/조회순/마감순 정렬 제공. 지원금·장학금·복지·세금 혜택 글은 지원금 허브(subsidy.html)에 따로 정리.
+- [Grok 5 베타 공개·프론티어AI 4조 6,450억 공모 — 2027 새해 AI 경쟁](https://okpick.me/issues/grok-5-frontier-ai-2027.html): SpaceXSI가 2026년 12월 31일 Grok 5 베타 공개. AA 지능지수 60점, API 베타 50% 할인. 과기정통부 프론티어AI 4조 6,450억 민간 컨소시엄 공모(~3/30).
+- [2027년 1월 개봉·공개작 — 흑백요리사3·삼체2·국제시장2·정가네](https://okpick.me/issues/january-2027-movies-ott-lineup.html): 2027년 1월 넷플릭스 흑백요리사 시즌3(1/5)·삼체 시즌2(1/14)·오징어 게임 VIP 챌린지(1/27), 극장 정가네·고딩형사(1/13)·국제시장2(1/27), 디즈니+ 현혹(1/6).
+- [2027 KBO 스프링캠프 — 1월 20일 전후 출국, 3월 20일 역대 가장 이른 개막](https://okpick.me/issues/kbo-spring-camp-2027.html): 2027 KBO 스프링캠프: 대부분 1월 20일 전후 출국, KBO 참가활동기간 1월 25일 시작. 3월 20일 역대 가장 이른 개막(개막전 5개 구장), 올스타전 7월 3일.
+- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 화제·연예 2편, 사건·사회 13편, 경제·증시 14편, 테크·AI 14편, 스포츠 2편, 생활·트렌드 10편. 검색창·카테고리 필터·최신순/조회순/마감순 정렬 제공. 지원금·장학금·복지·세금 혜택 글은 지원금 허브(subsidy.html)에 따로 정리.
 
 ## 지원금·정책 브리핑 (52편 · 2027-01-01 기준 확인 · 지원금 계산기·20선과 함께)
 
@@ -171,7 +174,7 @@ okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스
 
 ## English Summary
 
-okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 104 dated posts — 52 issues (https://okpick.me/issues.html) and 52 subsidy/policy briefings (https://okpick.me/subsidy.html) — verified 2027-01-01. The English section has fifteen pages:
+okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 107 dated posts — 55 issues (https://okpick.me/issues.html) and 52 subsidy/policy briefings (https://okpick.me/subsidy.html) — verified 2027-01-02. The English section has fifteen pages:
 
 - [okpick English home](https://okpick.me/en/): links to the English tool, English travel guides and the Korean-only tools.
 - [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (46 unique, checked 2026-12-25), with live booking prices.
