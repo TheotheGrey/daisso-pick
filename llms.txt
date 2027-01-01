@@ -1,6 +1,6 @@
 # okpick.me
 
-> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 613종), 쇼핑등대(생활필수템 252종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 전국 현지인 맛집 지도(8권역 맛집 1,000곳), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 2027 기준 중위소득 계산기·지원금 20선, 생활·여행 가이드 24편, 이슈·브리핑 55편과 지원금·정책 브리핑 52편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
+> okpick.me는 한국어로 생활 결정을 10초 안에 끝내 주는 무료 웹 도구 허브입니다. 오늘뭐먹지(레시피 613종), 쇼핑등대(생활필수템 252종), 여행비교(도시별 eSIM·숙소·교통·여행 준비물), 전국 현지인 맛집 지도(8권역 맛집 1,000곳), 복리·배당금·ISA 절세 계산기, 주식 물타기·수익률·양도세 계산기, 2027 기준 중위소득 계산기·지원금 20선, 생활·여행 가이드 24편, 이슈·브리핑 58편과 지원금·정책 브리핑 52편을 한곳에 모았습니다. 가입·로그인 없이 무료로 쓰고, 화면에서 고른 내용은 서버로 보내지 않습니다.
 
 ## 무료 도구
 
@@ -40,7 +40,7 @@
 - [2027년 4대보험료율](https://okpick.me/guides/four-insurance-2027.html): 국민연금 9.5%→10%(근로자·사업주 각 5.0%), 건강보험료율 7.19% 동결(근로자 3.595%), 장기요양 건보료의 13.14%→13.90%(0.9994%), 고용보험 2.0% 인상안은 시행령 공포 전. 월급별 국민연금·장기요양 인상액과 월 300만원 +8,320원 계산.
 - [2027년 최저임금 10,700원](https://okpick.me/guides/minimum-wage-2027.html): 시급 10,700원(+3.7%), 월 환산 2,236,300원(209시간), 주휴수당 85,600원(주 40시간)·주 15시간 미만 미지급, 수습 90%(9,630원), 산입·비산입 임금, 4대보험 공제 후 실수령액 약 197만 4,000원 계산 예시.
 
-## 이슈·브리핑 (55편 · 화제·연예·사건·사회·경제·증시·테크·AI·스포츠·생활·트렌드 · 2027-01-02 기준 확인)
+## 이슈·브리핑 (58편 · 화제·연예·사건·사회·경제·증시·테크·AI·스포츠·생활·트렌드 · 2027-01-02 기준 확인)
 
 - [12월 27일 최강 한파·수도권 최대 7㎝ 눈 — 아침 최저 영하 16도](https://okpick.me/issues/cold-wave-snow-2026-12-27.html): 12월 27일 아침 최저 영하 16~영하 4도, 서울·인천·경기 2~7㎝·전북·전남 서해안 최대 20㎝ 이상 눈, 빙판길·동파 주의.
 - [통합 대한항공 아시아나 마일리지 — 10년 별도 운영·전환 1:0.82·12월 31일 소멸](https://okpick.me/issues/korean-air-asiana-mileage.html): 12월 17일 통합 대한항공 출범. 아시아나 마일리지 10년 별도 운영, 스카이패스 전환 탑승 1:1·제휴 1:0.82, 12월 31일 만료분 1월 1일 0시 소멸.
@@ -97,7 +97,10 @@
 - [Grok 5 베타 공개·프론티어AI 4조 6,450억 공모 — 2027 새해 AI 경쟁](https://okpick.me/issues/grok-5-frontier-ai-2027.html): SpaceXSI가 2026년 12월 31일 Grok 5 베타 공개. AA 지능지수 60점, API 베타 50% 할인. 과기정통부 프론티어AI 4조 6,450억 민간 컨소시엄 공모(~3/30).
 - [2027년 1월 개봉·공개작 — 흑백요리사3·삼체2·국제시장2·정가네](https://okpick.me/issues/january-2027-movies-ott-lineup.html): 2027년 1월 넷플릭스 흑백요리사 시즌3(1/5)·삼체 시즌2(1/14)·오징어 게임 VIP 챌린지(1/27), 극장 정가네·고딩형사(1/13)·국제시장2(1/27), 디즈니+ 현혹(1/6).
 - [2027 KBO 스프링캠프 — 1월 20일 전후 출국, 3월 20일 역대 가장 이른 개막](https://okpick.me/issues/kbo-spring-camp-2027.html): 2027 KBO 스프링캠프: 대부분 1월 20일 전후 출국, KBO 참가활동기간 1월 25일 시작. 3월 20일 역대 가장 이른 개막(개막전 5개 구장), 올스타전 7월 3일.
-- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 화제·연예 2편, 사건·사회 13편, 경제·증시 14편, 테크·AI 14편, 스포츠 2편, 생활·트렌드 10편. 검색창·카테고리 필터·최신순/조회순/마감순 정렬 제공. 지원금·장학금·복지·세금 혜택 글은 지원금 허브(subsidy.html)에 따로 정리.
+- [2026년 수출 1조 1,931억 달러 역대 최대 — 세계 4위·무역흑자 4,048억 달러](https://okpick.me/issues/2026-exports-1t-record-2027.html): 2026년 수출 1조 1,931억 달러(+68.2%)·수입 7,883억 달러·무역수지 4,048억 달러 흑자로 모두 역대 최대. 반도체 5,342억 달러(+208.1%)·컴퓨터 629억 달러(+357.7%), 세계 4위 수출국 전망. 12월 수출 1,413억 달러(+103.3%).
+- [영국 '흡연 없는 세대' 시행 — 2009년 이후 출생 담배 평생 못 산다](https://okpick.me/issues/uk-smoke-free-generation-2027.html): 영국, 2027년 1월 1일부터 2009년 1월 1일 이후 출생자에게 담배·허브형 흡연제품·권련지 판매 금지(세대별 판매 금지). 대리 구매도 불법, 현장 벌금 200파운드·기소 시 최대 2,500파운드(북아일랜드 250·5,000파운드). 전자담배는 제외.
+- [AI 해킹 공포에 美 5개 주 비상사태 — 메릴랜드·미주리·캔자스·와이오밍·버지니아](https://okpick.me/issues/ai-cyber-emergency-five-states-2027.html): 미국 버지니아가 12월 31일 AI 기반 사이버 공격에 45일 비상사태 선포(행정명령 27호·최대 1,200만 달러·주방위군). 메릴랜드 12/11·미주리 12/15·캔자스 12/21·와이오밍 12/28에 이어 5번째. 12월 1일 이후 사고 대응 요청 3,000% 증가.
+- [이슈·브리핑 전체 허브](https://okpick.me/issues.html): 화제·연예 2편, 사건·사회 14편, 경제·증시 15편, 테크·AI 15편, 스포츠 2편, 생활·트렌드 10편. 검색창·카테고리 필터·최신순/조회순/마감순 정렬 제공. 지원금·장학금·복지·세금 혜택 글은 지원금 허브(subsidy.html)에 따로 정리.
 
 ## 지원금 상세 가이드 (5편 · 2027-01-02 기준 확인 · subsidy.html 카드에서 연결 · 제휴 링크 없음)
 
@@ -182,7 +185,7 @@ okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스
 
 ## English Summary
 
-okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 107 dated posts — 55 issues (https://okpick.me/issues.html) and 52 subsidy/policy briefings (https://okpick.me/subsidy.html) — plus five evergreen 2027 subsidy detail guides (emergency welfare https://okpick.me/subsidies/emergency-welfare.html, utility bill discounts https://okpick.me/subsidies/utility-discount.html, youth culture pass https://okpick.me/subsidies/youth-culture-pass.html, copayment ceiling refunds https://okpick.me/subsidies/copay-cap.html, rural basic income https://okpick.me/subsidies/rural-basic.html) — verified 2027-01-02. The English section has fifteen pages:
+okpick.me is a free, no-sign-up hub for everyday decisions. It also runs a Korean-only Issues & Briefing board with 110 dated posts — 58 issues (https://okpick.me/issues.html) and 52 subsidy/policy briefings (https://okpick.me/subsidy.html) — plus five evergreen 2027 subsidy detail guides (emergency welfare https://okpick.me/subsidies/emergency-welfare.html, utility bill discounts https://okpick.me/subsidies/utility-discount.html, youth culture pass https://okpick.me/subsidies/youth-culture-pass.html, copayment ceiling refunds https://okpick.me/subsidies/copay-cap.html, rural basic income https://okpick.me/subsidies/rural-basic.html) — verified 2027-01-02. The English section has fifteen pages:
 
 - [okpick English home](https://okpick.me/en/): links to the English tool, English travel guides and the Korean-only tools.
 - [Travel Compare (English)](https://okpick.me/en/travel.html): pick one of 14 cities — Tokyo, Osaka, Fukuoka, Sapporo, Bangkok, Taipei, Da Nang, Bali, Seoul, Busan, Jeju, Gangneung, Gyeongju, Sokcho — and compare eSIM, stays, activities, transport and travel essentials on one screen. Only verified affiliate links (46 unique, checked 2026-12-25), with live booking prices.
