@@ -209,6 +209,58 @@
   .ok-langbar button{appearance:none;background:none;border:0;color:#8C94A1;font-size:16px;line-height:1;padding:2px 6px;cursor:pointer}
   .ok-langbar button:hover,.ok-langbar button:focus-visible{color:#FFFFFF}
 
+
+  /* ── 아침 3분 브리핑 (2027-01-02) ── */
+  .brief{position:relative;overflow:hidden;background:
+      radial-gradient(240px 180px at 108% -18%, rgba(200,255,62,.20), rgba(200,255,62,0) 70%),
+      #0F1115;
+    color:#FFFFFF;border-radius:16px;padding:13px 13px 12px}
+  .bf-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .bf-k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--lime);white-space:nowrap}
+  .bf-min{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:rgba(200,255,62,.14);border:1px solid rgba(200,255,62,.5);color:var(--lime);font-size:10px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap}
+
+  .bf-weather{display:block;margin-top:9px;padding:9px 11px;border-radius:10px;background:#1A1E26;border:1px solid #2A2F38}
+  .bf-weather:hover,.bf-weather:focus-visible{border-color:rgba(200,255,62,.6)}
+  .bf-weather:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .bf-wl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;color:var(--lime);letter-spacing:-0.01em}
+  .bf-wl span{flex:none;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.02em;color:#8C94A1}
+  .bf-wt{display:block;margin-top:3px;font-size:11.5px;font-weight:600;line-height:1.5;color:#E6E9EE;letter-spacing:-0.015em;word-break:keep-all}
+
+  .bf-h{margin:13px 2px 2px;font-size:11.5px;font-weight:800;letter-spacing:-0.01em;color:var(--lime);line-height:1.3}
+  .bf-h em{font-style:normal;color:#8C94A1;font-weight:700;font-size:10px;font-family:var(--mono);letter-spacing:0.08em;margin-left:5px}
+
+  .bf-list{list-style:none;margin:0;padding:0}
+  .bf-list li{margin:0}
+  .bf-list li[hidden]{display:none !important}
+  .bf-list a{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #232833}
+  .bf-list li:first-child a{border-top:0}
+  .bf-list a:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:6px}
+  .bf-n{flex:none;width:20px;height:20px;border-radius:5px;background:var(--lime);color:var(--dark);display:grid;place-items:center;font-family:var(--num);font-size:11.5px;font-weight:900;line-height:1}
+  .bf-tx{flex:1;min-width:0}
+  .bf-tx b{display:block;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-0.03em;color:#FFFFFF;word-break:keep-all}
+  .bf-tx span{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:#8C94A1;letter-spacing:-0.01em;line-height:1.4;word-break:keep-all}
+  .bf-ar{flex:none;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--lime)}
+
+  .bf-d{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 6px;border-radius:6px;background:var(--lime);color:var(--dark);font-family:var(--num);font-size:11.5px;font-weight:900;letter-spacing:-0.01em;line-height:1;white-space:nowrap}
+
+  .bf-prompt{display:block;margin-top:2px;padding:10px 11px;border-radius:10px;background:#1A1E26;border:1px solid #2A2F38}
+  .bf-prompt:hover,.bf-prompt:focus-visible{border-color:rgba(200,255,62,.6)}
+  .bf-prompt:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .bf-pl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;letter-spacing:0.01em;color:var(--lime)}
+  .bf-pl span{flex:none;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.02em;color:#8C94A1}
+  .bf-pt{display:block;margin-top:4px;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-0.03em;color:#FFFFFF;word-break:keep-all}
+  .bf-pd{display:block;margin-top:2px;font-size:11px;font-weight:600;line-height:1.5;color:#A9B1BD;letter-spacing:-0.01em;word-break:keep-all}
+
+  .bf-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+  .bf-quick a{display:flex;align-items:center;justify-content:center;height:38px;border-radius:8px;background:#1A1E26;border:1px solid #2A2F38;color:#FFFFFF;font-size:11.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .bf-quick a.hot{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+  .bf-quick a:hover,.bf-quick a:focus-visible{border-color:var(--lime);color:var(--lime)}
+  .bf-quick a.hot:hover,.bf-quick a.hot:focus-visible{filter:brightness(1.06);color:var(--dark)}
+  .bf-quick a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+  .bf-more{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;min-height:34px;padding:4px 8px;border-radius:8px;border:1px dashed #3A424E;font-size:11px;font-weight:700;color:#A9B1BD;letter-spacing:-0.01em;text-align:center;line-height:1.4}
+  .bf-more:hover,.bf-more:focus-visible{color:var(--lime);border-color:rgba(200,255,62,.6)}
+
   @media (max-width:359px){
     .dday{font-size:40px}
     .bigtx .l2{font-size:17px}
@@ -217,6 +269,8 @@
     .tool .nm{font-size:10px}
     .tool .ds{font-size:7.5px}
     .guide .tt{font-size:12.5px}
+    .bf-tx b{font-size:11.5px}
+    .bf-quick a{font-size:10.5px}
   }
 </style>
   <script src="/assets/pv.js" defer></script>
@@ -247,7 +301,7 @@
     </div>
 
     <div class="kicker">
-      <span class="date">2027.01.01 FRI</span>
+      <span class="date">2027.01.02 SAT</span>
       <span class="bar"></span>
       <span class="ko">오늘의 이슈</span>
     </div>
@@ -285,6 +339,54 @@
   <!-- 화이트 시트 -->
   <main class="sheet">
 
+    <!-- 아침 3분 브리핑 (2027-01-02 신설) -->
+    <section class="sec" id="brief" aria-labelledby="brief-h">
+      <div class="sec-head">
+        <h2 id="brief-h">아침 3분 브리핑</h2>
+        <span class="lbl">MORNING · 3MIN</span>
+      </div>
+      <div class="brief">
+        <div class="bf-top">
+          <span class="bf-k">2027.01.02 SAT · MORNING BRIEF</span>
+          <span class="bf-min">3분 컷</span>
+        </div>
+
+        <a class="bf-weather" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener noreferrer">
+          <span class="bf-wl">오늘 날씨 · 한파 <span>기상청 날씨누리 ↗</span></span>
+          <span class="bf-wt">아침 최저 -13~2℃, 서울 -12~-4℃ · 전주 -4~-2℃ 눈. 전북 북부 내륙(전주·익산) 대설예비특보, 빙판길 주의</span>
+        </a>
+
+        <h3 class="bf-h">오늘 핵심 이슈 TOP 3<em>ISSUE 104·103·102</em></h3>
+        <ol class="bf-list">
+          <li><a href="./issues/sunset-bills-national-assembly-2026.html"><span class="bf-n">1</span><span class="bf-tx"><b>일몰 4시간 전 극적 타결 — 지방세법·지방세기본법 국회 통과, 지방주거복지세 신설</b><span>사건·사회 · 01.01</span></span><span class="bf-ar" aria-hidden="true">→</span></a></li>
+          <li><a href="./issues/dome-stadium-busan-incheon-2026.html"><span class="bf-n">2</span><span class="bf-tx"><b>부산 북항 4만 석·인천 문학 2만 석 돔구장 — 2034년 준공 목표</b><span>스포츠 · 01.01</span></span><span class="bf-ar" aria-hidden="true">→</span></a></li>
+          <li><a href="./issues/2026-drama-awards-kpop-newyear.html"><span class="bf-n">3</span><span class="bf-tx"><b>지성·소지섭·남궁민·장혁…2026 연기대상 3사 주인공 한눈에</b><span>화제·연예 · 01.01</span></span><span class="bf-ar" aria-hidden="true">→</span></a></li>
+        </ol>
+
+        <h3 class="bf-h">곧 마감 D-DAY<em>1월 7~8일</em></h3>
+        <ul class="bf-list bf-ddays">
+          <li data-deadline="2027-01-07T14:00:00+09:00"><a href="./issues/forest-card-2027.html"><span class="bf-d">D-5</span><span class="bf-tx"><b>산림복지서비스이용권 상반기 신청 마감</b><span>1/7(목) 14:00 · 1인 10만원·6만 1,600명</span></span><span class="bf-ar" aria-hidden="true">→</span></a></li>
+          <li data-deadline="2027-01-07T18:00:00+09:00"><a href="./issues/national-scholarship-2027-1.html"><span class="bf-d">D-5</span><span class="bf-tx"><b>국가장학금 1학기 1차 신청 마감</b><span>1/7(목) 18:00 · 학자금 지원구간 5단계 개편</span></span><span class="bf-ar" aria-hidden="true">→</span></a></li>
+          <li data-deadline="2027-01-08T18:00:00+09:00"><a href="./issues/youth-future-savings-2027.html"><span class="bf-d">D-6</span><span class="bf-tx"><b>청년미래적금 비수도권 25% 소급 신청 마감</b><span>1/8(금) 18:00 · 비수도권 중소기업 청년 직접 신청</span></span><span class="bf-ar" aria-hidden="true">→</span></a></li>
+        </ul>
+
+        <h3 class="bf-h">오늘의 AI 프롬프트<em>총 35선</em></h3>
+        <a class="bf-prompt" id="bfPrompt" href="./prompts.html#p12">
+          <span class="bf-pl">복사해서 바로 쓰는 프롬프트 <span>prompts.html ↗</span></span>
+          <b class="bf-pt" id="bfPromptTitle">연말정산 준비 서류 체크리스트 — 내 조건별 질문형</b>
+          <span class="bf-pd" id="bfPromptDesc">1월 연말정산 전, 내가 챙길 서류를 빠뜨리지 않게.</span>
+        </a>
+
+        <div class="bf-quick" aria-label="자주 쓰는 도구 바로가기">
+          <a href="./issues.html">이슈 전체</a>
+          <a class="hot" href="./subsidy.html">지원금</a>
+          <a href="./prompts.html">AI 프롬프트</a>
+          <a href="./foodmap.html">맛집지도</a>
+        </div>
+        <a class="bf-more" href="./subsidy.html#briefing">마감 임박 일정 전체 · 지원금·정책 브리핑 52편 →</a>
+      </div>
+    </section>
+
     <section class="sec" id="issues" aria-labelledby="issues-h">
       <div class="sec-head">
         <h2 id="issues-h">이슈·브리핑</h2>
@@ -292,19 +394,19 @@
       </div>
       <div class="feed">
         <a class="issue" href="./issues/sunset-bills-national-assembly-2026.html">
-          <div class="im"><span class="no">01</span><span class="badge cat">사건·사회</span><span class="badge soon">오늘</span><span class="date">01.01</span></div>
+          <div class="im"><span class="no">01</span><span class="badge cat">사건·사회</span><span class="badge soon">어제</span><span class="date">01.01</span></div>
           <h3>일몰 4시간 전 극적 타결 — 지방세법·지방세기본법 국회 통과, 지방주거복지세 신설</h3>
           <p>12월 31일 국회 본회의에서 지방세법·지방세기본법 개정안이 가결됐습니다. 담배소비세분 지방교육세(2025년 기준 1조 5,000억 원)가 폐지돼 지방주거복지세와 소방분 지역자원시설세로 50대 50 배분됩니다. 일몰법안 8건 가운데 5건은 처리됐고 3건은 1월로 미뤄졌습니다.</p>
           <span class="go">1분 확인하기 →</span>
         </a>
         <a class="issue" href="./issues/dome-stadium-busan-incheon-2026.html">
-          <div class="im"><span class="no">02</span><span class="badge cat">스포츠</span><span class="badge soon">오늘</span><span class="date">01.01</span></div>
+          <div class="im"><span class="no">02</span><span class="badge cat">스포츠</span><span class="badge soon">어제</span><span class="date">01.01</span></div>
           <h3>부산 북항 4만 석·인천 문학 2만 석 돔구장 — 2034년 준공 목표</h3>
           <p>문화체육관광부가 12월 31일 스포츠·공연 복합형 돔구장 후보지로 부산 북항과 인천 문학경기장 일원을 선정했습니다. 부산은 4만 석 이상 대규모(롯데 자이언츠 홈구장), 인천은 2만~4만 석 미만 중규모이고 2031년 착공·2034년 준공이 목표입니다.</p>
           <span class="go">1분 확인하기 →</span>
         </a>
         <a class="issue" href="./issues/2026-drama-awards-kpop-newyear.html">
-          <div class="im"><span class="no">03</span><span class="badge cat">화제·연예</span><span class="badge soon">오늘</span><span class="date">01.01</span></div>
+          <div class="im"><span class="no">03</span><span class="badge cat">화제·연예</span><span class="badge soon">어제</span><span class="date">01.01</span></div>
           <h3>지성·소지섭·남궁민·장혁…2026 연기대상 3사 주인공 한눈에</h3>
           <p>2026 MBC 연기대상은 지성, SBS는 소지섭, KBS는 남궁민·장혁 공동 대상입니다. 남궁민은 지상파 3사 연기대상을 모두 석권했고, 1월에는 핑클 22년 만의 완전체 방송과 아이유 정규 6집이 기다립니다.</p>
           <span class="go">1분 확인하기 →</span>
@@ -434,7 +536,7 @@
       <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
       <a href="./subsidy.html">지원금 계산기</a><span class="dot" aria-hidden="true">·</span>
       <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
-      <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./contact.html">문의</a><span class="dot" aria-hidden="true">·</span>
       <a href="./about.html#affiliate">제휴 고지</a>
     </nav>
     <p class="fd">okpick.me는 쿠팡 파트너스·네이버 쇼핑 커넥트·링크프라이스 활동의 일환으로, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 링크를 눌러도 구매 가격은 같습니다. 이 홈 화면에는 특정 상품 제휴 링크를 넣지 않고, 쿠팡 추천 배너만 광고로 표시했습니다.</p>
@@ -506,6 +608,45 @@
       bar.hidden = true;
       try{ localStorage.setItem('okpick_langbar_dismissed_v1', '1'); }catch(e){}
     });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  try{
+    var KST = 9 * 3600000, DAY = 86400000;
+    var now = Date.now();
+    var k = new Date(now + KST);
+    var today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+    var nodes = document.querySelectorAll('.bf-ddays li[data-deadline]');
+    for(var i = 0; i < nodes.length; i++){
+      var li = nodes[i], dl = Date.parse(li.getAttribute('data-deadline'));
+      if(isNaN(dl) || dl <= now){ li.hidden = true; continue; }
+      var d = new Date(dl + KST);
+      var dd = Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - today) / DAY);
+      var tag = li.querySelector('.bf-d');
+      if(tag) tag.textContent = dd <= 0 ? 'D-DAY' : 'D-' + dd;
+    }
+    var P = [
+      ['p01', '주간 보고서 1장 요약 — 성과·리스크·다음주 액션 표', '메모만 남긴 한 주를, 상사가 30초에 읽는 보고 1장으로.'],
+      ['p12', '연말정산 준비 서류 체크리스트 — 내 조건별 질문형', '1월 연말정산 전, 내가 챙길 서류를 빠뜨리지 않게.'],
+      ['p28', '숨은 돈 찾기 체크 — 환급금·보험금·예금 확인처', '퇴직·이직·병원 다녀온 뒤, 못 받은 돈이 있는지 한 번에 확인하고 싶을 때.'],
+      ['p09', '구독·고정비 3개월 점검표 — 유지·해지 후보·연 절약액', '카드 명세서에 매달 같은 이름이 찍히는데, 당장 줄일 게 뭔지 모를 때.'],
+      ['p06', 'AI 티 없애는 리라이팅 — 사람이 쓴 말투로 다시 쓰기', '내 문장이 AI가 쓴 것처럼 매끈하거나 번역투일 때.'],
+      ['p17', '냉장고 털이 주간 식단표 — 재료 중복 최소화·장보기', '냉장고에 반쯤 남은 재료가 있는데 이번 주 뭘 해 먹을지 모를 때.'],
+      ['p23', '업체 견적 3곳 비교표 — 같은 기준으로 맞추고 질문까지', '업체마다 견적 항목이 달라, 어디가 진짜 싼지 비교하기 어려울 때.'],
+      ['p27', '제휴·협찬 글 표시광고 체크 — 대가 표시·과장 표현 점검', '협찬·제휴 링크를 넣은 글을 올리기 전, 표시광고 위반 문구가 없는지 확인할 때.'],
+      ['p35', '이사·입주 준비 타임라인 — 전입신고·주소 변경·정산', '이사 날짜는 잡았는데, 계약부터 주소 변경·정산까지 뭐가 남았는지 모를 때.'],
+      ['p11', '구매 전 후회 방지 체크 — 5문항으로 사기 전에 멈추기', '장바구니에 담아 둔 물건, 결제 버튼 누르기 전에 한 번 더.']
+    ];
+    var idx = ((Math.round(today / DAY) - Math.round(Date.UTC(2027, 0, 1) / DAY)) % P.length + P.length) % P.length;
+    var p = P[idx], a = document.getElementById('bfPrompt');
+    if(a && p){
+      a.setAttribute('href', './prompts.html#' + p[0]);
+      var t = document.getElementById('bfPromptTitle'), s = document.getElementById('bfPromptDesc');
+      if(t) t.textContent = p[1];
+      if(s) s.textContent = p[2];
+    }
   }catch(e){}
 })();
 </script>
