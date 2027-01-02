@@ -14,6 +14,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://okpick.me/prompts.html">
+<meta name="google-adsense-account" content="ca-pub-8822115853054666">
+<!-- ads-head: AdSense ca-pub 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8822115853054666" crossorigin="anonymous"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +136,18 @@
   .foot p{margin-top:6px;font-size:10.5px;font-weight:500;line-height:1.7;letter-spacing:-0.01em}
   .foot .fd{max-width:460px;margin:8px auto 0;color:#7C8491;word-break:keep-all}
   .foot .cp{margin-top:8px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:0.1em;color:#545B67}
+  /* 이용 안내 · FAQ */
+  .info-faq{margin:20px 2px 0;border:1.5px solid var(--ink);border-radius:12px;background:#FFFFFF;padding:0 12px;box-shadow:3px 3px 0 var(--ink)}
+  .info-faq h2{margin:0;padding:12px 0 10px;font-size:14.5px;font-weight:800;letter-spacing:-.045em;color:var(--ink);border-bottom:1.5px solid var(--ink)}
+  .info-faq details{border-top:1px solid var(--line)}
+  .info-faq details:first-of-type{border-top:0}
+  .info-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);cursor:pointer;word-break:keep-all}
+  .info-faq summary::-webkit-details-marker{display:none}
+  .info-faq summary::after{content:"+";flex:0 0 auto;font-family:var(--mono);font-size:15px;font-weight:700;line-height:1;color:var(--ink)}
+  .info-faq details[open] summary::after{content:"−"}
+  .info-faq details p{margin:0 0 11px;font-size:11.5px;line-height:1.65;color:var(--sub);word-break:keep-all}
+  .info-faq details p a{font-weight:800;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+
 </style>
 <script src="/assets/pv.js" defer></script>
 </head>
@@ -1804,6 +1819,34 @@ C. 단호·명확 (같은 요청이 반복될 때)
       <button type="button" class="reset2" id="pfReset2">전체 50개 보기</button>
     </div>
 
+    <section class="info-faq" id="faq" aria-labelledby="pfq-h">
+      <h2 id="pfq-h">프롬프트 이용 안내 · 자주 묻는 질문</h2>
+      <details>
+        <summary>프롬프트는 어떤 기준으로 골랐나요?</summary>
+        <p>주간보고·회의록·견적 비교·연말정산·여행 준비·살림처럼 매주 반복해서 겪는 일을 중심으로 50선을 골랐습니다. 각 프롬프트에는 AI가 지켜야 할 역할, 내 상황을 넣는 입력칸([ ]), 출력 표 형식, “모르면 추측하지 말 것” 규칙과 개인정보 마스킹 팁을 함께 적었습니다. 결과는 AI가 만든 초안이므로 날짜·금액·법령은 원문과 한 번 더 확인하세요.</p>
+      </details>
+      <details>
+        <summary>복사한 프롬프트는 어디에 붙여넣나요?</summary>
+        <p>ChatGPT, Gemini, Claude, Perplexity 등 평소 쓰는 AI 대화창이면 어디든 붙여넣을 수 있습니다. 카드 오른쪽 <b>복사</b> 버튼을 누른 뒤 [ ] 안의 예시를 내 조건으로 바꾸고, 질문을 보내기 전에 빠진 칸이 없는지 확인하세요. 카테고리 필터와 검색은 JavaScript를 켜야 동작하며, 꺼져 있어도 50개 카드는 그대로 복사할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>개인정보나 회사 기밀을 넣어도 되나요?</summary>
+        <p>이름·전화번호·이메일·계약 금액·고객사명은 A사, 담당자 B처럼 바꿔 넣어 주세요. 일부 프롬프트의 팁에 마스킹 방법을 적어 두었습니다. 회사 내부 규정상 외부 AI에 입력할 수 없는 자료는 올리지 말고, 필요한 부분만 요약해 붙여넣으세요.</p>
+      </details>
+      <details>
+        <summary>AI 답이 틀렸을 때는 어떻게 하나요?</summary>
+        <p>세금·보험·계약·의료·안전처럼 잘못 알면 손해가 큰 내용은 AI 답을 그대로 믿지 말고 공식 자료(국세청·정부24·기관 안내·약관 원문)나 전문가 확인을 거치세요. 각 프롬프트에는 출처를 요구하고 모르는 값을 지어내지 말라는 규칙을 넣었지만, 최종 확인은 사람이 해야 합니다.</p>
+      </details>
+      <details>
+        <summary>무료인가요? 회원가입이 필요한가요?</summary>
+        <p>무료·무가입입니다. 프롬프트는 개인·업무에 자유롭게 복사해 쓰셔도 됩니다. 고른 카테고리나 검색어는 브라우저 안에서만 쓰이며 서버로 보내지 않습니다.</p>
+      </details>
+      <details>
+        <summary>새 프롬프트는 언제 추가되나요?</summary>
+        <p>계절·제도 변화에 맞춰 계속 보강합니다. 2027년 1월 2일 기준 50선이며, 페이지 아래에 확인 날짜를 표시합니다. 이런 프롬프트가 있었으면 좋겠다는 요청은 <a href="./contact.html">문의 페이지</a>로 보내 주세요.</p>
+      </details>
+    </section>
+
     <noscript><p class="noscript">검색·카테고리 필터는 JavaScript를 켜야 동작합니다. 아래 50개 카드는 그대로 복사할 수 있습니다.</p></noscript>
   </main>
 
@@ -1811,7 +1854,7 @@ C. 단호·명확 (같은 요청이 반복될 때)
     <a class="fb" href="./index.html">okpick<i>.me</i></a>
     <nav class="fn" aria-label="사이트 안내">
       <a href="./about.html">소개</a><span class="dot" aria-hidden="true">·</span>
-      <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+      <a href="./privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span><a href="./terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
       <a href="mailto:jinsonamoo@gmail.com">문의</a><span class="dot" aria-hidden="true">·</span>
       <a href="./about.html#affiliate">제휴 고지</a>
     </nav>

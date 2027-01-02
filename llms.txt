@@ -168,9 +168,11 @@
 
 ## 사이트 안내
 
-- [소개·검수 원칙](https://okpick.me/about.html): okpick.me가 상품과 정보를 고르고 확인하는 기준.
+- [소개·검수 원칙](https://okpick.me/about.html): okpick.me(운영 다이쏘 DAISSO)의 편집·검수 방식, 공식 출처 확인 기준, 업데이트 주기, 제휴 링크 운영 원칙.
+- [문의·정정·제휴 안내](https://okpick.me/contact.html): 오탈자·팩트 정정 요청, 저작권·삭제 요청, 제휴·광고 문의 창구 (jinsonamoo@gmail.com · 영업일 2~3일 회신).
+- [개인정보처리방침](https://okpick.me/privacy.html): 수집 항목, 쿠키와 Google AdSense·제3자 광고, 맞춤형 광고 해제 방법, 제휴 링크 안내.
+- [이용약관](https://okpick.me/terms.html): 무료 도구·콘텐츠 이용 조건, 저작권과 인용, 정보의 한계와 면책, 제휴·광고 고지.
 - [제휴 고지](https://okpick.me/about.html#affiliate): 제휴 링크 운영 방식.
-- [개인정보처리방침](https://okpick.me/privacy.html): 수집 항목과 이용 안내.
 - [사이트맵](https://okpick.me/sitemap.xml): 전체 페이지 목록.
 
 ## 인용 시 참고
